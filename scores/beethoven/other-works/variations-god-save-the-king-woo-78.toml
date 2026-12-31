@@ -1,0 +1,29 @@
+title = "7 Variations on \"God Save the King\", WoO 78"
+title_zh = "《天佑吾王》主题七首变奏曲"
+aliases = ["God Save the King Variations", "Beethoven God Save the King", "天佑吾王变奏曲", "天佑吾王七首变奏"]
+level = 4
+license = "Public Domain"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/08/14-1024)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/WoO78/seven_variations_opuswoo78/seven_variations_opuswoo78.ly"
+edition = "Breitkopf & Härtel 旧全集，Serie 17 Nr.179"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较（按书写顺序、反复展开各一遍）：一致",
+    "和旧全集印刷谱（巴伐利亚州立图书馆扫描件 bsb00042417）逐小节通读了两遍全曲（两遍是同一人做的）：除下面已改的几处和第 50 小节外，音和时值一致",
+    "另和一份网上的 MIDI（HuggingFace 数据集 drengskapur/midi-classical-music）对照过，只用来定位可疑处，每处都回看印刷谱判断；那份文件是谁录的、是否独立于本来源不清楚，不算独立录入",
+    "用 Staveflow 渲染看过第 82–84 小节",
+]
+changes = [
+    "第 3 小节左手第一个音：来源低了一个八度，按印刷谱改为 C4",
+    "第 33 小节（变奏一第 2 房子）：补上从反复前连进来的延音线",
+    "第 82 小节左手两个 A、第 87 小节右手一个 A：印刷谱没有还原号，应是 A♭",
+    "第 104 小节（变奏六第 2 房子）右手：来源照抄了第 1 房子，印刷谱是 G E G E、C",
+    "第 107 小节最后一个和弦：印刷谱是 A–D，不是 G–D",
+    "第 164 小节左手：印刷谱是一个八分音符加三个十六分三连音",
+    "第 171 小节左手第一个八度：印刷谱是 C2–C3",
+    "速度：来源只有主题的 ♩=88；变奏五取 66，变奏六 100，变奏七和尾声开头 96，Adagio 54，Allegro 100",
+]
+issues = [
+    "第 50 小节右手第四个十六分音符：旧全集扫描上在 B4 线上，来源是 C5（按琶音 C–E–G–C 看应是印刷谱的错），保留 C5",
+    "印刷谱第 95、142、165 小节的颤音记号没有带进 mxl",
+]

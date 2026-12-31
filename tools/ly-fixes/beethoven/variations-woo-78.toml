@@ -1,0 +1,71 @@
+source = "ftp/BeethovenLv/WoO78/seven_variations_opuswoo78/seven_variations_opuswoo78.ly"
+score = 1
+out = "scores/beethoven/other-works/variations-god-save-the-king-woo-78.mxl"
+title = "7 Variations on \"God Save the King\", WoO 78"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = "\\repeat volta 2 { c4 e f g4. a8 b4 c4 a f g"
+new = "\\repeat volta 2 { c4 e f g4. a8 b4 c'4 a f g"
+why = "bar 3: first left-hand note is C4 in the print, not C3"
+
+[[edit]]
+old = "{ <f' b' d''>4( <e' g' c''>8) r8 r4 }"
+new = "{ <f'\\repeatTie b'\\repeatTie d''\\repeatTie>4( <e' g' c''>8) r8 r4 }"
+why = "Var. I second ending: the print ties the chord into it, as into the first ending"
+
+[[edit]]
+old = "a[ c' ees'] f[ a d']) g(["
+new = "aes[ c' ees'] f[ aes d']) g(["
+why = "bar 82: no natural in the print, both notes are A-flat"
+
+[[edit]]
+old = "{ c''4~ \\tuplet 3/2 { c''8[ fis'( g'] a'[ g' b']) } }"
+new = "{ c''4~ \\tuplet 3/2 { c''8[ fis'( g'] aes'[ g' b']) } }"
+why = "bar 87: no natural in the print, the note is A-flat"
+
+[[edit]]
+old = "{ <e' g' c''>4 c'''16 g'' c''' g'' e''4 <g' c'' g''>8. <g' c'' g''>16 }"
+new = "{ <e' g' c''>4 g''16 e'' g'' e'' c''4 <g' c'' g''>8. <g' c'' g''>16 }"
+why = "bar 104 (second ending): the source repeats the first ending's right hand; the print has G E G E, C"
+
+[[edit]]
+old = "<g' c'' e''>8. <g' d''>16]"
+new = "<g' c'' e''>8. <a' d''>16]"
+why = "bar 107: the last chord is A-D in the print, not G-D"
+
+[[edit]]
+old = "<e' g'>16 c[ d e]"
+new = "<e' g'>8 \\tuplet 3/2 { c16[ d e] }"
+why = "bar 164: the print has an eighth and a triplet of sixteenths (the source comes out short)"
+
+[[edit]]
+old = "<c c'>8 r8 << { <e g c'>8"
+new = "<c, c>8 r8 << { <e g c'>8"
+why = "bar 171: the first left-hand octave is C2-C3 in the print"
+
+[[tempo]]
+measure = 1
+quarter = 88
+
+[[tempo]]
+measure = 82
+quarter = 66
+
+[[tempo]]
+measure = 97
+at = 2
+quarter = 100
+
+[[tempo]]
+measure = 114
+quarter = 96
+
+[[tempo]]
+measure = 139
+quarter = 54
+
+[[tempo]]
+measure = 145
+quarter = 100
