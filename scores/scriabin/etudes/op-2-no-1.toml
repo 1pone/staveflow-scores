@@ -1,0 +1,19 @@
+title = "Etude in C-sharp minor, Op. 2 No. 1"
+title_zh = "练习曲 升c小调 Op. 2 No. 1"
+aliases = ["Etude Op. 2 No. 1", "Scriabin Etude", "斯克里亚宾练习曲"]
+level = 5
+license = "Public Domain"
+credit = "Guy D. Lederfein, Mutopia Project (Mutopia-2007/09/11-1029)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O2/scriabin_etude_2_1/scriabin_etude_2_1.ly"
+edition = "IMSLP"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 Mysterium 语料库的 humdrum 独立录入本（只用来比较）按小节对齐比较起音：只有第 26 小节一个音的时值写法、第 41 小节本谱多一个 A3，保留本谱",
+    "演奏顺序 1–45，没有反复",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 63",
+]
+issues = []

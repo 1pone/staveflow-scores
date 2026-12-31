@@ -1,0 +1,10 @@
+source = "ftp/ScriabinA/O2/scriabin_etude_2_1/scriabin_etude_2_1.ly"
+score = 1
+out = "scores/scriabin/etudes/op-2-no-1.mxl"
+title = "Etude in C-sharp minor, Op. 2 No. 1"
+composer = "Alexander Scriabin"
+rights = "Typeset by Guy D. Lederfein for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 63
