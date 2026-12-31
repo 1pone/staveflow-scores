@@ -69,6 +69,7 @@ fix = [
   { bar = 155, hand = "RH", at = 10.833, note = "G5", to = "G#5", why = "@c" },
   { bar = 155, hand = "RH", at = 12, note = "Db5", to = "D#5", why = "@c" },
   { bar = 155, hand = "RH", at = 13.8333, note = "D5", to = "D#5", why = "漏记号：调号里的 D#；现代版和 MIDI 都是 D#" },
+  { bar = 113, hand = "LH", at = 3.667, note = "C#3", to = "A#2", why = "这一段左手每半小节最后一个音都回到开头的音（前后各小节都是）；Snortum 版、MIDI 和 2 份演奏录制（MAESTRO 数据集）都是 A#2" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过",
