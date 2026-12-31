@@ -1,0 +1,41 @@
+out = "mazurkas/op-50-no-3"
+title = "Mazurka in C-sharp minor, Op. 50 No. 3"
+title_zh = "升c小调玛祖卡 Op. 50 No. 3"
+level = 5
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 126 }
+changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=126"]
+fix = [
+  { line = 40, find = "2.cc#", replace = "[2.cc#", note = "第 3–4、7–8、95–96 小节的长音连过小节线", why = "@d" },
+  { line = 47, find = "4cc#", replace = "4cc#]", why = "@d" },
+  { line = 71, find = "2.g#", replace = "[2.g#", why = "@d" },
+  { line = 78, find = "4g#", replace = "4g#]", why = "@d" },
+  { line = 732, find = "2.cc#", replace = "[2.cc#", why = "@d" },
+  { line = 739, find = "4cc#", replace = "4cc#]", why = "@d" },
+  { line = 242, find = "2b#X 2g#", replace = "2b#X 2g# 2d#", note = "第 28 小节第 1 拍右手和弦有升 D4", why = "@d" },
+  { line = 291, find = "8F##)", replace = "8F#)", note = "第 34 小节末的八分音符是单升 F3", why = "@d" },
+  { line = 743, find = "8f##", replace = "8f#", note = "第 96 小节末的八分音符是单升 F4", why = "@d" },
+  { line = 518, find = "[>4f#", replace = ">4f#", note = "第 65、102 小节第 3 拍左手的升 F4 重新弹", why = "@d" },
+  { line = 521, find = "4f#]", replace = "4f#", why = "@d" },
+  { line = 792, find = "[>4f#", replace = ">4f#", why = "@d" },
+  { line = 794, find = "4f#]", replace = "4f#", why = "@d" },
+  { line = 1053, find = "4bb#X 4ff#\t8bb# 8ff#L", replace = "4bb#X\t8ff#L", why = "@u" },
+  { line = 1056, find = "4ccc# 4dd#\t8ccc# 8dd#", replace = "4ccc#\t8dd#", why = "@u" },
+  { line = 1074, find = "4bb#X 4ff#\t8bb# 8ff#L", replace = "4bb#X\t8ff#L", why = "@u" },
+  { line = 1076, find = "4ccc# 4dd#\t8ccc# 8dd#", replace = "4ccc#\t8dd#", why = "@u" },
+  { line = 1094, find = "4bb#X 4ff#\t8bb# 8ff#L", replace = "4bb#X\t8ff#L", why = "@u" },
+  { line = 1096, find = "4ccc# 4dd#\t8ccc# 8dd#", replace = "4ccc#\t8dd#", why = "@u" },
+  { line = 1105, find = "4gg# 4dd#\t8gg# 8dd#L", replace = "4gg#\t8dd#L", why = "@u" },
+  { line = 1107, find = "4aa 4b\t8aa 8b", replace = "4aa\t8b", why = "@u" },
+  { line = 1117, find = "4dd# 4b\t8dd# 8bL", replace = "4dd#\t8bL", why = "@u" },
+  { line = 1119, find = "4ee 4e\t8ee 8e", replace = "4ee\t8e", why = "@u" },
+  { line = 1056, find = "[4f# 4c# 4A)", replace = "4f# 4c# 4A)", note = "第 135 小节第 1 拍左手的升 F4 重新弹", why = "@d" },
+  { line = 1062, find = "4f#]", replace = "4f#", why = "@d" },
+  { line = 1147, find = "4c#]\t4c#", replace = "4c#]\t4ryy", note = "第 144 小节第 1 拍的升 C4 不重新弹", why = "@d" },
+]
+checks = ["和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：开头第 1–16 小节反复一次，和德国初版一致", "用 Staveflow 渲染看过第 134–136 小节"]
+
+[why]
+d = "德国初版和 Mikuli 版一致"
+u = "来源把三连音段落里同一个音记在两个声部上，重复了；德国初版和 Mikuli 版每个音只有一个"
