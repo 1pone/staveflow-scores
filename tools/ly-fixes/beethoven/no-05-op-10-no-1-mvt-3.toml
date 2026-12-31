@@ -1,0 +1,34 @@
+source = "ftp/BeethovenLv/O10/LVB_Sonate_10no1_3/LVB_Sonate_10no1_3.ly"
+out = "scores/beethoven/piano-sonatas/no-05-op-10-no-1-mvt-3.mxl"
+title = "Piano Sonata No. 5, Op. 10 No. 1 – III. Finale. Prestissimo"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 照旧全集版扫描件（bsb00042366 第 11 页）
+[[edit]]
+old = '''cis'' d'' ees''] } ees''16[ f'''''
+new = '''cis'' d'' ees''] } e''16[ f'''''
+why = "第 67 小节第 4 拍第一个音是还原 E5"
+
+[[tempo]]
+measure = 0
+quarter = 224
+
+[[tempo]]
+measure = 106
+at = 2.5
+quarter = 132
+
+[[tempo]]
+measure = 108
+at = 2.5
+quarter = 104
+
+[[tempo]]
+measure = 112
+at = 4
+quarter = 66
+
+[[tempo]]
+measure = "112b"
+quarter = 224
