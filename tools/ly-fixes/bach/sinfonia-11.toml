@@ -1,0 +1,21 @@
+source = "ftp/BachJS/BWV797/bwv797/bwv797.ly"
+out = "scores/bach/sinfonias/no-11-bwv-797.mxl"
+title = "Sinfonia No. 11 in G minor, BWV 797"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 52
+
+[[edit]]
+old = '''c8. a16 bes8 |
+  bes8. bes16 ees8 ~'''
+new = '''c8. a16 bes8 ~ |
+  bes8. bes16 ees8 ~'''
+why = "第 40–41 小节中声部 B♭4 的延音线（BG 第 35 页），来源漏了"
+
+[[edit]]
+old = '''ees16 c a f ees'8'''
+new = '''ees16 c a f f'8'''
+why = "第 50 小节左手末音是 F3 不是 E♭3（BG 第 35 页）"
