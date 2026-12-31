@@ -1,0 +1,6 @@
+source = "ftp/ScriabinA/O16/scriabine-op16-no5/scriabine-op16-no5.ly"
+score = 1
+out = "scores/scriabin/preludes/op-16-no-5.mxl"
+title = "Prelude Op. 16 No. 5"
+composer = "Alexander Scriabin"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"

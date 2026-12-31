@@ -1,0 +1,16 @@
+source = "ftp/ScriabinA/O16/scriabine-op16-no2/scriabine-op16-no2.ly"
+score = 1
+out = "scores/scriabin/preludes/op-16-no-2.mxl"
+title = "Prelude Op. 16 No. 2"
+composer = "Alexander Scriabin"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''{b16 cis b ais b}'''
+new = '''{b16 cis b a! b}'''
+why = "第 15 小节第 2 拍第 4 个音应为还原 A（印刷谱和独立 kern 都是 A），来源作 A#"
+
+[[edit]]
+old = '''<cis fis cis'> <b fisis' b>'''
+new = '''<cis fisis cis'> <b fisis' b>'''
+why = "第 27 小节第 2 个和弦中声部应沿用重升 F（同小节前面已标重升），来源作 F#"

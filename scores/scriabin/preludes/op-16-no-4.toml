@@ -1,0 +1,17 @@
+title = "Prelude Op. 16 No. 4"
+title_zh = "前奏曲 降e小调 Op. 16 No. 4"
+aliases = ["Prelude Op. 16 No. 4", "斯克里亚宾前奏曲", "Scriabin Preludes Op. 16"]
+level = 3
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/17-763)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O16/scriabine-op16-no4/scriabine-op16-no4-lys/scriabine-op16-no4.ly"
+edition = "M.P. Belaieff (1897)（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
+    "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：起点、音高、时值全部一致",
+    "和 Peters 版（Günter Philipp 编，E.P. 12422，Mysterium 仓库附的参考谱；不是 1897 年 Belaieff 初版）逐小节通读全曲：一致",
+    "用 Staveflow 渲染看过第 7–8 小节",
+]
+changes = []
+issues = []

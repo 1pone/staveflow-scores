@@ -1,0 +1,16 @@
+source = "ftp/ScriabinA/O16/scriabine-op16-no1/scriabine-op16-no1.ly"
+score = 1
+out = "scores/scriabin/preludes/op-16-no-1.mxl"
+title = "Prelude Op. 16 No. 1"
+composer = "Alexander Scriabin"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''b8\rest fis'8 eis[ dis] dis[ gis]'''
+new = '''b8\rest fis'8 eis[ dis] cis[ gis']'''
+why = "第 12 小节下声部第 3 拍前半应为 C#5，来源误作 D#5（印刷谱和独立 kern 都是 C#）"
+
+[[edit]]
+old = '''cis^\( b8[ a!] \tuplet 3/2 {gis8 fis gis}'''
+new = '''cis^\( \tuplet 3/2 {b4 a!8} \tuplet 3/2 {gis8 fis gis}'''
+why = "第 25 小节第 2 拍是三连音的四分加八分（印刷谱里 B 不连尾），来源写成两个八分音符"
