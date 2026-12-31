@@ -1,0 +1,275 @@
+source = "../snortum/chopin-opus-58/sonata-op58-largo-individual.ly"
+score = 2
+out = "scores/chopin/piano-sonatas/no-3-op-58-mvt-3.mxl"
+title = "Piano Sonata No. 3 in B minor, Op. 58: III. Largo"
+composer = "Frédéric Chopin"
+rights = "Typeset by Knute Snortum. CC BY-SA 4.0"
+
+[[edit]]
+old = '''
+  \barNumberCheck 25
+  <b es>2 s |
+  ds2 <cs e>4. <b fs'>8 |
+  s1 |
+  \key e \major
+  \scaleDurations 2/3 {
+    b'2*1/4 gs4.*2/3 e4*1/2 b4  b'2*1/4 gs4.*2/3 e4*1/2 b4 |
+    b'2*1/4 gs4.*2/3 e4*1/2 b4  cs'2*1/4 gs4.*2/3 e4*1/2 cs4 |
+    b'4*1/2 gs4.*2/3 e4*1/2 b4  gs'2*1/4 e4.*2/3 cs4*1/2 gs4 |
+    gs'4.*1/3 e4.*2/3 cs4*1/2 gs4  \clef bass e'4.*1/3 cs4.*2/3 a4*1/2 e4 |
+    e'2*1/4 b4.*2/3 gs4*1/2 e4  ds'2*1/4 b4.*2/3 gs4*1/2 e4 |
+    
+    \barNumberCheck 33
+    cs'2*1/4 a4.*2/3 fs4*1/2 ds4  b'2*1/4 gs4.*2/3 e4*1/2 d4 |
+    b'2*1/4 gs4.*2/3 e4*1/2 cs4  a'2*1/4 fs4.*2/3 ds4*1/2 c4 |
+  }
+  s1 * 5 |
+  \clef treble cs'4 \voiceThree b2. |
+'''
+new = '''
+  \barNumberCheck 25
+  <b es>2 s |
+  ds2 <cs e>4. <b fs'>8 |
+  s1 |
+  \key e \major
+  \scaleDurations 2/3 {
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { cs'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 cs1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/8 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { gs'1*3/4 } \new Voice { s1*1/8 e1*1/4 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 gs1*1/4 } \new Voice { s1*3/4 } >> |
+    << { gs'1*1/8 } \new Voice { s1*1/8 e1*1/4 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 gs1*1/4 } \new Voice { s1*3/4 } >>  \clef bass << { e'1*1/8 } \new Voice { s1*1/8 cs1*1/4 } \new Voice { s1*3/8 a1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >> |
+    << { e'1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >>  << { ds'1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >> |
+    
+    \barNumberCheck 33
+    << { cs'1*3/4 } \new Voice { s1*1/8 a1*1/4 } \new Voice { s1*3/8 fs1*1/8 } \new Voice { s1*1/2 ds1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 d1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 cs1*1/4 } \new Voice { s1*3/4 } >>  << { a'1*3/4 } \new Voice { s1*1/8 fs1*1/4 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 c1*1/4 } \new Voice { s1*3/4 } >> |
+  }
+  s1 * 5 |
+  \clef treble cs'4 \voiceThree b2. |
+'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''
+  \barNumberCheck 41
+  \voiceFour cs4 \voiceThree b2. \voiceFour |
+  \scaleDurations 2/3 {
+    b'2*1/2 gs4.*1/3 ds4*1/2 b4  b'2*1/2 gs4.*1/3 ds4*1/2 b4 |
+    s1. |
+    b'2*1/4 gs4.*2/3 e4*1/2 b4  b'2*1/4 gs4.*2/3 e4*1/2 b4 |
+    b'2*1/4 gs4.*2/3 e4*1/2 b4  cs'2*1/4 gs4.*2/3 e4*1/2 cs4 |
+    b'4*1/2 gs4.*2/3 e4*1/2 b4  gs'2*1/4 e4.*2/3 cs4*1/2 gs4 |
+    gs'4.*1/3 e4.*2/3 cs4*1/2 gs4  \clef bass e'4.*1/3 cs4.*2/3 a4*1/2 e4 |
+    e'2*1/4 b4.*2/3 gs4*1/2 e4  ds'2*1/4 b4.*2/3 gs4*1/2 e4 |
+    
+    \barNumberCheck 49
+    cs'2*1/4 a4.*2/3 fs4*1/2 ds4  b'2*1/4 gs4.*2/3 e4*1/2 d4 |
+    b'2*1/4 gs4.*2/3 e4*1/2 cs4  a'2*1/4 fs4.*2/3 ds4*1/2 c4 |
+  }
+  s1 * 5 |
+  \clef treble cs'4 \voiceThree b2. |
+'''
+new = '''
+  \barNumberCheck 41
+  \voiceFour cs4 \voiceThree b2. \voiceFour |
+  \scaleDurations 2/3 {
+    << { b'1*3/4 } \new Voice { s1*1/4 gs1*1/8 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/4 gs1*1/8 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    s1. |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { cs'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 cs1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/8 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { gs'1*3/4 } \new Voice { s1*1/8 e1*1/4 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 gs1*1/4 } \new Voice { s1*3/4 } >> |
+    << { gs'1*1/8 } \new Voice { s1*1/8 e1*1/4 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 gs1*1/4 } \new Voice { s1*3/4 } >>  \clef bass << { e'1*1/8 } \new Voice { s1*1/8 cs1*1/4 } \new Voice { s1*3/8 a1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >> |
+    << { e'1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >>  << { ds'1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >> |
+    
+    \barNumberCheck 49
+    << { cs'1*3/4 } \new Voice { s1*1/8 a1*1/4 } \new Voice { s1*3/8 fs1*1/8 } \new Voice { s1*1/2 ds1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 d1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 cs1*1/4 } \new Voice { s1*3/4 } >>  << { a'1*3/4 } \new Voice { s1*1/8 fs1*1/4 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 c1*1/4 } \new Voice { s1*3/4 } >> |
+  }
+  s1 * 5 |
+  \clef treble cs'4 \voiceThree b2. |
+'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''
+  \barNumberCheck 57
+  \clef treble \voiceFour cs4 \voiceThree b2. \voiceFour |
+  \scaleDurations 2/3 {
+    b'2*1/2 gs4.*1/3 ds4*1/2 b4  b'2*1/2 gs4.*1/3 ds4*1/2 b4 |
+    b'2*1/2 gs4.*1/3 ds4*1/2 b4  b'2*1/2 gs4.*1/3 ds4*1/2 b4 |
+    b'2*1/2 fs4 b,  b'2*1/2 fs4 b, |
+    b'2*1/2 fs4 b,  a'4.*2/3 es4*1/2 cs b4 |
+    a'2*1/2 e4 a,  a'2*1/2 e4 a, |
+    a'2*1/2 e4 a,  gs'4.*2/3 ds4 gs, |
+    e'2*1/2 cs4 e,  fs'2*1/4 ds4 b4*1/2 fs4 |
+    
+    \barNumberCheck 65
+    fs'2*1/4 ds4 b4*1/2 fs4  gs'4.*1/3 ds4 b s8 |
+    ds2*1/4 b4 gs4*1/2 ds4  ds'2*1/4 as4 fss4*1/2 ds4 |
+  }
+  s1 * 3 |
+  \key f \minor
+  s1 * 2 |
+  bf'4 \staffDown \voiceThree af2. \staffUp \voiceFour |
+'''
+new = '''
+  \barNumberCheck 57
+  \clef treble \voiceFour cs4 \voiceThree b2. \voiceFour |
+  \scaleDurations 2/3 {
+    << { b'1*3/4 } \new Voice { s1*1/4 gs1*1/8 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/4 gs1*1/8 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/4 gs1*1/8 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/4 gs1*1/8 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/4 fs1*1/4 } \new Voice { s1*1/2 b,1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/4 fs1*1/4 } \new Voice { s1*1/2 b,1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/4 fs1*1/4 } \new Voice { s1*1/2 b,1*1/4 } \new Voice { s1*3/4 } >>  << { a'1*9/16 } \new Voice { s1*1/4 es1*1/8 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { a'1*3/4 } \new Voice { s1*1/4 e1*1/4 } \new Voice { s1*1/2 a,1*1/4 } \new Voice { s1*3/4 } >>  << { a'1*3/4 } \new Voice { s1*1/4 e1*1/4 } \new Voice { s1*1/2 a,1*1/4 } \new Voice { s1*3/4 } >> |
+    << { a'1*3/4 } \new Voice { s1*1/4 e1*1/4 } \new Voice { s1*1/2 a,1*1/4 } \new Voice { s1*3/4 } >>  << { gs'1*9/16 } \new Voice { s1*1/4 ds1*1/4 } \new Voice { s1*1/2 gs,1*1/4 } \new Voice { s1*3/4 } >> |
+    << { e'1*3/4 } \new Voice { s1*1/4 cs1*1/4 } \new Voice { s1*1/2 e,1*1/4 } \new Voice { s1*3/4 } >>  << { fs'1*3/4 } \new Voice { s1*1/8 ds1*1/4 } \new Voice { s1*3/8 b1*1/8 } \new Voice { s1*1/2 fs1*1/4 } \new Voice { s1*3/4 } >> |
+    
+    \barNumberCheck 65
+    << { fs'1*3/4 } \new Voice { s1*1/8 ds1*1/4 } \new Voice { s1*3/8 b1*1/8 } \new Voice { s1*1/2 fs1*1/4 } \new Voice { s1*3/4 } >>  << { gs'1*1/8 } \new Voice { s1*1/8 ds1*1/4 } \new Voice { s1*3/8 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { ds1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 ds1*1/4 } \new Voice { s1*3/4 } >>  << { ds'1*3/4 } \new Voice { s1*1/8 as1*1/4 } \new Voice { s1*3/8 fss1*1/8 } \new Voice { s1*1/2 ds1*1/4 } \new Voice { s1*3/4 } >> |
+  }
+  s1 * 3 |
+  \key f \minor
+  s1 * 2 |
+  bf'4 \staffDown \voiceThree af2. \staffUp \voiceFour |
+'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''
+  \barNumberCheck 73
+  bf4 \staffDown \voiceThree af2. \staffUp \voiceFour  |
+  \scaleDurations 2/3 {
+    af'2 af,4 af'2 \tieToNextNote af,4*1/2~ \hideNoteHead df8~ |
+    <af df>4 s4. af s af4*1/2 |
+    \key e \major 
+    gs'2 s4 fss2 s4 |
+    as2 s4 b2*1/4 a4*1/2 ds,4 b |
+    b'2*1/4 gs4.*2/3 e4*1/2 b4  b'2*1/4 gs4.*2/3 e4*1/2 b4 |
+    b'2*1/4 gs4.*2/3 e4*1/2 b4  cs'2*1/4 gs4.*2/3 e4*1/2 cs4 |
+    b'4*1/2 gs4.*2/3 e4*1/2 b4  gs'2*1/4 e4.*2/3 cs4*1/2 gs4 |
+    
+    \barNumberCheck 81
+    gs'4.*1/3 e4.*2/3 cs4*1/2 gs4  \clef bass e'4.*1/3 cs4.*2/3 a4*1/2 e4 |
+    e'2*1/4 b4.*2/3 gs4*1/2 e4  ds'2*1/4 b4.*2/3 gs4*1/2 e4 |
+    cs'2*1/4 a4.*2/3 fs4*1/2 ds4  b'2*1/4 gs4.*2/3 e4*1/2 d4 |
+    b'2*1/4 gs4.*2/3 e4*1/2 cs4  a'2*1/4 fs4.*2/3 ds4*1/2 c4 |
+    a'2*3/4 ds,4*1/2 c4  a'2*3/4 ds,4*1/2 c4 |
+  }
+  s1 * 3 |
+'''
+new = '''
+  \barNumberCheck 73
+  bf4 \staffDown \voiceThree af2. \staffUp \voiceFour  |
+  \scaleDurations 2/3 {
+    af'2 af,4 af'2 \tieToNextNote af,4*1/2~ \hideNoteHead df8~ |
+    <af df>4 s4. af s af4*1/2 |
+    \key e \major 
+    gs'2 s4 fss2 s4 |
+    as2 s4 b2*1/4 a4*1/2 ds,4 b |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { cs'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 cs1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/8 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >>  << { gs'1*3/4 } \new Voice { s1*1/8 e1*1/4 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 gs1*1/4 } \new Voice { s1*3/4 } >> |
+    
+    \barNumberCheck 81
+    << { gs'1*1/8 } \new Voice { s1*1/8 e1*1/4 } \new Voice { s1*3/8 cs1*1/8 } \new Voice { s1*1/2 gs1*1/4 } \new Voice { s1*3/4 } >>  \clef bass << { e'1*1/8 } \new Voice { s1*1/8 cs1*1/4 } \new Voice { s1*3/8 a1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >> |
+    << { e'1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >>  << { ds'1*3/4 } \new Voice { s1*1/8 b1*1/4 } \new Voice { s1*3/8 gs1*1/8 } \new Voice { s1*1/2 e1*1/4 } \new Voice { s1*3/4 } >> |
+    << { cs'1*3/4 } \new Voice { s1*1/8 a1*1/4 } \new Voice { s1*3/8 fs1*1/8 } \new Voice { s1*1/2 ds1*1/4 } \new Voice { s1*3/4 } >>  << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 d1*1/4 } \new Voice { s1*3/4 } >> |
+    << { b'1*3/4 } \new Voice { s1*1/8 gs1*1/4 } \new Voice { s1*3/8 e1*1/8 } \new Voice { s1*1/2 cs1*1/4 } \new Voice { s1*3/4 } >>  << { a'1*3/4 } \new Voice { s1*1/8 fs1*1/4 } \new Voice { s1*3/8 ds1*1/8 } \new Voice { s1*1/2 c1*1/4 } \new Voice { s1*3/4 } >> |
+    << { a'1*3/4 } \new Voice { s1*3/8 ds,1*1/8 } \new Voice { s1*1/2 c1*1/4 } \new Voice { s1*3/4 } >>  << { a'1*3/4 } \new Voice { s1*3/8 ds,1*1/8 } \new Voice { s1*1/2 c1*1/4 } \new Voice { s1*3/4 } >> |
+  }
+  s1 * 3 |
+'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''af'2 af,4 af'2 \tieToNextNote af,4*1/2~ \hideNoteHead df8~ |'''
+new = '''<< { af'1*3/4 } \new Voice { s1*1/2 af,4 } >> << \new Voice { af'1*3/4 } { s2 \tieToNextNote af,4*1/2~ \hideNoteHead df8~ } >> |'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''gs'2 s4 fss2 s4 |'''
+new = '''gs'2. fss2. |'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''as2 s4 b2*1/4 a4*1/2 ds,4 b |'''
+new = '''as2. << { b1*3/4 } \new Voice { s1*1/8 a1*1/8 } \new Voice { s1*1/4 ds,1*1/4 } \new Voice { s1*1/2 b1*1/4 } \new Voice { s1*3/4 } >> |'''
+why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
+
+[[edit]]
+old = '''a[ fs es cs b gs'] |'''
+new = '''a[ fs es cs b fs'] |'''
+why = "第 61 小节最后一个三连音：两种首版录入都是 F♯4（与第 59 小节一样），只有后来的版本是 G♯4，按首版"
+
+[[edit]]
+old = '''b8[ as gs ds b gs']  b[ as gs ds b gs'] |
+    b8[ gs fs cs b fs']'''
+new = '''b8[ as gs ds b gs']  b[ as gs ds b fs'] |
+    b8[ gs fs cs b fs']'''
+why = "第 59 小节最后一个三连音是 F♯4：全集版扫描、两种首版录入、3 份演奏"
+
+[[edit]]
+old = '''ds8[ bs as fs ds gs]'''
+new = '''ds8[ bs as gs ds gs]'''
+why = "第 67 小节第 2 拍是 G♯3：两种首版录入、3 份演奏，全集版扫描同"
+
+[[edit]]
+old = '''fs'4 b!2*1/2 cs4 <as as'> |'''
+new = '''fs'4 << \new Voice { b!2. } { s4 cs4 <as as'> } >> |'''
+why = "第 96 小节的 B4 是附点二分音符（底本缩成一拍）：全集版扫描、两种首版录入"
+
+[[edit]]
+old = '''<gs ds'>4. r8 r2 |'''
+new = '''<gs e'>4. r8 r2 |'''
+why = "第 106 小节左手是 G♯2/E3（与第 20 小节相同位置一致）：两种首版录入、3 份演奏、全集版扫描"
+
+[[edit]]
+old = '''\voiceTwo c( b4)\arpeggio s |'''
+new = '''\voiceTwo c( b4.)\arpeggio s8 |'''
+why = "第 77 小节低音 B1 是附点四分音符：全集版扫描、两种首版录入"
+
+[[tempo]]
+measure = 0
+at = 0
+quarter = 40
+
+[[tempo]]
+measure = 4
+at = 0
+quarter = 48
+
+[[tempo]]
+measure = 19
+at = 0
+quarter = 54
+
+[[tempo]]
+measure = 28
+at = 0
+quarter = 63
+
+[[tempo]]
+measure = 70
+at = 0
+quarter = 58
+
+[[tempo]]
+measure = 78
+at = 0
+quarter = 66
+
+[[tempo]]
+measure = 88
+at = 0
+quarter = 52
+
+[[tempo]]
+measure = 98
+at = 0
+quarter = 50
+
+[[tempo]]
+measure = 113
+at = 0
+quarter = 56
+
