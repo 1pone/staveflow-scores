@@ -12,6 +12,7 @@ checks = [
     "和独立 MIDI（drengskapur/midi-classical-music unknown_artist op_68_01）逐音比较：只有第 4 小节它少一个 G4",
     "演奏顺序 1–4、1–20",
     "用 Staveflow 渲染看过一处",
+    "和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件）全曲逐小节对过音高和力度，一致；第 4 小节的 G4 初版有",
 ]
 changes = [
     "速度取四分音符 = 96（来源的数值只在 MIDI 部分）",

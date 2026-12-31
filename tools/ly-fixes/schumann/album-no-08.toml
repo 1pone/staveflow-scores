@@ -8,3 +8,7 @@ rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
 [[tempo]]
 measure = 1
 quarter = 152
+
+[[dynamic]]
+measure = 15
+value = "sf"      # 初版有，来源漏写
