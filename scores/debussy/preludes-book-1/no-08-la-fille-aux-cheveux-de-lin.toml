@@ -1,0 +1,27 @@
+title = "Préludes, Book 1: VIII. La fille aux cheveux de lin"
+title_zh = "前奏曲第一册 第 8 首 亚麻色头发的少女"
+aliases = ["La fille aux cheveux de lin", "The Girl with the Flaxen Hair", "亚麻色头发的少女"]
+level = 4
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://polona.pl/preview/638832fa-3be6-44f0-abcf-4993986d701d"
+edition = "Durand & Cie，巴黎 1910（第 31–32 页）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是 Durand 1910 年版的扫描件（波兰国家图书馆），把每小节裁成一张图抄写",
+    "两遍各自独立抄完再逐音比较：只差第 19 小节左手 B♭2 的一条延音线（第二遍漏了，底本有）",
+    "和 DCMLab debussy_preludes 的独立音符表（NC，只用来比较）逐音比较起音、音高、时值和延音线：起音和音高全部一致，剩下的不同是下面写明的第 10、16 小节，和第 30、35 小节的时值、延音线，都回到底本图像看过",
+    "用 Staveflow 渲染看过开头、第 11–13、17–19、36–39 小节",
+]
+changes = [
+    "第 10 小节 @1 的 D♭4 底本两个声部各写一次，各有延音线；这里只留连到第 11 小节的那条，否则程序接不上，声音不变",
+    "第 10 小节 @2.5 内声部的 B♭3 底本是十六分音符，延音线越过 A♭3 连到第 11 小节；这里写成八分音符，中间不断开",
+    "第 16 小节左手 C♭2 前面有一个同音的倚音，用延音线连着；程序接不上，会重弹一次，所以没有录这个倚音",
+    "速度按谱面四分音符 = 66；Un peu animé 取 76，Cédez 和结尾的 en retenant peu à peu 用几处速度变化近似",
+    "第 12、36–38 小节的琶音记号没有录，和弦同时弹",
+]
+issues = [
+    "第 30 小节左手 E♭4：底本和弦旁有三个附点，这里写成附点二分音符；DCMLab 录作二分音符",
+    "第 37 小节左手的 D♭4、D♭5 和第 38 小节右手的 G♭5、G♭6：同一个音前面还保持着，底本又印了带琶音记号的四分音符，照底本再弹一次",
+]
