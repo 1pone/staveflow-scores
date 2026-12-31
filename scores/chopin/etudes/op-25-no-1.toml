@@ -1,0 +1,22 @@
+title = "Etude in A-flat major, Op. 25 No. 1"
+title_zh = "降A大调练习曲 Op. 25 No. 1"
+aliases = ["Aeolian Harp", "The Shepherd Boy", "竖琴", "牧童", "牧羊少年"]
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/025_1-6-1d-BH-001.krn"
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+    "和 Mutopia 的 LilyPond 版、ASAP 数据集里的 MusicXML 逐音比较（ASAP 里的小音符记作提示音，比较时当普通音读），差异逐条看过",
+    "两种初版一致而现代版不同的照初版：第 29、32–34 小节左手的五连音写法（现代版多数多弹一个音或改节奏），第 37 小节第 1 拍右手的 F4（现代版是 E♭4）",
+    "用 Staveflow 渲染看过开头、第 17、33、49 小节附近",
+]
+changes = [
+    "第 17 小节右手 @2.5 Db4 改为 C4：法国初版、两份现代版都是 C4，和同小节其他拍一致",
+    "第 22 小节右手 @1.5 Db4 改为 D4：漏还原号：这里是减七和弦，同时发声的其他声部是还原 D，两份现代版都是还原 D",
+    "第 33 小节右手 @2.333 Db5 改为 D5；右手 @2.833 Db5 改为 D5；右手 @3.333 Db5 改为 D5；右手 @3.833 Db5 改为 D5：漏还原号：这里是减七和弦，同时发声的其他声部是还原 D，两份现代版都是还原 D",
+]
+issues = []
