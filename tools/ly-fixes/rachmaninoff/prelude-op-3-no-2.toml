@@ -4,6 +4,36 @@ title = "Prelude in C-sharp minor, Op. 3 No. 2"
 composer = "Sergei Rachmaninoff"
 rights = "Typeset by Petro Kostandy for the Mutopia Project. CC BY-SA 4.0"
 
+[[edit]]
+old = '''        < a' a' >4_.
+        < gs' gs, >_.'''
+new = '''        < a' a' >4_.
+        < gs gs' >_.'''
+why = "第 9 小节最后的低音八度录反了次序，相对音高因此从第 10 小节起高了八度：Gutheil 版第 10–12 小节的低音是 C#2+C#1、F##2+F##1、G#2+G#1"
+
+[[edit]]
+old = '''        < cs, cs' >2
+        < a a' >4 ('''
+new = '''        < cs, cs' >2
+        < a' a' >4 ('''
+why = "上一处改正后，第 12 小节 A2+A1 的相对音高要跟着改，音不变"
+
 [[tempo]]
-measure = 1
+measure = 0
 quarter = 52
+
+[[tempo]]
+measure = 14
+quarter = 132     # Agitato
+
+[[tempo]]
+measure = 43
+quarter = 62      # 来源里的数
+
+[[tempo]]
+measure = 45
+quarter = 52      # Tempo primo
+
+[[dynamic]]
+measure = 45
+value = "fff"     # 谱上 fff pesante，来源写成了文字

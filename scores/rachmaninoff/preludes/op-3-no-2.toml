@@ -6,16 +6,17 @@ license = "CC BY-SA 4.0"
 credit = "Petro Kostandy, Mutopia Project (Mutopia-2015/07/09-2033)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O3/rach-prelude-op3-no2/rach-prelude-op3-no2.ly"
 edition = "Bosworth & Co. 1896; Universal Edition 1910"
-status = "draft"
+status = "checked"
 checks = [
-    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "只和一份独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：大体一致，仍有不同（见 issues）",
-    "用 Staveflow 渲染看过一处",
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：除改正的地方外一致",
+    "逐小节对照 Gutheil 原版（Moscou，版号 A. 6516 G.，罗切斯特大学 Sibley 图书馆扫描件）的音高、临时记号、延音线；该扫描件第 14–16、32–34 小节缺上半行，用 Hamelle 版（Paris，约 1900，波兰国家图书馆扫描件）补看",
+    "和独立 MIDI（drengskapur/midi-classical-music）不同的第 4、5、24、45–48、51–53、59 小节：两版印刷谱都和本谱相同，是 MIDI 有误；第 10–12 小节是来源有误，已改",
+    "演奏顺序 0–61，没有反复",
+    "用 Staveflow 渲染看过第 9–12、45–47 小节",
 ]
 changes = [
-    "速度取四分音符 = 52",
+    "第 10–12 小节左手低音八度降低一个八度（C#2+C#1、F##2+F##1、G#2+G#1）：来源的相对音高写错，Gutheil 版如此",
+    "速度：开头和第 45 小节起（Tempo primo）取四分音符 = 52，第 14 小节 Agitato 取 132，第 43 小节取 62（来源的数）；谱上只有文字",
+    "第 45 小节补力度 fff（谱上 fff pesante，来源写成了文字）",
 ]
-issues = [
-    "和独立 MIDI 不同、没法判定、未改的地方：第 4、5、48 小节几个低音和内声部音，第 10–12、24、45–47、51–53、59 小节个别音",
-    "只有一份独立资料，没有对到印刷谱",
-]
+issues = []
