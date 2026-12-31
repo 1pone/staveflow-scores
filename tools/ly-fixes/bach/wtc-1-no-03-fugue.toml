@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV848/bwv848b/bwv848b.ly"
+out = "scores/bach/well-tempered-clavier-1/no-03-bwv-848-fugue.mxl"
+title = "Fugue in C-sharp major, BWV 848 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[edit]]
+old = "fadd sold lad fad red4 ~"
+new = "fadd sold lad fadd red4 ~"
+why = "第 54 小节左手第 4 音应为重升 F3：同小节开头的重升号继续有效（Bach-Gesellschaft 第 14 卷这个音没有改记号，到后面的 F 才印还原加升号），独立录入也如此"

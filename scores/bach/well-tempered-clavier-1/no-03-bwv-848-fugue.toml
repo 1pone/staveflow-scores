@@ -1,0 +1,21 @@
+title = "Fugue in C-sharp major, BWV 848 (The Well-Tempered Clavier, Book I)"
+title_zh = "升C大调赋格 BWV 848（平均律钢琴曲集第一册）"
+aliases = ["Fugue in C-sharp major", "WTC I No. 3", "升C大调赋格"]
+level = 4
+license = "CC0 1.0"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2007/01/12-569)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV848/bwv848b/bwv848b.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高只有第 54 小节改过的一处不同；时值差别是两声部同音合并造成的",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高和时值有出入的第 9、18、21、28、30、34、39、54 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 54 小节来源有错已改，其余保留来源（印刷谱如此）；剩下的差别是装饰音奏法",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–55，没有反复",
+    "用 Staveflow 渲染看过",
+]
+changes = [
+    "第 54 小节左手第 4 音由升 F3 改为重升 F3（同小节的重升号继续有效）",
+    "速度取四分音符 = 84（来源没有标速度，按常见演奏取近似值）",
+]
+issues = []

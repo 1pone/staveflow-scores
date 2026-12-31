@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV848/bwv848a/bwv848a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-03-bwv-848-prelude.mxl"
+title = "Prelude in C-sharp major, BWV 848 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 108
