@@ -6,12 +6,13 @@ license = "Public Domain"
 credit = "Keith OHara, Mutopia Project (Mutopia-2010/12/21-1779)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O11/Scriabin_prelude_op11no1/Scriabin_prelude_op11no1.ly"
 edition = "M.P. Belaieff (1895)"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较，一致",
-    "没有和独立资料逐音比较，也没有对到印刷谱",
+    "和按 Peters 版（Günter Philipp 编）独立录入的 humdrum 本（只用来比较）逐小节比较全部起音，没有不同；力度记号的位置也一致",
+    "没有找到能看的早期印刷谱，没有直接对过谱面图像",
 ]
 changes = [
-    "速度取四分音符 = 100",
+    "速度取四分音符 = 100，按来源；Peters 版的速度记号是 Vivace、四分音符 = 63–76，比通常的演奏慢不少，没有采用",
 ]
-issues = ["未经独立资料校对"]
+issues = []

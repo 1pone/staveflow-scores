@@ -5,6 +5,15 @@ title = "Etude in C-sharp minor, Op. 2 No. 1"
 composer = "Alexander Scriabin"
 rights = "Typeset by Guy D. Lederfein for the Mutopia Project. Public Domain"
 
+[[edit]]
+old = '''  s8\ppp s4 s4. |
+  s2. |
+  s8\pp s4 s4. |'''
+new = '''  s8\pp s4 s4. |
+  s2. |
+  s8 s4 s4. |'''
+why = "第 36 小节两种早期印刷谱（版号 18901、Schirmer 1902）都是 pp，第 38 小节没有记号"
+
 [[tempo]]
 measure = 1
 quarter = 63
