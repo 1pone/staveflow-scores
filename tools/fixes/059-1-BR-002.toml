@@ -1,0 +1,30 @@
+out = "mazurkas/op-59-no-2"
+title = "Mazurka in A-flat major, Op. 59 No. 2"
+title_zh = "降A大调玛祖卡 Op. 59 No. 2"
+level = 4
+edition = "Brandus, Paris（法国版）"
+status = "checked"
+tempo = { 1 = 132 }
+changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=132"]
+fix = [
+  { line = 271, find = "16ccJk 16e", replace = "16ccJk 16c", note = "第 35 小节第 3 拍末下声部是 C4", why = "@d" },
+  { line = 354, find = "4B- 4A-", replace = "[4B- [4A-", why = "@d" },
+  { line = 358, find = "4B- 4A-", replace = "4B-] 4A-]", why = "@d" },
+  { line = 374, find = "[[>4B- [[>4A-", replace = "[>4B- [>4A-", note = "第 49–51、53–55、57–58 小节左手的和弦是连过小节线的降 A3、降 B3", why = "@d" },
+  { line = 379, find = "2A- 2G", replace = "2A-] 2B-]", why = "@d" },
+  { line = 382, find = "4B- 4A-", replace = "[4B- [4A-", why = "@d" },
+  { line = 386, find = "4B-]] 4A-X]]", replace = "4B-] 4A-X]", why = "@d" },
+  { line = 402, find = "[[>4B- [[>4A-", replace = "[>4B- [>4A-", why = "@d" },
+  { line = 411, find = "2A- 2G", replace = "2A-] 2B-]", why = "@d" },
+  { line = 415, find = "[<4B-]] [<4A]]", replace = "[<4B- [<4A-", why = "@d" },
+  { line = 438, find = "(4B- 4A-", replace = "([4B- [4A-", why = "@d" },
+  { line = 443, find = "2B- 2A-", replace = "2B-] 2A-]", why = "@d" },
+  { line = 633, find = " 4d-\\", replace = "", note = "第 79 小节第 1 拍没有降 D4", why = "@d" },
+  { line = 810, find = "(4g", replace = "([4g", note = "第 101 小节开头的 G4 是上一小节的延续", why = "@d" },
+  { line = 817, find = "8gL", replace = "8g]L", why = "@d" },
+  { line = 819, find = "4.a-", replace = "4.ryy", note = "第 101 小节的降 A4 是八分音符", why = "@d" },
+]
+checks = ["和 Stern 版（初版之一）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+
+[why]
+d = "Stern 版和 Mikuli 版一致"

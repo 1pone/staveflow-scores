@@ -1,0 +1,31 @@
+title = "Mazurka in A-flat major, Op. 59 No. 2"
+title_zh = "降A大调玛祖卡 Op. 59 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/059-1-BR-002.krn"
+edition = "Brandus, Paris（法国版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和 Stern 版（初版之一）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "全曲没有反复记号",
+]
+changes = [
+    "第 35 小节第 35 小节第 3 拍末下声部是 C4：Stern 版和 Mikuli 版一致",
+    "第 46 小节原文“4B- 4A-”改为“[4B- [4A-”：Stern 版和 Mikuli 版一致",
+    "第 47 小节原文“4B- 4A-”改为“4B-] 4A-]”：Stern 版和 Mikuli 版一致",
+    "第 49 小节第 49–51、53–55、57–58 小节左手的和弦是连过小节线的降 A3、降 B3：Stern 版和 Mikuli 版一致",
+    "第 50 小节原文“2A- 2G”改为“2A-] 2B-]”；原文“4B- 4A-”改为“[4B- [4A-”：Stern 版和 Mikuli 版一致",
+    "第 51 小节原文“4B-]] 4A-X]]”改为“4B-] 4A-X]”：Stern 版和 Mikuli 版一致",
+    "第 53 小节原文“[[>4B- [[>4A-”改为“[>4B- [>4A-”：Stern 版和 Mikuli 版一致",
+    "第 54 小节原文“2A- 2G”改为“2A-] 2B-]”；原文“[<4B-]] [<4A]]”改为“[<4B- [<4A-”：Stern 版和 Mikuli 版一致",
+    "第 57 小节原文“(4B- 4A-”改为“([4B- [4A-”：Stern 版和 Mikuli 版一致",
+    "第 58 小节原文“2B- 2A-”改为“2B-] 2A-]”：Stern 版和 Mikuli 版一致",
+    "第 79 小节第 79 小节第 1 拍没有降 D4：Stern 版和 Mikuli 版一致",
+    "第 100 小节第 101 小节开头的 G4 是上一小节的延续：Stern 版和 Mikuli 版一致",
+    "第 101 小节原文“8gL”改为“8g]L”；第 101 小节的降 A4 是八分音符：Stern 版和 Mikuli 版一致",
+    "速度：来源只有 Allegretto，按常见演奏取 ♩=132",
+]
+issues = []
