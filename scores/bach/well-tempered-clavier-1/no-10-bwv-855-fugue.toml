@@ -1,0 +1,21 @@
+title = "Fugue in E minor, BWV 855 (The Well-Tempered Clavier, Book I)"
+title_zh = "e小调赋格 BWV 855（平均律钢琴曲集第一册）"
+aliases = ["Fugue in E minor", "WTC I No. 10", "e小调赋格"]
+level = 4
+license = "CC0 1.0"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2006/07/02-546)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV855/bwv855b/bwv855b.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 2、12、21、23、33、41 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 12 小节来源漏了延音线已改，其余是临时记号在小节内延续，本谱和印刷谱一致",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–42，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 12 小节左手 B3 补上延音线",
+    "速度取四分音符 = 112（来源没有标速度，按常见演奏取近似值）",
+]
+issues = []

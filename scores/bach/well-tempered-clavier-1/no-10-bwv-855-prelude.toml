@@ -1,0 +1,24 @@
+title = "Prelude in E minor, BWV 855 (The Well-Tempered Clavier, Book I)"
+title_zh = "e小调前奏曲 BWV 855（平均律钢琴曲集第一册）"
+aliases = ["Prelude in E minor", "WTC I No. 10", "e小调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2006/07/02-545)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV855/bwv855a/bwv855a.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：音高全部一致，只有第 35 小节两处时值因声部合并而不同",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 10、29、41 小节来源有错已改，第 8、13、16、24 小节印刷谱和本谱一致；其余差别是装饰音奏法和个别时值",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–41，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 10 小节左手第一个音由 A3 改为 G3",
+    "第 29 小节左手第 7 个十六分音符由还原 G3 改为升 G3",
+    "第 41 小节左手终和弦补上 E3",
+    "第 40 小节末的 A3 补上连到第 41 小节的延音线",
+    "速度取四分音符 = 66，第 23 小节（Presto）起 = 120（照来源的标记）",
+]
+issues = []

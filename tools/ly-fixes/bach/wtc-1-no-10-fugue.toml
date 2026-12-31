@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV855/bwv855b/bwv855b.ly"
+out = "scores/bach/well-tempered-clavier-1/no-10-bwv-855-fugue.mxl"
+title = "Fugue in E minor, BWV 855 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 112
+
+[[edit]]
+old = 'si4 si16 la sol fad sol fad sol la |'
+new = 'si4 ~ si16 la sol fad sol fad sol la |'
+why = "第 12 小节左手的 B3 是连音（Bach-Gesellschaft 第 14 卷第 40 页有延音线，另一份录入一致），来源漏了延音线"

@@ -1,0 +1,35 @@
+source = "ftp/BachJS/BWV855/bwv855a/bwv855a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-10-bwv-855-prelude.mxl"
+title = "Prelude in E minor, BWV 855 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+[[tempo]]
+measure = 23
+quarter = 120
+
+[[edit]]
+old = 'la \bdod fad \bred |'
+new = 'sol \bdod fad \bred |'
+why = "第 10 小节左手第一个音应为 G3（Bach-Gesellschaft 第 14 卷第 38 页），来源作 A3"
+
+[[edit]]
+old = 'do fad sold la sold la sol fad  si, \bsold |'
+new = 'do fad sold la sold la sold fad  si, \bsold |'
+why = "第 29 小节左手第 7 个十六分音符应为 G#3（同一小节前面的升号仍有效，印刷谱和另一份录入一致），来源作还原 G"
+
+[[edit]]
+old = '<si sold>2'
+new = '<si sold mi>2'
+why = "末小节左手终和弦是 E3 G#3 B3（下方另有 E2），来源漏了 E3"
+
+[[edit]]
+old = '''    { \stemUp \tieUp la8. la16 \stemDown sol8 fad8 } \\
+    { \stemDown si,2 mi,2 }'''
+new = '''    { \stemUp \tieUp la8. la16 \stemDown sol8 fad8 }
+    \new Voice { \stemDown si,2 mi,2 }'''
+why = "第 40 小节末的 A3 要连到第 41 小节（印刷谱有延音线）；来源用声部分隔写法，延音线接不上"
