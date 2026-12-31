@@ -1,0 +1,20 @@
+title = "English Suite No. 1 in A major, BWV 806: 9. Bourree II"
+title_zh = "A大调第一英国组曲 9. 布列舞曲 II BWV 806"
+aliases = ["English Suite 1 Bourree II", "英国组曲第1号 布列舞曲", "英国组曲 布列"]
+level = 3
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2008/06/17-86)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV806/bach-english-suite-1-bourree-2/bach-english-suite-1-bourree-2.ly"
+edition = "Bach-Gesellschaft（照 LilyPond 源文件的标注）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐小节比较：装饰音以外不一致的地方看 Bach-Gesellschaft 第 13 卷第 2 册扫描页（公版，Badische Landesbibliothek）第 13 页；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "按印刷谱改：第 25 小节第 3 拍是 F4（来源作 A4），末小节最低音是 A1（来源作 C2）",
+    "速度取四分音符 = 160（按常见演奏取近似值）",
+]
+issues = [
+    "装饰音只显示记号或没有导出，应用不展开",
+]

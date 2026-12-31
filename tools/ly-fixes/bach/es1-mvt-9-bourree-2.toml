@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV806/bach-english-suite-1-bourree-2/bach-english-suite-1-bourree-2.ly"
+out = "scores/bach/english-suites/no-1-bwv-806-mvt-9-bourree-2.mxl"
+title = "English Suite No. 1 in A major, BWV 806: 9. Bourree II"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 160
+
+[[edit]]
+old = '''a[ g' f e]  a4 a,'''
+new = '''a[ g' f e]  f4 a,'''
+why = "印刷谱 p13 第 25 小节第 3 拍是 F4，来源作 A4"
+
+[[edit]]
+old = '''r4 e c'''
+new = '''r4 e a,'''
+why = "印刷谱 p13 末小节最低音是 A1，来源作 C2"

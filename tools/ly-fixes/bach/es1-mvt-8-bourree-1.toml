@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV806/bach-english-suite-1-bourree-1/bach-english-suite-1-bourree-1.ly"
+out = "scores/bach/english-suites/no-1-bwv-806-mvt-8-bourree-1.mxl"
+title = "English Suite No. 1 in A major, BWV 806: 8. Bourree I"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 160

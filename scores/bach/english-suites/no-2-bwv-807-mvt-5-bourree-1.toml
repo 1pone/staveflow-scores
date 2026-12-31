@@ -1,0 +1,20 @@
+title = "English Suite No. 2 in A minor, BWV 807: 5. Bourree I"
+title_zh = "a小调第二英国组曲 5. 布列舞曲 I BWV 807"
+aliases = ["English Suite 2 Bourree I", "英国组曲第2号 布列舞曲", "英国组曲 布列"]
+level = 4
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2008/06/17-82)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV807/bach-english-suite-2-bourree-1/bach-english-suite-2-bourree-1.ly"
+edition = "Bach-Gesellschaft（照 LilyPond 源文件的标注）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高一致",
+    "没有找到可用的独立录入",
+    "Bach-Gesellschaft 第 13 卷第 2 册扫描页（公版，Badische Landesbibliothek）第 26、27 页逐小节通读：音高、延音线",
+]
+changes = [
+    "速度取四分音符 = 160（按常见演奏取近似值）",
+]
+issues = [
+    "装饰音只显示记号或没有导出，应用不展开",
+]
