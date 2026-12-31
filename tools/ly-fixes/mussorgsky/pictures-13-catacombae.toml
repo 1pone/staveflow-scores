@@ -1,0 +1,17 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-13-catacombae.mxl"
+title = "Pictures at an Exhibition: Catacombae (Sepulcrum romanum)"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 54
+
+[[edit]]
+old = """<g g,>2. _\\fermata
+  | <g bf, g>2."""
+new = """<g b, g>2. _\\fermata
+  | <g bf, g>2."""
+why = "第 12 小节左手漏了中间的 B1（初版和独立 MIDI 都有）"

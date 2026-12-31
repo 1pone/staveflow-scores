@@ -1,0 +1,20 @@
+title = "Pictures at an Exhibition: Catacombae (Sepulcrum romanum)"
+title_zh = "图画展览会：墓穴（罗马时代的墓地）"
+aliases = ["Catacombae", "Catacombs", "地下墓穴", "Катакомбы", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 3
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按和弦顺序比较：它把持续音写成震音、速度记法也不同，去掉持续音后只有第 27 小节它少一个 E3，第 12 小节它支持补上的 B1，其余一致",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 12 小节来源漏音，已补；其余一致",
+    "用 Staveflow 渲染看过一屏",
+]
+changes = [
+    "第 12 小节左手补 B1（初版和独立 MIDI 都有）",
+    "速度取四分音符 = 54",
+]
+issues = []
