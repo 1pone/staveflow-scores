@@ -1,0 +1,50 @@
+out = "preludes/op-28-no-08"
+title = "Prelude in F-sharp minor, Op. 28 No. 8"
+title_zh = "升f小调前奏曲 Op. 28 No. 8"
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1839（德国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 3, hand = "RH", at = 2.125, note = "B#5", to = "B5", why = "@a" },
+  { bar = 3, hand = "RH", at = 3.125, note = "B#5", to = "B5", why = "@a" },
+  { bar = 4, hand = "RH", at = 3.375, note = "A#4", to = "A4", why = "@a" },
+  { bar = 13, hand = "RH", at = 2.25, note = "Fb4", to = "F4", why = "@a" },
+  { bar = 13, hand = "RH", at = 3.25, note = "Fb4", to = "F4", why = "@a" },
+  { bar = 21, hand = "RH", at = 2.375, note = "G5", to = "G#5", why = "@a" },
+  { bar = 21, hand = "RH", at = 3.25, note = "G5", to = "G#5", why = "@a" },
+  { bar = 21, hand = "RH", at = 3.5, note = "A#5", to = "A5", why = "@a" },
+  { bar = 21, hand = "RH", at = 3.625, note = "G5", to = "G#5", why = "@a" },
+  { bar = 23, hand = "RH", at = 2.375, note = "D#6", to = "D6", why = "@a" },
+  { bar = 24, hand = "RH", at = 2.375, note = "F#5", to = "D5", why = "@a" },
+  { bar = 24, hand = "RH", at = 2.5, note = "E5", to = "C#5", why = "@a" },
+  { bar = 26, hand = "LH", at = 1.167, note = "F#2", to = "G#2", why = "@a" },
+  { bar = 4, hand = "RH", at = 2.125, note = "F5", to = "F#5", why = "@b" },
+  { bar = 6, hand = "LH", at = 2.5, note = "F#3", to = "F3", why = "@b" },
+  { bar = 7, hand = "LH", at = 3, note = "Ab4", to = "A4", why = "@b" },
+  { bar = 7, hand = "RH", at = 3.875, note = "C6", to = "C#6", why = "@b" },
+  { bar = 9, hand = "LH", at = 2.167, note = "G#3", to = "G3", why = "@b" },
+  { bar = 10, hand = "RH", at = 2.875, note = "Ab5", to = "A5", why = "@b" },
+  { bar = 10, hand = "RH", at = 3.125, note = "Ab5", to = "A5", why = "@b" },
+  { bar = 11, hand = "LH", at = 3.5, note = "G#2", to = "G2", why = "@b" },
+  { bar = 13, hand = "RH", at = 2.625, note = "E4", to = "Eb4", why = "@b" },
+  { bar = 13, hand = "RH", at = 3.625, note = "E4", to = "Eb4", why = "@b" },
+  { bar = 16, hand = "RH", at = 3.125, note = "B5", to = "Bb5", why = "@b" },
+  { bar = 16, hand = "RH", at = 3.875, note = "B5", to = "Bb5", why = "@b" },
+  { bar = 19, hand = "RH", at = 3.625, note = "B#4", to = "B4", why = "@b" },
+  { bar = 21, hand = "LH", at = 2.5, note = "A#3", to = "A3", why = "@b" },
+  { bar = 15, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
+  { bar = 16, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
+  { bar = 17, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
+  { bar = 18, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
+]
+checks = [
+  "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 10 小节 @3.333 左手 Db4：两种初版和 Mutopia 是降 D，Snortum 版和 MIDI 是还原 D，照初版",
+  "用 Staveflow 渲染看过开头、第 19 小节",
+]
+[why]
+a = "只有德国初版的录入不同：法国初版和现代版一致"
+b = "两种初版都漏升降号；两份 LilyPond 版一致（MIDI 除个别位置外也一致）"
+d = "初版漏还原号（同一拍后面又印了降号）；两份 LilyPond 版都是还原 D，和同拍拇指的 D 构成八度"

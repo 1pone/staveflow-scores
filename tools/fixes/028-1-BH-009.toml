@@ -1,0 +1,17 @@
+out = "preludes/op-28-no-09"
+title = "Prelude in E major, Op. 28 No. 9"
+title_zh = "E大调前奏曲 Op. 28 No. 9"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig 1839（德国初版）"
+status = "checked"
+tempo = { 1 = 38 }
+changes = ["速度：来源只有 Largo，按常见演奏取 ♩=38"]
+fix = [
+  { bar = 12, hand = "LH", at = 1, note = "B1", tie = true, why = "漏连线：法国初版和现代版这个低音一直按住，不重弹" },
+]
+checks = [
+  "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 3、4 小节的颤音和倚音各版本写法不同，照初版",
+  "用 Staveflow 渲染看过开头、第 11–12 小节",
+]
