@@ -1,0 +1,19 @@
+source = "ftp/SchumannR/O68/schumann-op68-26-sans-titre/schumann-op68-26-sans-titre.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-26.mxl"
+title = "Album for the Young, Op. 68 No. 26"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 0
+quarter = 78
+
+[[tempo]]
+measure = 12
+quarter = 66
+
+[[tempo]]
+measure = 12
+at = 3
+quarter = 78

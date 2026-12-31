@@ -1,0 +1,21 @@
+title = "Album for the Young, Op. 68 No. 26"
+title_zh = "少年曲集第 26 首（无标题，三颗星）"
+aliases = ["少年曲集第26首", "Op. 68 No. 26", "少年曲集", "Album for the Young"]
+level = 4
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-788)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-26-sans-titre/schumann-op68-26-sans-titre.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI（反复展开）逐音比较：一致",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节分段放大通读了两遍全曲的音、时值、延音线和反复：一致",
+    "末小节只有 3 拍是初版如此（和第二段弱起合成一小节），自动检查会报这一处",
+    "用 Staveflow 渲染看过开头和第 4–5 小节",
+]
+changes = [
+    "速度：取四分音符 = 78（来源用于 MIDI 的数值），Etwas langsamer 处 66",
+]
+issues = [
+    "初版第 12 小节的延长记号没有转进来，力度记号不全",
+]
