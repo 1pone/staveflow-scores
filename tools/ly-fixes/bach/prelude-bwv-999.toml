@@ -1,0 +1,56 @@
+source = "ftp/BachJS/BWV999/Bach_Prelude_BWV999/Bach_Prelude_BWV999.ly"
+out = "scores/bach/little-preludes/bwv-999.mxl"
+title = "Little Prelude in C minor, BWV 999"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Jakob Bagterp for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 76
+
+[[edit]]
+old = '''  \clef "treble_8"
+'''
+new = ''''''
+why = "来源是吉他改编谱（单行谱表）；改排成钢琴两行"
+
+[[edit]]
+old = '''  \voiceOne
+'''
+new = ''''''
+why = "分成两行后不需要固定符干方向"
+
+[[edit]]
+old = '''  \voiceTwo
+'''
+new = ''''''
+why = "分成两行后不需要固定符干方向"
+
+[[edit]]
+old = '''GuitarStaff = \context Staff <<
+  \set Staff.midiInstrument = "acoustic guitar (nylon)"
+  % \transposition c
+
+  \melody
+  \bass
+>>'''
+new = '''GuitarStaff = \new PianoStaff <<
+  \new Staff \transpose d c { \clef treble \melody }
+  \new Staff \transpose d c { \clef bass \bass }
+>>'''
+why = "来源是移到 d 小调的吉他改编；按 Bach-Gesellschaft 第 36 卷移回原调 c 小调，上声部放右手、低音放左手"
+
+[[edit]]
+old = '''e,4 r a'8 f |'''
+new = '''f,4 r a'8 f |'''
+why = "第 23 小节低音按 Bach-Gesellschaft 第 36 卷 p120 是 Eb2（来源记成 D2，即移调前的 E2）"
+
+[[edit]]
+old = '''<a, cis a'>4^\fermata'''
+new = '''<cis, e a>4^\fermata'''
+why = "末和弦按印刷谱 p120 是 B3 D4 G4（移调前 C#4 E4 A4）"
+
+[[edit]]
+old = '''<a e'>4_\fermata'''
+new = '''a4_\fermata'''
+why = "末小节左手按印刷谱只有 G2"

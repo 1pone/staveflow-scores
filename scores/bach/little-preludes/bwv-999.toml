@@ -1,0 +1,21 @@
+title = "Little Prelude in C minor, BWV 999"
+title_zh = "c小调小前奏曲 BWV 999"
+aliases = ["小前奏曲 BWV 999", "鲁特琴前奏曲 BWV 999", "Lute Prelude"]
+level = 3
+license = "CC0 1.0"
+credit = "Jakob Bagterp, Mutopia Project (Mutopia-2013/01/22-60)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV999/Bach_Prelude_BWV999/Bach_Prelude_BWV999.ly"
+edition = "Bach-Gesellschaft 第 36 卷（Naumann 编）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "没有找到可用的独立录入，音符核对靠印刷谱通读",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 119–120 页逐小节通读：音高、时值、延音线",
+]
+changes = [
+    "来源是移到 d 小调的吉他单行改编谱：移回原调 c 小调，上声部排在右手、低音排在左手",
+    "第 23 小节低音改为 Eb2（印刷谱）",
+    "末和弦按印刷谱改为右手 B3 D4 G4、左手 G2",
+    "速度取四分音符 = 76（来源未给出，按常见演奏取近似值）",
+]
+issues = []
