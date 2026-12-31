@@ -15,3 +15,58 @@ quarter = 66
 [[tempo]]
 measure = 30
 quarter = 100
+
+[[edit]]
+old = '''d32 g af c cs,16 d~ d32 fs g a cs, ef d cs fs d'''
+new = '''d32 g a bf cs,16 d~ d32 fs g a c, ef d c fs d'''
+why = "第 21 小节第二拍应为 A、B♭（来源误作 A♭、C），第三拍两个 C 有还原号（来源误作 C#）：Bach-Gesellschaft 第 3 卷 p.57"
+
+[[edit]]
+old = '''fs,32 ef' d c bf'16 a g8('''
+new = '''fs,32 ef' d c bf'16. a32 g8('''
+why = "第 23 小节第一拍 B♭ 有附点（同上 p.57），来源漏了"
+
+[[edit]]
+old = '''d32 c bf af g'8~ g32 c, d ef d c bf af c bf a g'''
+new = '''d32 c bf a g'8~ g32 c, d ef d c bf a c bf a g'''
+why = "第 25 小节第一拍的 A 有还原号，管整小节（同上 p.57），来源误作 A♭"
+
+[[edit]]
+old = '''bf d c e d g fs e d c bf a'''
+new = '''bf d c ef d g fs e d c bf a'''
+why = "第 28 小节第三拍第四个音有降号（同上 p.57），来源误作 E"
+
+[[edit]]
+old = '''ef16 f g ef c8 ef af, gf''''
+new = '''ef16 f g ef c8 ef af, g''''
+why = "第 68 小节左手最后一个音没有降号（同上 p.59），来源误作 G♭"
+
+[[edit]]
+old = '''f16 ef d af'^\markup { \natural } b c'''
+new = '''f16 ef d a' b c'''
+why = "第 70 小节第三拍第二个音有还原号（同上 p.59），来源只把还原号写成文字，音仍是 A♭"
+
+[[edit]]
+old = '''g16 f e d c g' d c bf g' c, bf'''
+new = '''g16 f e d c g' df c bf g' c, bf'''
+why = "第 77 小节左手第二拍第三个音有降号（同上 p.59），来源漏了"
+
+[[edit]]
+old = '''b g' d c b c d ef d f d c |'''
+new = '''b f' d c b c d ef d f d c |'''
+why = "第 82 小节第二个音应为 F（同上 p.59），来源误作 G"
+
+[[edit]]
+old = '''c16 | c2 \fermata'''
+new = '''c16 | c2. \fermata'''
+why = "最后一小节是附点二分音符（同上 p.59），来源漏了附点"
+
+[[edit]]
+old = '''<d, g>2 | <g ef>2 }'''
+new = '''<d, g>2 | <g ef>2. }'''
+why = "同上"
+
+[[edit]]
+old = '''g4 g, c,2_\fermata'''
+new = '''g4 g, c,2._\fermata'''
+why = "同上"

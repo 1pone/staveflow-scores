@@ -6,15 +6,16 @@ license = "Public Domain"
 credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-602)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV826/2-Partita/2-Partita-lys/21title-hub.ly"
 edition = "Bach-Gesellschaft（照 LilyPond 源文件的标注）"
-status = "draft"
+status = "checked"
 checks = [
-    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致",
-    "没有找到可用的独立录入；还没有拿印刷谱逐小节通读",
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较（含修正）：起点和音高一致",
+    "Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 56–59 页逐小节通读：音高、时值、延音线",
+    "没有找到可用的独立录入",
 ]
 changes = [
+    "照 Bach-Gesellschaft 第 3 卷改了来源的录入错误：第 21、25、70 小节 A♭ 改 A，第 21 小节 C、C# 改 B♭、C，第 23 小节补附点，第 28 小节 E 改 E♭，第 68 小节左手 G♭ 改 G，第 77 小节左手 D 改 D♭，第 82 小节 G 改 F，最后一小节补附点",
     "速度取四分音符 = 40（柔板）、第 8 小节起 66（行板）、第 30 小节起 100（按常见演奏取近似值）",
 ]
 issues = [
-    "待核对：需要拿 Bach-Gesellschaft 第 3 卷第 56 页起逐小节通读",
     "装饰音只显示记号或没有导出，应用不展开",
 ]

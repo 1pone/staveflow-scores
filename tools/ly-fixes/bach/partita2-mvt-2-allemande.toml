@@ -7,3 +7,28 @@ rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
 [[tempo]]
 measure = 1
 quarter = 66
+
+[[edit]]
+old = '''ef bf c g af g' f ef f c d a b af' g f'''
+new = '''ef b c g af g' f ef f c d a b af' g f'''
+why = "第 3 小节左手第二个音有还原号（Bach-Gesellschaft 第 3 卷 p.60），来源误作 B♭"
+
+[[edit]]
+old = '''c4 r8 c16 b c4~ c16 c bf af'''
+new = '''c4.~ c16 b c4~ c16 c bf af'''
+why = "第 6 小节上声部开头是附点四分音符连到后面的十六分音符（同上 p.60），来源误作四分音符加休止再重弹"
+
+[[edit]]
+old = '''d a bf f_\markup { \sharp } g c bf a'''
+new = '''d a bf fs g c bf a'''
+why = "第 11 小节左手第三拍最后一个音有升号（同上 p.60），来源只把升号写成文字，音仍是 F"
+
+[[edit]]
+old = '''bf f g d e? d'^\markup { \flat } c bf'''
+new = '''bf f g d e? df' c bf'''
+why = "第 19 小节第四拍第二个音有降号（同上 p.61），来源只把降号写成文字，音仍是 D"
+
+[[edit]]
+old = '''ef'! d^\markup { \flat }  c df a bf g'''
+new = '''ef'! df  c df a bf g'''
+why = "第 20 小节第二拍第三个音有降号（同上 p.61），来源只把降号写成文字，音仍是 D"
