@@ -1,0 +1,39 @@
+title = "Polonaise in C minor, Op. 40 No. 2"
+title_zh = "c小调波兰舞曲 Op. 40 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/040-1a-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "用 Staveflow 渲染看过第 74–77 小节",
+    "和 Troupenas 版（法国）的录入（其中一行声部合并记号有错，比较时在副本里改过）、Knute Snortum 的 LilyPond 版（只用于核对）逐音比较，只有底本不同的地方逐条看过",
+    "两种初版一致而现代版不同的地方照初版，如第 83 小节后半的还原 A4、第 84 小节开头的降 D5、第 94 小节末左手的 G#3、第 95 小节的 F4",
+    "没有找到可用的 MIDI，独立核对只有上面两份",
+]
+changes = [
+    "第 3 小节右手 @1 去掉 Eb4；右手 @1.5 去掉 Eb4：Troupenas 版和现代版这一拍的和弦没有降 E4",
+    "第 7 小节右手 @0.5 Ab4 改为 G4：Troupenas 版和现代版是 G4，下一个和弦才是降 A",
+    "第 19 小节右手 @1 去掉 Eb4；右手 @1.5 去掉 Eb4：Troupenas 版和现代版这一拍的和弦没有降 E4",
+    "第 23 小节右手 @0.5 Ab4 改为 G4：Troupenas 版和现代版是 G4，下一个和弦才是降 A",
+    "第 37 小节右手 @2.5 C5 连到下一个同音：Troupenas 版和现代版把这个 C5 延到下一小节，不重弹",
+    "第 42 小节右手 @0 Ab5 改为 A5；右手 @0.75 Ab5 改为 A5；右手 @1 Ab5 改为 A5：Troupenas 版和现代版都是还原音，德国版漏了还原号",
+    "第 43 小节右手 @1.75 补上 D5（0.25 拍）：Troupenas 版和现代版有 D5",
+    "第 47 小节右手 @2.5 Ab3 改为 A3：Troupenas 版和现代版都是还原音，德国版漏了还原号",
+    "第 48 小节右手 @0 Eb4 改为 E4；右手 @0.75 Eb4 改为 E4；右手 @1 Eb4 改为 E4；右手 @1.75 Eb4 改为 E4；右手 @2 Eb4 改为 E4；右手 @2.75 Eb4 改为 E4：Troupenas 版和现代版都是还原音，德国版漏了还原号",
+    "第 60 小节右手 @0.5 Ab4 改为 G4：Troupenas 版和现代版是 G4，下一个和弦才是降 A",
+    "第 76 小节右手 @2 G#4 改为 G4；左手 @2 E3 改为 Eb3；左手 @2 B3 改为 Bb3；右手 @2.5 G#4 改为 G4；左手 @2.5 E3 改为 Eb3；左手 @2.5 B3 改为 Bb3；右手 @2.75 G#4 改为 G4；左手 @2.75 E3 改为 Eb3；左手 @2.75 B3 改为 Bb3：两种初版都漏了记号：左手会同时响还原 E3 和降 E4；现代版是降 E 大三和弦（G4、降 E3、降 B3）",
+    "第 78 小节右手 @1 G4 不连到下一个同音：Troupenas 版和现代版在第 3 拍重弹 G4",
+    "第 79 小节右手 @1 F4 改为 Ab4：Troupenas 版和现代版的和弦是降 A4",
+    "第 90 小节右手 @2.75 补上 C4（0.25 拍）：Troupenas 版和现代版有 C4",
+    "第 92 小节左手 @1 Ab2 改为 G2：Troupenas 版和现代版是 G2",
+    "第 93 小节左手 @0.25 Db3 改为 D3：Troupenas 版和现代版是还原 D：半音经过音",
+    "第 96 小节右手 @2.25 F4 改为 E4：同一小节前两拍和 Troupenas 版、现代版都是 E4",
+    "第 103 小节右手 @2 G#4 改为 G4；左手 @2 E3 改为 Eb3；左手 @2 B3 改为 Bb3；右手 @2.5 G#4 改为 G4；左手 @2.5 E3 改为 Eb3；左手 @2.5 B3 改为 Bb3；右手 @2.75 G#4 改为 G4；左手 @2.75 E3 改为 Eb3；左手 @2.75 B3 改为 Bb3：两种初版都漏了记号：左手会同时响还原 E3 和降 E4；现代版是降 E 大三和弦（G4、降 E3、降 B3）",
+    "第 105 小节右手 @1 G4 不连到下一个同音：Troupenas 版和现代版在第 3 拍重弹 G4",
+    "速度：来源只有 Allegro maestoso，按常见演奏取 ♩=69",
+]
+issues = []

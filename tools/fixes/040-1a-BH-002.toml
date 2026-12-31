@@ -1,0 +1,65 @@
+out = "polonaises/op-40-no-2"
+title = "Polonaise in C minor, Op. 40 No. 2"
+title_zh = "c小调波兰舞曲 Op. 40 No. 2"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 69 }
+changes = ["速度：来源只有 Allegro maestoso，按常见演奏取 ♩=69"]
+fix = [
+  { bar = 3, hand = "RH", at = 1, note = "Eb4", to = "", why = "Troupenas 版和现代版这一拍的和弦没有降 E4" },
+  { bar = 3, hand = "RH", at = 1.5, note = "Eb4", to = "", why = "Troupenas 版和现代版这一拍的和弦没有降 E4" },
+  { bar = 19, hand = "RH", at = 1, note = "Eb4", to = "", why = "Troupenas 版和现代版这一拍的和弦没有降 E4" },
+  { bar = 19, hand = "RH", at = 1.5, note = "Eb4", to = "", why = "Troupenas 版和现代版这一拍的和弦没有降 E4" },
+  { bar = 7, hand = "RH", at = 0.5, note = "Ab4", to = "G4", why = "Troupenas 版和现代版是 G4，下一个和弦才是降 A" },
+  { bar = 23, hand = "RH", at = 0.5, note = "Ab4", to = "G4", why = "Troupenas 版和现代版是 G4，下一个和弦才是降 A" },
+  { bar = 60, hand = "RH", at = 0.5, note = "Ab4", to = "G4", why = "Troupenas 版和现代版是 G4，下一个和弦才是降 A" },
+  { bar = 37, hand = "RH", at = 2.5, note = "C5", tie = true, why = "Troupenas 版和现代版把这个 C5 延到下一小节，不重弹" },
+  { bar = 42, hand = "RH", at = 0, note = "Ab5", to = "A5", why = "@n" },
+  { bar = 42, hand = "RH", at = 0.75, note = "Ab5", to = "A5", why = "@n" },
+  { bar = 42, hand = "RH", at = 1, note = "Ab5", to = "A5", why = "@n" },
+  { bar = 43, hand = "RH", at = 1.75, add = "D5", dur = 0.25, why = "Troupenas 版和现代版有 D5" },
+  { bar = 47, hand = "RH", at = 2.5, note = "Ab3", to = "A3", why = "@n" },
+  { bar = 48, hand = "RH", at = 0, note = "Eb4", to = "E4", why = "@n" },
+  { bar = 48, hand = "RH", at = 0.75, note = "Eb4", to = "E4", why = "@n" },
+  { bar = 48, hand = "RH", at = 1, note = "Eb4", to = "E4", why = "@n" },
+  { bar = 48, hand = "RH", at = 1.75, note = "Eb4", to = "E4", why = "@n" },
+  { bar = 48, hand = "RH", at = 2, note = "Eb4", to = "E4", why = "@n" },
+  { bar = 48, hand = "RH", at = 2.75, note = "Eb4", to = "E4", why = "@n" },
+  { bar = 78, hand = "RH", at = 1, note = "G4", tie = false, why = "Troupenas 版和现代版在第 3 拍重弹 G4" },
+  { bar = 105, hand = "RH", at = 1, note = "G4", tie = false, why = "Troupenas 版和现代版在第 3 拍重弹 G4" },
+  { bar = 79, hand = "RH", at = 1, note = "F4", to = "Ab4", why = "Troupenas 版和现代版的和弦是降 A4" },
+  { bar = 90, hand = "RH", at = 2.75, add = "C4", dur = 0.25, why = "Troupenas 版和现代版有 C4" },
+  { bar = 92, hand = "LH", at = 1, note = "Ab2", to = "G2", why = "Troupenas 版和现代版是 G2" },
+  { bar = 93, hand = "LH", at = 0.25, note = "Db3", to = "D3", why = "Troupenas 版和现代版是还原 D：半音经过音" },
+  { bar = 96, hand = "RH", at = 2.25, note = "F4", to = "E4", why = "同一小节前两拍和 Troupenas 版、现代版都是 E4" },
+  { bar = 76, hand = "RH", at = 2, note = "G#4", to = "G4", why = "@eb" },
+  { bar = 76, hand = "LH", at = 2, note = "E3", to = "Eb3", why = "@eb" },
+  { bar = 76, hand = "LH", at = 2, note = "B3", to = "Bb3", why = "@eb" },
+  { bar = 76, hand = "RH", at = 2.5, note = "G#4", to = "G4", why = "@eb" },
+  { bar = 76, hand = "LH", at = 2.5, note = "E3", to = "Eb3", why = "@eb" },
+  { bar = 76, hand = "LH", at = 2.5, note = "B3", to = "Bb3", why = "@eb" },
+  { bar = 76, hand = "RH", at = 2.75, note = "G#4", to = "G4", why = "@eb" },
+  { bar = 76, hand = "LH", at = 2.75, note = "E3", to = "Eb3", why = "@eb" },
+  { bar = 76, hand = "LH", at = 2.75, note = "B3", to = "Bb3", why = "@eb" },
+  { bar = 103, hand = "RH", at = 2, note = "G#4", to = "G4", why = "@eb" },
+  { bar = 103, hand = "LH", at = 2, note = "E3", to = "Eb3", why = "@eb" },
+  { bar = 103, hand = "LH", at = 2, note = "B3", to = "Bb3", why = "@eb" },
+  { bar = 103, hand = "RH", at = 2.5, note = "G#4", to = "G4", why = "@eb" },
+  { bar = 103, hand = "LH", at = 2.5, note = "E3", to = "Eb3", why = "@eb" },
+  { bar = 103, hand = "LH", at = 2.5, note = "B3", to = "Bb3", why = "@eb" },
+  { bar = 103, hand = "RH", at = 2.75, note = "G#4", to = "G4", why = "@eb" },
+  { bar = 103, hand = "LH", at = 2.75, note = "E3", to = "Eb3", why = "@eb" },
+  { bar = 103, hand = "LH", at = 2.75, note = "B3", to = "Bb3", why = "@eb" },
+]
+checks = [
+  "用 Staveflow 渲染看过第 74–77 小节",
+  "和 Troupenas 版（法国）的录入（其中一行声部合并记号有错，比较时在副本里改过）、Knute Snortum 的 LilyPond 版（只用于核对）逐音比较，只有底本不同的地方逐条看过",
+  "两种初版一致而现代版不同的地方照初版，如第 83 小节后半的还原 A4、第 84 小节开头的降 D5、第 94 小节末左手的 G#3、第 95 小节的 F4",
+  "没有找到可用的 MIDI，独立核对只有上面两份",
+]
+[allow]
+607 = "两个音的时值本来就不同"
+[why]
+eb = "两种初版都漏了记号：左手会同时响还原 E3 和降 E4；现代版是降 E 大三和弦（G4、降 E3、降 B3）"
+n = "Troupenas 版和现代版都是还原音，德国版漏了还原号"
