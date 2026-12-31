@@ -1,0 +1,42 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly"
+out = "scores/beethoven/piano-sonatas/no-27-op-90-mvt-2.mxl"
+title = "Piano Sonata No. 27 in E minor, Op. 90 – II. Nicht zu geschwind und sehr singbar vorzutragen"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
+
+# 以下均照旧全集版扫描件（bsb00042388）
+[[edit]]
+old = '''<b fis'>4.\sf'''
+new = '''<b e'>4.\sf'''
+why = "第 39 小节开头的和弦是 B3+E4"
+
+[[edit]]
+old = "<b'' e'''>8) <b'' dis'''>8"
+new = "<b'' dis'''>8) <b'' dis'''>8"
+why = "第 49 小节第 4 个八分音符是 B5+D#6"
+
+[[edit]]
+old = '''gis'16\pp[ ais' b'] \acciaccatura dis''16 cis''16 b' cis'''''
+new = '''gis'16\pp[ ais' bis'] \acciaccatura dis''16 cis''16 bis' cis'''''
+why = "第 56 小节开头的升号对同小节后两个 B4 仍然有效，都是 B#4"
+
+[[edit]]
+old = '''<e fis a cis'>8~ <e fis a cis'>8['''
+new = '''<e fis a c'>8~ <e fis a c'>8['''
+why = "第 220 小节末拍和第 221 小节开头左手和弦的 C4 是还原音"
+
+[[edit]]
+old = '''a'8([ cis'' b' a']) gis'4'''
+new = '''a'8([ cis'' b' fis']) gis'4'''
+why = "第 278 小节主题最后一个八分音符是 F#4（与第 3、72、142 小节相同）"
+
+[[edit]]
+old = '''<cis'' e''>( <b' e''>)'''
+new = '''<cis'' e''~>( <b' e''>)'''
+why = "第 202–203 小节的 E5 是延音线（对应呈示部第 62–63 小节的 B4）"
+
+[[edit]]
+old = '''{ s8 ais2 b2~ b2~ b2~ b4. e8\rest }'''
+new = '''{ s8 ais2 b2 b2~ b2~ b4. e8\rest }'''
+why = "第 267–268 小节的 B3 之间没有延音线，第 268 小节重新弹"

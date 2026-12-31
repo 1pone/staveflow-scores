@@ -1,0 +1,26 @@
+title = "Piano Sonata No. 27, Op. 90 – II. Nicht zu geschwind und sehr singbar vorzutragen"
+title_zh = "第27号钢琴奏鸣曲 Op. 90 第二乐章"
+aliases = []
+level = 5
+license = "Public Domain"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2017/11/06-909)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI 比较：一致",
+    "拿全集版扫描件（巴伐利亚州立图书馆 bsb00042388，第 7–14 页）把全曲逐小节通读了一遍（音高和时值；连线、力度没有逐个核对）",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较）逐音比较：291 小节中 268 小节一致，其余看过扫描件，保留现在的写法（主要是声部记法、延音和低音八度的差别）",
+    "用 Staveflow 渲染看过第 36–39 小节",
+]
+changes = [
+    "第 39 小节开头的和弦 B3+F#4 改为 B3+E4",
+    "第 49 小节第 4 个八分音符 B5+E6 改为 B5+D#6",
+    "第 56 小节第 4、6 个十六分音符 B4 改为 B#4",
+    "第 202–203 小节的两个 E5 之间补上延音线",
+    "第 220 小节末拍和第 221 小节开头左手和弦的 C#4 改为还原 C4",
+    "第 267–268 小节左手 B3 之间的延音线去掉（扫描件第 268 小节重新弹）",
+    "第 278 小节最后一个八分音符 A4 改为 F#4",
+    "速度沿用来源的四分音符 = 72（扫描件只有德文表情术语）",
+]
+issues = []
