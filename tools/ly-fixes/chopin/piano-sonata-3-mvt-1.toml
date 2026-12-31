@@ -1,0 +1,135 @@
+source = "../snortum/chopin-opus-58/sonata-op58-allegro-individual.ly"
+score = 2
+out = "scores/chopin/piano-sonatas/no-3-op-58-mvt-1.mxl"
+title = "Piano Sonata No. 3 in B minor, Op. 58: I. Allegro maestoso"
+composer = "Frédéric Chopin"
+rights = "Typeset by Knute Snortum. CC BY-SA 4.0"
+
+[[edit]]
+old = '''<c e bf'>8. a'16 |'''
+new = '''<cs e bf'>8. a'16 |'''
+why = "第 22 小节第 4 拍和弦里是 C♯4（同一小节前面的升号管到这里）：全集版扫描、两种初版录入、6 份演奏"
+
+[[edit]]
+old = '''e d f d d2) |'''
+new = '''e d f e d2) |'''
+why = "第 26 小节右手第 2 拍后半是 E5：全集版扫描、两种初版录入、演奏；相同音型第 24 小节"
+
+[[edit]]
+old = '''f16 e cs! e  a g e a  c bf g d' f e cs f |'''
+new = '''f16 e cs! f  a g e a  c bf g d' f e cs f |'''
+why = "第 38 小节右手第 4 个十六分音符是 F5：全集版扫描、两种初版录入、演奏"
+
+[[edit]]
+old = '''{ as8) cs, b' } b16 cs fs e |'''
+new = '''{ as8) cs, b' } bs16 cs fs e |'''
+why = "第 83 小节第 4 拍是 B♯5：全集版扫描印有升号、法国初版录入、演奏；再现部相同位置（第 193 小节）是 G𝄪"
+
+[[edit]]
+old = '''<cs e>2) \oneVoice r4 g''16 fs e b |'''
+new = '''<cs e>2) \oneVoice r4 g''16 fs d b |'''
+why = "第 91 小节（第 1 房子）末尾弱起是 G F♯ D B，和乐章开头一样：全集版扫描、两种初版录入、演奏"
+
+[[edit]]
+old = '''d!16 ef  g df' d ef'''
+new = '''d!16 ef  gf df' d ef'''
+why = "第 109 小节第 2 拍起是 G♭4（同一小节第一个和弦的降号管到这里）：全集版扫描、两种初版录入、演奏"
+
+[[edit]]
+old = '''s2 f16 g d ef s4 |'''
+new = '''s2 f16 gf d ef s4 |'''
+why = "第 109 小节内声部是 G♭5：同上"
+
+[[edit]]
+old = '''
+<c, g' c>( |
+  <c d f c'>4'''
+new = '''
+<c, gf' c>( |
+  <c d f c'>4'''
+why = "第 109 小节第 4 拍和弦里是 G♭5：同上"
+
+[[edit]]
+old = '''d16-\slurShapeBB ( cs as d  fs e cs e  a! g e b''''
+new = '''d16-\slurShapeBB ( cs as d  fs e cs fs  a! g e b''''
+why = "第 148 小节右手第 8 个十六分音符是 F♯5：全集版扫描、两种初版录入、演奏"
+
+[[edit]]
+old = '''as4 gss8 as  b css ds es |'''
+new = '''as4 gss8 as  bs css ds es |'''
+why = "第 163 小节第 3 拍是 B♯4：全集版扫描和两种初版录入都印有升号，音型和呈示部第 53 小节的移调一致；ksnortum 版和演奏弹本位 B"
+
+[[edit]]
+old = '''<es ds'>( cs' c b'''
+new = '''<es d'!>( cs' c b'''
+why = "第 182 小节第 3 拍右手是本位 D5：法国初版印有还原号（德国初版录入作推定的还原号），呈示部相同位置（第 72 小节）是 F♮，5 份演奏都弹 D♮；全集版扫描漏印"
+
+[[tempo]]
+measure = 0
+at = 0
+quarter = 116
+
+[[tempo]]
+measure = 17
+at = 0
+quarter = 108
+
+[[tempo]]
+measure = 40
+at = 0
+quarter = 100
+
+[[tempo]]
+measure = 40
+at = 2
+quarter = 92
+
+[[tempo]]
+measure = 41
+at = 0
+quarter = 84
+
+[[tempo]]
+measure = 57
+at = 0
+quarter = 90
+
+[[tempo]]
+measure = 76
+at = 0
+quarter = 82
+
+[[tempo]]
+measure = 92
+at = 0
+quarter = 88
+
+[[tempo]]
+measure = 93
+at = 0
+quarter = 114
+
+[[tempo]]
+measure = 119
+at = 0
+quarter = 100
+
+[[tempo]]
+measure = 151
+at = 0
+quarter = 88
+
+[[tempo]]
+measure = 171
+at = 0
+quarter = 90
+
+[[tempo]]
+measure = 186
+at = 0
+quarter = 80
+
+[[tempo]]
+measure = 198
+at = 0
+quarter = 114
