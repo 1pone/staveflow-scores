@@ -1,0 +1,25 @@
+title = "Mazurka in F minor, Op. 68 No. 4"
+title_zh = "f小调玛祖卡 Op. 68 No. 4"
+aliases = ["Chopin's last mazurka", "肖邦最后一首玛祖卡"]
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/068-1-MEIf-004.krn"
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（A. M. Schlesinger）的录入、Mikuli 版（G. Schirmer，Craig Sapp 的 Humdrum 录入）逐小节比对，差异逐条看过；后两者只用来核对",
+    "演奏顺序和 Mikuli 版一致：D.C. al segno senza fine 后停在第 23 小节末",
+    "没有可用的 MIDI；用 check.py 查过 0 处错误",
+]
+changes = [
+    "第 2 小节补段落标记 A（记号 𝄋 处）：谱面的 D.C. al segno 没有录进演奏顺序",
+    "第 11 小节补演奏顺序 A B A：谱面的 D.C. al segno senza fine；Mikuli 版同样演奏",
+    "第 14 小节右手 @0 Ab4 改为 G4：德国初版和 Mikuli 版都是 G4",
+    "第 24 小节补段落标记 B（第 24 小节起）：反复段到第 23 小节为止",
+    "第 37 小节右手 @2 G4 连到下一个同音：德国初版和 Mikuli 版这个 G4 连到下一小节，不重弹",
+    "速度：来源的节拍器数值未录入，取 Mikuli 版的 ♩=126",
+    "按谱末的 D.C. al segno senza fine 从记号处反复，弹到第 23 小节结束",
+]
+issues = []

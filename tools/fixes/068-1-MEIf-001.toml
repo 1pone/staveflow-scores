@@ -1,0 +1,14 @@
+out = "mazurkas/op-68-no-1"
+title = "Mazurka in C major, Op. 68 No. 1"
+title_zh = "C大调玛祖卡 Op. 68 No. 1"
+aliases = []
+level = 3
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+changes = [
+]
+checks = [
+  "和德国初版（A. M. Schlesinger）的录入、Mikuli 版（G. Schirmer，Craig Sapp 的 Humdrum 录入）逐小节比对，差异逐条看过；后两者只用来核对",
+  "两种初版一致，和 Mikuli 版只有 3 处时值和低音写法不同，照初版",
+  "没有可用的 MIDI；用 check.py 查过 0 处错误",
+]

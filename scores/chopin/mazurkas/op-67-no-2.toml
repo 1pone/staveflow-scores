@@ -1,0 +1,20 @@
+title = "Mazurka in G minor, Op. 67 No. 2"
+title_zh = "g小调玛祖卡 Op. 67 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/067-1-Sam-002.krn"
+edition = "A. M. Schlesinger, Berlin 1855（遗作初版，方塔纳整理）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Gérard）的录入、Mikuli 版（G. Schirmer，Craig Sapp 的 Humdrum 录入）逐小节比对，差异逐条看过；后两者只用来核对",
+    "两种初版一致、Mikuli 版不同处（第 9、49 小节左手 D4/C4，第 20 小节左手 F3/D3）照初版",
+    "没有可用的 MIDI；用 check.py 查过 0 处错误",
+]
+changes = [
+    "第 24 小节左手 @0 A3 改为 Ab3：这一小节是降 D 属七和弦（右手降 C、降 D、还原的只有自然音 F），初版漏印降号；Mikuli 版是降 A",
+    "速度：来源只有表情记号，按常见演奏取 ♩=144",
+]
+issues = []

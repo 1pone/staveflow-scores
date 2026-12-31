@@ -1,0 +1,15 @@
+out = "mazurkas/op-67-no-1"
+title = "Mazurka in G major, Op. 67 No. 1"
+title_zh = "G大调玛祖卡 Op. 67 No. 1"
+aliases = []
+level = 3
+edition = "A. M. Schlesinger, Berlin 1855（遗作初版，方塔纳整理）"
+status = "checked"
+tempo = { 1 = 160 }
+changes = [
+]
+checks = [
+  "和法国初版（Gérard）的录入、Mikuli 版（G. Schirmer，Craig Sapp 的 Humdrum 录入）逐小节比对，差异逐条看过；后两者只用来核对",
+  "两种初版一致、Mikuli 版不同处（个别长音时值、倚音、第 29 小节的 B4）照初版",
+  "没有可用的 MIDI；用 check.py 查过 0 处错误",
+]

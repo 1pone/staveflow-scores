@@ -1,0 +1,16 @@
+out = "mazurkas/op-68-no-3"
+title = "Mazurka in F major, Op. 68 No. 3"
+title_zh = "F大调玛祖卡 Op. 68 No. 3"
+aliases = []
+level = 3
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+tempo = { 1 = 132, 33 = 188, 45 = 132 }
+changes = [
+  "速度：来源没有节拍器数值，取 Mikuli 版的 ♩=132，Poco più vivo 段（第 33–44 小节）188",
+]
+checks = [
+  "和德国初版（A. M. Schlesinger）的录入、Mikuli 版（G. Schirmer，Craig Sapp 的 Humdrum 录入）逐小节比对，差异逐条看过；后两者只用来核对",
+  "两种初版一致、Mikuli 版不同处（左手个别 G3、第 18、22 小节右手重弹的 C#5）照初版",
+  "没有可用的 MIDI；用 check.py 查过 0 处错误",
+]
