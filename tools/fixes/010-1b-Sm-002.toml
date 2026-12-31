@@ -1,0 +1,29 @@
+out = "etudes/op-10-no-02"
+title = "Etude in A minor, Op. 10 No. 2"
+title_zh = "a小调练习曲 Op. 10 No. 2"
+aliases = ["Chromatic Etude", "半音阶练习曲"]
+level = 5
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+fix = [
+  { bar = 4, hand = "LH", at = 1, note = "B3", tie = true, why = "@t" },
+  { bar = 12, hand = "LH", at = 1, note = "B3", tie = true, why = "@t" },
+  { bar = 16, hand = "RH", at = 3, note = "Eb5", to = "E5", why = "初版这里没有印降号（录入里是推断的），按谱面是还原 E；现代版和 MIDI 都是 E5" },
+  { bar = 17, hand = "RH", at = 2.5, note = "Eb5", to = "E5", why = "@c" },
+  { bar = 17, hand = "RH", at = 3.5, note = "Eb5", to = "E5", why = "@c" },
+  { bar = 19, hand = "RH", at = 1.25, note = "Db5", to = "D5", why = "@c" },
+  { bar = 26, hand = "RH", at = 2.75, note = "Eb5", to = "E5", why = "@c" },
+  { bar = 35, hand = "RH", at = 3.5, note = "G#4", to = "G4", why = "@c" },
+  { bar = 39, hand = "LH", at = 1, note = "B3", tie = true, why = "@t" },
+  { line = 774, find = "16dfd#X", replace = "16ddd#X", note = "第 42 小节右手第 1 拍第二个音的录入笔误改为 D#6", why = "半音阶 D6–D#6–E6–F6；现代版和 MIDI 都是 D#6" },
+  { bar = 46, hand = "LH", at = 3, add = "E2", dur = 1, why = "原谱在低音下标了“8”（加八度）；德国初版录入和现代版都有 E2" },
+]
+checks = [
+  "和德国初版（Kistner）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "右手半音阶逐音检查过：相邻两音不是半音的地方只剩乐句转折处，且和现代版一致",
+  "用 Staveflow 渲染看过第 16–17、42、46 小节附近",
+]
+[why]
+t = "漏了延音线：德国初版和现代版这个 B3 都连到下一拍"
+c = "漏了还原号：右手是半音阶，两边都是半音；现代版和 MIDI 都是还原音"
