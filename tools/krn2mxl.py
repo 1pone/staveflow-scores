@@ -347,6 +347,8 @@ class Krn:
                 self.text[i] = new if new or not k else None
             if not hits or (not x.get('regex') and a == b and hits != 1):
                 sys.exit(f'krn 第 {x["line"]} 行里“{x["find"]}”出现 {hits} 次，修正无法套用')
+        # replace 里的换行是插入新行（补段落标记之类）；放在最后拆，前面各条的行号不受影响
+        self.text = [p for t in self.text for p in (t.split('\n') if t else [t])]
 
     def parse(self):
         self.bars, subs = [], []

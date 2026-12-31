@@ -142,7 +142,7 @@ t = "德国初版和现代版都连着；同类的长低音都是两小节一条
 | `grace = true` | 上面几种用在倚音上；补倚音默认排在最后，`first = true` 排在最前 |
 | `nth = 2` | 同一处有两个同名音时选第几个（写了 `dur` 时按时值从长到短数） |
 | `spread = 1` | 把 `at` 处的一串倚音写成匀速的音，占 `at` 前面 1 拍，同声部的长音相应缩短；`before = 0.5` 再提前半拍结束，写成负数就从 `at` 之后开始，如 `spread = 2, before = -2`；`keep = true` 长音不动 |
-| `line = 256, find = …, replace = …, note = "改了什么"` | 改原文的一行，`find` 要正好出现一次。`line = [a, b]` 是一段，`regex = true` 用正则 |
+| `line = 256, find = …, replace = …, note = "改了什么"` | 改原文的一行，`find` 要正好出现一次。`line = [a, b]` 是一段，`regex = true` 用正则；`replace` 里写 `\n` 会插入新行 |
 
 草稿：`check.py 底本.mxl --against 别版.mxl 现代版.mxl --draft` 会把"别的版本一致、只有底本不同"的地方写成条目，每条都要自己看过、补上 `why`。
 
