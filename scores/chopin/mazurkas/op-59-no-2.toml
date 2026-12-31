@@ -6,7 +6,7 @@ license = "CC BY 4.0"
 credit = "The Fryderyk Chopin Institute, chopinscores.org"
 source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/059-1-BR-002.krn"
 edition = "Brandus, Paris（法国版）"
-status = "checked"
+status = "draft"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "和 Stern 版（初版之一）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",

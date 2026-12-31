@@ -3,7 +3,7 @@ title = "Mazurka in C minor, Op. 56 No. 3"
 title_zh = "c小调玛祖卡 Op. 56 No. 3"
 level = 5
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 120 }
 changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=120"]
 fix = [

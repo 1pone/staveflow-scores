@@ -3,7 +3,7 @@ title = "Mazurka in G major, Op. 50 No. 1"
 title_zh = "G大调玛祖卡 Op. 50 No. 1"
 level = 4
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 144 }
 changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=144"]
 fix = [

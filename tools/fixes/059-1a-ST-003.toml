@@ -3,7 +3,7 @@ title = "Mazurka in F-sharp minor, Op. 59 No. 3"
 title_zh = "升f小调玛祖卡 Op. 59 No. 3"
 level = 5
 edition = "Stern, Berlin（初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 180 }
 changes = ["速度：♩=180（和 Mikuli 版的标记一致）"]
 fix = [

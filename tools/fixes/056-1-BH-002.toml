@@ -3,7 +3,7 @@ title = "Mazurka in C major, Op. 56 No. 2"
 title_zh = "C大调玛祖卡 Op. 56 No. 2"
 level = 4
 edition = "Breitkopf & Härtel, Leipzig（德国初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 168 }
 changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=168"]
 fix = [

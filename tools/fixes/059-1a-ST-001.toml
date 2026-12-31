@@ -3,7 +3,7 @@ title = "Mazurka in A minor, Op. 59 No. 1"
 title_zh = "a小调玛祖卡 Op. 59 No. 1"
 level = 4
 edition = "Stern, Berlin（初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 120 }
 changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=120"]
 fix = [

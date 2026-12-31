@@ -3,7 +3,7 @@ title = "Mazurka in A-flat major, Op. 50 No. 2"
 title_zh = "降A大调玛祖卡 Op. 50 No. 2"
 level = 3
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 120 }
 changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=120"]
 fix = [

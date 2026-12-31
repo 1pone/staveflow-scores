@@ -3,7 +3,7 @@ title = "Mazurka in B major, Op. 56 No. 1"
 title_zh = "B大调玛祖卡 Op. 56 No. 1"
 level = 5
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "checked"
+status = "draft"
 tempo = { 1 = 144 }
 changes = ["速度：来源只有 Allegro non tanto，取 Mikuli 版的 ♩=144"]
 fix = [
