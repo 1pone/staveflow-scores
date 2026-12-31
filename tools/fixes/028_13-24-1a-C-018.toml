@@ -14,14 +14,17 @@ fix = [
   { bar = 2, hand = "LH", at = 2.5, note = "Bb3", staff = "RH", why = "@h" },
   { bar = 2, hand = "LH", at = 3, note = "G3", staff = "RH", why = "@h" },
   { bar = 2, hand = "LH", at = 3, note = "Bb3", staff = "RH", why = "@h" },
+  { bar = 8, hand = "RH", at = 3.636, note = "E4", to = "Eb4", why = "@e" },
+  { bar = 8, hand = "LH", at = 3.636, note = "E3", to = "Eb3", why = "@e" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
-  "第 8 小节倒数第二个音：两种初版是还原 E（同小节还原号延续），两份 LilyPond 版是降 E，照初版",
   "第 18 小节的颤音只记颤音记号，Staveflow 不展开",
+  "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过开头、第 8、19–21 小节",
 ]
 
 [why]
+e = "漏了降号：同一小节前面高八度的同一句尾是 F–E♭–D♭；两份 LilyPond 版和 2 份演奏录制都是降 E"
 h = "初版印在下行谱表，实际左手够不到（低音 C2 上方跨 22 个半音），由右手弹；照 Snortum 版分到右手"

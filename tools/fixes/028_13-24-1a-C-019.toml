@@ -11,13 +11,17 @@ fix = [
   { bar = 35, hand = "LH", at = 0.667, note = "Bb3", to = "B3", why = "@b" },
   { bar = 44, hand = "LH", at = 2, note = "Gb3", to = "G3", why = "法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 G 还原" },
   { bar = 44, hand = "RH", at = 2.667, note = "Gb5", to = "G5", why = "同一拍左手已是 G 还原，高音漏了还原号；两份 LilyPond 版和 MIDI 是 G 还原（德国初版同法国初版）" },
+  { bar = 1, hand = "RH", at = 0.667, note = "Eb4", to = "G4", why = "@g" },
+  { bar = 33, hand = "RH", at = 0.667, note = "Eb4", to = "G4", why = "@g" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
-  "第 1、33、49 小节个别音 Snortum 版与两种初版不同，照初版",
+  "第 49 小节左手 @2.333 两种初版和 Mutopia 是 G3，Snortum 版和 2 份演奏录制是 B♭3，照初版",
+  "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过第 2–4、44–45 小节",
 ]
 
 [why]
+g = "第 9、41 小节是同一小节，这里都是 G4；Snortum 版和 2 份演奏录制第 1、33 小节也是 G4"
 b = "法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 B 还原"

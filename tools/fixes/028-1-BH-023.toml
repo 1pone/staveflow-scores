@@ -22,11 +22,13 @@ fix = [
   { line = 406, find = "16ddfJJ", replace = "16dddJJ", note = "右手 @2.75 补上 D6", why = "录入笔误；三份现代版都是 D6" },
   { line = 424, find = "16fcff", replace = "16ffff", note = "右手 @1.5 补上 F7", why = "录入笔误；三份现代版都是 F7" },
   { bar = 16, hand = "LH", at = 0, add = "F5", dur = 1, why = "漏音（录入成隐藏的休止）：法国初版和三份现代版都有" },
+  { bar = 15, hand = "LH", at = 0, note = "G4", to = "", why = "同一个 G4 在 @0.333 才起音，来源把保持音写到了小节开头，会多响一次；法国初版、现代版和 2 份演奏录制开头都只有 C4" },
 ]
 checks = [
   "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
   "用 tools/check.py --twins 看过曲内相近小节",
+  "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过开头、第 15–17 小节",
 ]
 [why]

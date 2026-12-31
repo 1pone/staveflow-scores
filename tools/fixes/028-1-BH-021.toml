@@ -14,16 +14,19 @@ fix = [
   { bar = 50, hand = "LH", at = 2, note = "A2", to = "", why = "只有德国初版多一个高八度的 A；法国初版和三份现代版都只有 A1" },
   { bar = 54, hand = "LH", at = 1.5, note = "Bb2", to = "C3", why = "@r" },
   { bar = 54, hand = "LH", at = 2.5, note = "G2", to = "Bb2", why = "@r" },
+  { bar = 4, hand = "RH", at = 2, note = "Eb4", to = "", why = "@e" },
+  { bar = 4, hand = "LH", at = 2.5, add = "Eb4", dur = 0.5, why = "@e" },
 ]
 checks = [
   "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
   "以德国初版为底：法国初版比德版和三份现代版多一个低音音型小节",
-  "第 4 小节第三拍：两种初版右手在拍头弹 Eb4，现代版把它放在最后半拍，照初版",
+  "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过第 6、23、54 小节附近",
 ]
 
 [why]
+e = "德国初版把左手最后半拍的 E♭4 录成右手的四分音符；法国初版、两份 LilyPond 版和 2 份演奏录制都在最后半拍，相同的第 12 小节也是"
 a = "德国初版的和弦漏了中间的降 A；法国初版印作 A（漏降号），两份 LilyPond 版和 MIDI 都是降 A"
 q = "这个声部在法国初版和三份现代版里是四分音符"
 r = "德国初版这一小节照抄了前一小节的音型；法国初版、两份 LilyPond 版和 MIDI 是 C3 和降 B2"

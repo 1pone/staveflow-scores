@@ -37,14 +37,18 @@ fix = [
   { bar = 16, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
   { bar = 17, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
   { bar = 18, hand = "RH", at = 1.125, note = "Db5", to = "D5", why = "@d" },
+  { bar = 6, hand = "RH", at = 1.875, note = "A5", to = "F#5", why = "@o" },
+  { bar = 20, hand = "RH", at = 1.875, note = "A5", to = "F#5", why = "@o" },
+  { bar = 10, hand = "LH", at = 3.333, note = "Db4", to = "D4", why = "漏了还原号：D 小调，同一拍右手是还原 D5–D6；Snortum 版、MIDI 和 2 份演奏录制都是还原 D" },
 ]
 checks = [
   "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
-  "第 10 小节 @3.333 左手 Db4：两种初版和 Mutopia 是降 D，Snortum 版和 MIDI 是还原 D，照初版",
+  "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过开头、第 19 小节",
 ]
 [why]
+o = "每拍最后两个三十二分音符一律是八度，全曲只有第 6、20 小节这两处例外，同样音型的第 19 小节是 F♯4–F♯5；2 份演奏录制两处都弹 F♯5，Mutopia 版第 20 小节也是"
 a = "只有德国初版的录入不同：法国初版和现代版一致"
 b = "两种初版都漏升降号；两份 LilyPond 版一致（MIDI 除个别位置外也一致）"
 d = "初版漏还原号（同一拍后面又印了降号）；两份 LilyPond 版都是还原 D，和同拍拇指的 D 构成八度"

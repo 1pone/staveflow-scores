@@ -55,17 +55,21 @@ fix = [
   { bar = 21, hand = "RH", at = 0, note = "B4", tie = true, why = "@tie21" },
   { bar = 21, hand = "LH", at = 2, note = "B2", tie = true, why = "@tie21" },
   { line = 699, find = "A4e", replace = "4e", note = "第 80 小节右手第一拍补出四分音符 E4", why = "录入笔误（A4e 读不成音符）；德国初版之外的三份现代版和 MIDI 这一拍都是 E4" },
+  { bar = 70, hand = "LH", at = 0, note = "E2", to = "G#2", why = "@g" },
+  { bar = 70, hand = "LH", at = 0, note = "E3", to = "G#3", why = "@g" },
+  { bar = 36, hand = "RH", at = 2, add = "F#5", dur = 1, why = "德国初版和两份 LilyPond 版的和弦里都有 F♯5，相同段落第 34 小节这里也有中间音" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
   "以法国初版为底：德国初版的录入比现代版少两小节（81 对 79），法国初版与两份 LilyPond 版小节数一致",
-  "第 70 小节左手第一拍两种初版是 E 八度、现代版是 G# 八度，照初版",
   "第 23 小节和第 3、43 小节两种初版都缺记号，按现代版补（见 fix）",
+  "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过开头、第 24–25、79–81 小节",
 ]
 
 [why]
+g = "第 66 小节是同一小节，低音是 G♯；两份 LilyPond 版和 2 份演奏录制也都是 G♯"
 acc = "法国初版漏印还原号（同一和弦或同一拍的另一个八度已是还原音）；德国初版、两份 LilyPond 版和 MIDI 都是还原音"
 b1 = "半音上行应为 E、E#、E#、F#；德国初版、两份 LilyPond 版和 MIDI 一致，法国初版这一小节印法不通"
 b3 = "两种初版都漏了取消重升的记号（旋律前面的 G## 不该管到持续的和弦音）；三份现代版是 G#"
