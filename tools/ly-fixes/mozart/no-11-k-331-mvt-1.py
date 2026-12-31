@@ -21,6 +21,8 @@ FIX = [
     (2, "e[ a cis'] e[ a cis'] e[ gis b]\n        }\n        << { d'4(", "e[ a cis'] e[ a cis'] e[ gis d']\n        }\n        << { d'4(", 2),
     # 变奏四第 7 小节右手伴随的低音是 F#4（第 15 小节再现处来源就是 fis'）
     (4, "<gis' b'> e' <a' cis''> e' <a' cis''> e' <b' d''> e'", "<gis' b'> e' <a' cis''> e' <a' cis''> fis' <b' d''> fis'", 2),
+    # 变奏六第 16 小节左手第 3 拍的和弦：旧全集版印的是两条延音线（A3、E4），来源误作连线
+    (6, "<a d' e'>4( <a cis' e'>8) r", "<a~ d' e'~>4 <a cis' e'>8 r", 2),
 ]
 
 
