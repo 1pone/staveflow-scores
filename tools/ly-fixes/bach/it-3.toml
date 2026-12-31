@@ -39,3 +39,13 @@ why = "第 191 小节第 1 个八分音符应为休止：Bach-Gesellschaft 第 3
 old = "  gis, d' e, fis g a b c |"
 new = "  gis, d' e, fis gis a b c |"
 why = "第 139 小节左手第 5 音应为 G#3：Bach-Gesellschaft 第 3 卷同小节前面的升号有效，三份 MAESTRO 演奏 MIDI 也是如此"
+
+[[edit]]
+old = "      e4 g g f |"
+new = "      e4 g g <f b> |"
+why = "第 75 小节第 4 拍漏了 B4（本位）：Bach-Gesellschaft 第 3 卷的和弦有本位 B，第 23 小节的同一句也有对应的音"
+
+[[edit]]
+old = "      e1 |\n      r4 f' e c |"
+new = "      e1 |\n      f8 r f'4 e c |"
+why = "第 153 小节第 1 拍漏了下声部的八分音符 F4（上一小节长音 E4 的解决）：Bach-Gesellschaft 第 3 卷印有这个音"
