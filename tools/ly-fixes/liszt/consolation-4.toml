@@ -1,0 +1,62 @@
+source = "ftp/LisztF/S.172/liszt-consolation-no4/liszt-consolation-no4.ly"
+out = "scores/liszt/consolations/no-4.mxl"
+title = "Consolation No. 4 in D-flat major, S. 172"
+composer = "Franz Liszt"
+rights = "Typeset by Ryan Prince for the Mutopia Project. CC BY 3.0"
+
+[[edit]]
+old = '''\stemUp <d' es>4 f\arpeggio <d! f>'''
+new = '''\stemUp <des' e>4 f\arpeggio <d! f>'''
+why = "bar 25: the first edition (Breitkopf 1850) has D flat and E natural in the chord on beat 2, the D natural comes only on beat 4"
+
+[[edit]]
+old = '''s4 <g bes> d'\arpeggio _\( ces'''
+new = '''s4 <g bes> des'\arpeggio _\( ces'''
+why = "bar 25: beat 3 is D flat, following the flat on beat 2 (first edition)"
+
+[[tempo]]
+measure = 0
+quarter = 60      # Quasi Adagio
+
+[[tempo]]
+measure = 20
+quarter = 40      # fermata
+
+[[tempo]]
+measure = 20
+at = 2
+quarter = 60      # stringendo
+
+[[tempo]]
+measure = 21
+quarter = 66
+
+[[tempo]]
+measure = 22
+quarter = 72
+
+[[tempo]]
+measure = 23
+quarter = 66
+
+[[tempo]]
+measure = 24
+quarter = 60
+
+[[tempo]]
+measure = 25
+at = 2
+quarter = 50      # slargando
+
+[[tempo]]
+measure = 27
+at = 2
+quarter = 56
+
+[[tempo]]
+measure = 32
+quarter = 52
+
+[[tempo]]
+measure = 34
+quarter = 48

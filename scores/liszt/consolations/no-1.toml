@@ -1,0 +1,19 @@
+title = "Consolation No. 1 in E major, S. 172"
+title_zh = "安慰曲第 1 首 E大调"
+aliases = ["Consolation No. 1", "安慰曲", "安慰"]
+level = 3
+license = "CC BY 3.0"
+credit = "Ryan Prince, Mutopia Project (Mutopia-2009/06/03-1654)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/LisztF/S.172/liszt-consolation-no1/liszt-consolation-no1.ly"
+edition = "Breitkopf & Härtel, 1850"
+status = "checked"
+checks = [
+    "25 小节全部对照初版谱图像（Breitkopf & Härtel 1850，版号 8085，巴伐利亚州立图书馆藏本）逐小节看过：音符、升降号、延音都一致",
+    "用 Staveflow 渲染看过第 13、23–25 小节",
+]
+changes = [
+    "最后一小节补上第 4 拍的休止符（来源只有 3 拍，没有写休止）",
+    "开头的 dolce 取 p（初版没有别的力度记号）",
+    "速度：Andante con moto 取四分音符 = 76；第 16 小节 poco rit. 取 66，第 17 小节 a tempo；第 23 小节起 poco rit. 取 68、60、54",
+]
+issues = []

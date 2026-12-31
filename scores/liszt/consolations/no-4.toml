@@ -1,0 +1,19 @@
+title = "Consolation No. 4 in D-flat major, S. 172"
+title_zh = "安慰曲第 4 首 降D大调"
+aliases = ["Consolation No. 4", "安慰曲", "安慰"]
+level = 4
+license = "CC BY 3.0"
+credit = "Ryan Prince, Mutopia Project (Mutopia-2009/06/29-1650)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/LisztF/S.172/liszt-consolation-no4/liszt-consolation-no4.ly"
+edition = "Breitkopf & Härtel, 1850"
+status = "checked"
+checks = [
+    "35 小节（含开头两拍）全部对照初版谱图像（Breitkopf & Härtel 1850，版号 8085，巴伐利亚州立图书馆藏本）逐小节看过：除第 25 小节外音符、升降号、延音都一致",
+    "用 Staveflow 渲染看过改动的第 25 小节和第 17、19 小节的低音装饰音",
+]
+changes = [
+    "第 25 小节左手第 2 拍的和弦由 G B♭ D E♭ 改为 G B♭ D♭ E，第 3 拍的 D 改为 D♭：初版在第 2 拍印的是降 D、还原 E，第 4 拍才有还原 D，来源把升降号记错了音",
+    "速度：Quasi Adagio 取四分音符 = 60；第 20 小节的延长号用 40 表示，stringendo 取 60、66、72；第 25 小节 slargando 取 50，第 27 小节后半回到 56，结尾 52、48",
+    "初版没有印 p、f 之类的力度记号，没有另加",
+]
+issues = []

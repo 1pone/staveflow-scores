@@ -1,0 +1,44 @@
+source = "ftp/LisztF/S.172/liszt-consolation-no1/liszt-consolation-no1.ly"
+out = "scores/liszt/consolations/no-1.mxl"
+title = "Consolation No. 1 in E major, S. 172"
+composer = "Franz Liszt"
+rights = "Typeset by Ryan Prince for the Mutopia Project. CC BY 3.0"
+
+[[edit]]
+old = '''<gis, b e gis>2.\arpeggio s4'''
+new = '''<gis, b e gis>2.\arpeggio r4'''
+why = "bar 25: the source leaves beat 4 of the last bar empty; written as a rest"
+
+[[edit]]
+old = '''b2.\)\arpeggio s4'''
+new = '''b2.\)\arpeggio r4'''
+why = "bar 25: as above"
+
+[[tempo]]
+measure = 1
+quarter = 76      # Andante con moto
+
+[[tempo]]
+measure = 16
+at = 2
+quarter = 66      # poco rit.
+
+[[tempo]]
+measure = 17
+quarter = 76      # a tempo
+
+[[tempo]]
+measure = 23
+quarter = 68      # poco rit.
+
+[[tempo]]
+measure = 24
+quarter = 60
+
+[[tempo]]
+measure = 25
+quarter = 54
+
+[[dynamic]]
+measure = 1
+value = "p"      # printed: dolce
