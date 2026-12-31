@@ -1,0 +1,26 @@
+title = "Mazurka in F minor, Op. 7 No. 3"
+title_zh = "f小调玛祖卡 Op. 7 No. 3"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/007-1-KI-003.krn"
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "第 81 小节左手第 1 拍的 F2 照德国、法国初版（英国初版和 Mikuli 版没有）",
+    "全曲没有反复记号，演奏顺序和 Mikuli 版一致",
+    "用 Staveflow 渲染看过第 32、43、66–67 小节附近",
+]
+changes = [
+    "第 32 小节第 32 小节左手第 2 拍为降 A3：来源把降号写在符干记号后面，会读成还原；法国、英国初版写法相同，Mikuli 版是降 A",
+    "第 43 小节左手 @0.75 Db4 连到下一个同音：法国、英国初版和 Mikuli 版这个降 D 都连到下一拍",
+    "第 44 小节左手 @0.75 Db4 连到下一个同音：法国、英国初版和 Mikuli 版这个降 D 都连到下一拍",
+    "第 51 小节左手 @0.75 Db4 连到下一个同音：法国、英国初版和 Mikuli 版这个降 D 都连到下一拍",
+    "第 52 小节左手 @0.75 Db4 连到下一个同音：法国、英国初版和 Mikuli 版这个降 D 都连到下一拍",
+    "第 66 小节右手 @2 去掉 Ab4：法国、英国初版和 Mikuli 版的降 A4 在第 67 小节第 1 拍，不在第 66 小节第 3 拍",
+    "第 67 小节右手 @0 补上 Ab4（1 拍）：法国、英国初版和 Mikuli 版的降 A4 在第 67 小节第 1 拍，不在第 66 小节第 3 拍",
+]
+issues = []
