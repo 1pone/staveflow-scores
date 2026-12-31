@@ -1,0 +1,69 @@
+out = "ballades/op-47"
+title = "Ballade No. 3 in A-flat major, Op. 47"
+title_zh = "降A大调第三叙事曲 Op. 47"
+aliases = ["Ballade No. 3", "第三叙事曲", "三叙"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 90 }
+changes = ["速度：来源只有 Allegretto，按常见演奏取附点四分音符 = 60（♩=90）"]
+fix = [
+  { line = 482, find = "8B-L]", replace = "8B-L", note = "去掉多余的延音线终点", why = "前面没有同音的延音线起点" },
+  { line = 1575, find = "[<8qee-X/", replace = ".", note = "去掉连进和弦的倚音 Eb5", why = "@arp" },
+  { line = 1578, find = "4.ee-/])", replace = "4.ee-/)", note = "和弦里的 Eb5 不再接倚音", why = "@arp" },
+  { bar = 42, hand = "RH", at = 0.5, note = "Eb4", tie = false, why = "后面没有可接的音，录入时多了延音线" },
+  { bar = 92, hand = "RH", at = 0, note = "F3", staff = "LH", why = "@st" },
+  { bar = 92, hand = "RH", at = 0, note = "Db4", staff = "LH", why = "@st" },
+  { bar = 102, hand = "LH", at = 0, note = "Eb4", staff = "RH", why = "@st" },
+  { bar = 148, hand = "LH", at = 1.5, note = "Ab3", dur = 1.5, why = "这个音连到下一小节，时值录短了半拍" },
+  { bar = 201, hand = "RH", at = 0, note = "D4", longest = true, tie = true, why = "漏了延音线起点：同小节后面的 D4 标着延音线终点" },
+  { bar = 214, hand = "RH", at = 0, note = "G6", dur = 1.5, why = "长音 G6 延续到 @1.5，现代版是同样的时值" },
+  { bar = 214, hand = "RH", at = 0, note = "G6", tie = true, why = "同上" },
+  { bar = 3, hand = "RH", at = 0, note = "Eb5", tie = true, why = "@tie" },
+  { bar = 6, hand = "LH", at = 1.5, note = "Eb3", tie = true, why = "@tie" },
+  { bar = 21, hand = "RH", at = 1, note = "Eb5", tie = true, why = "@tie" },
+  { bar = 22, hand = "RH", at = 1, note = "Ab5", tie = true, why = "@tie" },
+  { bar = 22, hand = "RH", at = 2.25, add = "Ab5", dur = 0.25, why = "@one" },
+  { bar = 22, hand = "RH", at = 1.5, note = "Ab5", tie = true, why = "@tie" },
+  { bar = 29, hand = "RH", at = 0, note = "Ab5", to = "C6", why = "@one" },
+  { bar = 29, hand = "RH", at = 0, note = "Ab6", to = "C7", why = "@one" },
+  { bar = 71, hand = "RH", at = 1, add = "Ab4", dur = 0.5, why = "@one" },
+  { bar = 74, hand = "LH", at = 2.5, add = "F3", dur = 0.5, why = "@one" },
+  { bar = 79, hand = "RH", at = 1, note = "Db5", to = "D5", why = "@one" },
+  { bar = 83, hand = "LH", at = 2.5, add = "C4", dur = 0.5, why = "@one" },
+  { bar = 86, hand = "LH", at = 1.5, note = "Ab3", grace = true, to = "", why = "@one" },
+  { bar = 93, hand = "LH", at = 0, add = "C3", dur = 0.5, why = "@one" },
+  { bar = 94, hand = "LH", at = 0, note = "G2", to = "", why = "@one" },
+  { bar = 112, hand = "RH", at = 1.5, note = "Db5", grace = true, to = "D5", why = "@one" },
+  { bar = 113, hand = "RH", at = 1, note = "E4", tie = true, why = "@tie" },
+  { bar = 131, hand = "RH", at = 2.5, note = "E7", to = "Eb7", why = "@one" },
+  { bar = 150, hand = "RH", at = 2.5, note = "Db4", tie = true, why = "@tie" },
+  { bar = 163, hand = "RH", at = 2.5, note = "C#5", to = "D#5", why = "@one" },
+  { bar = 181, hand = "LH", at = 2.5, note = "F#2", to = "F##2", why = "@one" },
+  { bar = 184, hand = "RH", at = 1, note = "B3", to = "D#4", why = "@one" },
+  { bar = 192, hand = "LH", at = 1.5, note = "D#2", to = "D2", why = "@one" },
+  { bar = 199, hand = "LH", at = 1.75, note = "Db3", to = "D3", why = "@one" },
+  { bar = 201, hand = "RH", at = 2, note = "Ab3", to = "A3", why = "@one" },
+  { bar = 210, hand = "RH", at = 0.5, note = "Db5", to = "D5", why = "@one" },
+  { bar = 213, hand = "LH", at = 1.5, note = "Ab4", to = "", why = "@one" },
+  { bar = 219, hand = "RH", at = 1, note = "Eb6", to = "", why = "@one" },
+  { bar = 220, hand = "RH", at = 1, note = "Ab5", to = "", why = "@one" },
+  { bar = 221, hand = "RH", at = 2.5, note = "Ab6", tie = false, why = "@one" },
+  { bar = 225, hand = "RH", at = 2, add = "D5", dur = 0.5, why = "@one" },
+  { bar = 226, hand = "RH", at = 0, note = "A5", to = "Ab5", why = "@one" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
+  "现代版和两种初版不同的地方照初版，如第 16、54、64、96、229 小节",
+  "用 Staveflow 渲染看过开头、第 213 小节和结尾",
+]
+issues = []
+[allow]
+1018 = "左手空着的第二声部，音符和法国初版、现代版一致"
+1784 = "同一和弦里两个音时值不同，按各自时值输出"
+2812 = "同一和弦里两个音时值不同，按各自时值输出"
+[why]
+arp = "倚音用延音线连进和弦，照抄会弹两遍"
+st = "延音线跨了两行谱表，应用里只在同一行内接，放到同一行"
+one = "只有底本和别的版本不同，照法国初版和现代版"
+tie = "漏延音线：法国初版和现代版都不重弹"
