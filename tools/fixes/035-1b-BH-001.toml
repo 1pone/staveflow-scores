@@ -1,0 +1,77 @@
+out = "piano-sonatas/no-2-op-35-mvt-1"
+title = "Piano Sonata No. 2 in B-flat minor, Op. 35: I. Grave – Doppio movimento"
+title_zh = "降b小调第二钢琴奏鸣曲 Op. 35：第一乐章"
+aliases = ["Sonata No. 2", "第二奏鸣曲", "葬礼奏鸣曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 60, 5 = 200 }
+changes = ["速度：原谱只有 Grave 和 Doppio movimento，数值按常见演奏取近似值"]
+checks = [
+  "和法国初版（Troupenas）的录入逐音比较；和 2 份演奏 MIDI（网上的 1 份、MAESTRO 1 份，只作旁证）对齐比较",
+  "用 check.py --twins 查过曲中相近的小节",
+  "版本或演奏有分歧的地方抽查了公版的 Breitkopf & Härtel 全集版扫描（不是逐小节通读）",
+]
+issues = []
+fix = [
+  { line = 32, find = "4qqD-</", replace = ".", note = "去掉重复的倚音 D♭3（保留连进和弦的那一个），整串改记为琶音", why = "@b3" },
+  { bar = 8, hand = "RH", at = 1, note = "F3", why = "@two", to = "Db3" },
+  { bar = 55, hand = "RH", at = 2, note = "B3", why = "@b55", to = "Bb3" },
+  { bar = 59, hand = "LH", at = 0, note = "C3", why = "@scan", to = "Eb3" },
+  { bar = 63, hand = "LH", at = 0, note = "C3", why = "@scan", to = "Eb3" },
+  { bar = 66, hand = "RH", at = 0, add = "Gb5", dur = 4, why = "@scan" },
+  { bar = 66, hand = "RH", at = 0, add = "Ab5", dur = 4, why = "@scan" },
+  { bar = 67, hand = "RH", at = 0, note = "Ab5", why = "@b67", tie = true },
+  { bar = 68, hand = "RH", at = 3.5, note = "C5", why = "@scan", to = "Eb5" },
+  { bar = 68, hand = "RH", at = 3.5, note = "C6", why = "@scan", to = "Eb6" },
+  { bar = 71, hand = "RH", at = 2, note = "Bb5", why = "@b71", tie = true },
+  { bar = 71, hand = "RH", at = 2, note = "Bb6", why = "@b71", tie = true },
+  { bar = 77, hand = "RH", at = 3.33333, note = "Eb5", why = "@b77", to = "Db5" },
+  { bar = 77, hand = "RH", at = 2.66667, note = "Db5", why = "@b77", tie = true },
+  { bar = 79, hand = "RH", at = 3.33333, note = "G4", why = "@b79", to = "Gb4" },
+  { bar = 79, hand = "RH", at = 3.33333, note = "G5", why = "@b79", to = "Gb5" },
+  { bar = 85, hand = "RH", at = 3.33333, note = "G5", why = "@b85", to = "Gb5" },
+  { bar = 89, hand = "RH", at = 3.33333, note = "Db5", why = "@b89", to = "B4" },
+  { bar = 90, hand = "RH", at = 3.33333, note = "F#5", why = "@b90", to = "F5" },
+  { bar = 111, hand = "LH", at = 2, note = "Gb1", why = "@b111", to = "G1" },
+  { bar = 111, hand = "LH", at = 2, note = "Gb2", why = "@b111", to = "G2" },
+  { bar = 111, hand = "LH", at = 1.5, note = "G1", why = "@b111", tie = true },
+  { bar = 111, hand = "LH", at = 1.5, note = "G2", why = "@b111", tie = true },
+  { line = 1205, find = "1gn\\ 1e-\\", replace = "2gn\\ 2e-\\", note = "右手下声部全音符改为二分音符", why = "@b123" },
+  { line = 1209, find = "8DnL/ 8DDn\t.\t.", replace = "8DnL/ 8DDn\t.\t2f\\", note = "右手下声部第三拍补上 F4", why = "@b123" },
+  { bar = 127, hand = "RH", at = 1.5, note = "B4", why = "@b127", to = "A4" },
+  { bar = 142, hand = "RH", at = 1.5, note = "B5", why = "@two", to = "Bb5" },
+  { bar = 149, hand = "RH", at = 0.5, note = "Bb4", why = "@two", to = "D5" },
+  { bar = 156, hand = "LH", at = 3, note = "Eb5", why = "@b156", to = "Cb5" },
+  { bar = 162, hand = "LH", at = 1.33333, note = "Db3", why = "@s16", tie = false },
+  { bar = 162, hand = "LH", at = 2, note = "Db3", why = "@s16", to = "C3" },
+  { bar = 163, hand = "LH", at = 2, note = "Db3", why = "@s16", to = "C3" },
+  { bar = 194, hand = "RH", at = 0, note = "D5", why = "@two", to = "F5" },
+  { line = 2216, find = "5F 5FF\\\t5d#X^< 5B#X 5A</\t.", replace = "6F 6FF\\\t6d#X^< 6B#X 6A</\t.", note = "按六连和弦的节奏改写", why = "@b218" },
+  { line = 2217, find = "5En 5EEn\\\t5en 5c#X 5A</\t.", replace = "6En 6EEn\\\t6en 6c#X 6A</\t.", note = "按六连和弦的节奏改写", why = "@b218" },
+  { line = 2221, find = "5Bny 5A 5F#y 5E\\\t5a 5d# 5Bn/\t.", replace = "6F#X 6E\\\t6a 6d# 6Bn< 6A</\t.", note = "按六连和弦的节奏改写", why = "@b218" },
+  { line = 2222, find = "5Bn 5E\\\t5g#X 5e 5G#X/\t.", replace = "6F# 6E\\\t6a 6d# 6B< 6A</\t.", note = "按六连和弦的节奏改写", why = "@b218" },
+  { line = 2224, find = "5B 5E\\\t5ddny 5g# 5e 5dn/\t.", replace = "6Bny 6E\\\t6g#X 6e 6G#X/\t.\n6B 6E\\\t6ddny 6g# 6e 6dn/\t.", note = "按六连和弦的节奏改写", why = "@b218" },
+  { line = 2227, find = "6e-n/", replace = "6en/", note = "第一个和弦的 E 是还原 E（原录入写法有误）", why = "@b218" },
+  { bar = 237, hand = "LH", at = 2, note = "A4", why = "@two", to = "F4" },
+  { bar = 242, hand = "LH", at = 0, add = "Bb1", dur = 4, why = "@two" },
+]
+
+[why]
+two = "法国初版与多份演奏一致；德国初版录入不同"
+scan = "法国初版、Breitkopf 全集版扫描与演奏一致"
+b3 = "原录入的倚音串和和弦之间的连音记号不完整，播放时会缺起点"
+b55 = "全集版扫描印有降号，演奏一致"
+b67 = "法国初版是一个全音符，德国录入成两个二分音符而缺连线"
+b71 = "这个音延续到第 72 小节（法国初版有延音线）"
+b77 = "全集版扫描和法国初版都是 G♭4/D♭5/G♭5（D♭5 连音），没有 E♭5；演奏也没有弹 E♭5"
+b79 = "同小节前一拍的 G♭5 仍然有效，左手和声是 G♭，3 份演奏都弹 G♭；第 77 小节同一位置也是 G♭。两种初版都没有重印降号，按漏印处理"
+b85 = "本小节没有还原号，按调号是 G♭5（全集版扫描只印音符）；演奏都弹 G♭，下一小节第一个和弦和第 81 小节同一位置也是 G♭"
+b89 = "全集版扫描、法国初版和演奏都是 B♮4"
+b90 = "全集版扫描印有还原号，法国初版和演奏一致"
+b111 = "全集版扫描是 G 连到二分音符 G，演奏弹 G"
+b123 = "下声部是 E♭/G 二分音符接 F 二分音符（全集版扫描、法国初版、演奏），德国录入成全音符而漏了 F"
+b127 = "全集版扫描是 A♮4，法国初版和演奏一致，也符合第 126 小节的模进"
+b156 = "法国初版与演奏一致（C♭5）"
+s16 = "法国初版是 C3/G♭3，演奏弹 C"
+b218 = "这一小节应是六个三连四分音符和弦（法国初版、演奏）；德国录入成五个，少了一个和弦"
