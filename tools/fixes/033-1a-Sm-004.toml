@@ -1,0 +1,34 @@
+out = "mazurkas/op-33-no-4"
+title = "Mazurka in B minor, Op. 33 No. 4"
+title_zh = "b小调玛祖卡 Op. 33 No. 4"
+level = 5
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 110 }
+changes = ["速度：来源只有 Mesto，按常见演奏取 ♩=110"]
+fix = [
+  { bar = 58, hand = "LH", at = 1, add = "Eb4", dur = 1, why = "@e" },
+  { bar = 122, hand = "LH", at = 1, add = "Eb4", dur = 1, why = "@e" },
+  { bar = 63, hand = "LH", at = 2, note = "G#3", to = "G3", why = "@g" },
+  { line = 467, find = "8qA#/", replace = "8qA/", note = "第 63 小节左手倚音是还原 A", why = "@g" },
+  { line = 535, find = "[2.C#", replace = "2.C#", note = "第 74、75 小节的低音升 C3 各弹一次", why = "德国初版和 Mikuli 版在第 75 小节重新弹" },
+  { line = 540, find = "[2.C#]", replace = "[2.C#", why = "配合上一条（仍然连到第 76 小节）" },
+  { line = 479, find = "(8ff#L]", replace = "(8ff#L", why = "来源多了一个没有起点的延音线收尾记号" },
+  { line = 672, find = "4r\t8ryy", replace = "4r\t[4c#", note = "第 94 小节第 3 拍右手是四分音符升 C4", why = "法国初版的录入写成第 3 拍后半拍才进来，德国初版和 Mikuli 版都在第 3 拍" },
+  { line = 673, find = ".\t[8c#\tf", replace = ".\t.\tf", why = "配合上一条" },
+  { line = 834, find = "4ee^-", replace = "4ee-^", note = "第 117 小节第 3 拍是降 E5", why = "降号写在重音记号后面，会读成还原" },
+  { line = 838, find = "(>8gg/)", replace = "(>8gg-/)", note = "第 118 小节第 1 拍是降 G5", why = "德国初版和 Mikuli 版有降号，同一和声里左手和下一拍都是降号音" },
+  { line = 997, find = "4f##)", replace = "4f#)", note = "第 136 小节第 3 拍右手是单升的 F4", why = "德国初版明确写了还原重升，左手同一拍也是升 F" },
+  { bar = 165, hand = "RH", at = 0, add = "C#6", dur = 0.5, why = "德国初版和 Mikuli 版这一拍是两个音" },
+]
+checks = [
+  "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+  "第 63 小节左手照德国初版和 Mikuli 版（降号调段落里的还原 G）；后面移到 B 大调的第 127 小节两个初版都是升 G，两处不同",
+  "第 81、134、146、150、173 小节只有 Mikuli 版不同，保留初版",
+  "全曲没有反复记号",
+  "用 Staveflow 渲染看过第 94 小节",
+]
+
+[why]
+e = "德国初版和 Mikuli 版这一拍左手有降 E4"
+g = "德国初版和 Mikuli 版是还原 G"

@@ -1,0 +1,33 @@
+title = "Mazurka in B minor, Op. 33 No. 4"
+title_zh = "b小调玛祖卡 Op. 33 No. 4"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/033-1a-Sm-004.krn"
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "第 63 小节左手照德国初版和 Mikuli 版（降号调段落里的还原 G）；后面移到 B 大调的第 127 小节两个初版都是升 G，两处不同",
+    "第 81、134、146、150、173 小节只有 Mikuli 版不同，保留初版",
+    "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 94 小节",
+]
+changes = [
+    "第 58 小节左手 @1 补上 Eb4（1 拍）：德国初版和 Mikuli 版这一拍左手有降 E4",
+    "第 63 小节左手 @2 G#3 改为 G3；第 63 小节左手倚音是还原 A：德国初版和 Mikuli 版是还原 G",
+    "第 65 小节原文“(8ff#L]”改为“(8ff#L”：来源多了一个没有起点的延音线收尾记号",
+    "第 74 小节第 74、75 小节的低音升 C3 各弹一次：德国初版和 Mikuli 版在第 75 小节重新弹",
+    "第 75 小节原文“[2.C#]”改为“[2.C#”：配合上一条（仍然连到第 76 小节）",
+    "第 94 小节第 94 小节第 3 拍右手是四分音符升 C4：法国初版的录入写成第 3 拍后半拍才进来，德国初版和 Mikuli 版都在第 3 拍",
+    "第 94 小节原文“.	[8c#	f”改为“.	.	f”：配合上一条",
+    "第 117 小节第 117 小节第 3 拍是降 E5：降号写在重音记号后面，会读成还原",
+    "第 118 小节第 118 小节第 1 拍是降 G5：德国初版和 Mikuli 版有降号，同一和声里左手和下一拍都是降号音",
+    "第 122 小节左手 @1 补上 Eb4（1 拍）：德国初版和 Mikuli 版这一拍左手有降 E4",
+    "第 136 小节第 136 小节第 3 拍右手是单升的 F4：德国初版明确写了还原重升，左手同一拍也是升 F",
+    "第 165 小节右手 @0 补上 C#6（0.5 拍）：德国初版和 Mikuli 版这一拍是两个音",
+    "速度：来源只有 Mesto，按常见演奏取 ♩=110",
+]
+issues = []
