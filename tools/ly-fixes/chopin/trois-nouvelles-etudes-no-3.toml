@@ -4,3 +4,8 @@ out = "scores/chopin/etudes/trois-nouvelles-etudes-no-3.mxl"
 title = "Trois Nouvelles Études No. 3 in D-flat major"
 composer = "Frédéric Chopin"
 rights = "Typeset by Knute Snortum. CC BY-SA 4.0"
+
+[[edit]]
+old = '''bf8 af! g af c ef) |'''
+new = '''bf8 af! g af c f) |'''
+why = "第 12 小节右手最后一个音是 F5：Snortum 所据的两份旧版扫描（IMSLP 534803、112348）和 MIDI 都是 F5，录入误为 E♭5"
