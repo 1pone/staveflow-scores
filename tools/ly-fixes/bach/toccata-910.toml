@@ -1,0 +1,45 @@
+source = "ftp/BachJS/BWV910/bwv910/bwv910.ly"
+out = "scores/bach/toccatas/bwv-910.mxl"
+title = "Toccata in F-sharp minor, BWV 910"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Imre Polik for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72
+
+[[tempo]]
+measure = 19
+quarter = 92
+
+[[tempo]]
+measure = 48
+quarter = 96
+
+[[tempo]]
+measure = 108
+quarter = 72
+
+[[tempo]]
+measure = 135
+quarter = 102
+
+[[edit]]
+old = '''d[ \change Staff = "LH" \stemUp a h eis,]}>>'''
+new = '''d[ \change Staff = "LH" \stemUp ais h eis,]}>>'''
+why = "第 16 小节最后一组：BG 第 3 卷 p.312 这一小节前一拍已记升号的 A 在小节内继续有效，应为 A#3，来源写成还原"
+
+[[edit]]
+old = '''<<{r16 fis gis a h4 ais fis}'''
+new = '''<<{r16 fis, gis a h4 ais fis}'''
+why = "第 107 小节右手两个声部整小节高了一个八度（relative 模式笔误），BG 第 3 卷 p.316"
+
+[[edit]]
+old = '''e e,4 dis?8 cis cis' dis eis'''
+new = '''e e,4 d8 cis cis' dis eis'''
+why = "第 62 小节左手：BG 第 3 卷 p.314 这个 D 没有升号（本小节内也没有升号），来源加了 dis"
+
+[[edit]]
+old = '''fis16 gis fis eis d cis \stemNeutral h8 gis cis'''
+new = '''fis16 gis fis e d cis \stemNeutral h8 gis cis'''
+why = "第 146 小节左手：BG 第 3 卷 p.319 这个 E 没有升号，来源写成 eis"

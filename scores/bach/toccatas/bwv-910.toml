@@ -1,0 +1,25 @@
+title = "Toccata in F-sharp minor, BWV 910"
+title_zh = "升f小调托卡塔 BWV 910"
+aliases = ["Toccata BWV 910", "Toccata in F sharp minor", "托卡塔", "升f小调托卡塔"]
+level = 5
+license = "Public Domain"
+credit = "Imre Polik, Mutopia Project (Mutopia-2011/12/19-1814)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV910/bwv910/bwv910.ly"
+edition = "Bach-Gesellschaft 版（1853）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致；不同之处只在两个声部共用一个键时的时值",
+    "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）按音高序列对齐比较，双向的音高差别逐处处理；对方多出的几个音是装饰音写成了实际音符",
+    "差别处对照 Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 311-320 页判断；没有逐小节通读",
+]
+changes = [
+    "第 16 小节最后一组的 A 应为 A#（同小节前面已记升号），来源误作还原",
+    "第 62 小节左手的 D 应为还原，来源误作 D#",
+    "第 107 小节右手整小节高了一个八度，已移回",
+    "第 146 小节左手的 E 应为还原，来源误作 E#",
+    "速度（四分音符）：开头 72，第 19 小节 92，第 48 小节 Presto 96，第 108 小节 72，第 135 小节赋格 102；来源未给出，按常见演奏取近似值",
+]
+issues = [
+    "颤音、波音、回音只显示记号，应用不展开",
+    "第 7 小节一处跨声部延音线（左手 F#）无法表示，该音会重新弹一次",
+]
