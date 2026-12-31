@@ -1,0 +1,21 @@
+title = "March in E-flat major, BWV Anh. 127"
+title_zh = "降E大调进行曲 BWV Anh. 127（佚名，安娜·玛格达莱娜笔记本）"
+aliases = ["March in E-flat", "降E大调进行曲", "安娜·玛格达莱娜笔记本"]
+level = 3
+license = "Public Domain"
+credit = "Steven McDougall, Mutopia Project (Mutopia-2009/01/06-1614)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh127/BWV-127/BWV-127.ly"
+edition = "Bach-Gesellschaft Ausgabe 第 43/2 卷，1894"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较，差别只在改过的地方",
+    "没有找到独立的数字录入，逐小节对照 Bach-Gesellschaft 第 43/2 卷（1894）XXIII（第 35–36 页）的扫描页（Badische Landesbibliothek，公版）通读两手的每个音、时值、倚音和反复记号，音没有差异",
+    "演奏顺序核对过（0–10 0–28 10b–28）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "反复记号在小节中间（Bach-Gesellschaft 印成“二分/附点二分音符 :|: 弱起音”同在一小节）：去掉源文件凑小节用的占位休止和 \\partial",
+    "全曲最后一小节按弱起补足后缺一拍：去掉源文件凑小节用的占位休止",
+    "速度取四分音符 = 120（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

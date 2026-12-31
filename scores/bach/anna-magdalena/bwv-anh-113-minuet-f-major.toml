@@ -1,0 +1,20 @@
+title = "Minuet in F major, BWV Anh. 113"
+title_zh = "F大调小步舞曲 BWV Anh. 113（佚名，安娜·玛格达莱娜笔记本）"
+aliases = ["Minuet in F", "F大调小步舞曲", "安娜·玛格达莱娜笔记本"]
+level = 2
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2013/01/06-74)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh113/anna-magdalena-03/anna-magdalena-03.ly"
+edition = "Bach-Gesellschaft Ausgabe 第 43/2 卷，1894"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较，差别只在改过的地方",
+    "没有找到独立的数字录入，逐小节对照 Bach-Gesellschaft 第 43/2 卷（1894）III（第 25 页）的扫描页（Badische Landesbibliothek，公版）通读两手的每个音、时值、倚音和反复记号，改过之后一致",
+    "演奏顺序核对过（1–12 1–32 13–32）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "第 2 小节 C5 前补倚音 D5：Bach-Gesellschaft 第 43/2 卷印有（录入者自己也注明这里可能漏了一个倚音）",
+    "速度取四分音符 = 116（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

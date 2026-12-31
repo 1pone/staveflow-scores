@@ -1,0 +1,39 @@
+source = "ftp/BachJS/BWVAnh131/air/air.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-131-air-f-major.mxl"
+title = "Air in F major, BWV Anh. 131"
+composer = "Anonymous"
+rights = "Typeset by Anonymous for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 1
+quarter = 112
+
+[[edit]]
+old = '''r2. c4\mf'''
+new = '''\partial 4 c4\mf'''
+why = "开头按弱起记：源文件在弱起音前写了三拍休止，Bach-Gesellschaft 第 43/2 卷是一拍弱起"
+
+[[edit]]
+old = '''r1 r4 f,4'''
+new = '''\partial 4 r4 r4 f,4'''
+why = "开头按弱起记：源文件在弱起音前写了三拍休止，Bach-Gesellschaft 第 43/2 卷是一拍弱起"
+
+[[edit]]
+old = '''f4 a,4 e'4 r4'''
+new = '''f4 f,4 e'4 r4'''
+why = "第 3 小节左手第 2 音应为 F2（源文件是 A2）：Bach-Gesellschaft 第 43/2 卷如此"
+
+[[edit]]
+old = '''c16[\> b16 c8] ~ c2\!'''
+new = '''c2.\!'''
+why = "第一段的结束小节（第 7 小节）只是一个附点二分音符 C5：Bach-Gesellschaft 第 43/2 卷没有源文件写开的回音，也没有装饰记号"
+
+[[edit]]
+old = '''a2 a16[ g a g] a[ g f g] f2.'''
+new = '''a2 g2 f2.'''
+why = "倒数第二小节右手是两个二分音符 A4、G4：Bach-Gesellschaft 第 43/2 卷没有源文件写开的颤音"
+
+[[edit]]
+old = '''r4 r4 c'- . c,2 r4 c'4- . c,2'''
+new = '''r4 r1 r4 c'4- . c,2'''
+why = "第二段第一小节左手在 Bach-Gesellschaft 第 43/2 卷是空的（源文件照下一小节填了 C3、C2），照印刷谱留空"

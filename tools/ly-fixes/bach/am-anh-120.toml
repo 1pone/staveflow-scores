@@ -1,0 +1,49 @@
+source = "ftp/BachJS/BWVAnh120/BWV-120/BWV-120.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-120-minuet-a-minor.mxl"
+title = "Minuet in A minor, BWV Anh. 120"
+composer = "Anonymous"
+rights = "Typeset by Steven McDougall for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 108
+
+[[edit]]
+old = '''gs2 s4         	  | % 12
+  }
+
+  \repeat volta 2
+  {
+    \partial 4 g!'''
+new = '''gs2         	  | % 12
+  }
+
+  \repeat volta 2
+  {
+    g!4'''
+why = "反复记号在小节中间（Bach-Gesellschaft 印成“二分/附点二分音符 :|: 弱起音”同在一小节）：去掉源文件凑小节用的占位休止和 \\partial"
+
+[[edit]]
+old = '''e4 e, s       	      % 12 barcheck fails here
+  }
+
+  \repeat volta 2
+  {
+    \partial 4 r4'''
+new = '''e4 e,       	      % 12 barcheck fails here
+  }
+
+  \repeat volta 2
+  {
+    r4'''
+why = "反复记号在小节中间（Bach-Gesellschaft 印成“二分/附点二分音符 :|: 弱起音”同在一小节）：去掉源文件凑小节用的占位休止和 \\partial"
+
+[[edit]]
+old = '''a2 s4                 | % 28'''
+new = '''a2                 | % 28'''
+why = "全曲最后一小节按弱起补足后缺一拍：去掉源文件凑小节用的占位休止"
+
+[[edit]]
+old = '''a2 s4                   | % 28'''
+new = '''a2                   | % 28'''
+why = "全曲最后一小节按弱起补足后缺一拍：去掉源文件凑小节用的占位休止"

@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWVAnh118/BWV-118/BWV-118.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-118-minuet-b-flat-major.mxl"
+title = "Minuet in B-flat major, BWV Anh. 118"
+composer = "Anonymous"
+rights = "Typeset by Steven McDougall for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 112

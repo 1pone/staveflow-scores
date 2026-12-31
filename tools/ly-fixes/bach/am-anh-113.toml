@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWVAnh113/anna-magdalena-03/anna-magdalena-03.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-113-minuet-f-major.mxl"
+title = "Minuet in F major, BWV Anh. 113"
+composer = "Anonymous"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 116
+
+[[edit]]
+old = '''c2 | %A grace might be missing here'''
+new = '''\grace d8 c2 |'''
+why = "第 2 小节 C5 前补倚音 D5：Bach-Gesellschaft 第 43/2 卷印有（录入者自己也注明这里可能漏了一个倚音）"

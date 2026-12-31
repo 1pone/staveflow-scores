@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWVAnh117b/BWV-117b/BWV-117b.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-117b-polonaise-f-major.mxl"
+title = "Polonaise in F major, BWV Anh. 117b"
+composer = "Anonymous"
+rights = "Typeset by Steven McDougall for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 84

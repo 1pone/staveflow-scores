@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWVAnh128/BWV-128/BWV-128.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-128-polonaise-d-minor.mxl"
+title = "Polonaise in D minor, BWV Anh. 128"
+composer = "Anonymous"
+rights = "Typeset by Steven McDougall for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 88

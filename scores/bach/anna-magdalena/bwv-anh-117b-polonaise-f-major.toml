@@ -1,0 +1,19 @@
+title = "Polonaise in F major, BWV Anh. 117b"
+title_zh = "F大调波兰舞曲 BWV Anh. 117b（佚名，安娜·玛格达莱娜笔记本）"
+aliases = ["Polonaise in F", "F大调波兰舞曲", "安娜·玛格达莱娜笔记本"]
+level = 3
+license = "Public Domain"
+credit = "Steven McDougall, Mutopia Project (Mutopia-2007/07/30-1015)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh117b/BWV-117b/BWV-117b.ly"
+edition = "Bach-Gesellschaft Ausgabe 第 43/2 卷，1894"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较，差别只在改过的地方",
+    "没有找到独立的数字录入，逐小节对照 Bach-Gesellschaft 第 43/2 卷（1894）VIII b（第 29 页）的扫描页（Badische Landesbibliothek，公版）通读两手的每个音、时值、倚音和反复记号，音没有差异",
+    "演奏顺序核对过（1–8 1–16 9–16）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "速度取四分音符 = 84（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []
