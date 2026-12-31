@@ -6,18 +6,16 @@ license = "CC0 1.0"
 credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/08/14-589)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O102/SongWW_opus102no3/SongWW_opus102no3.ly"
 edition = "Breitkopf & Härtel, Leipzig"
-status = "draft"
+status = "checked"
 checks = [
     "对照 Peters 版印刷谱（6420，波兰国家图书馆扫描件，第 45 首）逐小节通读全曲音高和时值",
     "两处改动另对照 Simrock 版（Bonn，版号 6526，巴伐利亚州立图书馆藏本 bsb11152223）：和 Peters 版相同",
     "用 Staveflow 渲染看过第 22–24、54–57 小节",
-    "没有用独立的电子录入比较过",
+    "没有找到独立录入的 MIDI / MusicXML / kern，没做逐音比较；改为把印刷谱独立通读两遍：上面 Peters 版一遍，另用 Simrock 版（bsb11152223 第 10–11 页，该曲全部）不看前一遍结论再逐小节对照 66 小节的音高、时值、临时记号、反复和房子：没有不同（力度、表情记号没有逐个核对；第 50、52 小节一带个别中声部 Simrock 版记在低音谱表、本谱在高音谱表，音相同）",
 ]
 changes = [
     "补上来源漏掉的第 54 小节（Peters 版）",
     "第 23 小节左手第二个和弦改为 B2 C#3 E3 A#3（来源写成 B#2 C3 E3 A#3）",
     "速度取四分音符 = 180（附点四分 = 120，谱上标 Presto）",
 ]
-issues = [
-    "没有找到独立录入的 MIDI / MusicXML / kern，没做逐音比较",
-]
+issues = []
