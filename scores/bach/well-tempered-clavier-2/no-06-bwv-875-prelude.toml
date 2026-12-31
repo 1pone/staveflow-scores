@@ -1,0 +1,19 @@
+title = "Prelude in D minor, BWV 875 (The Well-Tempered Clavier, Book II)"
+title_zh = "d小调前奏曲 BWV 875（平均律钢琴曲集第二册）"
+aliases = ["Prelude in D minor", "WTC II No. 6", "d小调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Gwenaël Joret, Mutopia Project (Mutopia-2007/05/11-974)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV875/bwv875a/bwv875a.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点、音高一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不一致的地方看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 112、113 页，结论是本谱和印刷谱一致（第 40 小节左手首音是高音的 D4，对方低八度；其余是装饰音写法）；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "速度取四分音符 = 100（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "装饰音没有导出",
+]

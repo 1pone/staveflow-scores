@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV875/bwv875a/bwv875a.ly"
+out = "scores/bach/well-tempered-clavier-2/no-06-bwv-875-prelude.mxl"
+title = "Prelude in D minor, BWV 875 (The Well-Tempered Clavier, Book II)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Gwenaël Joret for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 100
