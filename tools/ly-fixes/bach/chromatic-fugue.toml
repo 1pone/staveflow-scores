@@ -90,3 +90,56 @@ new = '''  a,2.~                                                              | 
   a2.~
 '''
 why = "第 156-158 小节低音 A 持续音缺延音线（Bach-Gesellschaft 第 36 卷 p.80）"
+
+[[edit]]
+old = '''g,4..\trill %{1-%} f32 g'''
+new = '''g,4.\trill %{1-%} f16 g'''
+why = "第 35 小节右手印刷谱（Bach-Gesellschaft 第 36 卷 p.76）是附点四分音符加两个十六分音符，来源写成双附点加三十二分"
+
+[[edit]]
+old = '''  a2~ a8 s
+  \barNumberCheck #48 a4 gis e'''
+new = '''  a2.~
+  \barNumberCheck #48 a4 gis e'''
+why = "第 47 小节左手低声部的 A 是附点二分音符，连到第 48 小节（p.76），来源没有连过去"
+
+[[edit]]
+old = '''f2.~\trill f2.~\trill f4\trill %{1-%} f16'''
+new = '''f2.~\trill f2.~\trill f4~\trill %{1-%} f16'''
+why = "第 55 小节右手的 F 连到第二拍（p.77），来源缺延音线"
+
+[[edit]]
+old = '''  e4 d4. s8
+  d4 c2~'''
+new = '''  e4 d2~
+  d4 c2~'''
+why = "第 67 小节右手下声部的 D 是二分音符，连到第 68 小节（p.77），来源没有连过去"
+
+[[edit]]
+old = '''e8 a, d d16 cis d4
+  d g, c4~'''
+new = '''e8 a, d d16 cis d4~
+  d g, c4~'''
+why = "第 86–87 小节右手下声部的 D 有延音线（p.78），来源缺"
+
+[[edit]]
+old = '''  b e, a4
+  a16 g fis'''
+new = '''  b e, a4~
+  a16 g fis'''
+why = "第 89–90 小节右手下声部的 A 有延音线（p.78），来源缺"
+
+[[edit]]
+old = '''d16 e f e bes8 a g f'''
+new = '''d16 e f d bes8 a g f'''
+why = "第 114 小节左手第四个十六分音符是 D（p.79），来源误作 E"
+
+[[edit]]
+old = '''e g f g a bes a g fis g fis e'''
+new = '''e g f e a bes a g fis g fis e'''
+why = "第 134 小节右手第四个十六分音符是 E（p.80），来源误作 G"
+
+[[edit]]
+old = '''b e c b e f e d cis d cis b'''
+new = '''b d c b e f e d cis d cis b'''
+why = "第 157 小节右手下声部第二个十六分音符是 D（p.80），来源误作 E"
