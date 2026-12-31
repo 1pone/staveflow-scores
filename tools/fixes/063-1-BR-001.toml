@@ -14,6 +14,7 @@ fix = [
   { line = 750, find = "2B\t", replace = "2B]\t", why = "配合上一条" },
   { line = 806, find = "4bbb 4ddd# 4bb", replace = "4bb 4dd# 4b", note = "倒数第二个和弦右手是 B4、升 D5、B5", why = "法国版录入高了一个八度；德国初版和 Mikuli 版一致" },
   { bar = 67, hand = "LH", at = 0, note = "F#4", staff = "RH", why = "从第 65 小节延续过来的长音，放在同一行谱表才能接上，不会重弹" },
+  { line = 502, find = "2.r", replace = "2.ryy", note = "右手有延续下来的升 F4，不画全小节休止符", why = "休止符会盖在音上" },
 ]
 checks = [
   "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",

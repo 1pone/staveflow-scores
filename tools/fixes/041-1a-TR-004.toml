@@ -28,8 +28,16 @@ fix = [
   { line = 446, find = "2G#<]", replace = "2G#<", why = "@r" },
   { line = 673, find = "[>4g#", replace = ">4g#", note = "第 81 小节开头重新弹升 G4", why = "@r" },
   { line = 680, find = "(>8g#L]", replace = "(>8g#L", why = "@r" },
+  { bar = 91, hand = "RH", at = 1.5, note = "A5", to = "A#5", why = "初版漏印升号：相同的第 99 小节德国初版印了升 A，前一小节也是升 A；Mikuli 版是升 A" },
+  { bar = 113, hand = "RH", at = 0, note = "F#5", to = "E5", why = "德国初版和 Mikuli 版都是 E5，接着上一小节末的 E5" },
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 30 小节附近"]
+checks = [
+  "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+  "全曲没有反复记号",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "第 55 小节 A4、第 57 小节左手升 A3、第 103 小节 A4：两种初版一致，Mikuli 版分别是升 A、还原 A、升 A。照初版",
+  "用 Staveflow 渲染看过第 30 小节附近",
+]
 
 [why]
 d = "德国初版和 Mikuli 版这里有升号"

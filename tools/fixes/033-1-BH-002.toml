@@ -12,7 +12,6 @@ fix = [
   { bar = 56, hand = "RH", at = 0.75, note = "A4", to = "Bb4", why = "法国初版和现代版是降 B4" },
   { bar = 73, hand = "LH", at = 1, note = "Eb4", to = "E4", why = "法国初版是还原 E；这里是 A 低音上的属和弦" },
   { bar = 73, hand = "LH", at = 2, note = "Eb4", to = "E4", why = "法国初版是还原 E；这里是 A 低音上的属和弦" },
-  { bar = 88, hand = "RH", at = 2, note = "G4", to = "F#4", why = "法国初版和现代版是升 F4" },
   { bar = 122, hand = "RH", at = 2.5, note = "E4", to = "E#4", why = "@es" },
   { bar = 124, hand = "RH", at = 2.5, note = "E4", to = "E#4", why = "@es" },
   { bar = 130, hand = "RH", at = 2.5, note = "E3", to = "E#3", why = "@es" },
@@ -22,12 +21,16 @@ fix = [
   { bar = 62, hand = "LH", at = 2, note = "A3", to = "Ab3", why = "@as" },
   { bar = 69, hand = "LH", at = 1, note = "Eb3", to = "E3", why = "@e69" },
   { bar = 69, hand = "LH", at = 2, note = "Eb3", to = "E3", why = "@e69" },
+  { bar = 134, hand = "RH", at = 0, add = "D4", dur = 1, why = "法国初版、Mikuli 版和一份演奏录制都有 D4" },
 ]
 checks = [
   "和法国初版（Schlesinger）逐小节比对，另以网上一份现代版演奏 MIDI 核对音高，它只用来核对；MIDI 是演奏录制，结尾部分只能按段落人工对照",
   "第 73 小节的还原 E 只有法国初版和和声两项依据（这一小节 MIDI 对不上）",
-  "第 88 小节改成升 F4 依据是法国初版和 MIDI；相似的第 7、15、39 等小节这个位置是 G4",
   "第 18 小节右手第 3 拍照德国初版的升 G（法国初版是还原 G，MIDI 同升 G）",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "第 88 小节第 3 拍的 G4：只有法国初版是升 F；德国初版、Mikuli 版和相同的第 7、15、39、47、80 等小节都是 G",
+  "第 56 小节开头的降 B4：Mikuli 版和德国初版是 A，法国初版和一份演奏录制是降 B，第 53–55 小节也都从降 B 开始",
+  "和 MAESTRO 数据集里的 1 份钢琴家演奏录制对齐比较，它只作旁证",
 ]
 
 [why]
