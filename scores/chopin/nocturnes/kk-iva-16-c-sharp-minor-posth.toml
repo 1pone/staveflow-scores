@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://polona.pl/preview/94ab59d5-47a8-43cc-9e8a-c54579079f85"
 edition = "Trzy mazury i adagio，M. A. Szulc 编，M. Leitgeber，波兹南 1875（初版，第 9–11 页，版号 M. L. 18）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是 1875 年初版的扫描件（雅盖隆图书馆藏，Polona 标为公版），把每小节裁成一张图抄写",
@@ -15,6 +15,7 @@ checks = [
     "和一份公开的 MIDI（流行的现代版本，只用来比较）逐音比较，不同的地方都回到底本看过，照底本",
     "疑点参看过 1911 年 Breitkopf & Härtel 影印的肖邦手稿本（Maria）和 1914 年 Tonger 版",
     "用 check.py --twins 找出相近的小节互相核对；用 Staveflow 渲染看过第 16、36、49、62 小节前后",
+    "转写之后另行对着底本裁图把 64 小节从头到尾再读了一遍，音高、时值、临时记号都一致（除 changes 所列）",
 ]
 changes = [
     "第 4 小节 @1 右手 B3 改为 B♯3：底本漏印升号，第 2 小节同一和弦和 1894 年重印版都有",
