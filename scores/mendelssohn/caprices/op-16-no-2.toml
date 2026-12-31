@@ -1,0 +1,23 @@
+title = "Scherzo in E minor, Op. 16 No. 2"
+title_zh = "e小调谐谑曲 Op. 16 No. 2"
+aliases = ["Scherzo in E minor", "Caprice Op. 16 No. 2", "e小调谐谑曲", "随想曲 Op. 16 之二", "小精灵谐谑曲"]
+level = 4
+license = "Public Domain"
+credit = "Andrew C. Norman, Mutopia Project (Mutopia-2009/06/02-1653)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O16/mendelssohn-scherzo-eminor/mendelssohn-scherzo-eminor.ly"
+edition = "Schott, Mainz, 版号 22491"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 比较：音高和起点都对得上；MIDI 多出的是倚音和第 104–105 小节延音线处重弹的一个 B（印刷谱是连音，保留）",
+    "和 Schott 版印刷谱（巴伐利亚州立图书馆扫描件 bsb11366901）逐小节通读了两遍全曲（两遍是同一人做的）：改了下面几处后音和时值一致",
+    "没有找到独立录入",
+    "用 Staveflow 渲染看过第 99–100 小节",
+]
+changes = [
+    "第 13 小节右手第三个音：来源是 F 还原，印刷谱没有还原号，应是 F♯",
+    "第 91 小节最后一拍：来源右手只有 B，印刷谱是 B 与 D♯",
+    "第 99 小节左手和弦：印刷谱是 B–E–G♯–B，来源是 B–G♯–B–D♯",
+    "来源里 \\ottava #0 后缺一个空格，新版 LilyPond 报错；只补了空格",
+    "速度：印刷谱只写 Presto，取 ♩=200",
+]
+issues = ["第 38–39 小节的琶音记号没有带进 mxl"]

@@ -1,0 +1,30 @@
+source = "ftp/Mendelssohn-BartholdyF/O16/mendelssohn-scherzo-eminor/mendelssohn-scherzo-eminor.ly"
+score = 1
+out = "scores/mendelssohn/caprices/op-16-no-2.mxl"
+title = "Scherzo in E minor, Op. 16 No. 2"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Andrew C. Norman for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = "\\ottava #0|"
+new = "\\ottava #0 |"
+why = "#0| opens a Guile block comment after convert-ly; only a space is added"
+
+[[edit]]
+old = "dis-. e-. f-. dis-."
+new = "dis-. e-. fis-. dis-."
+why = "bar 13: F-sharp of the key signature in the print (compare bar 5); the source wrote F-natural"
+
+[[edit]]
+old = "e r <c e> r a r b r |"
+new = "e r <c e> r a r <b dis> r |"
+why = "bar 91: the print has B with D-sharp in the last chord, as in bar 95"
+
+[[edit]]
+old = "<dis'' b gis b,>16 <dis b gis b,>2->"
+new = "<b'' gis e b>16 <b gis e b>2->"
+why = "bar 99: the print has B-E-G sharp-B under this key signature, not B-G sharp-B-D sharp"
+
+[[tempo]]
+measure = 0
+quarter = 200
