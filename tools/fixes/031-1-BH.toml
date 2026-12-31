@@ -1,0 +1,67 @@
+out = "scherzos/op-31"
+title = "Scherzo No. 2 in B-flat minor, Op. 31"
+title_zh = "降b小调第二谐谑曲 Op. 31"
+aliases = ["Scherzo No. 2", "第二谐谑曲", "二谐"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 264, 265 = 228, 310 = 252, 366 = 228, 412 = 252, 468 = 264, 732 = 288 }
+changes = ["速度：来源只有 Presto、sostenuto、agitato、più mosso 等文字，数值按常见演奏取近似值"]
+fix = [
+  { line = 5157, find = "[2<.aa-", replace = "[2.<aa-", note = "Ab5 补上附点", why = "录入时附点放错了位置" },
+  { line = 2579, find = "2c#]", replace = "2c#", note = "去掉多余的延音线终点", why = "前面没有同音的延音线起点" },
+  { line = 2029, find = "2.f#]", replace = "2.f#_", note = "F#4 的延音线延续到第 292 小节", why = "@f4" },
+  { line = 2033, find = "2.f#", replace = "2.f#]", note = "F#4 是延音，不重新弹", why = "@f4" },
+  { line = 2571, find = "2.f#", replace = "2.f#]", note = "补上第 372 小节 F#4 延音线的终点", why = "@f4" },
+  { line = 2667, find = "2.f#", replace = "[2.f#", note = "补上第 393 小节 F#4 延音线的起点", why = "@f4" },
+  { bar = 293, hand = "LH", at = 0, note = "F#3", staff = "RH", why = "延音线跨了两行谱表，应用里只在同一行内接" },
+  { bar = 395, hand = "LH", at = 0, note = "F#3", staff = "RH", why = "延音线跨了两行谱表，应用里只在同一行内接" },
+  { line = 2264, find = "2.BB/", replace = "2.ryy", note = "同度重叠的低音 B2 只弹一次", why = "原谱一个音头两个符干，留下带延音线的那个" },
+  { line = 2268, find = "[<4A", replace = "4F#_ [<4A", note = "F#3 延续到第三拍", why = "@f3" },
+  { bar = 332, hand = "LH", at = 1, note = "F#3", tie = true, why = "@f3" },
+  { line = 2920, find = "[<4A", replace = "4F#_ [<4A", note = "F#3 延续到第三拍", why = "@f3" },
+  { bar = 434, hand = "LH", at = 1, note = "F#3", tie = true, why = "@f3" },
+  { bar = 374, hand = "LH", at = 0, note = "F#3", staff = "RH", why = "延音线跨了两行谱表，应用里只在同一行内接" },
+  { bar = 114, hand = "RH", at = 0, note = "Bb5", tie = true, why = "@tie" },
+  { bar = 114, hand = "RH", at = 0, note = "Gb6", tie = true, why = "@tie" },
+  { bar = 114, hand = "RH", at = 0, note = "Bb6", tie = true, why = "@tie" },
+  { bar = 125, hand = "LH", at = 0, note = "Db1", to = "Db2", why = "@one" },
+  { bar = 172, hand = "RH", at = 2.25, note = "Gb5", to = "G5", why = "@g" },
+  { bar = 211, hand = "RH", at = 0, note = "C5", tie = true, why = "@tie" },
+  { bar = 240, hand = "RH", at = 2, note = "Gb5", to = "F5", why = "@one" },
+  { bar = 287, hand = "RH", at = 0, note = "F#3", tie = true, why = "@tie" },
+  { bar = 321, hand = "RH", at = 0, note = "C#5", tie = true, why = "@tie" },
+  { bar = 322, hand = "LH", at = 1, note = "F#4", to = "A4", why = "@one" },
+  { bar = 329, hand = "RH", at = 0, note = "D5", to = "D#5", why = "@d" },
+  { bar = 328, hand = "RH", at = 0, note = "D#5", tie = true, why = "@tie" },
+  { bar = 381, hand = "LH", at = 2, note = "G#3", to = "G3", why = "@one" },
+  { bar = 387, hand = "RH", at = 0, note = "C#4", tie = true, why = "@tie" },
+  { bar = 389, hand = "RH", at = 0, note = "F#4", tie = true, why = "@tie" },
+  { bar = 396, hand = "RH", at = 0, note = "G#3", tie = true, why = "@tie" },
+  { bar = 424, hand = "LH", at = 1, note = "F#4", to = "A4", why = "@one" },
+  { bar = 493, hand = "RH", at = 2, note = "C#6", to = "C6", why = "@mid" },
+  { bar = 494, hand = "RH", at = 0, note = "G#5", to = "G5", why = "@mid" },
+  { bar = 494, hand = "RH", at = 2.333, note = "E5", to = "Eb5", why = "@mid" },
+  { bar = 500, hand = "RH", at = 0, note = "C#5", to = "C5", why = "@mid" },
+  { bar = 502, hand = "LH", at = 2, note = "G#3", to = "G3", why = "@mid" },
+  { bar = 511, hand = "RH", at = 0, note = "Eb5", tie = true, why = "@tie" },
+  { bar = 662, hand = "RH", at = 0, note = "C5", tie = true, why = "@tie" },
+  { bar = 707, hand = "RH", at = 0, note = "Abb6", to = "Bbb6", why = "@oct" },
+  { bar = 780, hand = "RH", at = 0, note = "F6", to = "F7", why = "@end" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过；结尾音另用两份 MIDI 核对",
+  "现代版和两种初版不同的地方照初版，如第 307、374、445、544 小节",
+  "用 Staveflow 渲染看过开头、第 494 小节和结尾",
+]
+issues = []
+[why]
+f4 = "这几处同样的乐句里 F#4 都是长音：德国初版自己第 372、393 小节画了延续的延音线，现代版（Snortum）三次都持续三小节；第 292 小节法国初版和现代版都没有重新弹"
+f3 = "F#3 从第二拍一直保持到下一小节末：法国初版和现代版都是这样，德国初版这里缺延音线的一段"
+one = "只有底本和别的版本不同，照法国初版和现代版"
+tie = "漏延音线：法国初版和现代版都不重弹"
+d = "漏升号：前面的 D#5 延续过来，法国初版和现代版都不重弹"
+g = "两种初版都漏还原号：同时响着还原 G6，现代版是还原 G"
+mid = "两种初版都漏还原号：这一段是前后乐句的移调模进（差四度），低音是还原音，现代版也是还原"
+oct = "两种初版都多印了一个降号：同一和弦里低八度是重降 B，现代版是重降 B"
+end = "法国初版和两份 MIDI 都是高一个八度的 F7"
