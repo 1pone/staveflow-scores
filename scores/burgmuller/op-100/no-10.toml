@@ -1,0 +1,18 @@
+title = "25 Études, Op. 100 – No. 10. Tendre Fleur"
+title_zh = "布格缪勒 Op.100 第 10 首《娇嫩的花》"
+aliases = ["娇嫩的花", "Tendre Fleur", "25 首简易进阶练习曲"]
+level = 2
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BurgmullerJFF/O100/25EF-10/25EF-10.ly"
+edition = "Collection Litolff, 19th Century"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "第 1 小节第二个音独立 MIDI 作升 F，按音阶走向保留底本的 E",
+]
+changes = [
+    "速度取每分钟 152 个四分音符（原作节拍器记号的常见值）",
+]
+issues = []

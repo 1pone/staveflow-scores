@@ -1,0 +1,20 @@
+title = "25 Études, Op. 100 – No. 14. La Styrienne"
+title_zh = "布格缪勒 Op.100 第 14 首《施蒂里亚舞曲》"
+aliases = ["施蒂里亚舞曲", "La Styrienne", "25 首简易进阶练习曲"]
+level = 3
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BurgmullerJFF/O100/25EF-14/25EF-14.ly"
+edition = "Collection Litolff, 19th Century"
+status = "draft"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "与 lilypond 的 MIDI 只差开头小节前的倚音位置",
+]
+changes = [
+    "速度取每分钟 176 个四分音符（原作节拍器记号的常见值）",
+]
+issues = [
+    "第 30 小节与独立 MIDI 不同，只有这一份独立资料，保留底本",
+]

@@ -1,0 +1,14 @@
+source = "ftp/BurgmullerJFF/O100/25EF-07/25EF-07.ly"
+out = "scores/burgmuller/op-100/no-07.mxl"
+title = "25 Études, Op. 100 – No. 7. Le Courant Limpide"
+composer = "Friedrich Burgmüller"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''r8 fis, ( a,) r fis' ( a,) r fis' ( a,) r fis' ( a,)'''
+new = '''r8 fis, ( a,) r fis' ( a,) r e' ( a,) r fis' ( a,)'''
+why = "第 9 小节右手第三拍的升 F 改为 E（独立 MIDI 与后面第 13 小节的同一句一致）"
+
+[[tempo]]
+measure = 1
+quarter = 176

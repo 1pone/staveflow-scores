@@ -1,0 +1,9 @@
+source = "ftp/BurgmullerJFF/O100/25EF-15/25EF-15.ly"
+out = "scores/burgmuller/op-100/no-15.mxl"
+title = "25 Études, Op. 100 – No. 15. Ballade"
+composer = "Friedrich Burgmüller"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 156

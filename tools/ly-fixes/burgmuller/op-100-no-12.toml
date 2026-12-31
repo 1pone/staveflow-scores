@@ -1,0 +1,14 @@
+source = "ftp/BurgmullerJFF/O100/25EF-12/25EF-12.ly"
+out = "scores/burgmuller/op-100/no-12.mxl"
+title = "25 Études, Op. 100 – No. 12. L'Adieu"
+composer = "Friedrich Burgmüller"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''e) ( d a d-> e d c d c b c d'''
+new = '''e) ( c a d-> e d c d c b c d'''
+why = "第 10 小节右手一个 D 改为 C（独立 MIDI 与再现处的同一句一致）"
+
+[[tempo]]
+measure = 1
+quarter = 184

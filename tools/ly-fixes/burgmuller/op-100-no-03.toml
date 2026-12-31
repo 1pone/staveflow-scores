@@ -1,0 +1,9 @@
+source = "ftp/BurgmullerJFF/O100/25EF-03/25EF-03.ly"
+out = "scores/burgmuller/op-100/no-03.mxl"
+title = "25 Études, Op. 100 – No. 3. La Pastorale"
+composer = "Friedrich Burgmüller"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 99

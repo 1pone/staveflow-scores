@@ -1,0 +1,9 @@
+source = "ftp/BurgmullerJFF/O100/25EF-17/25EF-17.ly"
+out = "scores/burgmuller/op-100/no-17.mxl"
+title = "25 Études, Op. 100 – No. 17. La Babillarde"
+composer = "Friedrich Burgmüller"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 108

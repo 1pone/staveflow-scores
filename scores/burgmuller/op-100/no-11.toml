@@ -1,0 +1,17 @@
+title = "25 Études, Op. 100 – No. 11. La Bergeronnette"
+title_zh = "布格缪勒 Op.100 第 11 首《鹡鸰》"
+aliases = ["鹡鸰", "La Bergeronnette", "25 首简易进阶练习曲"]
+level = 3
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BurgmullerJFF/O100/25EF-11/25EF-11.ly"
+edition = "Collection Litolff, 19th Century"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对，全部音一致",
+]
+changes = [
+    "速度取每分钟 138 个四分音符（原作节拍器记号的常见值）",
+]
+issues = []

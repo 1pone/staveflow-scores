@@ -1,0 +1,18 @@
+title = "25 Études, Op. 100 – No. 3. La Pastorale"
+title_zh = "布格缪勒 Op.100 第 3 首《牧歌》"
+aliases = ["牧歌", "La Pastorale", "25 首简易进阶练习曲"]
+level = 2
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BurgmullerJFF/O100/25EF-03/25EF-03.ly"
+edition = "Collection Litolff, 19th Century"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "第 26 小节独立 MIDI 多一个 D，保留底本",
+]
+changes = [
+    "速度取每分钟 99 个四分音符（原作节拍器记号的常见值）",
+]
+issues = []

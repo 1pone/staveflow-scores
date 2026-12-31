@@ -1,0 +1,9 @@
+source = "ftp/BurgmullerJFF/O100/25EF-11/25EF-11.ly"
+out = "scores/burgmuller/op-100/no-11.mxl"
+title = "25 Études, Op. 100 – No. 11. La Bergeronnette"
+composer = "Friedrich Burgmüller"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 138
