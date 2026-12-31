@@ -15,6 +15,7 @@ fix = [
   { bar = 85, hand = "RH", at = 2, note = "E#5", to = "E5", why = "@e" },
 ]
 checks = [
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
   "用 Staveflow 渲染看过第 9–11 小节",
   "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
   "Mikuli 版录入里缺少的几处倚音，扫描页上有，照初版",

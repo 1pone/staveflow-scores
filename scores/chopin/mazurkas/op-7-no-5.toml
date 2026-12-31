@@ -11,6 +11,7 @@ status = "checked"
 checks = [
     "只有德国初版一份初版录入；和 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页逐小节比对，它们只用来核对",
     "第 5 小节三连音中间音照初版的 E5（扫描页同；Mikuli 版录入是 G5）",
+    "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
     "用 Staveflow 渲染看过开头",
 ]
 changes = [

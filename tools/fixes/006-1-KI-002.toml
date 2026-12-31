@@ -6,10 +6,20 @@ edition = "Kistner, Leipzig（德国初版）"
 status = "checked"
 tempo = { 1 = 150 }
 changes = ["速度：德国初版的录入没有数值（Mikuli 版印附点二分音符 = 63，明显快于常见演奏），按常见演奏取 ♩=150"]
+fix = [
+  { bar = 13, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@a" },
+  { bar = 13, hand = "LH", at = 2, note = "A#3", to = "A3", why = "@a" },
+  { bar = 61, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@a" },
+  { bar = 61, hand = "LH", at = 2, note = "A#3", to = "A3", why = "@a" },
+]
 checks = [
+  "第 13、61、69 小节左手和弦的还原 A 仍存疑：两个初版和 Mutopia 版是还原 A，Mikuli 版和一份演奏录制三处都是升 A。照初版",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "和 MAESTRO 数据集里的 1 份钢琴家演奏录制对齐比较，它只作旁证；第 1–8 小节录制的奏法和谱面相差较大，没有对上",
   "用 Staveflow 渲染看过开头",
   "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、Mutopia 的现代版 LilyPond 核对音高，它们只用来核对",
-  "第 13、61 小节左手和弦取升 A：两个初版没有印升号（Mutopia 版同），来源录入者更正为升 A，Mikuli 版印了升号",
   "第 67 小节右手倚音位置照两个初版和 Mikuli 版（Mutopia 版不同）",
   "演奏顺序和 Mikuli 版、Mutopia 版的反复记号一致",
 ]
+[why]
+a = "升 A 是来源录入者的更正；两个初版和 Mutopia 版都是还原 A，同一乐句的第 69 小节两个初版还特意印了还原号"
