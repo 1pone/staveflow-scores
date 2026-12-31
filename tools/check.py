@@ -238,8 +238,8 @@ def check(path, bars, quiet=False):
         if m.len < nominal - 8:
             whole = part + m.len
             part = 0 if abs(whole - nominal) <= 8 else whole
-            if i == 0:
-                part = 0
+            if i == 0:  # 弱起；但第一小节也可能被反复记号断成两半
+                part = m.len if len(ms) > 1 and abs(m.len + ms[1].len - nominal) <= 8 else 0
             elif part and i + 1 == len(ms) and abs(part + ms[0].len - nominal) <= 8:
                 part = 0
             elif part and m.back and i + 1 < len(ms) and ms[i + 1].len >= nominal - 8 and abs(part + ms[max((j for j in range(i + 1) if ms[j].fwd), default=0)].len - nominal) <= 8:
