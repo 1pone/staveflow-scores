@@ -6,15 +6,16 @@ license = "CC BY 3.0"
 credit = "Ryan Prince, Mutopia Project (Mutopia-2019/06/23-1647)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/LisztF/S.172/liszt-consolation-no3/liszt-consolation-no3.ly"
 edition = "Breitkopf & Härtel, 1850"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
-    "用 Staveflow 渲染看过一处",
+    "61 小节全部对照初版谱图像（Breitkopf & Härtel 1850，版号 8085，巴伐利亚州立图书馆藏本）逐小节看过：除第 56 小节外音符、升降号、低音延音都一致",
+    "第 56 小节另对照 Gebethner & Wolff 1898 年版（波兰国家图书馆藏本），两版写法相同；其中第 2 拍的 F 两版都没有升号，保持还原 F",
+    "用 Staveflow 渲染看过改动的第 56 小节",
 ]
 changes = [
-    "速度取四分音符 = 60",
+    "第 56 小节后半的降A、降B 改为还原 A、还原 B：两种印刷谱都没有把小节开头的还原号改回，来源录入有误",
+    "按初版补力度：开头 ppp，第 28、35 小节 mf；第 31、39 小节的 dolcissimo 取 pp",
+    "速度取四分音符 = 60；第 42 小节 poco rit. 取 54，结尾 rit. perdendosi 取 52、46",
 ]
-issues = [
-    "未经独立资料校对",
-]
+issues = []

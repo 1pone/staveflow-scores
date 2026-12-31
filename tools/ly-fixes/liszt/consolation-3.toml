@@ -4,6 +4,55 @@ title = "Consolation No. 3 in D-flat major, S. 172"
 composer = "Franz Liszt"
 rights = "Typeset by Ryan Prince for the Mutopia Project. CC BY 3.0"
 
+[[edit]]
+old = '''cis e cis f e aes e bes''''
+new = '''cis e cis f e a e b''''
+why = "bar 56: the naturals on A and B at the start of the bar hold for the whole bar (first edition 1850 and Gebethner 1898: no flat)"
+
+[[edit]]
+old = '''aes cis aes dis aes cis aes dis aes cis aes dis aes cis aes dis\)'''
+new = '''a cis a dis a cis a dis a cis a dis a cis a dis\)'''
+why = "bar 56: A natural, as above"
+
 [[tempo]]
 measure = 1
+quarter = 60      # Lento placido
+
+[[tempo]]
+measure = 42
+at = 2
+quarter = 54      # poco rit.
+
+[[tempo]]
+measure = 43
 quarter = 60
+
+[[tempo]]
+measure = 59
+at = 1
+quarter = 52      # rit.
+
+[[tempo]]
+measure = 60
+quarter = 46      # perdendosi
+
+[[dynamic]]
+measure = 1
+value = "ppp"      # printed
+
+[[dynamic]]
+measure = 28
+value = "mf"      # printed: mf espressivo
+
+[[dynamic]]
+measure = 31
+value = "pp"      # printed: dolcissimo
+
+[[dynamic]]
+measure = 35
+at = 3
+value = "mf"      # printed: mf espressivo
+
+[[dynamic]]
+measure = 39
+value = "pp"      # printed: dolcissimo
