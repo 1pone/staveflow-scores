@@ -1,0 +1,28 @@
+title = "Piano Sonata No. 3 in B minor, Op. 58: IV. Finale"
+title_zh = "b小调第三钢琴奏鸣曲 Op. 58：第四乐章 终曲"
+aliases = ["Sonata No. 3", "第三奏鸣曲", "第三奏鸣曲第四乐章"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum"
+source = "https://github.com/ksnortum/chopin-opus-58/blob/1968a60fd36a49e96a6439b98261ec8fe362f31f/sonata-op58-finale-individual.ly"
+edition = "ksnortum 录入（来源注明参照作曲家手稿和 Ekier 原版），核对用 Breitkopf & Härtel 全集版"
+status = "checked"
+checks = [
+    "对照公版 Breitkopf & Härtel 全集版扫描逐小节通读全乐章（共 286 小节）",
+    "和法国初版（J. Meissonnier）、德国初版（Breitkopf & Härtel）的 NIFC 录入逐音比较（只作对照，没看首版原版扫描）",
+    "和 4 份演奏 MIDI（只作旁证）对齐比较",
+    "版本分歧处保留底本：第 24 小节左手 D3（全集版、两种首版录入；演奏是 D♯3）；第 53 小节左手 G♯2（全集版、首版录入；演奏是 G2）；第 219 小节左手 F♯3（两种首版录入、多数演奏；全集版是 E3）；第 242 小节前半左手 F♯2、F♯3（两种首版录入；全集版是 G2、G3，演奏两种都有）",
+    "首版录入缺升降号或还原号、按全集版和底本的地方：第 91、93 小节 D♯，第 140 小节 A♮3，第 266 小节 F♯6；第 269 小节左手 E3（首版录入 F♯3）；第 165 小节 F6、第 169 小节左手 A♭3 同样照全集版和相同段落",
+    "用 tools/lycheck.py 和 LilyPond 由同一源文件生成的 MIDI 比较过：导出的音全部对上（MIDI 里多出的是底本用隐藏音画延音线处的重击）",
+    "用 Staveflow 渲染看过几处",
+]
+changes = [
+    "第 36 小节左手 D5 改为 B4：全集版扫描、两种首版录入、演奏",
+    "第 174 小节 B♭3 去掉连音线，两个和弦各弹一次：全集版扫描、两种首版录入",
+    "第 179 小节左手第二个音 G♭4 改为 A♭4：全集版扫描、两种首版录入（演奏弹 G♭4）",
+    "第 256、260 小节左手和弦 G♯3 改为 G♮3：全集版扫描、同时响的右手 G♮、演奏；第 256 小节德国初版录入也是 G♮",
+    "第 280 小节第二拍开头 C♯4、A♯3 改为 C♮4、A♮3：全集版扫描、两种首版录入、4 份演奏",
+    "速度：原谱没有节拍器数字（开头 Presto non tanto），底本不印出的播放速度换成按 4 份演奏取的近似值",
+    "装饰记号没有展开，按本音演奏",
+]
+issues = []

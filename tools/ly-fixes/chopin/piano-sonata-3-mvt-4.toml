@@ -1,0 +1,94 @@
+source = "../snortum/chopin-opus-58/sonata-op58-finale-individual.ly"
+score = 2
+out = "scores/chopin/piano-sonatas/no-3-op-58-mvt-4.mxl"
+title = "Piano Sonata No. 3 in B minor, Op. 58: IV. Finale"
+composer = "Frédéric Chopin"
+rights = "Typeset by Knute Snortum. CC BY-SA 4.0"
+
+[[edit]]
+old = '''as8 cs' <cs, fs>  a d' <b, fs'> |'''
+new = '''as8 cs' <cs, fs>  a b' <b, fs'> |'''
+why = "第 36 小节左手第二拍上方音是 B4（全集版扫描、两个初版、演奏），底本误作 D5"
+
+[[edit]]
+old = '''<bf~ df f>8^. <ef, bf' df ef>^.)'''
+new = '''<bf df f>8^. <ef, bf' df ef>^.)'''
+why = "第 174 小节 B♭3 不连音，两个和弦各弹一次（扫描、两个初版）"
+
+[[edit]]
+old = '''af8 gf' c,  \clef treble'''
+new = '''af8 af' c,  \clef treble'''
+why = "第 179 小节左手第二个音是 A♭4（扫描、两个初版）"
+
+[[edit]]
+old = '''
+r4 r8 cs,4.-> |
+  <fs, fs'>4-. r8 \voiceTwo <gs'' b>4.'''
+new = '''
+r4 r8 cs,4.-> |
+  <fs, fs'>4-. r8 \voiceTwo <g''! b>4.'''
+why = "第 256 小节左手和弦是 G♮3（扫描、德国初版、演奏、右手同时是 G♮）"
+
+[[edit]]
+old = '''
+r4 r8 cs,,4.-> |
+  <fs, fs'>4-. r8 \voiceTwo <gs'' b>4.'''
+new = '''
+r4 r8 cs,,4.-> |
+  <fs, fs'>4-. r8 \voiceTwo <g''! b>4.'''
+why = "第 260 小节同第 256 小节，G♮3（扫描、相同段落、和声、演奏；初版漏了还原号）"
+
+[[edit]]
+old = '''\clef bass cs as gs b fs b |'''
+new = '''\clef bass c! a! gs b fs b |'''
+why = "第 280 小节第二拍开头是 C♮4、A♮3（扫描、两个初版、4 份演奏、半音下行的音型）"
+
+[[tempo]]
+measure = 1
+at = 0
+quarter = 228
+
+[[tempo]]
+measure = 7
+at = 0
+quarter = 160
+
+[[tempo]]
+measure = 9
+at = 0
+quarter = 170
+
+[[tempo]]
+measure = 76
+at = 0
+quarter = 178
+
+[[tempo]]
+measure = 100
+at = 0
+quarter = 154
+
+[[tempo]]
+measure = 143
+at = 0
+quarter = 170
+
+[[tempo]]
+measure = 207
+at = 0
+quarter = 146
+
+[[tempo]]
+measure = 254
+at = 0
+quarter = 164
+
+[[tempo]]
+measure = 275
+at = 0
+quarter = 183
+
+[[tempo]]
+measure = 284
+at = 0
+quarter = 100
