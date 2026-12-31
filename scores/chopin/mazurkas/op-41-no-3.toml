@@ -1,0 +1,25 @@
+title = "Mazurka in B major, Op. 41 No. 3"
+title_zh = "B大调玛祖卡 Op. 41 No. 3"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/041-1a-TR-002.krn"
+edition = "E. Troupenas, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "全曲没有反复记号",
+    "用 Staveflow 渲染看过末三小节",
+]
+changes = [
+    "第 19 小节第 19 小节右手是还原 C5：德国初版和 Mikuli 版是还原 C",
+    "第 32 小节第 32 小节最低的 B1 也连到第 33 小节：德国初版和 Mikuli 版都连着",
+    "第 33 小节原文“4BB] 4BBB”改为“4BB] 4BBB]”：德国初版和 Mikuli 版都连着",
+    "第 76 小节第 76–78 小节左手是 B1、B2、升 F3 的固定音型（法国版录入的谱号错了）；原文“2dd#y	2g#y 2G#y”改为“2F#	2BB 2BBB”；原文“4dd#y	4g#y 4G#y”改为“4F#	4BB 4BBB”：德国初版和 Mikuli 版这里是 B1、B2 和升 F3",
+    "第 77 小节原文“2dd#y	2g#y 2G#y”改为“2F#	2BB 2BBB”；原文“4dd#y	4g#y 4G#y”改为“4F#	4BB 4BBB”：德国初版和 Mikuli 版这里是 B1、B2 和升 F3",
+    "第 78 小节原文“4dd#y	4g#y 4G#y”改为“4F#	4BB 4BBB”：德国初版和 Mikuli 版这里是 B1、B2 和升 F3",
+    "速度：来源只有 Animato，按常见演奏取 ♩=150",
+]
+issues = []
