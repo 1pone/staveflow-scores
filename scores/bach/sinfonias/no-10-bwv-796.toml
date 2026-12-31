@@ -1,0 +1,19 @@
+title = "Sinfonia No. 10 in G major, BWV 796"
+title_zh = "G大调三部创意曲 第10首 BWV 796"
+aliases = ["Sinfonia 10", "三部创意曲10", "创意曲"]
+level = 4
+license = "Public Domain"
+credit = "Olivier Vermersch, Mutopia Project (Mutopia-2008/06/15-205)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV796/bwv796/bwv796.ly"
+edition = "来源未注明版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值不同的 8 处是两个声部共用同一个键",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外的不一致逐处看印刷谱定夺",
+    "Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 32–33 页逐小节通读：音高、时值、延音线",
+]
+changes = [
+    "第 8–10、16–19 小节二分音符到下一个十六分改为延音线（BG 第 32–33 页），来源是圆滑线",
+    "速度取四分音符 = 76（来源未给出，按常见演奏取近似值）",
+]
+issues = []
