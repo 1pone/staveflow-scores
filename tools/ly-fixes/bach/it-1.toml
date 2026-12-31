@@ -54,3 +54,13 @@ why = "第 189–190 小节的 C5 应延音（同第 27–28 小节）"
 old = "      g16 r16 r8 r4 |"
 new = "      c16 r16 r8 r4 |"
 why = "第 52 小节低音声部应为 C3（和另一声部同音）：Bach-Gesellschaft 第 3 卷只印了一个双符干的 C"
+
+[[edit]]
+old = "      g s r e |"
+new = "      g4 r8 e |"
+why = "第 44 小节低声部 G3 应为四分音符（和第 43、45 小节一样）：Bach-Gesellschaft 第 3 卷如此"
+
+[[edit]]
+old = "  <<\n    f'4\n    \\\\\n    {f8 f,}\n  >>"
+new = "  <<\n    f'8\n    \\\\\n    {f8 f,}\n  >>"
+why = "第 166 小节左手 F3 只是八分音符：Bach-Gesellschaft 第 3 卷这里没有第 4 小节那样的四分音符符干"
