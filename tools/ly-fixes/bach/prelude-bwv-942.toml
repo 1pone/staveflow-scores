@@ -5,8 +5,8 @@ composer = "Johann Sebastian Bach"
 rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
 
 [[edit]]
-old = '''e [ fis g a b c ]  | % 10'''
-new = '''e [ fis gis a b c ]  | % 10'''
+old = '''e [ fis g a b c ]'''
+new = '''e [ fis gis a b c ]'''
 why = "Bach-Gesellschaft 第 36 卷 p127：这个 G5 上方印有 (#)"
 
 [[tempo]]
