@@ -1,0 +1,21 @@
+title = "Piano Sonata No. 8, Op. 13 “Pathétique” – II. Adagio cantabile"
+title_zh = "第8号钢琴奏鸣曲《悲怆》Op. 13 第二乐章"
+aliases = ["Pathétique", "Pathetique", "悲怆", "悲怆奏鸣曲"]
+level = 3
+license = "CC0 1.0"
+credit = "Chris Sawer, Mutopia Project (Mutopia-2011/10/25-295)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O13/pathetique-2/pathetique-2.ly"
+edition = "Berners, 1908（A. Winterberger 编订）；Peters 1910"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含下列修改）生成的 MIDI 逐音比较：音高和起点全部一致",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较） 比较：67/73 小节完全一致，没有音高冲突，差的是几个声部的时值和第 22 小节回音写不写开，照来源",
+    "和 huggingface drengskapur/midi-classical-music 里的另一份 MIDI（按音高顺序比较） 比较：有十来处单个音不同，旧版录入在那些地方和来源一致，照来源",
+    "MIDI 比较里第 14、29 小节各一个音短一半：两个声部同音重叠，转换时减短的",
+    "演奏顺序：1–73，没有反复",
+    "用 Staveflow 渲染看过开头和靠后的一处",
+]
+changes = [
+    "速度取四分音符 = 36（源文件里的数）",
+]
+issues = []

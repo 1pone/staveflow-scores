@@ -1,0 +1,20 @@
+title = "Piano Sonata No. 8, Op. 13 “Pathétique” – I. Grave – Allegro di molto e con brio"
+title_zh = "第8号钢琴奏鸣曲《悲怆》Op. 13 第一乐章"
+aliases = ["Pathétique", "Pathetique", "悲怆", "悲怆奏鸣曲"]
+level = 5
+license = "CC0 1.0"
+credit = "Chris Sawer, Mutopia Project (Mutopia-2009/09/13-299)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O13/pathetique-1/pathetique-1.ly"
+edition = "Berners, 1908（A. Winterberger 编订）；Schirmer 1894"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含下列修改）生成的 MIDI 逐音比较：音高和起点全部一致",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较） 比较：301/312 小节完全一致，没有音高上的冲突；剩下的是经过句节奏写法、几处时值、回音记号写不写开（第 176–188 小节）、第 137–138 小节 B3 连不连和第 299 小节左手一个 E4/Eb4，照来源",
+    "和 huggingface drengskapur/midi-classical-music 里的另一份 MIDI（按音高顺序比较） 比较：上述第 299 小节和来源一样是 E4；其余差别是装饰音写开、反复，以及第 98、113、126 小节几个和旧版录入、来源都不同的音",
+    "演奏顺序：引子只弹一次，呈示部从 Allegro（第 11 小节）反复，和旧版录入标的一致",
+    "用 Staveflow 渲染看过开头和靠后的一处",
+]
+changes = [
+    "速度：Grave 取四分音符 = 33，Allegro 取二分音符 = 144（源文件里的数）",
+]
+issues = []

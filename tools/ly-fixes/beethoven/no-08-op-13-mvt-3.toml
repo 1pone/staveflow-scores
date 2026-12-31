@@ -1,0 +1,24 @@
+source = "ftp/BeethovenLv/O13/pathetique-3/pathetique-3.ly"
+out = "scores/beethoven/piano-sonatas/no-08-op-13-mvt-3.mxl"
+title = "Piano Sonata No. 8, Op. 13 “Pathétique” – III. Rondo. Allegro"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Chris Sawer for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''f[-. c d]  es[_'''
+new = '''fis[-. c d]  es[_'''
+why = "第 189 小节左手第 3 拍第一个音是 F#：旧版录入和另一份 MIDI 都是这样"
+
+[[edit]]
+old = '''c4 r r8^\fermata s4.'''
+new = '''c4 r r8^\fermata'''
+why = "末小节去掉补足用的空白（和开头的弱起互补）"
+
+[[edit]]
+old = '''<c, g es c>4 r r8^\fermata s4.'''
+new = '''<c, g es c>4 r r8^\fermata'''
+why = "末小节去掉补足用的空白（和开头的弱起互补）"
+
+[[tempo]]
+measure = 0
+quarter = 200
