@@ -293,7 +293,11 @@ class Krn:
             for a in Note.__slots__:
                 setattr(m, a, getattr(n, a))
             m.pitches, m.staff, m.beam, m.stem = [n.pitches.pop(k)], other, None, None
-            m.voice = max([o.voice for o in bar.notes if o.staff == other], default=0) + 1
+            taken = [o for o in bar.notes if o.staff == other]
+            free = [o.voice for o in bar.notes if o.staff == other and o.order == -1  # 之前移过来的音所在的声部，时间不重叠就接着用
+                    and not any(p.voice == o.voice and p.start < m.start + m.dur and m.start < p.start + p.dur for p in taken)]
+            m.voice = free[0] if free else max([o.voice for o in taken], default=0) + 1
+            m.order = m.order if m.grace else -1
             join = next((o for o in bar.notes if o.staff == other and close(o.start, t) and o.dur == m.dur and o.pitches and not o.grace), None)
             if join:
                 join.pitches = sorted(join.pitches + m.pitches, key=lambda p: p[0][2] * 7 + 'CDEFGAB'.index(p[0][0]))
