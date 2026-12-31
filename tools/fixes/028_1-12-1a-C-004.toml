@@ -1,0 +1,13 @@
+out = "preludes/op-28-no-04"
+title = "Prelude in E minor, Op. 28 No. 4"
+title_zh = "e小调前奏曲 Op. 28 No. 4"
+level = 2
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "五个版本除德国初版第 11 小节左手后半（B2+D#3，其余都是 C3+E3）外全部一致",
+  "用 Staveflow 渲染看过第 10–12 小节",
+]
