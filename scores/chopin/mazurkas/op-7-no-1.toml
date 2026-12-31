@@ -1,0 +1,16 @@
+title = "Mazurka in B-flat major, Op. 7 No. 1"
+title_zh = "降B大调玛祖卡 Op. 7 No. 1"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/007-1-KI-001.krn"
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）、英国初版（Wessel）逐小节比对，另以网上一份现代版 MIDI 核对音高，它只用来核对",
+    "音高和现代版 MIDI 一致（MIDI 不比时值和记号）",
+]
+changes = []
+issues = []

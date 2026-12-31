@@ -1,0 +1,30 @@
+title = "Mazurka in D major, Op. 33 No. 2"
+title_zh = "D大调玛祖卡 Op. 33 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/033-1-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）逐小节比对，另以网上一份现代版演奏 MIDI 核对音高，它只用来核对；MIDI 是演奏录制，结尾部分只能按段落人工对照",
+    "第 73 小节的还原 E 只有法国初版和和声两项依据（这一小节 MIDI 对不上）",
+    "第 88 小节改成升 F4 依据是法国初版和 MIDI；相似的第 7、15、39 等小节这个位置是 G4",
+    "第 18 小节右手第 3 拍照德国初版的升 G（法国初版是还原 G，MIDI 同升 G）",
+]
+changes = [
+    "第 53 小节左手 @0 补上 C3（1 拍）：法国初版和现代版是 C2、C3 八度",
+    "第 56 小节右手 @0 A4 改为 Bb4；右手 @0.75 A4 改为 Bb4：法国初版和现代版是降 B4",
+    "第 73 小节左手 @1 Eb4 改为 E4；左手 @2 Eb4 改为 E4：法国初版是还原 E；这里是 A 低音上的属和弦",
+    "第 88 小节右手 @2 G4 改为 F#4：法国初版和现代版是升 F4",
+    "第 122 小节右手 @2.5 E4 改为 E#4：法国初版是升 E，MIDI 相应位置也是（下行到升 F 的下方半音）",
+    "第 124 小节右手 @2.5 E4 改为 E#4：法国初版是升 E，MIDI 相应位置也是（下行到升 F 的下方半音）",
+    "第 130 小节右手 @2.5 E3 改为 E#3：法国初版是升 E，MIDI 相应位置也是（下行到升 F 的下方半音）",
+    "第 132 小节右手 @2.5 E3 改为 E#3：法国初版是升 E，MIDI 相应位置也是（下行到升 F 的下方半音）",
+    "第 134 小节第 134 小节第 3 拍左手 A4、D4 补上延音线起点：法国初版有这两条延音线，下一小节是延音的终点",
+    "速度：来源只有 Vivace，按常见演奏取 ♩=168",
+    "编号：有些版本把这首编为 Op. 33 No. 3",
+]
+issues = []

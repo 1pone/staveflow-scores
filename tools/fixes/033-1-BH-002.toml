@@ -1,0 +1,33 @@
+out = "mazurkas/op-33-no-2"
+title = "Mazurka in D major, Op. 33 No. 2"
+title_zh = "D大调玛祖卡 Op. 33 No. 2"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 168 }
+changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=168", "编号：有些版本把这首编为 Op. 33 No. 3"]
+fix = [
+  { bar = 53, hand = "LH", at = 0, add = "C3", dur = 1, why = "法国初版和现代版是 C2、C3 八度" },
+  { bar = 56, hand = "RH", at = 0, note = "A4", to = "Bb4", why = "法国初版和现代版是降 B4" },
+  { bar = 56, hand = "RH", at = 0.75, note = "A4", to = "Bb4", why = "法国初版和现代版是降 B4" },
+  { bar = 73, hand = "LH", at = 1, note = "Eb4", to = "E4", why = "法国初版是还原 E；这里是 A 低音上的属和弦" },
+  { bar = 73, hand = "LH", at = 2, note = "Eb4", to = "E4", why = "法国初版是还原 E；这里是 A 低音上的属和弦" },
+  { bar = 88, hand = "RH", at = 2, note = "G4", to = "F#4", why = "法国初版和现代版是升 F4" },
+  { bar = 122, hand = "RH", at = 2.5, note = "E4", to = "E#4", why = "@es" },
+  { bar = 124, hand = "RH", at = 2.5, note = "E4", to = "E#4", why = "@es" },
+  { bar = 130, hand = "RH", at = 2.5, note = "E3", to = "E#3", why = "@es" },
+  { bar = 132, hand = "RH", at = 2.5, note = "E3", to = "E#3", why = "@es" },
+  { line = 1280, find = "4a^> 4d^>", replace = "[4a^> [4d^>", note = "第 134 小节第 3 拍左手 A4、D4 补上延音线起点", why = "法国初版有这两条延音线，下一小节是延音的终点" },
+]
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以网上一份现代版演奏 MIDI 核对音高，它只用来核对；MIDI 是演奏录制，结尾部分只能按段落人工对照",
+  "第 73 小节的还原 E 只有法国初版和和声两项依据（这一小节 MIDI 对不上）",
+  "第 88 小节改成升 F4 依据是法国初版和 MIDI；相似的第 7、15、39 等小节这个位置是 G4",
+  "第 18 小节右手第 3 拍照德国初版的升 G（法国初版是还原 G，MIDI 同升 G）",
+]
+
+[why]
+es = "法国初版是升 E，MIDI 相应位置也是（下行到升 F 的下方半音）"
+
+[allow]
+1 = "反复和第一、第二结尾按谱面的反复记号演奏；来源的段落清单没有写反复"

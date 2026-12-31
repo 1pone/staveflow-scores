@@ -1,0 +1,13 @@
+out = "mazurkas/op-7-no-1"
+title = "Mazurka in B-flat major, Op. 7 No. 1"
+title_zh = "降B大调玛祖卡 Op. 7 No. 1"
+level = 3
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+checks = [
+  "和法国初版（Schlesinger）、英国初版（Wessel）逐小节比对，另以网上一份现代版 MIDI 核对音高，它只用来核对",
+  "音高和现代版 MIDI 一致（MIDI 不比时值和记号）",
+]
+
+[allow]
+533 = "第一结尾只有两拍，和反复起点前的一拍合成一小节"
