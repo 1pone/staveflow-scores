@@ -1,0 +1,10 @@
+source = "ftp/SchumannR/O68/schumann-op68-03-chanson-fredonnee/schumann-op68-03-chanson-fredonnee.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-03.mxl"
+title = "Album for the Young, Op. 68 No. 3: Trällerliedchen"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 96

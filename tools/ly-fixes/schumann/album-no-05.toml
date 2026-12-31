@@ -1,0 +1,18 @@
+# 用 tools/ly-fixes/patch.py 生成：要改的文字上下两行各有一处
+source = "ftp/SchumannR/O68/schumann-op68-05-petite-piece/schumann-op68-05-petite-piece.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-05.mxl"
+title = "Album for the Young, Op. 68 No. 5: Stückchen"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''\\partial 2\.(\s+)s4\s'''
+new = '''\\partial 2\1'''
+regex = true
+count = 3
+why = "弱起在初版里只有两拍，来源多写了一个占位休止符"
+
+[[tempo]]
+measure = 1
+quarter = 100

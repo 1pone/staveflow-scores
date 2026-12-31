@@ -1,0 +1,15 @@
+source = "ftp/SchumannR/O68/schumann-op68-07-chanson-du-chasseur/schumann-op68-07-chanson-du-chasseur.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-07.mxl"
+title = "Album for the Young, Op. 68 No. 7: Jägerliedchen"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 156
+
+[[edit]]
+old = '''<g, d'>_.'''
+new = '''<g, f'>_.'''
+why = "第 8 小节左手第 3 个八分是 G3+F4（来源写成 D4）：初版如此，两份独立 MIDI 也是 F4"

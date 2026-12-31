@@ -1,0 +1,20 @@
+source = "ftp/SchumannR/O68/schumann-op68-06-pauvre-orpheline/schumann-op68-06-pauvre-orpheline.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-06.mxl"
+title = "Album for the Young, Op. 68 No. 6: Armes Waisenkind"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+# Langsamer / Im Tempo
+[[tempo]]
+measure = 11
+quarter = 54
+
+[[tempo]]
+measure = 12
+at = 1.5
+quarter = 66

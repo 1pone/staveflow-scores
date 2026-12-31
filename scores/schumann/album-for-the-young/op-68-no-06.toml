@@ -1,0 +1,19 @@
+title = "Album for the Young, Op. 68 No. 6: Armes Waisenkind"
+title_zh = "少年曲集第 6 首：可怜的孤儿"
+aliases = ["Armes Waisenkind", "可怜的孤儿", "The Poor Orphan", "少年曲集", "Album for the Young"]
+level = 2
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-687)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-06-pauvre-orpheline/schumann-op68-06-pauvre-orpheline.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：一致",
+    "和独立 MIDI（drengskapur/midi-classical-music unknown_artist op_68_06）逐音比较 和 schumann-album_fur_die_jugend_op68_n06：差别是同音只记一个、第 12 小节后者把 G# 记成 G（初版该小节 G# 在前，仍有效）、第 2 和 6 小节后者左手第 3 个和弦记作 E4（初版和前者都是 G4）",
+    "和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了全曲的音、时值、延音线、反复和力度：一致。初版没有反复记号，后半段整段写了两遍，和来源的反复展开后相同",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 66，第 11 小节 Langsamer 取 54，第 12 小节弱起处 Im Tempo 复原（来源的数值只用于 MIDI）",
+]
+issues = []
