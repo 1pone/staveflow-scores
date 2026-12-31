@@ -1,0 +1,18 @@
+title = "Waltz in A-flat major, Op. 39 No. 15"
+title_zh = "圆舞曲 降A大调 Op. 39 No. 15"
+aliases = ["Waltz Op. 39 No. 15", "Brahms Waltz", "勃拉姆斯圆舞曲"]
+level = 3
+license = "CC0 1.0"
+credit = "Brian D. Rude, Mutopia Project (Mutopia-2006/07/30-794)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BrahmsJ/O39/waltz-op39-15/waltz-op39-15.ly"
+edition = "Ed. R. Joseffy"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 5、6、13、14、27、28 小节第三拍的内声部 C4 对方没有，保留本谱；没有对到印刷谱",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 100",
+]
+issues = []

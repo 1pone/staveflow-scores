@@ -1,0 +1,34 @@
+source = "ftp/BrahmsJ/O118/intermezzo/intermezzo.ly"
+score = 1
+out = "scores/brahms/piano-pieces/op-118-no-2.mxl"
+title = "Intermezzo in A major, Op. 118 No. 2"
+composer = "Johannes Brahms"
+rights = "Typeset by Aron Fay for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 76
+
+[[edit]]
+old = '''      fis8[( d8) \m a,8( fis,)] \u <e a>4 |'''
+new = '''      a8[( d8) \m a,8( fis,)] \u <e a>4 |'''
+why = "第 13 小节内声部首个八分音符 F#4 改为 A4（与第 81 小节一致）"
+
+[[edit]]
+old = '''% measure 39, v3
+      cis' a fis e)] e[( fis |'''
+new = '''% measure 39, v3
+      cis' a fis e)] d[( fis |'''
+why = "第 39 小节左手一处 E3 改为 D3"
+
+[[edit]]
+old = '''% measure 107, v3
+      cis' a fis e)] e[( fis |'''
+new = '''% measure 107, v3
+      cis' a fis e)] d[( fis |'''
+why = "第 107 小节左手一处 E3 改为 D3"
+
+[[edit]]
+old = '''      <fis ais dis> <cis ais cis'>'''
+new = '''      <dis ais dis'> <cis ais cis'>'''
+why = "第 59 小节首个和弦高音补成 Eb5（来源漏了八度记号）"

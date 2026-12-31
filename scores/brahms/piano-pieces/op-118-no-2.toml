@@ -1,0 +1,26 @@
+title = "Intermezzo in A major, Op. 118 No. 2"
+title_zh = "间奏曲 A大调 Op. 118 No. 2"
+aliases = ["Intermezzo Op. 118 No. 2", "间奏曲"]
+level = 4
+license = "Public Domain"
+credit = "Aron Fay, Mutopia Project (Mutopia-2013/03/23-535)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BrahmsJ/O118/intermezzo/intermezzo.ly"
+edition = "N. Simrock, 1892"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 ASAP 数据集里的 MusicXML（独立录入）按小节对齐比较起音：改正后剩第 37、105 小节左手一处、第 61 小节的延音线写法、第 64 小节一个 G#4、第 83 小节倚音性质的一个音（对方 D5，独立 MIDI 同本谱 Eb5）",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：改正处两份资料一致；其余是延音线重弹和滚奏顺序",
+    "演奏顺序 0–56、49–116",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 13 小节内声部首个八分音符 F#4 改为 A4（与第 81 小节一致）",
+    "第 39 小节左手一处 E3 改为 D3",
+    "第 107 小节左手一处 E3 改为 D3",
+    "第 59 小节首个和弦高音补成 Eb5（来源漏了八度记号）",
+    "速度取四分音符 = 76",
+]
+issues = [
+    "第 37、105 小节左手第二拍：本谱 B3–A3，ASAP 只有 B3（在后半拍），独立 MIDI 是 B2，三者不一，未改；没有对到印刷谱",
+]

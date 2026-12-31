@@ -1,0 +1,9 @@
+source = "ftp/BrahmsJ/O39/waltz-op39-15/waltz-op39-15.ly"
+out = "scores/brahms/waltzes/op-39-no-15.mxl"
+title = "Waltz in A-flat major, Op. 39 No. 15"
+composer = "Johannes Brahms"
+rights = "Typeset by Brian D. Rude for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 100
