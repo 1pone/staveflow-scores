@@ -1,0 +1,45 @@
+out = "preludes/op-45"
+title = "Prelude in C-sharp minor, Op. 45"
+title_zh = "升c小调前奏曲 Op. 45"
+aliases = []
+level = 4
+edition = "Mechetti, Vienna 1841（初版）"
+status = "checked"
+tempo = { 1 = 84 }
+changes = ["速度：来源只有 Sostenuto，按常见演奏取二分音符 42（♩=84）"]
+fix = [
+  { bar = 2, hand = "RH", at = 1, add = "B4", grace = true, why = "倚音漏录：法国初版和现代版都有" },
+  { bar = 8, hand = "LH", at = 1.5, note = "G#4", to = "F#4", why = "现代版是 F#4；再现处第 70 小节三个版本都是 F#4，第 6 小节同一音型也是 F#4" },
+  { bar = 26, hand = "LH", at = 1, note = "G#4", to = "G4", why = "漏了还原号：法国初版和现代版都是 G4" },
+  { bar = 49, hand = "RH", at = 0, add = "A5", dur = 4, why = "和弦里漏了 A5：法国初版和现代版都有" },
+  { bar = 54, hand = "RH", at = 0, add = "G#4", dur = 4, why = "和弦里漏了 G#4：现代版有；法国初版这里印成 G4（漏升号），属和弦里应是 G#" },
+  { bar = 64, hand = "RH", at = 1.5, note = "F#3", staff = "LH", why = "这个音连到左手的 F#3，放在同一行谱表才能接上，不会重弹" },
+  { bar = 65, hand = "RH", at = 1.5, note = "F#3", to = "F##3", why = "漏了重升号：法国初版和现代版都是 F##3" },
+  { bar = 65, hand = "RH", at = 3.5, note = "F##4", to = "F#4", grace = true, why = "法国初版和现代版都是 F#4" },
+  { bar = 66, hand = "LH", at = 3.5, note = "B#3", to = "D#4", why = "法国初版和现代版都是 D#4" },
+  { bar = 79, hand = "RH", at = 8, note = "D#5", to = "D5", why = "@c" },
+  { bar = 79, hand = "LH", at = 8, note = "F#4", to = "F4", why = "@c" },
+  { bar = 79, hand = "LH", at = 8.5, note = "D#4", to = "D4", why = "@c" },
+  { bar = 79, hand = "RH", at = 12, note = "C#5", to = "C5", why = "@c" },
+  { bar = 79, hand = "LH", at = 12.5, note = "C#4", to = "C4", why = "@c" },
+  { bar = 79, hand = "LH", at = 12, note = "E4", to = "Eb4", why = "@s" },
+  { bar = 79, hand = "LH", at = 14, note = "D#4", to = "D4", why = "@s" },
+  { bar = 79, hand = "RH", at = 20, note = "D#4", to = "D4", why = "@c" },
+  { bar = 79, hand = "RH", at = 21, note = "D#5", to = "D5", why = "@c" },
+  { bar = 79, hand = "RH", at = 22, note = "D#5", to = "D5", why = "@c" },
+  { bar = 79, hand = "RH", at = 23.5, note = "D#5", to = "C#5", why = "@c" },
+  { bar = 79, hand = "RH", at = 24, note = "B4", to = "Bb4", why = "@c" },
+  { bar = 79, hand = "RH", at = 28, note = "D#5", to = "D5", why = "@c" },
+]
+checks = [
+  "和来源 krn 核对过音数，多出少掉的都对应本文件的修正",
+  "用 Staveflow 渲染看过开头、第 49、64–66、79 小节和结尾",
+  "和法国初版（M. Schlesinger）的录入、Mutopia 上按 Scholtz 版录入的 LilyPond（仅用于比较）逐小节比较，差异逐条看过",
+  "长音和琶音保持的记法三个版本不同（时值、声部写法），照本版",
+]
+issues = []
+[allow]
+973 = "华彩段不分小节，这一小节本来就有 36 拍"
+[why]
+s = "按半音下行的和声（F7、E7）应是 E♭、D：现代版是这样，两种初版漏了记号"
+c = "华彩半音下行中漏了还原号或降号：法国初版和现代版一致"
