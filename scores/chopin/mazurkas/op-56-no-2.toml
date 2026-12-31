@@ -11,6 +11,7 @@ status = "checked"
 checks = [
     "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
     "演奏顺序：第 29–36 小节反复一次，和法国初版一致",
+    "用 Staveflow 渲染看过第 26 小节附近",
 ]
 changes = [
     "第 26 小节第 26 小节第 1 拍左手有 C2：来源笔误",

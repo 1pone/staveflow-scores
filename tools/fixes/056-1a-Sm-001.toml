@@ -23,7 +23,7 @@ fix = [
   { line = 1754, find = "4BB[<\t<8.BB[L", replace = "4BB<\t<8.BBL", note = "末小节低音 B2 在最后和弦上重新弹", why = "@t" },
   { line = 1756, find = "2BB] 2FF#]", replace = "2BB 2FF#]", why = "@t" },
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 10 小节附近"]
 
 [why]
 d = "德国初版和 Mikuli 版一致"

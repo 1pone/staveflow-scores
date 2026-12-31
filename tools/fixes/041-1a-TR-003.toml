@@ -8,6 +8,6 @@ tempo = { 1 = 132 }
 changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=132"]
 fix = [
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 53–60 小节反复一次（法国初版和 Mikuli 版有反复记号，德国初版的录入没有）"]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 53–60 小节反复一次（法国初版和 Mikuli 版有反复记号，德国初版的录入没有）", "用 Staveflow 渲染看过第 9 小节附近"]
 
 [why]

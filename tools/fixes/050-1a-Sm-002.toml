@@ -16,7 +16,7 @@ fix = [
   { line = 42, find = "[<8qG<", replace = "<8qG<", note = "第 4 小节的 G3 照常弹", why = "@t" },
   { line = 43, find = "2G<]", replace = "2G<", why = "@t" },
 ]
-checks = ["和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 60–67、68–83 小节各反复一次，和德国初版一致"]
+checks = ["和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 60–67、68–83 小节各反复一次，和德国初版一致", "用 Staveflow 渲染看过第 70 小节附近"]
 
 [why]
 d = "德国初版和 Mikuli 版一致"

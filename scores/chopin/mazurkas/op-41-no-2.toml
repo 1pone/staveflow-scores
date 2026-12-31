@@ -11,6 +11,7 @@ status = "checked"
 checks = [
     "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
     "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 30 小节附近",
 ]
 changes = [
     "第 6 小节第 7、15 小节开头的 C4 重新弹：原谱是跨行的延音线，程序接不上，Mikuli 版这里本来就重新弹",

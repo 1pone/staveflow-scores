@@ -11,6 +11,7 @@ status = "checked"
 checks = [
     "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
     "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 30 小节附近",
 ]
 changes = [
     "第 23 小节第 23 小节第 2 拍后半是升 A4：德国初版和 Mikuli 版这里有升号",

@@ -15,7 +15,7 @@ fix = [
   { line = 368, find = "8CL", replace = "8.CL", note = "第 52 小节左手是附点节奏", why = "@d" },
   { line = 369, find = "8BBJk", replace = "16BBJk", why = "@d" },
 ]
-checks = ["和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 29–36 小节反复一次，和法国初版一致"]
+checks = ["和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 29–36 小节反复一次，和法国初版一致", "用 Staveflow 渲染看过第 26 小节附近"]
 
 [why]
 d = "法国初版和 Mikuli 版一致"

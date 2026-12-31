@@ -11,6 +11,7 @@ status = "checked"
 checks = [
     "和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
     "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 45 小节附近",
 ]
 changes = [
     "第 7 小节原文“N[2G”改为“N2G”：原谱是跨行或倚音上的延音线，程序接不上",

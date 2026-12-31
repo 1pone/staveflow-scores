@@ -29,7 +29,7 @@ fix = [
   { line = 673, find = "[>4g#", replace = ">4g#", note = "第 81 小节开头重新弹升 G4", why = "@r" },
   { line = 680, find = "(>8g#L]", replace = "(>8g#L", why = "@r" },
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 30 小节附近"]
 
 [why]
 d = "德国初版和 Mikuli 版这里有升号"

@@ -18,7 +18,7 @@ fix = [
   { line = 114, find = "N[>2c", replace = "N>2c", why = "@x" },
   { line = 119, find = "8cLN]", replace = "8cLN", why = "@x" },
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 30 小节附近"]
 
 [why]
 t = "德国初版和 Mikuli 版这个音是延续的"
