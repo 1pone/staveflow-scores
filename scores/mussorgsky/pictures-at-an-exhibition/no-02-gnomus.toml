@@ -1,0 +1,24 @@
+title = "Pictures at an Exhibition: Gnomus"
+title_zh = "图画展览会：侏儒"
+aliases = ["Gnomus", "The Gnome", "地精", "Гном", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按和弦顺序比较：它把颤音写开、把一些长音反复弹；第 7、14、32、58 小节有几个音它记得和两份印刷/来源不同（印刷谱支持本谱），第 46 小节它支持修正后的音，第 97 小节见 issues",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 46 小节左手来源高了八度，已改；第 44、97 小节两版不同，见 issues；其余一致",
+    "用 Staveflow 渲染看过第 59–62 小节",
+]
+changes = [
+    "第 46 小节左手 G♭3 改为 G♭2（初版和独立 MIDI 一致；来源笔误，原来和右手撞成同一个音）",
+    "速度按各段的速度文字取近似值：Sempre vivo ♩=184、Meno vivo 112、Meno mosso／pesante 92–96、渐快段 104–184、velocissimo 208",
+]
+issues = [
+    "第 97 小节右手第 4 个八分音符：来源是 D5，初版和独立 MIDI 是 F5；没看到 Lamm 版印刷谱，曲内也没有平行段落，保留来源",
+    "第 44 小节第 4 拍右手：来源是 F4+F5（和第 53 小节的同一音型一致），初版是 G♭4+G♭5，保留来源",
+    "颤音（第 72–89 小节左手）只显示不展开",
+]

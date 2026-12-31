@@ -1,0 +1,65 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-02-gnomus.mxl"
+title = "Pictures at an Exhibition: Gnomus"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 184
+[[tempo]]
+measure = 4
+quarter = 112
+[[tempo]]
+measure = 7
+quarter = 184
+[[tempo]]
+measure = 38
+quarter = 92
+[[tempo]]
+measure = 45
+quarter = 184
+[[tempo]]
+measure = 47
+quarter = 92
+[[tempo]]
+measure = 54
+quarter = 184
+[[tempo]]
+measure = 56
+quarter = 96
+[[tempo]]
+measure = 58
+quarter = 184
+[[tempo]]
+measure = 60
+quarter = 96
+[[tempo]]
+measure = 72
+quarter = 104
+[[tempo]]
+measure = 76
+quarter = 116
+[[tempo]]
+measure = 80
+quarter = 132
+[[tempo]]
+measure = 84
+quarter = 148
+[[tempo]]
+measure = 88
+quarter = 164
+[[tempo]]
+measure = 90
+quarter = 184
+[[tempo]]
+measure = 95
+quarter = 208
+
+[[edit]]
+old = """| cf8 ( ef, d, cf bf, d, )
+  | gf4 r r \\fermata"""
+new = """| cf8 ( ef, d, cf bf, d, )
+  | gf,4 r r \\fermata"""
+why = "第 46 小节左手：初版是 G♭2（本段一直是两手相隔八度，独立 MIDI 也有），来源高了一个八度，和右手撞成同一个音"
