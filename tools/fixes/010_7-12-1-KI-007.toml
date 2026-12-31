@@ -1,0 +1,21 @@
+out = "etudes/op-10-no-07"
+title = "Etude in C major, Op. 10 No. 7"
+title_zh = "C大调练习曲 Op. 10 No. 7"
+aliases = ["Toccata", "托卡塔练习曲"]
+level = 5
+edition = "F. Kistner, Leipzig 1833（德国初版）"
+status = "checked"
+fix = [
+  { bar = 10, hand = "RH", at = 2, note = "E5", to = "Eb5", why = "漏了降号：第 9、10 小节是同一音型（和第 1、2 小节一样重复两遍），第 9 小节是 Eb5；现代版和 MIDI 都是 Eb5" },
+  { bar = 33, hand = "RH", at = 2.5, note = "D#4", to = "D4", why = "@n" },
+  { bar = 33, hand = "RH", at = 2.75, note = "D#4", to = "D4", why = "@n" },
+  { bar = 56, hand = "RH", at = 1, note = "B3", to = "G3", why = "法国初版、现代版和 MIDI 都是 G3" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "两种初版一致而现代版不同的照初版：第 48 小节第 6 拍末的 B4（现代版降 B，初版的下声部是半音下行）、第 53 小节第 3 拍的 F4（现代版 E，第 52 小节同处是 E），第 15、38、45、47 小节个别音与 ASAP 不同",
+  "用 Staveflow 渲染看过第 1、10、56 小节附近",
+]
+[why]
+n = "漏了还原号：和第 4 小节是同一音型，那里是还原 D；现代版和 MIDI 都是 D4"
