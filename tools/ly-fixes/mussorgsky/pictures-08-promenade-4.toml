@@ -1,0 +1,10 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-08-promenade-4.mxl"
+title = "Pictures at an Exhibition: Promenade (IV)"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 76

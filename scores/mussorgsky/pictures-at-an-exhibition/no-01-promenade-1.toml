@@ -1,0 +1,22 @@
+title = "Pictures at an Exhibition: Promenade (I)"
+title_zh = "图画展览会：漫步（一）"
+aliases = ["Promenade", "漫步", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 3
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致；第 9、12 小节各有一个两声部同时弹的同一个键，Staveflow 按较短的时值发声",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按和弦顺序比较：第 18–21 小节部分八度它记得不同（印刷谱支持本谱），第 23 小节它支持修正后的音，其余一致",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 23 小节末和弦来源笔误，已改；第 8 小节第 2 拍初版多一个 F4；其余一致",
+    "用 Staveflow 渲染看过一屏",
+]
+changes = [
+    "第 23 小节最后一个和弦 Bb3 D4 Bb4 改为 Bb3 F4 Bb4（初版和独立 MIDI 一致）",
+    "速度取四分音符 = 96",
+]
+issues = [
+    "第 8 小节第 2 拍：初版（里姆斯基校订）印 F4+Ab4，来源（Lamm 版）和独立 MIDI 只有 Ab4，保留来源",
+]

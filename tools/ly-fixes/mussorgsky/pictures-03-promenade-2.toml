@@ -1,0 +1,15 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-03-promenade-2.mxl"
+title = "Pictures at an Exhibition: Promenade (II)"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[edit]]
+old = '''<g' 'c'' ef''>'''
+new = '''<g' c'' ef''>'''
+why = "第 4 小节第 2 个和弦是 G4+C5+Eb5：来源多打了一个撇号，G 变成高八度；Bessel 初版和独立 MIDI 都是 G4"
