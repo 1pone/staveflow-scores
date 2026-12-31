@@ -1,0 +1,25 @@
+out = "mazurkas/op-6-no-1"
+title = "Mazurka in F-sharp minor, Op. 6 No. 1"
+title_zh = "升f小调玛祖卡 Op. 6 No. 1"
+level = 4
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+fix = [
+  { bar = 64, hand = "RH", at = 0, note = "G4", to = "G#4", why = "法国初版和现代版是升 G4" },
+  { line = 164, find = "(<2G#", replace = "(<[2G#", note = "第 17 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 170, find = "2G#)", replace = "2G#])", note = "第 18 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 178, find = "(<2G#", replace = "(<[2G#", note = "第 19 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 185, find = "2G#)", replace = "2G#])", note = "第 20 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 193, find = "(<2G#", replace = "(<[2G#", note = "第 21 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 199, find = "2G#)", replace = "2G#])", note = "第 22 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 205, find = "2G#", replace = "[2G#", note = "第 23 小节左手 G#3 补上延音线", why = "@tie" },
+  { line = 211, find = "2G#)", replace = "2G#])", note = "第 24 小节左手 G#3 补上延音线", why = "@tie" },
+]
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以 Mutopia 的现代版 LilyPond 核对音高，它只用来核对",
+  "第 5、29、61 小节右手第 2 个三连音：两个初版是还原 D5，Mutopia 版是升 D。照初版",
+  "第 56 小节左手照两个初版的 D4（Mutopia 版是升 D）；第 3、5、16 等小节初版重弹而现代版延音的地方照初版",
+]
+
+[why]
+tie = "法国初版这两小节之间是延音线，现代版也不重弹"
