@@ -1,0 +1,24 @@
+title = "Pictures at an Exhibition: Tuileries (Children's Quarrel after Games)"
+title_zh = "图画展览会：杜伊勒里宫（孩子们游戏后的争吵）"
+aliases = ["Tuileries", "杜伊勒里花园", "Дети ссорятся после игр", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按和弦顺序比较：第 8、9、20、23、24、29 小节个别和弦内它的音比本谱多或少（这些处本谱和初版一致），其余一致",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 8、9、23 小节来源有升降号笔误，已改；第 23 小节最后一个音见 issues；其余一致",
+    "用 Staveflow 渲染看过一屏",
+]
+changes = [
+    "第 8、9 小节第 4 拍第 2 个十六分音符 G#5 改为还原 G5（初版；来源自己在第 23、24 小节的同样下行也写还原 G）",
+    "第 23 小节第 3 拍和弦的 G#4 改为还原 G4（初版沿用本小节开头的还原号，和第 8、9 小节一致）",
+    "第 20 小节一处 Bb4 改记为 A#4（音高不变）",
+    "速度取四分音符 = 116",
+]
+issues = [
+    "第 23 小节最后一个十六分音符：来源和独立 MIDI 是还原 A4，初版这一音没印还原号（按记谱规则应为 A#4），保留来源；没看到 Lamm 版印刷谱",
+]

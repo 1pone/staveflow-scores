@@ -1,0 +1,30 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-06-tuileries.mxl"
+title = "Pictures at an Exhibition: Tuileries"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 116
+
+[[edit]]
+old = '''<g cs a'>4 <fs cs' ds>8 r \voiceOne a'8 ( cs16 b ) a-. gs-.'''
+new = '''<g cs a'>4 <fs cs' ds>8 r \voiceOne a'8 ( cs16 b ) a-. g-.'''
+why = "第 8 小节：初版印还原 G5；来源第 23、24 小节同样的下行也写还原 G"
+
+[[edit]]
+old = '''<g, cs a'>4 <fs cs' ds>8 r \voiceOne a'8 ( cs16 b ) a-. gs-.'''
+new = '''<g, cs a'>4 <fs cs' ds>8 r \voiceOne a'8 ( cs16 b ) a-. g-.'''
+why = "第 9 小节：同第 8 小节"
+
+[[edit]]
+old = "<g b>2 q4 <g bf>"
+new = "<g b>2 q4 <g as>"
+why = "第 20 小节：初版记作升 A（只改记法）"
+
+[[edit]]
+old = "<gs cs>4 ( fs8 ) r"
+new = "<g cs>4 ( fs8 ) r"
+why = "第 23 小节第 3 拍：初版是本小节开头的还原 G4，和第 8、9 小节同样的和弦一致"
