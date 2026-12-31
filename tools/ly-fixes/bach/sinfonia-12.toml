@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV798/bwv798/bwv798.ly"
+out = "scores/bach/sinfonias/no-12-bwv-798.mxl"
+title = "Sinfonia No. 12 in A major, BWV 798"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 80
