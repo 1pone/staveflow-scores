@@ -152,7 +152,7 @@ def export(src, tmp, edits=(), version=None, timeout=120):
     for e in edits:
         hit = [p for p in files if e["old"] in p.read_text("utf-8")]
         if len(hit) != 1 or hit[0].read_text("utf-8").count(e["old"]) != 1:
-            raise Fail(f"修正的原文没有正好出现一次：{e['old']!r}（出现 {sum(p.read_text('utf-8').count(e['old']) for p in files)} 次）")
+            raise Fail(f"修正的原文没有正好出现一次（要改多处或用正则时改用 tools/ly-fixes/patch.py）：{e['old']!r}（出现 {sum(p.read_text('utf-8').count(e['old']) for p in files)} 次）")
         hit[0].write_text(hit[0].read_text("utf-8").replace(e["old"], e["new"]), "utf-8")
     (tmp / "out").mkdir()
     q = lambda p: '"' + str(p).replace('"', '\\"') + '"'
