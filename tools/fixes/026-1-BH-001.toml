@@ -22,8 +22,11 @@ fix = [
   { bar = 63, hand = "LH", at = 0, note = "Db4", to = "Eb4", why = "@r94" },
   { bar = 63, hand = "LH", at = 1.5, note = "C4", to = "Eb4", why = "@r94" },
   { bar = 63, hand = "LH", at = 2, note = "Ab3", to = "", why = "@r94" },
+  { bar = 64, hand = "RH", at = 0, note = "Ab4", tie = true, why = "@t2" },
+  { bar = 78, hand = "RH", at = 0, note = "Bb4", tie = true, why = "@t2" },
 ]
 checks = [
+  "按“前面紧接同一个音、演奏不重弹”找漏掉的延音线，对照 Breitkopf 全集版的扫描补了第 64、78 小节",
   "用 Staveflow 渲染看过第 56–58 小节",
   "和法国初版（M. Schlesinger）的录入、Knute Snortum 的 LilyPond 版、一份人工录入的 MIDI（后两份只用于核对）逐音比较，只有底本不同的地方逐条看过",
   "两种初版一致而现代版不同的地方照初版，如第 77 小节第 1 拍的 C5（现代版和 MIDI 是降 C）",
@@ -31,5 +34,6 @@ checks = [
 ]
 issues = ["第 41 小节右手低音颤音的主音：两种初版的录入是 B#2，现代版和 MIDI 先是还原 B2，小节末才到 B#2，照初版"]
 [why]
+t2 = "漏延音线：Breitkopf 全集版的扫描和 Snortum 版都连，1 份演奏录制也不重弹"
 r94 = "初版自己第 94、95 小节相同段落是这样，现代版和 MIDI 也是"
 d = "法国初版印的是降 D，现代版和 MIDI 也是"

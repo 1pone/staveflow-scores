@@ -26,8 +26,11 @@ fix = [
   { bar = 142, hand = "RH", at = 2, note = "Cb4", to = "C4", why = "@c38" },
   { bar = 142, hand = "RH", at = 2, note = "Cb5", to = "C5", why = "@c38" },
   { bar = 142, hand = "LH", at = 2, note = "Cb3", to = "C3", why = "@c38" },
+  { bar = 11, hand = "RH", at = 0, note = "Gb6", tie = true, why = "漏延音线：初版自己第 59、115、163 小节相同段落都连，Breitkopf 全集版的扫描、Snortum 版和 1 份演奏录制也是" },
+  { bar = 137, hand = "LH", at = 0, note = "Gb3", tie = true, why = "漏延音线：初版自己第 33 小节相同段落连，Breitkopf 全集版的扫描、Snortum 版和 1 份演奏录制也是" },
 ]
 checks = [
+  "按“前面紧接同一个音、演奏不重弹”找漏掉的延音线，对照 Breitkopf 全集版的扫描补了第 11、137 小节",
   "用 Staveflow 渲染看过第 10–11 小节",
   "和德国初版（Breitkopf & Härtel）的录入逐小节比较音高和起点，和 Knute Snortum 的 LilyPond 版（只用于核对）逐音比较，只有底本不同的地方逐条看过",
   "两种初版一致而现代版不同的地方照初版，如第 44 小节右手的降 E4 连着不重弹",
