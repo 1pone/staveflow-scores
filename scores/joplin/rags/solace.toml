@@ -1,0 +1,20 @@
+title = "Solace"
+title_zh = "慰藉（墨西哥小夜曲）"
+aliases = ["Solace", "Solace: A Mexican Serenade", "骗中骗插曲"]
+level = 3
+license = "Public Domain"
+credit = "Magnus Lewis-Smith, Mutopia Project (Mutopia-2015/01/25-482)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/solace/solace-lys/joplin_solace.ly"
+edition = "Original Manuscript (1909)"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较",
+    "独立 MIDI（drengskapur/midi-classical-music）和本谱出入太大（只对上一小部分），不能当校对依据",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 60",
+]
+issues = [
+    "未经独立资料校对",
+]
