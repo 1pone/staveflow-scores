@@ -8,9 +8,9 @@ rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
 [[edit]]
 old = '''b8\rest fis'8 eis[ dis] dis[ gis]'''
 new = '''b8\rest fis'8 eis[ dis] cis[ gis']'''
-why = "第 12 小节下声部第 3 拍前半应为 C#5，来源误作 D#5（印刷谱和独立 kern 都是 C#）"
+why = "第 12 小节下声部第 3 拍前半是 C#5（1897 年 Belaieff 初版），来源误作 D#5"
 
 [[edit]]
 old = '''cis^\( b8[ a!] \tuplet 3/2 {gis8 fis gis}'''
 new = '''cis^\( \tuplet 3/2 {b4 a!8} \tuplet 3/2 {gis8 fis gis}'''
-why = "第 25 小节第 2 拍是三连音的四分加八分（印刷谱里 B 不连尾），来源写成两个八分音符"
+why = "第 25 小节第 2 拍是三连音的四分加八分（初版里 B 是四分音符、A 带单符尾），来源写成两个八分音符"
