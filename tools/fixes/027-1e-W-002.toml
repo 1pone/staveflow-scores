@@ -1,0 +1,49 @@
+out = "nocturnes/op-27-no-2"
+title = "Nocturne in D-flat major, Op. 27 No. 2"
+title_zh = "降D大调夜曲 Op. 27 No. 2"
+level = 5
+edition = "Wessel, London 1836（英国初版）"
+status = "checked"
+tempo = { 1 = 75 }
+changes = ["速度：初版印的是附点四分音符 = 50，也就是 ♩=75；录入里的播放速度误写成 50"]
+fix = [
+  { bar = 25, hand = "LH", at = 1.25, note = "Eb3", to = "Db3", why = "@m" },
+  { bar = 25, hand = "LH", at = 2, note = "Eb3", to = "C3", why = "@m" },
+  { bar = 25, hand = "LH", at = 2.75, note = "Eb3", to = "Ab2", why = "@m" },
+  { bar = 35, hand = "RH", at = 1.333, note = "F5", to = "F#5", why = "@s" },
+  { bar = 35, hand = "LH", at = 2.5, note = "Db4", to = "D4", why = "@s" },
+  { bar = 38, hand = "RH", at = 0, note = "C#5", dur = 1.5, why = "三种初版都在这个音后面留了一条悬空的延音线，接到 @1.5 的 C#5；现代版整个连着" },
+  { bar = 51, hand = "RH", at = 3, spread = 1, why = "初版把颤音后的 14 个小音符写成倚音，软件只能响 12 个；和现代版一样写成第 5、6 个八分音符里匀速弹完" },
+  { bar = 52, hand = "RH", at = 1.875, note = "Fb6", to = "F6", why = "@k" },
+  { bar = 52, hand = "RH", at = 2, note = "Abb6", to = "Ab6", why = "@k" },
+  { bar = 52, hand = "RH", at = 2.25, note = "Fb7", to = "F7", why = "@k" },
+  { bar = 52, hand = "RH", at = 2.5, note = "Abb6", to = "Ab6", why = "@k" },
+  { bar = 52, hand = "RH", at = 2.5625, note = "Fb6", to = "F6", why = "@k" },
+  { bar = 52, hand = "RH", at = 2.75, note = "Abb5", to = "Ab5", why = "@k" },
+  { bar = 52, hand = "RH", at = 2.8125, note = "Fb5", to = "F5", why = "@k" },
+  { bar = 54, hand = "RH", at = 2.875, note = "Db5", to = "D5", why = "漏还原号：第 14、16、56 小节相同的音和现代版、MIDI 都是还原 D，左手同时是还原 D" },
+  { bar = 55, hand = "RH", at = 2, note = "Cb5", to = "C5", why = "漏还原号：这是半音上行 B♮–C–C#–D，第 15 小节印了还原号，现代版相同" },
+  { line = 1325, find = "[>4.e-", replace = ">4.e-", note = "右手 @0 的 Eb4 直接接琶音", why = "@p" },
+  { line = 1331, find = "8qe-/L]", replace = ".", note = "右手 @1.5 去掉与长音相连的第一个小音符 Eb4", why = "@p" },
+  { line = 1341, find = "[>4.eeee-", replace = ">4.eeee-", note = "右手 @1.5 的 Eb7 直接接琶音", why = "@p" },
+  { line = 1348, find = "(>8qeeee-\\L]", replace = ".", note = "右手 @3 去掉与长音相连的第一个小音符 Eb7", why = "@p" },
+  { bar = 60, hand = "RH", at = 1.5, spread = 0.666667, why = "@p" },
+  { bar = 60, hand = "RH", at = 3, spread = 0.666667, why = "@p" },
+  { bar = 64, hand = "LH", at = 2.75, note = "E3", to = "Eb3", why = "漏降号：右手同时是降 E，第 68 小节相同的地方、现代版和 MIDI 都是降 E" },
+  { bar = 67, hand = "LH", at = 2, note = "A3", to = "Ab3", why = "漏降号：第 63 小节相同的地方印了降号，现代版和 MIDI 相同" },
+  { bar = 69, hand = "RH", at = 0, note = "Ab5", nth = 2, to = "", hide = true, why = "@u" },
+  { bar = 69, hand = "RH", at = 1.5, note = "Ab5", to = "", hide = true, why = "@u" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）、法国初版（Schlesinger）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的 LilyPond 版（依据波兰国家版）逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "三种初版一致、只有现代版不同的地方照初版：第 9→10、53→54 小节右手 F5、Bb5 和第 12、21 小节的 C5、Eb5 连或不连，第 55 小节 @1.5 左手 Bb2（现代版 Eb3），第 56 小节 @2.5 的节奏",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 38、52、60、69–70 小节",
+]
+[why]
+m = "德国初版也是降 E，法国初版和现代版都不是；取和现代版一致的法国初版"
+s = "漏升号或还原号：这一段临时转到 A 大调，现代版和 MIDI 都是这样"
+k = "初版前面的重降号和降号没有再还原，照规则会一直管到小节末；这里是降 D 大三和弦的分解和弦，现代版和 MIDI 都是还原后的音"
+p = "初版写成用延音线接在长音后的 8 个小音符；软件会把它们挤在下一拍前重弹长音，改成占长音最后 0.67 拍匀速弹完，和现代版、MIDI 一致"
+u = "同一个 Ab5 写了两个符干，长的一个连到下一小节；去掉重复的短的一个，不然延音线接不上"

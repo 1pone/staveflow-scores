@@ -1,0 +1,53 @@
+out = "nocturnes/op-37-no-2"
+title = "Nocturne in G major, Op. 37 No. 2"
+title_zh = "G大调夜曲 Op. 37 No. 2"
+level = 5
+edition = "Troupenas, Paris 1840（法国初版）"
+status = "checked"
+tempo = { 1 = 108 }
+changes = ["速度：来源只有 Andantino，按常见演奏取 ♩=108（附点四分音符 72）"]
+fix = [
+  { bar = 12, hand = "RH", at = 0.5, note = "F#6", to = "F6", why = "@v" },
+  { bar = 12, hand = "RH", at = 2.5, note = "Cb5", to = "C5", why = "@v" },
+  { line = 256, find = "8e])", replace = "8e)", note = "右手 @0 E4 前面没有延音线", why = "录入时把弧线当成了延音线" },
+  { bar = 22, hand = "RH", at = 2, add = "D4", grace = true, why = "@g" },
+  { bar = 22, hand = "RH", at = 2, add = "E4", grace = true, why = "@g" },
+  { bar = 28, hand = "LH", at = 0, note = "E1", tie = false, why = "@r" },
+  { bar = 28, hand = "LH", at = 0, note = "B3", tie = false, why = "@r" },
+  { bar = 40, hand = "LH", at = 0, note = "E3", tie = true, why = "@t" },
+  { bar = 45, hand = "LH", at = 0, note = "E#2", dur = 1.5, why = "@b" },
+  { bar = 46, hand = "LH", at = 0, note = "F#2", dur = 1.5, why = "@b" },
+  { bar = 49, hand = "LH", at = 0, note = "G2", dur = 1.5, why = "@b" },
+  { line = 473, find = "2.A-X 2.AA", replace = "2.A-X 4.AA-", note = "左手 @0 A2 改为 Ab2（1.5 拍）", why = "和上方的降 A3 是八度，德国初版和现代版都是降 A" },
+  { bar = 51, hand = "RH", at = 0, note = "Db5", tie = true, why = "@t" },
+  { bar = 51, hand = "LH", at = 2.5, note = "Gb4", tie = false, why = "@v" },
+  { bar = 64, hand = "LH", at = 0, note = "D3", tie = true, why = "@t" },
+  { bar = 87, hand = "LH", at = 0, note = "E2", tie = true, why = "@t" },
+  { bar = 91, hand = "RH", at = 2.5, note = "G#3", staff = "LH", why = "这个音连到下一小节左手的 G#3，放在同一行谱表才能接上，不会重弹" },
+  { bar = 103, hand = "LH", at = 0, note = "C3", to = "C#3", why = "@v" },
+  { bar = 104, hand = "LH", at = 0, note = "B1", dur = 1.5, why = "@b" },
+  { line = 893, find = "[<2.F# ", replace = "[<2.F ", note = "左手 @0 F#3 改为 F3", why = "@f" },
+  { line = 893, find = "[<2.f#", replace = "[<2.f", note = "右手 @0 F#4 改为 F4", why = "@f" },
+  { line = 900, find = "2.F#]", replace = "2.F]", note = "左手 @0 连着的 F#3 改为 F3", why = "@f" },
+  { line = 900, find = "2.f#]", replace = "2.f]", note = "右手 @0 连着的 F#4 改为 F4", why = "@f" },
+  { line = 966, find = "[<8qb\\", replace = ".", note = "右手 @0 与和弦相连的倚音 B4、D#5 合并成和弦的琶音记号", why = "@a" },
+  { line = 967, find = "[>8qdd#X\\J", replace = ".", note = "同上", why = "@a" },
+  { line = 969, find = "2.dd#y] 2.b]", replace = "2.dd#y: 2.b:", note = "同上", why = "@a" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的 LilyPond 版（依据波兰国家版）逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "两种初版一致、只有现代版不同的地方照初版：第 28、29 小节（现代版没有重复的第 29 小节），第 95→96 小节左手 G#2 重弹（现代版连着），第 99、101 小节 C4（现代版为升 C）",
+  "用 Staveflow 渲染看过第 20–22、46–49、90–92、96–98、105–107、118–119 小节",
+  "第 44 小节右手 @1.5 的 A4 初版写成 1 拍，德国初版和现代版为 1.5 拍，只是时值写法不同，没有改",
+]
+[allow]
+473 = "两个音的时值本来就不同"
+[why]
+v = "德国初版、现代版和 MIDI 都是这样"
+g = "倚音 D4、E4 漏录：德国初版、现代版和 MIDI 都有"
+r = "德国初版重弹；同一个和弦里的 G3 也没有连"
+t = "德国初版和现代版都连着；同类的长低音都是两小节一条"
+b = "德国初版和现代版的低八度音都是 1.5 拍"
+f = "德国初版和现代版都是还原 F，德国初版特地印了还原号"
+a = "初版写成倚音后面用延音线接和弦，实际就是琶音；软件会把它们弹两遍"
