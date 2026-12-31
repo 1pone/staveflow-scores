@@ -9,9 +9,11 @@ edition = "来源未注明所据版本"
 status = "checked"
 checks = [
     "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高一致",
-    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐小节比较：装饰音以外不一致的地方看 Bach-Gesellschaft 第 13 卷第 2 册扫描页（公版，Badische Landesbibliothek）第 121 页；其余没有逐小节通读印刷谱",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐小节比较：装饰音以外不一致的地方看 Bach-Gesellschaft 第 13 卷第 2 册扫描页（公版，Badische Landesbibliothek）第 121 页",
+    "Bach-Gesellschaft 第 13 卷第 2 册第 121 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线",
 ]
 changes = [
+    "第 26 小节左手第 5 个音 G#3 改为 F#3",
     "按印刷谱改：第 15 小节右手第 2 个音是 F#4（来源作 G#4）",
     "速度取四分音符 = 100（照来源的标记）",
 ]

@@ -12,3 +12,8 @@ quarter = 100
 old = '''ds gs b ds e, ds' cs b e, cs' b as'''
 new = '''ds fs b ds e, ds' cs b e, cs' b as'''
 why = "印刷谱 p121 第 15 小节右手第 2 个音是 F#4，来源作 G#4"
+
+[[edit]]
+old = '''fs16 fs' cs a gs cs a fs e gs fs e'''
+new = '''fs16 fs' cs a fs cs' a fs e gs fs e'''
+why = "印刷谱 p121 第 26 小节左手第 5 个音是 F#3，来源作 G#3"
