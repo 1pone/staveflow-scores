@@ -8,13 +8,18 @@ source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b
 edition = "Original Manuscript (1909)"
 status = "draft"
 checks = [
-    "和 lilypond 由同一源文件生成的 MIDI 逐音比较",
-    "独立 MIDI（drengskapur/midi-classical-music）和本谱出入太大（只对上一小部分），不能当校对依据",
-    "用 Staveflow 渲染看过一处",
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 mfiles.co.uk 的独立排版谱及其 MIDI（只用来比较）从头到尾逐音比较，全曲只差下面列出的几处",
+    "用 Staveflow 渲染看过改动的第 83–86 小节",
 ]
 changes = [
+    "第 84 小节左手后三个和弦的上方音 F3 改为 F4（来源低了八度；前后小节都停在 F4，独立谱也是 F4）",
+    "第 55、63 小节的 C4、第 69 小节的 D4 E4、第 83 小节的 A5、第 86 小节的 A4：来源用另一声部重复写了已延音的音，会被重弹，已并掉",
     "速度取四分音符 = 60",
 ]
 issues = [
-    "未经独立资料校对",
+    "没有找到可以取用的初版谱图像（Seminary Music 1909），下面几处定不了，暂时保留来源写法",
+    "第 9、43 小节左手前两音：来源 D3 F3，独立谱 F3 A3（和第 11、45 小节的 E3 G3 平行，更像是对的）",
+    "第 50 小节左手末音：来源 C3，独立谱 E3；第 60 小节末和弦右手最低音 E4：独立谱没有",
+    "第 77 小节左手低音：来源 G2，独立谱 E2；第 83 小节右手内声部：来源 C5，独立谱 D5",
 ]

@@ -1,8 +1,55 @@
 source = "ftp/JoplinS/solace/solace-lys/joplin_solace.ly"
+score = 1
 out = "scores/joplin/rags/solace.mxl"
 title = "Solace"
 composer = "Scott Joplin"
 rights = "Typeset by Magnus Lewis-Smith for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''        a,16(\mp bf b c)~ \ohs c8 s8
+      }'''
+new = '''        a,16(\mp bf b c)~ c8 s8
+      }'''
+why = "bar 55: no hidden stem needed once the doubled C4 is gone"
+
+[[edit]]
+old = '''{ f4~ <f c>16( a <a d f>8) } \\
+      {
+'''
+new = '''{ f4~ f16( a <a d f>8) } \\
+      {
+'''
+why = "bar 55: C4 is tied, not struck again: hidden-stem copy of a tied note would be struck again; only the tied note sounds (independent engraving agrees)"
+
+[[edit]]
+old = '''{ f4^\markup{\bold "a tempo"}~ <f c>16( a <a d f>8) }'''
+new = '''{ f4^\markup{\bold "a tempo"}~ f16( a <a d f>8) }'''
+why = "bar 63: C4: hidden-stem copy of a tied note would be struck again; only the tied note sounds (independent engraving agrees)"
+
+[[edit]]
+old = '''{ d'16 c8 bf16~ <bf e, d>8 <a e c> }'''
+new = '''{ d'16 c8 bf16~ bf8 <a e c> }'''
+why = "bar 69: D4 E4: hidden-stem copy of a tied note would be struck again; only the tied note sounds (independent engraving agrees)"
+
+[[edit]]
+old = '''\ohs a4 ~ a16 a( f ef) }'''
+new = '''s4 s16 a( f ef) }'''
+why = "bar 83: A5: hidden-stem copy of a tied note would be struck again; only the tied note sounds (independent engraving agrees)"
+
+[[edit]]
+old = '''<a d,>4~ \tieDown d,16 c8.'''
+new = '''<a d,>4~ <a d,>16 c,8.'''
+why = "bar 83: A5 held by the tie, as above"
+
+[[edit]]
+old = '''{ s8. \ohs c16~ <c a>16 a8( g?16) }'''
+new = '''{ s8. \ohs c16~ c16 a8( g?16) }'''
+why = "bar 86: A4: hidden-stem copy of a tied note would be struck again; only the tied note sounds (independent engraving agrees)"
+
+[[edit]]
+old = '''<bf f'>8. <b f>16~ <b f> <b f>8. |'''
+new = '''<bf f'>8. <b f'>16~ <b f'> <b f'>8. |'''
+why = "bar 84: the F stays F4 through bars 83-86; the source dropped it an octave (independent engraving has F4)"
 
 [[tempo]]
 measure = 1
