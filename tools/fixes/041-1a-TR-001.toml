@@ -1,0 +1,25 @@
+out = "mazurkas/op-41-no-2"
+title = "Mazurka in E minor, Op. 41 No. 2"
+title_zh = "e小调玛祖卡 Op. 41 No. 2"
+level = 3
+edition = "E. Troupenas, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 108 }
+changes = ["速度：来源只有 Andantino，按常见演奏取 ♩=108"]
+fix = [
+  { line = 198, find = "4F# [4BB", replace = "[4F# [4BB", note = "第 27–28、41–42 小节左手和弦里的升 F3 是连音线", why = "@t" },
+  { line = 200, find = "4F# 4BB]", replace = "4F#] 4BB]", why = "@t" },
+  { line = 298, find = "4F#<", replace = "[4F#<", why = "@t" },
+  { line = 301, find = "4F#<", replace = "4F#]<", why = "@t" },
+  { line = 264, find = "4.cc\t", replace = "4.cc#\t", note = "第 37 小节第 2 拍右手是升 C5", why = "德国初版和 Mikuli 版是升 C" },
+  { line = 362, find = "4g 4e", replace = "4g# 4e", note = "第 52 小节第 2 拍左手是升 G", why = "德国初版和 Mikuli 版是升 G，相同的第 28 小节本版也是" },
+  { line = 58, find = "N[>2c", replace = "N>2c", note = "第 7、15 小节开头的 C4 重新弹", why = "@x" },
+  { line = 63, find = "8cLN]", replace = "8cLN", why = "@x" },
+  { line = 114, find = "N[>2c", replace = "N>2c", why = "@x" },
+  { line = 119, find = "8cLN]", replace = "8cLN", why = "@x" },
+]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+
+[why]
+t = "德国初版和 Mikuli 版这个音是延续的"
+x = "原谱是跨行的延音线，程序接不上，Mikuli 版这里本来就重新弹"

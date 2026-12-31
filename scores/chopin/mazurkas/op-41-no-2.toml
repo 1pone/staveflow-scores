@@ -1,0 +1,28 @@
+title = "Mazurka in E minor, Op. 41 No. 2"
+title_zh = "e小调玛祖卡 Op. 41 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/041-1a-TR-001.krn"
+edition = "E. Troupenas, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "全曲没有反复记号",
+]
+changes = [
+    "第 6 小节第 7、15 小节开头的 C4 重新弹：原谱是跨行的延音线，程序接不上，Mikuli 版这里本来就重新弹",
+    "第 7 小节原文“8cLN]”改为“8cLN”：原谱是跨行的延音线，程序接不上，Mikuli 版这里本来就重新弹",
+    "第 14 小节原文“N[>2c”改为“N>2c”：原谱是跨行的延音线，程序接不上，Mikuli 版这里本来就重新弹",
+    "第 15 小节原文“8cLN]”改为“8cLN”：原谱是跨行的延音线，程序接不上，Mikuli 版这里本来就重新弹",
+    "第 27 小节第 27–28、41–42 小节左手和弦里的升 F3 是连音线：德国初版和 Mikuli 版这个音是延续的",
+    "第 28 小节原文“4F# 4BB]”改为“4F#] 4BB]”：德国初版和 Mikuli 版这个音是延续的",
+    "第 37 小节第 37 小节第 2 拍右手是升 C5：德国初版和 Mikuli 版是升 C",
+    "第 41 小节原文“4F#<”改为“[4F#<”：德国初版和 Mikuli 版这个音是延续的",
+    "第 42 小节原文“4F#<”改为“4F#]<”：德国初版和 Mikuli 版这个音是延续的",
+    "第 52 小节第 52 小节第 2 拍左手是升 G：德国初版和 Mikuli 版是升 G，相同的第 28 小节本版也是",
+    "速度：来源只有 Andantino，按常见演奏取 ♩=108",
+]
+issues = []
