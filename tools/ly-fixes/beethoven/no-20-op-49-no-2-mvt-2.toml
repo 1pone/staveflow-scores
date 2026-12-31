@@ -1,0 +1,9 @@
+source = "ftp/BeethovenLv/O49/LVB_Sonate_49no2_2/LVB_Sonate_49no2_2.ly"
+out = "scores/beethoven/piano-sonatas/no-20-op-49-no-2-mvt-2.mxl"
+title = "Piano Sonata No. 20, Op. 49 No. 2 – II. Tempo di Menuetto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 116

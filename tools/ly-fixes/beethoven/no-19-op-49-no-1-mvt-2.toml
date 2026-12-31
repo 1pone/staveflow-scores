@@ -1,0 +1,29 @@
+source = "ftp/BeethovenLv/O49/LVB_Sonate_49no1_2/LVB_Sonate_49no1_2.ly"
+out = "scores/beethoven/piano-sonatas/no-19-op-49-no-1-mvt-2.mxl"
+title = "Piano Sonata No. 19, Op. 49 No. 1 – II. Rondo. Allegro"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''c' f' f' f' f' f' c' f' f' a ges' ges''''
+new = '''c' g' g' g' g' g' c' g' g' a ges' ges''''
+why = "第 58–59 小节内声部的 F 改为 G（两份独立资料一致）"
+
+[[edit]]
+old = '''b a g c g c''''
+new = '''b g g c g c''''
+why = "第 133 小节左手 A 改为 G（两份独立资料一致）"
+
+[[edit]]
+old = '''g,8 d g g, d g g, d fis g, d fis g, d fis g, d fis g, d g g, d g g, d g g, d g g, d fis g,'''
+new = '''g,8 d g g, d g g, d fis g, d fis g, d fis g, d fis g, d g g, d fis g, d g g, d g g, d fis g,'''
+why = "第 156 小节左手最后一音改为升 F（两份独立资料一致）"
+
+[[edit]]
+old = '''g,8 d g g, d g g, d g g, d fis g, d g g, d fis g,'''
+new = '''g,8 d g g, d fis g, d g g, d fis g, d g g, d fis g,'''
+why = "第 160 小节左手同样改为升 F（两份独立资料一致）"
+
+[[tempo]]
+measure = 1
+quarter = 150

@@ -1,0 +1,21 @@
+source = "ftp/BeethovenLv/O49/LVB_Sonate_49no2_1/LVB_Sonate_49no2_1.ly"
+out = "scores/beethoven/piano-sonatas/no-20-op-49-no-2-mvt-1.mxl"
+title = "Piano Sonata No. 20, Op. 49 No. 2 – I. Allegro ma non troppo"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''d8[ fis a] d[ g b] d8[ fis a] d[ g b]
+      } d4 r4 r2'''
+new = '''d8[ fis a] d[ g b] d8[ fis a] d[ g b]
+      } <d fis>4 r4 r2'''
+why = "第 87 小节左手补上升 F（两份独立资料一致）"
+
+[[edit]]
+old = '''d[ g b] d[ fis c'] } g4 r r2'''
+new = '''d[ g b] d[ fis c'] } <g b>4 r r2'''
+why = "第 110 小节左手补上 B（两份独立资料一致）"
+
+[[tempo]]
+measure = 1
+quarter = 152

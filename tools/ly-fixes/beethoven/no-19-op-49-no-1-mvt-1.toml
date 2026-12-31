@@ -1,0 +1,29 @@
+source = "ftp/BeethovenLv/O49/LVB_Sonate_49no1_1/LVB_Sonate_49no1_1.ly"
+out = "scores/beethoven/piano-sonatas/no-19-op-49-no-1-mvt-1.mxl"
+title = "Piano Sonata No. 19, Op. 49 No. 1 – I. Andante"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''<d bes>4( <d a>8) r8'''
+new = '''<d~ bes>4( <d a>8) r8'''
+why = "第 8 小节左手补上 D 的延音线（两份独立资料一致）"
+
+[[edit]]
+old = '''<d bes>4( <d a>8) d'8'''
+new = '''<d~ bes>4( <d a>8) d'8'''
+why = "第 71 小节左手补上 D 的延音线（两份独立资料一致）"
+
+[[edit]]
+old = '''<bes ees'>4( <bes d'>8)'''
+new = '''<bes~ ees'>4( <bes d'>8)'''
+why = "第 33 小节左手补上降 B 的延音线（两份独立资料一致）"
+
+[[edit]]
+old = '''( bes'16 d'' c'' bes' a')'''
+new = '''( c''16 d'' c'' bes' a')'''
+why = "第 88 小节右手回音的首音改为 C（两份独立资料一致）"
+
+[[tempo]]
+measure = 1
+quarter = 66

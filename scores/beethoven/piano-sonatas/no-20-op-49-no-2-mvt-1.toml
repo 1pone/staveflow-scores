@@ -1,0 +1,21 @@
+title = "Piano Sonata No. 20, Op. 49 No. 2 – I. Allegro ma non troppo"
+title_zh = "第二十钢琴奏鸣曲 Op.49 No.2 第一乐章"
+aliases = ["小奏鸣曲 G 大调", "G major sonata"]
+level = 3
+license = "CC0-1.0"
+credit = "Typeset by Stelios Samelis for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O49/LVB_Sonate_49no2_1/LVB_Sonate_49no2_1.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与独立的 kern 数字乐谱（仅比较）及一份独立 MIDI 逐音比对",
+    "仅第 91 小节左手一处时值与 kern 谱不同，保留底本",
+    "独立 MIDI 在第 39、72、75、77、79、80、106 小节另有个别音不同，kern 谱与底本一致，保留",
+]
+changes = [
+    "第 87 小节左手补上升 F（两份独立资料一致）",
+    "第 110 小节左手补上 B（两份独立资料一致）",
+    "速度按常见演奏取每分钟 76 个二分音符",
+]
+issues = []
