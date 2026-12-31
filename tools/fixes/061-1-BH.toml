@@ -1,0 +1,222 @@
+out = "polonaises/op-61"
+title = "Polonaise-Fantaisie in A-flat major, Op. 61"
+title_zh = "降A大调幻想波兰舞曲 Op. 61"
+aliases = ["Polonaise-Fantaisie", "幻想波兰舞曲", "幻想波罗乃兹"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "draft"
+tempo = { 1 = 66, 24 = 80, 148 = 66, 216 = 80, 254 = 100 }
+changes = []
+cross = [[1, 288, "@x"]]
+fix = [
+  { line = 238, find = "(>4.BBn/", replace = "(>4.BBn]/", note = "第 12 小节开头另一声部的 B 也是延续音", why = "@w" },
+  { line = 233, find = "(<4C- (<4CC-", replace = "[(<4C- [(<4CC-", note = "第 11 小节末的降 C 连到第 12 小节的 B（同音异名）", why = "@w" },
+  { line = 238, find = "8.BBn) 8.BBBn)", replace = "8.BBn) 8.BBBn])", note = "第 12 小节开头的 B 是延续音", why = "@w" },
+  { line = 104, find = "(>2.D-N]/", replace = "(>2.D-N_/", note = "第 4 小节 Db3 连到第 5 小节", why = "@v" },
+  { line = 117, find = "2E-)/", replace = "2D-])/", note = "第 5 小节左手 Eb3 改为延续的 Db3", why = "@v" },
+  { line = 2333, find = "N[>4F#", replace = "N>4F#", note = "第 150 小节低音 F#3 不加延音线", why = "@q" },
+  { line = 2340, find = "4F#<N]", replace = "4F#<N", note = "第 151 小节第三拍 F#3 单独弹", why = "@q" },
+  { line = 882, find = "8aa-J) 8a-]", replace = "8aa-J)", note = "第 61 小节和弦里的 Ab4 并进前面的倚音", why = "@g" },
+  { line = 30, find = "(>4CC<\\", replace = "(>4CC-<\\", note = "第 1 小节华彩小音符 C2 改为 Cb2", why = "@c" },
+  { line = 32, find = "4C<\\", replace = "4C-<\\", note = "第 1 小节华彩小音符 C3 改为 Cb3", why = "@c" },
+  { line = 43, find = "4gg/", replace = "4gg-/", note = "第 1 小节华彩小音符 G5 改为 Gb5", why = "@c" },
+  { line = 49, find = "4ggg/", replace = "4ggg-/", note = "第 1 小节华彩小音符 G6 改为 Gb6", why = "@c" },
+  { line = [29, 53], regex = true, find = "(?<![\\d.])4(?=q*[a-gA-G])", replace = "16", note = "第 1 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [29, 53], regex = true, find = "(?<![\\d.])2ryy", replace = "8ryy", note = "第 1 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [29, 53], regex = true, find = "(?<![\\d.])1ryy", replace = "4ryy", note = "第 1 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [29, 53], regex = true, find = "(?<![\\d.])0ryy", replace = "2ryy", note = "第 1 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = 68, find = "(>4BBB-<\\", replace = "(>4BBB--<\\", note = "第 2 小节华彩小音符 Bb1 改为 Bbb1", why = "@c" },
+  { line = 70, find = "4BB-<\\", replace = "4BB--<\\", note = "第 2 小节华彩小音符 Bb2 改为 Bbb2", why = "@c" },
+  { line = 79, find = "4ee-/", replace = "4ee--/", note = "第 2 小节华彩小音符 Eb5 改为 Ebb5", why = "@c" },
+  { line = 81, find = "4ff/", replace = "4ff-/", note = "第 2 小节华彩小音符 F5 改为 Fb5", why = "@c" },
+  { line = 82, find = "4bb-/", replace = "4bb--/", note = "第 2 小节华彩小音符 Bb5 改为 Bbb5", why = "@c" },
+  { line = 83, find = "4ccc/", replace = "4ccc-/", note = "第 2 小节华彩小音符 C6 改为 Cb6", why = "@c" },
+  { line = 84, find = "4eee-/", replace = "4eee--/", note = "第 2 小节华彩小音符 Eb6 改为 Ebb6", why = "@c" },
+  { line = 87, find = "4fff/", replace = "4fff-/", note = "第 2 小节华彩小音符 F6 改为 Fb6", why = "@c" },
+  { line = 88, find = "4bbb-/", replace = "4bbb--/", note = "第 2 小节华彩小音符 Bb6 改为 Bbb6", why = "@c" },
+  { line = 89, find = "4cccc/", replace = "4cccc-/", note = "第 2 小节华彩小音符 C7 改为 Cb7", why = "@c" },
+  { line = 90, find = "4eeee-/", replace = "4eeee--/", note = "第 2 小节华彩小音符 Eb7 改为 Ebb7", why = "@c" },
+  { line = [68, 93], regex = true, find = "(?<![\\d.])4(?=q*[a-gA-G])", replace = "16", note = "第 2 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [68, 93], regex = true, find = "(?<![\\d.])2\\.ryy", replace = "8.ryy", note = "第 2 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [68, 93], regex = true, find = "(?<![\\d.])1ryy", replace = "4ryy", note = "第 2 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [68, 93], regex = true, find = "(?<![\\d.])0ryy", replace = "2ryy", note = "第 2 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = 138, find = "4GG<\\", replace = "4GG-<\\", note = "第 7 小节华彩小音符 G2 改为 Gb2", why = "@c" },
+  { line = 140, find = "4G</", replace = "4G-</", note = "第 7 小节华彩小音符 G3 改为 Gb3", why = "@c" },
+  { line = 150, find = "4gg/", replace = "4gg-/", note = "第 7 小节华彩小音符 G5 改为 Gb5", why = "@c" },
+  { line = 152, find = "4ccc/", replace = "4ccc-/", note = "第 7 小节华彩小音符 C6 改为 Cb6", why = "@c" },
+  { line = 156, find = "4ggg/", replace = "4ggg-/", note = "第 7 小节华彩小音符 G6 改为 Gb6", why = "@c" },
+  { line = 158, find = "4cccc/", replace = "4cccc-/", note = "第 7 小节华彩小音符 C7 改为 Cb7", why = "@c" },
+  { line = [137, 160], regex = true, find = "(?<![\\d.])4(?=q*[a-gA-G])", replace = "16", note = "第 7 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [137, 160], regex = true, find = "(?<![\\d.])1ryy", replace = "4ryy", note = "第 7 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [137, 160], regex = true, find = "(?<![\\d.])0ryy", replace = "2ryy", note = "第 7 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = 173, find = "4FF<\\", replace = "4FF-<\\", note = "第 8 小节华彩小音符 F2 改为 Fb2", why = "@c" },
+  { line = 174, find = "4C<\\", replace = "4C-<\\", note = "第 8 小节华彩小音符 C3 改为 Cb3", why = "@c" },
+  { line = 175, find = "4F</", replace = "4F-</", note = "第 8 小节华彩小音符 F3 改为 Fb3", why = "@c" },
+  { line = 181, find = "4g/", replace = "4g-/", note = "第 8 小节华彩小音符 G4 改为 Gb4", why = "@c" },
+  { line = 184, find = "4cc/", replace = "4cc-/", note = "第 8 小节华彩小音符 C5 改为 Cb5", why = "@c" },
+  { line = 185, find = "4ff/", replace = "4ff-/", note = "第 8 小节华彩小音符 F5 改为 Fb5", why = "@c" },
+  { line = 186, find = "4gg/", replace = "4gg-/", note = "第 8 小节华彩小音符 G5 改为 Gb5", why = "@c" },
+  { line = 187, find = "4bb-/", replace = "4bb--/", note = "第 8 小节华彩小音符 Bb5 改为 Bbb5", why = "@c" },
+  { line = 190, find = "4ccc/", replace = "4ccc-/", note = "第 8 小节华彩小音符 C6 改为 Cb6", why = "@c" },
+  { line = 191, find = "4fff/", replace = "4fff-/", note = "第 8 小节华彩小音符 F6 改为 Fb6", why = "@c" },
+  { line = 192, find = "4ggg/", replace = "4ggg-/", note = "第 8 小节华彩小音符 G6 改为 Gb6", why = "@c" },
+  { line = 193, find = "4bbb-/", replace = "4bbb--/", note = "第 8 小节华彩小音符 Bb6 改为 Bbb6", why = "@c" },
+  { line = [172, 195], regex = true, find = "(?<![\\d.])4(?=q*[a-gA-G])", replace = "16", note = "第 8 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [172, 195], regex = true, find = "(?<![\\d.])0ryy", replace = "2ryy", note = "第 8 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = 3060, find = "4DD#<\\", replace = "4DDn<\\", note = "第 214 小节华彩小音符 D#2 改为 D2", why = "@d" },
+  { line = 3062, find = "4D#<\\", replace = "4Dn<\\", note = "第 214 小节华彩小音符 D#3 改为 D3", why = "@d" },
+  { line = [3059, 3078], regex = true, find = "(?<![\\d.])4(?=q*[a-gA-G])", replace = "16", note = "第 214 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [3059, 3078], regex = true, find = "(?<![\\d.])2\\.ryy", replace = "8.ryy", note = "第 214 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [3059, 3078], regex = true, find = "(?<![\\d.])0ryy", replace = "2ryy", note = "第 214 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = 3091, find = "4CC#<\\", replace = "4CCn<\\", note = "第 215 小节华彩小音符 C#2 改为 C2", why = "@d" },
+  { line = [3090, 3108], regex = true, find = "(?<![\\d.])4(?=q*[a-gA-G])", replace = "16", note = "第 215 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [3090, 3108], regex = true, find = "(?<![\\d.])2\\.ryy", replace = "8.ryy", note = "第 215 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = [3090, 3108], regex = true, find = "(?<![\\d.])0ryy", replace = "2ryy", note = "第 215 小节华彩的时值缩为四分之一", why = "@r" },
+  { line = 158, regex = true, find = "4ryy", replace = "8ryy", note = "第 7 小节华彩末尾两个音的占位时值", why = "@r" },
+  { line = 164, find = ".\t.\t2r;>\t.\t.\t.", replace = "2ryy\t.\t2r;>\t2ryy\t.\t.", note = "第 7 小节华彩后的延长休止单独占 2 拍", why = "@r" },
+  { line = 189, regex = true, find = "2ryy", replace = "4.ryy", note = "第 8 小节华彩末尾两个音的占位时值", why = "@r" },
+  { line = 198, find = ".\t.\t2rb;>\t.\t.\t.", replace = "2ryy\t.\t2rb;>\t2ryy\t.\t.", note = "第 8 小节华彩后的延长休止单独占 2 拍", why = "@r" },
+  { line = [2958, 2964], regex = true, find = "(?<![\\d.])8(?=[a-gA-G])", replace = "20", note = "第 205 小节五个小音符按五连十六分（共 1 拍）", why = "@t" },
+  { line = [2958, 2964], regex = true, find = "(?<![\\d.])2ryy", replace = "5ryy", note = "第 205 小节五个小音符按五连十六分（共 1 拍）", why = "@t" },
+  { line = [2958, 2964], regex = true, find = "(?<![\\d.])8ryy", replace = "20ryy", note = "第 205 小节五个小音符按五连十六分（共 1 拍）", why = "@t" },
+  { bar = 204, hand = "LH", at = 0, note = "D#4", to = "", why = "扫描上这个六连音第一下只有 F#4，法国初版和 4 份演奏同" },
+  { bar = 18, hand = "RH", at = 2, note = "C4", to = "C#4", why = "普尼奥版和 4 份演奏都是 C#；和同时响的 F## 配成和弦" },
+  { bar = 36, hand = "RH", at = 1, note = "Gb5", to = "G5", why = "@n" },
+  { bar = 36, hand = "RH", at = 1.5, add = "Ab4", dur = 0.5, why = "@n" },
+  { bar = 36, hand = "LH", at = 1, note = "Gb4", to = "G4", why = "@n" },
+  { bar = 36, hand = "RH", at = 2.5, note = "Gb4", to = "G4", why = "扫描上没有再印降号，还原号管到小节末" },
+  { bar = 36, hand = "LH", at = 2.5, add = "G3", dur = 0.5, why = "法国初版、普尼奥版和 4 份演奏都有 G3" },
+  { bar = 52, hand = "RH", at = 2.75, note = "Eb5", to = "E5", why = "@k" },
+  { bar = 54, hand = "RH", at = 2.75, note = "Db5", to = "D5", why = "@k" },
+  { bar = 79, hand = "RH", at = 2, note = "Eb4", to = "E4", why = "同一小节前面印了还原号的 E4，普尼奥版和演奏同" },
+  { bar = 79, hand = "RH", at = 2.75, note = "Eb4", to = "E4", why = "这个音连到下一小节（换 E 大调）的 E4，是 E♮" },
+  { bar = 105, hand = "RH", at = 2.667, note = "C5", to = "Cb5", why = "扫描上印了降号，法国初版同" },
+  { bar = 106, hand = "LH", at = 2.667, note = "C3", to = "Cb3", why = "扫描上这个八度两个音都是降 C，4 份演奏同" },
+  { bar = 113, hand = "RH", at = 2.667, note = "G4", to = "Gb4", why = "扫描上印了降号，4 份演奏同" },
+  { bar = 126, hand = "LH", at = 2, note = "Bb4", to = "G4", why = "两种初版不同：法国初版、普尼奥版和 4 份演奏是 G4" },
+  { bar = 170, hand = "LH", at = 0.5, note = "A#3", to = "B3", why = "两种初版不同：法国初版、普尼奥版和 4 份演奏是 F#3+B3，第 172 小节同一处也是" },
+  { bar = 173, hand = "RH", at = 1, add = "F#4", dur = 1, why = "法国初版、普尼奥版和演奏在第二拍重弹 F#4" },
+  { bar = 174, hand = "LH", at = 2.5, note = "F#3", to = "A3", why = "扫描和普尼奥版这里是 A3 和 C4，录入把 A3 认成了 F#3" },
+  { bar = 232, hand = "RH", at = 1.75, note = "Bb4", to = "B4", why = "@b" },
+  { bar = 247, hand = "RH", at = 2.667, note = "G5", to = "Gb5", why = "@b" },
+  { bar = 247, hand = "RH", at = 2.75, note = "G6", to = "Gb6", why = "@b" },
+  { bar = 250, hand = "RH", at = 1, note = "F#5", to = "F#6", why = "@o" },
+  { bar = 250, hand = "RH", at = 1, note = "D#5", to = "D#6", why = "@o" },
+  { bar = 250, hand = "RH", at = 1, note = "F#4", to = "F#5", why = "@o" },
+  { bar = 249, hand = "RH", at = 2, note = "E4", to = "E#4", why = "@b" },
+  { bar = 251, hand = "RH", at = 0.167, note = "G#6", to = "G6", why = "@b" },
+  { bar = 251, hand = "RH", at = 0.5, note = "G#6", to = "G6", why = "@b" },
+  { bar = 251, hand = "LH", at = 0.333, note = "G#3", to = "G3", why = "@b" },
+  { bar = 251, hand = "LH", at = 0.667, note = "G#3", to = "G3", why = "@b" },
+  { bar = 251, hand = "LH", at = 1, note = "G#3", to = "G3", why = "@b" },
+  { bar = 251, hand = "LH", at = 1.333, note = "G#3", to = "G3", why = "@b" },
+  { bar = 251, hand = "RH", at = 3, note = "G4", to = "G#4", grace = true, why = "扫描上这个倚音前印着升号，法国初版和 4 份演奏同" },
+  { bar = 252, hand = "LH", at = 2.667, add = "C#4", dur = 0.333, why = "扫描上最后一个和弦有 C#4（连到下一小节），法国初版同" },
+  { bar = 253, hand = "RH", at = 0.333, note = "E5", to = "Eb5", why = "@f" },
+  { bar = 253, hand = "RH", at = 0.667, note = "E5", to = "Eb5", why = "@f" },
+  { bar = 253, hand = "RH", at = 0.667, note = "A#5", to = "Ab5", why = "@f" },
+  { bar = 274, hand = "LH", at = 1, add = "Bb3", dur = 0.75, why = "@k3" },
+  { bar = 274, hand = "LH", at = 1.75, add = "Bb3", dur = 0.25, why = "@k3" },
+  { bar = 274, hand = "LH", at = 2, add = "Bb3", dur = 0.75, why = "@k3" },
+  { bar = 283, hand = "LH", at = 0, note = "Ab2", dur = 2, why = "@h" },
+  { bar = 285, hand = "LH", at = 0, note = "Ab2", dur = 2, why = "@h" },
+  { bar = 74, hand = "LH", at = 2, note = "Ab3", longest = true, nth = 2, tie = false, why = "@j" },
+  { bar = 74, hand = "LH", at = 2, note = "Ab3", longest = true, tie = true, why = "@j" },
+  { bar = 84, hand = "RH", at = 2, note = "B3", staff = "LH", why = "@m" },
+  { bar = 147, hand = "RH", at = 0, note = "F#3", staff = "LH", why = "@m" },
+  { bar = 207, hand = "RH", at = 0, note = "B3", staff = "LH", why = "@m" },
+  { bar = 284, hand = "RH", at = 0, note = "Eb3", staff = "LH", why = "@m" },
+  { bar = 267, hand = "RH", at = 2, note = "D4", to = "Db4", why = "@n" },
+  { bar = 267, hand = "RH", at = 2.333, note = "D4", to = "Db4", why = "@n" },
+  { bar = 267, hand = "RH", at = 2.667, note = "D4", to = "Db4", why = "@n" },
+  { bar = 10, hand = "LH", at = 2, note = "Cb2", tie = true, why = "@w" },
+  { bar = 10, hand = "LH", at = 2, note = "Cb3", tie = true, why = "@w" },
+  { bar = 13, hand = "LH", at = 2, note = "B2", tie = true, why = "@w" },
+  { bar = 20, hand = "LH", at = 2.75, note = "B#2", to = "B2", why = "@u" },
+  { bar = 63, hand = "RH", at = 0, note = "Bb3", tie = true, why = "法国初版这里有延音线，4 份演奏都不重弹" },
+  { bar = 254, hand = "RH", at = 1, note = "Eb5", tie = true, why = "@w2" },
+  { bar = 262, hand = "RH", at = 1, note = "Ab5", tie = true, why = "@w2" },
+  { bar = 182, hand = "LH", at = 0.5, add = "A#3", dur = 1, why = "@z" },
+  { bar = 182, hand = "LH", at = 0.5, add = "D#4", dur = 1, why = "@z" },
+  { bar = 182, hand = "LH", at = 1.5, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 182, hand = "LH", at = 1.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 182, hand = "LH", at = 2, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 182, hand = "LH", at = 2, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 182, hand = "LH", at = 2.5, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 182, hand = "LH", at = 2.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 0.5, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 0.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 1, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 1, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 1.5, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 1.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 2, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 2, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 2.5, add = "A#3", dur = 0.5, why = "@z" },
+  { bar = 184, hand = "LH", at = 2.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 183, hand = "LH", at = 0.5, add = "G#3", dur = 1, why = "@z" },
+  { bar = 183, hand = "LH", at = 0.5, add = "D#4", dur = 1, why = "@z" },
+  { bar = 183, hand = "LH", at = 1.5, add = "G#3", dur = 0.5, why = "@z" },
+  { bar = 183, hand = "LH", at = 1.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 183, hand = "LH", at = 2, add = "G#3", dur = 0.5, why = "@z" },
+  { bar = 183, hand = "LH", at = 2, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 183, hand = "LH", at = 2.5, add = "G#3", dur = 0.5, why = "@z" },
+  { bar = 183, hand = "LH", at = 2.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 185, hand = "LH", at = 0.5, add = "G#3", dur = 1, why = "@z" },
+  { bar = 185, hand = "LH", at = 0.5, add = "D#4", dur = 1, why = "@z" },
+  { bar = 185, hand = "LH", at = 1.5, add = "G#3", dur = 0.5, why = "@z" },
+  { bar = 185, hand = "LH", at = 1.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 185, hand = "LH", at = 2, add = "G#3", dur = 0.5, why = "@z" },
+  { bar = 185, hand = "LH", at = 2, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 185, hand = "LH", at = 2.5, add = "G#3", dur = 0.5, why = "@z" },
+  { bar = 185, hand = "LH", at = 2.5, add = "D#4", dur = 0.5, why = "@z" },
+  { bar = 12, hand = "LH", at = 0, note = "B2", longest = true, nth = 2, to = "", why = "@w" },
+  { bar = 125, hand = "LH", at = 1, note = "A3", to = "Bb3", why = "两种初版不同：法国初版和 4 份演奏是 Bb3+Eb4+Gb4" },
+  { bar = 120, hand = "LH", at = 1.5, add = "Bb3", dur = 0.5, why = "法国初版这个和弦有 Bb3，演奏同" },
+  { bar = 188, hand = "LH", at = 1.5, add = "C#4", dur = 0.5, why = "法国初版这个和弦有 C#4，演奏同" },
+]
+checks = [
+  "和法国初版（Brandus）的录入逐音比较，音高和延音线的差异逐处看过",
+  "对照公版的 Breitkopf & Härtel 肖邦全集扫描从头到尾逐小节通读；有争议处另看 Universal Edition 版（Raoul Pugno 校订）",
+  "和 MAESTRO 的 4 份演奏录音对齐比较（只作旁证）",
+  "两种初版不同处取和现代版或演奏一致的那个，例如第 182–185 小节左手和弦照法国初版补成四个音",
+  "两种初版一致、只和别的版本或演奏不同的照初版：第 57 小节末左手是 G 而不是降 G，第 174 小节是 C 而不是升 C，第 254 小节右手第二、三个和弦没有 C5，第 274、276 小节左手和右手十六分音符同时的那个和弦没有（全集扫描有）",
+  "第 127 小节左手照德国初版弹五个和弦（全集扫描同），法国初版和多数演奏第一个是四分音符",
+  "用 Staveflow 渲染看过开头和第 36、154、205、250、267、282–285 小节",
+]
+issues = [
+  "延音线：收尾复查时还查出过十来处录入漏掉的延音线（扫描上有）；之后只按法国初版的差异和演奏录音复查过，没有对着扫描逐条再核一遍，内声部可能还有漏的",
+]
+[allow]
+363 = "和弦里各音时值本来就不同"
+2998 = "和弦里各音时值本来就不同"
+2952 = "颤音后有一串不计拍的小音符，这一小节比 3 拍长"
+13 = "华彩是不计拍的长小节"
+62 = "华彩是不计拍的长小节"
+128 = "华彩是不计拍的长小节"
+165 = "华彩是不计拍的长小节"
+3050 = "华彩是不计拍的长小节"
+3082 = "华彩是不计拍的长小节"
+[why]
+v = "法国初版和普尼奥版是延续的 Db3（属七和弦），德国初版印成 Eb3；演奏这里都不重弹低音"
+w = "扫描上有延音线，法国初版或演奏一致，录入漏了"
+w2 = "扫描上有延音线，演奏不重弹"
+u = "同一小节前面的还原号管到小节末，4 份演奏都弹 B"
+z = "两种初版不同：德国初版是两个音，法国初版、普尼奥版和 4 份演奏是四个音的和弦"
+q = "两个音隔了一小节、接不起来（是连线被录成延音线）；法国初版没有这条线，演奏都重弹"
+g = "原谱是一个连进和弦的倚音 Ab4，和弦里的 Ab4 是它的延续、不再弹（演奏也只响一次）；应用不接倚音上的延音线，所以只留倚音"
+k3 = "法国初版和德国全集扫描这里有 Bb3，同第 272 小节"
+h = "原谱是二分音符（连线过来占两拍），录入用八分音符凑的位置，时值会短掉"
+j = "延音线接在四分音符上（同一个 Ab3 和十六分音符共用），只弹一次"
+m = "延音线两端放在同一行谱表，免得应用里重新弹一次"
+b = "扫描上印着（或没印）的还原号、升降号对应这个音，法国初版或演奏一致；录入认错了"
+o = "扫描上高八度记号一直盖到这个六连音的最后一个和弦，演奏同"
+f = "小节中间换回四个降号，之后的 E、A 是降的；录入沿用了换调前的升号和还原；演奏同"
+t = "原谱是不计拍的小音符，录入按八分算，一小节长 5.5 拍；演奏里这一小节和前后差不多长"
+y = "扫描上第 172 小节的 F#4 连到下一小节第一拍，录入漏了后一个音"
+x = "原文（录入的 RDF 标记）这些音印在另一行谱表，按谱面放，应用里左右手才对"
+r = "华彩在原谱是不计拍的小音符，录入按四分音符写，一小节长到 27 拍、弹起来慢几倍；改按十六分音符"
+c = "扫描（Breitkopf 全集）上有降号，录入漏了；4 份演奏都是降的"
+d = "4 份演奏是还原的 D、C，低音和小节里其他八度一致"
+n = "扫描上印着还原号 / 降号对应的音，法国初版的录入和 4 份演奏一致"
+k = "同一小节前面已经印了还原号，管到小节末；4 份演奏同"
