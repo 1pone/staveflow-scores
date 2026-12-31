@@ -1,0 +1,21 @@
+title = "Album for the Young, Op. 68 No. 14: Kleine Studie"
+title_zh = "少年曲集第 14 首：小练习曲"
+aliases = ["Kleine Studie", "小练习曲", "Little Study", "少年曲集", "Album for the Young"]
+level = 3
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-786)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-14-petite-etude/schumann-op68-14-petite-etude.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：一致",
+    "和独立 MIDI（drengskapur/midi-classical-music schumann-album_fur_die_jugend_op68_n14）逐音比较：第 41、43、63 小节它也缺一组同时弹的音（缺的组和来源不完全一样），第 48 小节它把两个声部的同音只记一个，其余一致",
+    "和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了全曲的音、时值、延音线、反复和力度：第 41、43、63 小节来源漏音，已补；其余一致",
+    "和全集版（Robert Schumann's Werke，Breitkopf & Härtel 1887，扫描件 bsb00033423）核对了第 41、43、63 小节，和初版一致",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 41 小节补左手 C3 G3 E4，第 43 小节补左手 B2 G3 D4，第 63 小节补左手下方声部 G2 D3 B3（初版和全集版都有）",
+    "速度取四分音符 = 96（附点四分 64；来源没有数值）",
+]
+issues = []

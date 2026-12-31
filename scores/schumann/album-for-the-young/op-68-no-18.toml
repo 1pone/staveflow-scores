@@ -1,0 +1,19 @@
+title = "Album for the Young, Op. 68 No. 18: Schnitterliedchen"
+title_zh = "少年曲集第 18 首：割禾小曲"
+aliases = ["Schnitterliedchen", "割禾小曲", "收割者之歌", "The Reaper's Song", "少年曲集", "Album for the Young"]
+level = 2
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-663)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-18-moissonneurs/schumann-op68-18-moissonneurs.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：一致",
+    "和独立 MIDI（drengskapur/midi-classical-music schumann-album_fur_die_jugend_op68_n18）逐音比较：差别是倚音写成实际时值、两个声部的同音只记一个、部分反复它写开了，其余一致",
+    "和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了全曲的音、时值、延音线、反复和力度：一致",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 116（来源没有数值）",
+]
+issues = []

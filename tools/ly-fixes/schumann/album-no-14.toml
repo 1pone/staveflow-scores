@@ -1,0 +1,44 @@
+source = "ftp/SchumannR/O68/schumann-op68-14-petite-etude/schumann-op68-14-petite-etude.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-14.mxl"
+title = "Album for the Young, Op. 68 No. 14: Kleine Studie"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 1
+quarter = 96
+
+# 来源漏掉的左手（上面照留的右手音不动）。两个初版性质的印刷本都有，见 why
+[[edit]]
+old = '''c8\( e g
+    \stemUp
+    e'8 c g\)'''
+new = '''<< \new Voice \absolute { \change Staff=lower c8 g e' } { c8\( e g } >>
+    \stemUp
+    e'8 c g\)'''
+why = "第 41 小节前半左手漏了 C3 G3 E4：初版（Schuberth 1848）和全集版（Breitkopf 1887）都和右手的 C4 E4 G4 同时弹"
+
+[[edit]]
+old = '''b8\( d g
+    \stemUp
+    d'8 b g\)
+    % 44'''
+new = '''<< \new Voice \absolute { \change Staff=lower b,8 g d' } { b8\( d g } >>
+    \stemUp
+    d'8 b g\)
+    % 44'''
+why = "第 43 小节前半左手漏了 B2 G3 D4：初版和全集版都有"
+
+[[edit]]
+old = '''g8\( b d
+    \change Staff=upper
+    \stemUp
+    g8 d b
+    % 64'''
+new = '''<< \new Voice \absolute { \stemDown g,8 d b } { g8\( b d } >>
+    \change Staff=upper
+    \stemUp
+    g8 d b
+    % 64'''
+why = "第 63 小节左手漏了下方声部 G2 D3 B3：初版和全集版都有"
