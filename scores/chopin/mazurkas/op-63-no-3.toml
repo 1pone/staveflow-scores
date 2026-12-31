@@ -1,0 +1,30 @@
+title = "Mazurka in C-sharp minor, Op. 63 No. 3"
+title_zh = "升c小调玛祖卡 Op. 63 No. 3"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/063-1-BR-003.krn"
+edition = "Brandus, Paris（法国版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "第 5–7 小节左手照法国版和 Mikuli 版（德国初版的录入低了八度或谱号不对）",
+    "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 67–70 小节",
+]
+changes = [
+    "第 24 小节第 24 小节第 2 拍左手是重升 C3：重升号写在符杠记号后面，会读成还原；德国初版和 Mikuli 版是重升 C",
+    "第 36 小节第 36 小节的降 G3 只有一拍：德国初版和 Mikuli 版这个音只占一拍",
+    "第 36 小节第 37 小节第 1 拍左手降 A3 重新弹：德国初版和 Mikuli 版在这一小节开头重新弹",
+    "第 37 小节原文“4A-<]]”改为“4A-<]”：德国初版和 Mikuli 版在这一小节开头重新弹",
+    "第 40 小节第 40 小节同上：德国初版和 Mikuli 版这个音只占一拍",
+    "第 62 小节第 62 小节第 1 拍左手是重升 F4：和右手同一拍的重升 F 一致，德国初版和 Mikuli 版也是",
+    "第 67 小节第 67 小节第 3 拍下声部的升 G4 连到下一小节第 1 个八分音符：卡农声部：Mikuli 版扫描页和录入是连过小节线的音，不是重新弹的音",
+    "第 68 小节原文“8f#”改为“8g#]”：卡农声部：Mikuli 版扫描页和录入是连过小节线的音，不是重新弹的音",
+    "第 69 小节第 69 小节第 3 拍下声部的升 C4 连到下一小节第 1 个八分音符：卡农声部：Mikuli 版扫描页和录入是连过小节线的音，不是重新弹的音",
+    "第 70 小节原文“8d#”改为“8c#]”：卡农声部：Mikuli 版扫描页和录入是连过小节线的音，不是重新弹的音",
+    "速度：来源只有 Allegretto，按常见演奏取 ♩=132",
+]
+issues = []
