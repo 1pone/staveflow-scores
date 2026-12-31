@@ -1,0 +1,37 @@
+out = "mazurkas/op-41-no-1"
+title = "Mazurka in C-sharp minor, Op. 41 No. 1"
+title_zh = "升c小调玛祖卡 Op. 41 No. 1"
+level = 5
+edition = "E. Troupenas, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 126 }
+changes = ["速度：来源只有 Maestoso，按常见演奏取 ♩=126"]
+fix = [
+  { line = 202, find = "8a", replace = "8a#", note = "第 23 小节第 2 拍后半是升 A4", why = "@d" },
+  { line = 274, find = "12eeL", replace = "12ee#L", note = "第 30 小节右手的 E 都是升 E5", why = "@d" },
+  { line = 276, find = "12eeJ", replace = "12ee#J", why = "@d" },
+  { line = 278, find = "12ee", replace = "12ee#", why = "@d" },
+  { line = 281, find = "12eeL", replace = "12ee#L", why = "@d" },
+  { line = 386, find = "2A\\", replace = "2A#\\", note = "第 44 小节左手长音是升 A3", why = "@d" },
+  { line = 766, find = "8aa", replace = "8aa#", note = "第 90 小节两个 A 都是升 A5", why = "@d" },
+  { line = 771, find = "8aaJ", replace = "8aa#J", why = "@d" },
+  { line = 787, find = "(16dd#Jk", replace = "(16dd##Jk", note = "第 92 小节第 1 拍末的十六分音符是重升 D5", why = "@d" },
+  { line = 857, find = "8eeL", replace = "8ee#L", note = "第 100 小节右手前两拍是升 E5", why = "@d" },
+  { line = 860, find = "4ee\t", replace = "4ee#\t", why = "@d" },
+  { line = 880, find = "8a", replace = "8a#", note = "第 102 小节最后半拍是升 A4", why = "@d" },
+  { line = 1181, find = "2E\\", replace = "2D#\\", note = "第 137 小节左手是升 D3", why = "德国初版和 Mikuli 版是升 D，下一小节同一个音延续" },
+  { line = 1184, find = "4D#\\", replace = "[4D#\\", note = "第 137 小节第 3 拍的升 D3 连到下一小节", why = "@t" },
+  { line = 1186, find = "8.D#<L", replace = "8.D#<L]", why = "@t" },
+  { line = 442, find = "[2GG#\\", replace = "2GG#\\", note = "第 52 小节开头左手重新弹升 G", why = "@r" },
+  { line = 442, find = "[>2G#<", replace = ">2G#<", why = "@r" },
+  { line = 446, find = "4GG#]", replace = "4GG#", why = "@r" },
+  { line = 446, find = "2G#<]", replace = "2G#<", why = "@r" },
+  { line = 673, find = "[>4g#", replace = ">4g#", note = "第 81 小节开头重新弹升 G4", why = "@r" },
+  { line = 680, find = "(>8g#L]", replace = "(>8g#L", why = "@r" },
+]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+
+[why]
+d = "德国初版和 Mikuli 版这里有升号"
+t = "德国初版和 Mikuli 版都是连音线"
+r = "德国初版和 Mikuli 版这里重新弹"
