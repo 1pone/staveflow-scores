@@ -1,18 +1,156 @@
 source = "ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/Dans_l_antre_du_roi_de_la_montagne.ly"
+score = 1
 out = "scores/grieg/peer-gynt/in-the-hall-of-the-mountain-king.mxl"
 title = "In the Hall of the Mountain King, Op. 46 No. 4"
 composer = "Edvard Grieg"
 rights = "Typeset by Coyau for the Mutopia Project. Public Domain"
 
-[[tempo]]
-measure = 1
-quarter = 138
+[[edit]]
+old = '''  a-. fis-. d-. fis-. <a, a'>2->
+  \break
+  \clef treble'''
+new = '''  fis-. d-. fis-. b-. b,2->
+  \break
+  \clef treble'''
+why = "第 25 小节右手：来源照抄了第 9 小节，应为 F# D F# B | B（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''fis4-. e-. cis-. b-.'''
+new = '''fis4-. e-. d-. cis-.'''
+why = "第 25 小节左手后两个音 C# B 改 D C#（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''eis'8-.-> cis-. <eis, eis'>4-. e'8-.->  c-. <e, e'>4-.
+  b'8'''
+new = '''eis'8-.-> cis-. <fis, eis'>4-. e'8-.->  c-. <fis, e'>4-.
+  b8'''
+why = "第 27 小节右手内声部 E#3、E3 改 F#3（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''b,4-.\sustainOff\sustainOn < fis' cis'>16(\sustainOff eis fis8) b,4-.\sustainOn <fis' d'>16( eis fis8)'''
+new = '''b,4-.\sustainOff\sustainOn < fis' cis'>16(\sustainOff eis fis8) b,4-.\sustainOn <fis' c'>16( eis fis8)'''
+why = "第 31 小节左手 D3 改还原 C3（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''e'8-.-> c-. <fis, eis'>4-.'''
+new = '''e'8-.-> c-. <fis, e'>4-.'''
+why = "第 43 小节右手末 E#4 改 E4（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''a-. fis-. <a, e'>-. fis'-. \stemUp a2->'''
+new = '''a-. fis-. <a, d>-. fis'-. \stemUp a2->'''
+why = "第 45 小节右手 E4 改 D4（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''s2 r4 <a,, e'>'''
+new = '''s2 r4 <a,, d>'''
+why = "第 45 小节右手下声部 E4 改 D4（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''  \tuplet 3/2 { b,8[\sustainOff\sustainOn eis fis } \tuplet 3/2 { d' eis, fis] } \tuplet 3/2 { b,8[\sustainOff\sustainOn eis fis } \tuplet 3/2 { d' eis, fis] }
+
+  \tuplet 3/2 { b,8\sustainOff'''
+new = '''  \tuplet 3/2 { b,8[\sustainOff\sustainOn eis fis } \tuplet 3/2 { cis' eis, fis] } \tuplet 3/2 { b,8[\sustainOff\sustainOn eis fis } \tuplet 3/2 { c' eis, fis] }
+
+  \tuplet 3/2 { b,8\sustainOff'''
+why = "第 47 小节左手两个 D3 改 C#3、C3（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''  <b, b'>8->\sustainOff\sustainOn a'-. g-. fis-. <b, b'>8->\sustainOff\sustainOn a'-. g-. fis-.
+  <fis fis'>8->\sustainOff'''
+new = '''  <d d'>8->\sustainOff\sustainOn cis'-. b-. a-. <d, d'>8->\sustainOff\sustainOn cis'-. b-. a-.
+  <fis fis'>8->\sustainOff'''
+why = "第 57 小节左手照抄了前一小节，应为 D C# B A（依据 Peters 版 7190），独立 MIDI 低音相同"
+
+[[edit]]
+old = '''  \break
+  \stemNeutral
+  fis8-. <fis g>-. <fis ais>'''
+new = '''  \break
+  \stemNeutral
+  fis8-. <fis gis>-. <fis ais>'''
+why = "第 60 小节右手 G6 改 G#6（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''b8-. cis-. d-. e-. fis-. b,-. fis'-. b-.'''
+new = '''b8-. cis-. d-. e-. fis-. d-. fis-. b-.'''
+why = "第 68 小节右手第六个音 B5 改 D6（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''<d d'>8->\sustainOff\sustainOn cis'-. a-. g-. <d d'>8->\sustainOff\sustainOn cis'-. a-. g-.'''
+new = '''<d d'>8->\sustainOff\sustainOn cis'-. b-. a-. <d, d'>8->\sustainOff\sustainOn cis'-. b-. a-.'''
+why = "第 69 小节左手 A G 改 B A（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''  <b b,>4->\sustainOn <d eis gis b>-.\sustainOff r2
+
+  <g, g'>'''
+new = '''  <b b,>4->\sustainOn <d fis b>-.\sustainOff r2
+
+  <g, g'>'''
+why = "第 75 小节左手和弦是 b 小三和弦 D F# B（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''  <b b,>4->\sustainOn <d eis gis b>-.\sustainOff r2
+  <g g,>'''
+new = '''  <b b,>4->\sustainOn <d fis b>-.\sustainOff r2
+  <g g,>'''
+why = "第 79 小节左手和弦是 b 小三和弦 D F# B（依据 Peters 版 7190），独立 MIDI 相同"
+
+[[edit]]
+old = '''r2
+  <g g,>4->\sustainOn <d g b> <fis fis,>->\sustainOff\sustainOn <d fis b>
+
+  <fis, fis,>->\sustainOff\sustainOn <cis' fis ais> <b b,>'''
+new = '''r2
+  <g g,>4->\sustainOn <d g b> <fis fis,>->\sustainOff\sustainOn <d fis b>
+
+  <fis, fis,>->\sustainOff\sustainOn <e' fis ais cis> <b b,>'''
+why = "第 81 小节左手第二拍和弦是 E3 F#3 A#3 C#4（依据 Peters 版 7190）；同社四手联弹版这里也有 E"
 
 [[edit]]
 old = '''  \pageBreak
   fis8-. <fis g>-. <fis ais>-. <fis b>-. <cis fis cis'>8-> <cis fis ais>-. <cis fis cis'>4->
   <d fis d'>8-> <d fis ais>-. <d fis d'>4-> <cis fis cis'>2->'''
 new = '''  \pageBreak
-  fis8-. <fis g>-. <fis ais>-. <fis b>-. <cis fis cis'>8-> <cis fis ais>-. <cis fis cis'>4->
+  fis8-. <fis gis>-. <fis ais>-. <fis b>-. <cis fis cis'>8-> <cis fis ais>-. <cis fis cis'>4->
   <dis fis dis'>8-> <dis fis ais>-. <dis fis dis'>4-> <cis fis cis'>2->'''
-why = "第 65 小节右手 D 改为 D#（左手同时是 D#，独立 MIDI 也是 D#）"
+why = "第 64 小节右手 G6 改 G#6；第 65 小节右手 D 改 D#（依据 Peters 版 7190），独立 MIDI 都相同"
+
+[[edit]]
+old = '''<fis,, fis'>1\p\fermata'''
+new = '''<fis,, fis'>1\pp\fermata'''
+why = "第 1 小节 p 改 pp（依据 Peters 版 7190）"
+
+[[tempo]]
+measure = 1
+quarter = 138      # 谱上印的
+
+[[tempo]]
+measure = 34
+quarter = 142      # poco a poco cresc. e stretto
+
+[[tempo]]
+measure = 42
+quarter = 148
+
+[[tempo]]
+measure = 50
+quarter = 154      # più vivo，来源文件给的数
+
+[[tempo]]
+measure = 58
+quarter = 162      # sempre stretto al fine
+
+[[tempo]]
+measure = 74
+quarter = 170
+
+[[dynamic]]
+measure = 26
+value = "p"      # Peters 版
+
+[[dynamic]]
+measure = 86
+at = 2
+value = "p"      # Peters 版

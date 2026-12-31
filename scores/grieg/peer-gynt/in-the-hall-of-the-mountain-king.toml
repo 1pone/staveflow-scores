@@ -6,17 +6,25 @@ license = "Public Domain"
 credit = "Coyau, Mutopia Project (Mutopia-2013/12/07-1888)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/Dans_l_antre_du_roi_de_la_montagne.ly"
 edition = "The University Society, 1918"
-status = "draft"
+status = "checked"
 checks = [
-    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "只和一份独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：主体一致，仍有下列不同",
-    "用 Staveflow 渲染看过一处",
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前）：一致",
+    "逐小节对照 Peters 版（格里格自己改编的钢琴独奏本，Edition Peters 2420，版号 7190，波兰国家图书馆扫描件）全部音高、临时记号",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较，不同处都查了上述印刷谱：第 11、13、15、17、29、33、48、59、63、70、71、73、84 小节印刷谱和本谱相同，是 MIDI 有误",
+    "第 77、81 小节和弦另对过同社四手联弹本（格里格改编）",
+    "演奏顺序 1–88，没有反复",
+    "用 Staveflow 渲染看过第 25、31、45、57、69、81 小节及其前后",
 ]
 changes = [
-    "第 65 小节右手 D 改为 D#（左手同时是 D#，独立 MIDI 也是 D#）",
-    "速度取四分音符 = 138",
+    "第 25 小节：来源右手照抄了第 9 小节，改为 F# D F# B | B；左手后两个音 C# B 改为 D C#",
+    "第 27 小节右手内声部 E#3、E3 改为 F#3；第 31、47 小节左手 D3 改为 C#3 或还原 C3",
+    "第 43 小节右手末 E#4 改为 E4；第 45 小节右手 E4 改为 D4（两处）",
+    "第 57 小节左手 B A G F# 改为 D C# B A；第 69 小节左手 D C# A G 改为 D C# B A",
+    "第 60、64 小节右手 G6 改为 G#6；第 65 小节右手 D 改为 D#；第 68 小节右手第六个音 B5 改为 D6",
+    "第 75、79 小节左手和弦改为 D3 F#3 B3；第 81 小节左手第二个和弦改为 E3 F#3 A#3 C#4",
+    "以上都依据 Peters 版；除第 81 小节外独立 MIDI 也相同",
+    "来源文件里有两份乐谱，改用排版的那一份（原先用了供生成 MIDI 的，音符被截短）",
+    "第 1 小节 p 改为 pp，第 26、86 小节补 p（Peters 版）",
+    "速度：四分音符 = 138（谱上印的）；谱上写 stretto、più vivo、sempre stretto al fine 的地方逐步加快，第 34、42、50、58、74 小节取 142、148、154、162、170",
 ]
-issues = [
-    "和独立 MIDI 不同而没法判定、未改的地方：第 11、13、15、17 小节左手 B♭（对方 A），第 27、31、43–47 小节个别内声部音，尾声第 57–65 小节若干和弦音",
-    "只有一份独立资料，没有对到印刷谱",
-]
+issues = []
