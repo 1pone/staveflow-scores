@@ -1,0 +1,21 @@
+title = "Album for the Young, Op. 68 No. 13: Mai, lieber Mai"
+title_zh = "少年曲集第 13 首：五月，可爱的五月"
+aliases = ["Mai, lieber Mai, bald bist du wieder da!", "May, Sweet May", "May, Charming May", "五月，可爱的五月", "可爱的五月", "少年曲集", "Album for the Young"]
+level = 4
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-662)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-13-Mai-cher-Mai/schumann-op68-13-Mai-cher-Mai.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（按书写顺序、反复展开各一遍）：一致（倚音 13/13、26/26）",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了两遍全曲的音、时值和延音线（一遍按行，一遍按半行放大）：一致",
+    "初版把两段反复全部写开，来源用反复记号；对照初版写开的两遍和来源的演奏顺序：一致",
+    "用 Staveflow 渲染看过第 12–13 小节",
+]
+changes = [
+    "速度：取 ♩=56，末小节 44（初版只写 Nicht schnell；来源 MIDI 用的 52 和末尾降到 10 不用）",
+]
+issues = [
+    "踏板记号没有转进来",
+]

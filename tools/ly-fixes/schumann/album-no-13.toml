@@ -1,0 +1,14 @@
+source = "ftp/SchumannR/O68/schumann-op68-13-Mai-cher-Mai/schumann-op68-13-Mai-cher-Mai.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-13.mxl"
+title = "Album for the Young, Op. 68 No. 13: Mai, lieber Mai"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 0
+quarter = 56
+
+[[tempo]]
+measure = 26
+quarter = 44
