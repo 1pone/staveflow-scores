@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV782/bach-invention-11/bach-invention-11.ly"
+out = "scores/bach/inventions/no-11-bwv-782.mxl"
+title = "Invention No. 11 in G minor, BWV 782"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 66

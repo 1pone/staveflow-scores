@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV785/bach-invention-14/bach-invention-14.ly"
+out = "scores/bach/inventions/no-14-bwv-785.mxl"
+title = "Invention No. 14 in B-flat major, BWV 785"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 66

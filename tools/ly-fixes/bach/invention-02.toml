@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV773/bach-invention-02/bach-invention-02.ly"
+out = "scores/bach/inventions/no-02-bwv-773.mxl"
+title = "Invention No. 2 in C minor, BWV 773"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 80

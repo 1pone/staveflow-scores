@@ -1,0 +1,20 @@
+title = "Invention No. 12 in A major, BWV 783"
+title_zh = "A大调二部创意曲 第12首 BWV 783"
+aliases = ["Invention 12", "二部创意曲12", "创意曲"]
+level = 3
+license = "CC BY-SA 3.0"
+credit = "Jeff Covey, Mutopia Project (Mutopia-2008/06/15-174)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV783/bach-invention-12/bach-invention-12.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）核对过：上面的不同逐处对照过，其余差异是装饰音奏法",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 112（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

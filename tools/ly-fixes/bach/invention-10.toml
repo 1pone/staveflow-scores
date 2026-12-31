@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV781/bach-invention-10/bach-invention-10.ly"
+out = "scores/bach/inventions/no-10-bwv-781.mxl"
+title = "Invention No. 10 in G major, BWV 781"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 132

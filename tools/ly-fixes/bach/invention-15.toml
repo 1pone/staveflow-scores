@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV786/bach-invention-15/bach-invention-15.ly"
+out = "scores/bach/inventions/no-15-bwv-786.mxl"
+title = "Invention No. 15 in B minor, BWV 786"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72

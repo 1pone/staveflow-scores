@@ -1,0 +1,20 @@
+title = "Invention No. 15 in B minor, BWV 786"
+title_zh = "b小调二部创意曲 第15首 BWV 786"
+aliases = ["Invention 15", "二部创意曲15", "创意曲"]
+level = 3
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2008/08/23-68)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV786/bach-invention-15/bach-invention-15.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：第 17 小节 @3 左手这里和 madrisan 都是 G2（Humdrum 为 G#2）",
+    "和 madrisan/open-scores 的 LilyPond 录入及 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）核对过：上面的不同逐处对照过，其余差异是装饰音奏法",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 72（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

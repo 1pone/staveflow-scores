@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly"
+out = "scores/bach/inventions/no-04-bwv-775.mxl"
+title = "Invention No. 4 in D minor, BWV 775"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 96

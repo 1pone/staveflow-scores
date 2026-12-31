@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV777/bach-invention-06/bach-invention-06.ly"
+out = "scores/bach/inventions/no-06-bwv-777.mxl"
+title = "Invention No. 6 in E major, BWV 777"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Jeff Covey for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 60

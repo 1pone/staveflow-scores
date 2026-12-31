@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV778/bach-invention-07/bach-invention-07.ly"
+out = "scores/bach/inventions/no-07-bwv-778.mxl"
+title = "Invention No. 7 in E minor, BWV 778"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72

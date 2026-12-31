@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV784/bach-invention-13/bach-invention-13.ly"
+out = "scores/bach/inventions/no-13-bwv-784.mxl"
+title = "Invention No. 13 in A minor, BWV 784"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 80

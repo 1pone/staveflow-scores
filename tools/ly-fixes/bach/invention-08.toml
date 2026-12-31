@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly"
+out = "scores/bach/inventions/no-08-bwv-779.mxl"
+title = "Invention No. 8 in F major, BWV 779"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 108

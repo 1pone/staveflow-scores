@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV772/bach-invention-01/bach-invention-01.ly"
+out = "scores/bach/inventions/no-01-bwv-772.mxl"
+title = "Invention No. 1 in C major, BWV 772"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Jeff Covey for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 80

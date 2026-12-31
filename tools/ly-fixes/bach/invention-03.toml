@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly"
+out = "scores/bach/inventions/no-03-bwv-774.mxl"
+title = "Invention No. 3 in D major, BWV 774"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 88
