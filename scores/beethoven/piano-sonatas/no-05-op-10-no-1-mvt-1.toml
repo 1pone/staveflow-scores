@@ -1,0 +1,28 @@
+title = "Piano Sonata No. 5, Op. 10 No. 1 – I. Allegro molto e con brio"
+title_zh = "第5号钢琴奏鸣曲 Op. 10 No. 1 第一乐章"
+aliases = [
+    "小悲怆",
+    "Little Pathétique",
+]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2006/06/12-778)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O10/LVB_Sonate_10no1_1/LVB_Sonate_10no1_1.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI（书写顺序和展开反复）比较：一致",
+    "和 craigsapp/beethoven-piano-sonatas（杜兰版录入，仅用于比较）全曲逐音比较：284 小节中 273 小节一致，其余逐处看过全集版扫描件（巴伐利亚州立图书馆 bsb00042366）",
+    "第 4、171 小节：扫描件是两个分开写的 G4（只有上面声部的连线），保留来源；第 60–61 小节降 B4 没有延音线，保留来源",
+    "第 9、176 小节倚音扫描件只有两个（C、降 E），没有另一份里的 G",
+    "第 270–271 小节的 G3 扫描件没有延音线（呈示部第 93–94 小节的降 B3 有），按印刷谱重弹",
+    "演奏顺序 1–105、1–284，和扫描件的反复记号一致",
+    "用 Staveflow 渲染看过靠前和靠后几处",
+]
+changes = [
+    "第 93–94 小节降 B3 补延音线",
+    "第 141 小节左手第 3 拍降 A3 改为还原 A3（扫描件印有还原号）",
+    "第 75、252 小节颤音的结束音（小音符）移到靠近小节末尾",
+    "速度取四分音符 = 208",
+]
+issues = []

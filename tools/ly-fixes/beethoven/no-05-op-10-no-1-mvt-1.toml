@@ -1,0 +1,30 @@
+source = "ftp/BeethovenLv/O10/LVB_Sonate_10no1_1/LVB_Sonate_10no1_1.ly"
+out = "scores/beethoven/piano-sonatas/no-05-op-10-no-1-mvt-1.mxl"
+title = "Piano Sonata No. 5, Op. 10 No. 1 – I. Allegro molto e con brio"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 以下均照旧全集版扫描件（bsb00042366）
+[[edit]]
+old = '''<f aes bes d'>\sf( <g bes ees'>) r r'''
+new = '''<f aes bes~ d'>\sf( <g bes ees'>) r r'''
+why = "第 93–94 小节的降 B3 有延音线"
+
+[[edit]]
+old = '''des'4( c' ees' des' c' aes)'''
+new = '''des'4( c' ees' des' c' a!)'''
+why = "第 141 小节左手第 3 拍是还原 A3（扫描件印有还原号）"
+
+[[edit]]
+old = '''\afterGrace aes!2.\trill'''
+new = '''\afterGrace 15/16 aes!2.\trill'''
+why = "第 75 小节颤音的结束音放到小节末尾"
+
+[[edit]]
+old = '''\afterGrace f!2.^\trill'''
+new = '''\afterGrace 15/16 f!2.^\trill'''
+why = "第 252 小节同上"
+
+[[tempo]]
+measure = 1
+quarter = 208
