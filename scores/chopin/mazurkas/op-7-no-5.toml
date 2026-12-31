@@ -1,0 +1,21 @@
+title = "Mazurka in C major, Op. 7 No. 5"
+title_zh = "C大调玛祖卡 Op. 7 No. 5"
+aliases = []
+level = 2
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/007-1-KI-005.krn"
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "只有德国初版一份初版录入；和 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页逐小节比对，它们只用来核对",
+    "第 5 小节三连音中间音照初版的 E5（扫描页同；Mikuli 版录入是 G5）",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 4 小节第 5 小节前加反复起点，代替连续记号：Staveflow 要有结束的演奏顺序",
+    "第 20 小节曲末加反复终点：同上",
+    "原谱是“Dal Segno senza Fine”（从记号处反复、不设结尾），这里把第 5–20 小节多奏一遍后结束",
+]
+issues = []

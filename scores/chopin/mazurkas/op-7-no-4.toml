@@ -1,0 +1,21 @@
+title = "Mazurka in A-flat major, Op. 7 No. 4"
+title_zh = "降A大调玛祖卡 Op. 7 No. 4"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/007-1-KI-004.krn"
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "第 12 小节左手照三个初版的还原 B（扫描页同；Mikuli 版录入是降 B），第 36 小节右手照初版的还原 A（扫描页同；录入是降 A）",
+    "第 36 小节第 3 拍左手照初版的两个音（Mikuli 版多一个降 F4）",
+    "反复和 Mikuli 版扫描页一致",
+    "用 Staveflow 渲染看过开头和第 36 小节附近",
+]
+changes = [
+    "第 1 小节左手 @0 补上 C4（1 拍）：法国初版和 Mikuli 版这个和弦有 C4，曲中第 5、17、37 小节的同一和弦德国初版也有",
+]
+issues = []
