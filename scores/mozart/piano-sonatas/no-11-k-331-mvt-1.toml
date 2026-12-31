@@ -1,0 +1,25 @@
+title = "Piano Sonata No. 11 in A major, K. 331 – I. Andante grazioso (Theme and Variations)"
+title_zh = "第11号钢琴奏鸣曲 K. 331 第一乐章（主题与变奏）"
+aliases = ["K. 331 variations", "莫扎特A大调变奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/10/29-614 至 620)"
+source = "https://github.com/MutopiaProject/MutopiaProject/tree/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV331"
+edition = "Breitkopf & Härtel（旧全集版）"
+status = "checked"
+checks = [
+    "主题和六个变奏分别和 LilyPond 由同一源文件生成的 MIDI（按书写顺序）比较：能对上的音起点、音高、时值全部一致",
+    "和 craigsapp/mozart-piano-sonatas（旧全集版，仅用于比较）逐段比较：改过三处后，除变奏六第 16 小节（下一条）外音高、时值、倚音完全一致",
+    "变奏六第 16 小节左手第 3 拍的和弦：来源在第 4 拍重弹 A3、E4，旧全集版录入是延音；新全集版录入和来源一样，照来源",
+    "主题和变奏一至四又和 DCMLab/mozart_piano_sonatas（新全集版，仅用于比较）比较：上面改的三处和新全集版一致；剩下的不同是两版差异或倚音记法不同，照来源（和旧全集版一致）",
+    "演奏顺序：每段两次反复，变奏五、六的房子按来源展开",
+    "用 Staveflow 渲染看过开头和第 35 小节附近",
+]
+changes = [
+    "七个源文件接成一个乐章，小节号连续编（1–137）",
+    "变奏二第 9 小节左手第二组三连音由 A3 C#4 E4 改为 A3 B3 D4：旧全集版和新全集版的录入都是这样",
+    "变奏二第 16 小节左手 B3 改为 D4：两版录入都是这样",
+    "变奏四第 7 小节右手 16 分音符伴随音两个 E4 改为 F#4：两版录入都是这样，本段再现处来源自己也是 F#4",
+    "速度：主题和变奏一至四取四分音符 = 60，变奏五（Adagio）38，变奏六（Allegro）126（来源只有 MIDI 里的数，彼此不成比例）",
+]
+issues = []
