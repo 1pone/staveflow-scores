@@ -3,3 +3,24 @@ out = "scores/beethoven/piano-sonatas/no-08-op-13-mvt-1.mxl"
 title = "Piano Sonata No. 8, Op. 13 “Pathétique” – I. Grave – Allegro di molto e con brio"
 composer = "Ludwig van Beethoven"
 rights = "Typeset by Chris Sawer for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = "ef'[-. ef, g ef] b'[-. b, ef b] |"
+new = "ef'[-. ef, bf' ef,] b'[-. b, ef b] |"
+why = "第 98 小节右手第三个八分音符 G5 改为 Bb5（1799 年初版、全集版、Schott 和 Lemoine 版都是 Bb，和第 110 小节同处一致）"
+
+[[edit]]
+old = '''  <d b>4 r \clef bass cs,,,8[( \pp'''
+new = '''  \grace { d16 ef } <d b>4 r \clef bass cs,,,8[( \pp'''
+why = "第 176 小节颤音后面的两个小音符 D6 Eb6（全集版有）"
+
+[[edit]]
+old = '''  <d f,>-. <e cs>-. <f d>2~ \sf | <f d> <ef c>^\trill |
+  <d b>4-. <e cs>-. <f d>2~ \sf | <f d> <ef c>^\trill |
+  <d b>4-. <e cs>-. <f d>2~ \sf | <f d> <ef c>^\trill |
+  <d b>8-.[ \fp'''
+new = '''  <d f,>-. <e cs>-. <f d>2~ \sf | <f d> <ef c>^\trill |
+  \grace { d16 ef } <d b>4-. <e cs>-. <f d>2~ \sf | <f d> <ef c>^\trill |
+  \grace { d16 ef } <d b>4-. <e cs>-. <f d>2~ \sf | <f d> <ef c>^\trill |
+  \grace { d16 ef } <d b>8-.[ \fp'''
+why = "第 184、186、188 小节颤音后面的两个小音符 D6 Eb6（初版和全集版都有）"

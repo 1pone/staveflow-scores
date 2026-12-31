@@ -7,7 +7,7 @@ rights = "Typeset by Chris Sawer for the Mutopia Project. CC0 1.0"
 [[edit]]
 old = '''f[-. c d]  es[_'''
 new = '''fis[-. c d]  es[_'''
-why = "第 189 小节左手第 3 拍第一个音是 F#：旧版录入和另一份 MIDI 都是这样"
+why = "第 189 小节右手第 3 拍第一个音由 F4 改为 F#4（全集版印有升号）"
 
 [[edit]]
 old = '''c4 r r8^\fermata s4.'''
