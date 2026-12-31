@@ -48,7 +48,7 @@ fix = [
   { line = 1938, find = "8ryy", replace = ".", note = "（接上条）", why = "@a136" },
   { bar = 170, hand = "RH", at = 5.5, note = "E5", to = "Eb5", why = "两种初版都漏降号：@1.2 的还原号按规则管到小节末，但后半小节和声已换成 F 小七和弦（左手 Ab、C、F），两份现代版和 MIDI 都是降 E" },
   { bar = 26, hand = "RH", at = 3, note = "D5", tie = true, why = "漏延音线：Snortum 版连，10 份演奏录制都不重弹" },
-  { line = 2355, find = "8qff/", replace = "8qfff/", note = "倚音 F5 改为 F6", why = "倚音低了八度：主音是 F5+F7，倚音填在中间；Snortum 版和 10 份演奏录制都是 F6" },
+  { line = 2355, find = "8qff/", replace = "8qfff/", note = "倚音 F5 改为 F6", why = "倚音低了八度：主音是 F7，倚音应是低一个八度的 F6；Snortum 版和 10 份演奏录制都是 F6" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
