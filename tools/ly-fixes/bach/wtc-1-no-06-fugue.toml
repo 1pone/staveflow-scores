@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV851/bwv851_fugue06/bwv851_fugue06.ly"
+out = "scores/bach/well-tempered-clavier-1/no-06-bwv-851-fugue.mxl"
+title = "Fugue in D minor, BWV 851 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 76
+
+[[edit]]
+old = "c'8\\rest a8[ g f e g] fis8["
+new = "c'8\\rest a8[ g fis e g] fis8["
+why = "第 35 小节左手第 3 拍前半应为升 F3：Bach-Gesellschaft 第 14 卷印有升号，独立录入也如此"
+
+[[edit]]
+old = "a,8[ a gis fis e gis] a,["
+new = "g,8[ a gis fis e gis] a,["
+why = "第 37 小节左手首音应为 G2：Bach-Gesellschaft 第 14 卷如此（下一小节才是 A2），独立录入也如此"
+
+[[edit]]
+old = "f'!16 dis' cis' d'"
+new = "f'!16 d' cis' d'"
+why = "第 41 小节第 2 个十六分音符应为还原 D4：Bach-Gesellschaft 第 14 卷没有升号，独立录入也如此"

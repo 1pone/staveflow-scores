@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV851/bwv851a/bwv851a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-06-bwv-851-prelude.mxl"
+title = "Prelude in D minor, BWV 851 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+[[edit]]
+old = "fad re fad re ~ <<"
+new = "fad re fad <<"
+why = "第 20 小节左手第 4 个八分音符 D3 应延到后半小节的二分音符上（Bach-Gesellschaft 第 14 卷画有连线，源文件的连线没有接上），独立录入也如此"
+
+[[edit]]
+old = "sol la sol fa |  %20a"
+new = "s8 sol la sol fa |  %20a"
+why = "第 20 小节左手第 4 个八分音符 D3 应延到后半小节的二分音符上（Bach-Gesellschaft 第 14 卷画有连线，源文件的连线没有接上），独立录入也如此"
+
+[[edit]]
+old = "re,2 ~ | re sold,4. la8 |"
+new = "re,8 ~ re2 ~ | re sold,4. la8 |"
+why = "第 20 小节左手第 4 个八分音符 D3 应延到后半小节的二分音符上（Bach-Gesellschaft 第 14 卷画有连线，源文件的连线没有接上），独立录入也如此"

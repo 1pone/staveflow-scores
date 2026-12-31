@@ -1,0 +1,23 @@
+title = "Fugue in D minor, BWV 851 (The Well-Tempered Clavier, Book I)"
+title_zh = "d小调赋格 BWV 851（平均律钢琴曲集第一册）"
+aliases = ["Fugue in D minor", "WTC I No. 6", "d小调赋格"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/06/13-988)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV851/bwv851_fugue06/bwv851_fugue06.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由改过的源文件生成的 MIDI 逐音比较：起点和音高全部一致，只有第 43 小节一处时值因两声部同音合并而不同",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 23、35、37、38、41、44 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 35、37、41 小节来源有错已改，第 23、38、44 小节印刷谱和本谱一致；其余差别是装饰音奏法",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–44，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 35 小节左手第 3 拍前半由 F3 改为升 F3",
+    "第 37 小节左手首音由 A2 改为 G2",
+    "第 41 小节第 2 个十六分音符由升 D4 改为还原 D4",
+    "速度取四分音符 = 76（来源没有可靠的速度标记，按常见演奏取近似值）",
+]
+issues = []
