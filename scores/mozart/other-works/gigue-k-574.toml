@@ -1,0 +1,19 @@
+title = "Gigue in G major, K. 574"
+title_zh = "G大调吉格舞曲 K. 574"
+aliases = ["K. 574", "K574", "Eine kleine Gigue", "莫扎特小吉格"]
+level = 4
+license = "CC0 1.0"
+credit = "Maurizio Tomasi, Mutopia Project (Mutopia-2013/02/21-239)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV574/k574/k574.ly"
+edition = "Breitkopf & Härtel（旧全集第 22 系列第 17 号）"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI（展开反复）比较：一致",
+    "没有独立录入；对旧全集版扫描件（巴伐利亚州立图书馆 bsb11363280，第 62–63 页）把全曲 38 小节逐音通读，除第 28 小节外一致",
+    "用 Staveflow 渲染看过开头、第 16、28–30 小节",
+]
+changes = [
+    "第 28 小节左手第一个和弦 D3–G3–A3–C#4 改为 D3–E3–G3–C#4（照扫描件，和声为属七和弦叠在 D 上）",
+    "速度取附点四分音符 = 108",
+]
+issues = []

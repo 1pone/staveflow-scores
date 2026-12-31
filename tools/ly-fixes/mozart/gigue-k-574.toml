@@ -1,0 +1,15 @@
+source = "ftp/MozartWA/KV574/k574/k574.ly"
+out = "scores/mozart/other-works/gigue-k-574.mxl"
+title = "Gigue in G major, K. 574"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Maurizio Tomasi for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 0
+quarter = 162
+
+# 第 28 小节左手第一个和弦：扫描件是 D3 E3 G3 C#4，来源把 E 打成了 A
+[[edit]]
+old = "<d g a cis>4"
+new = "<d e g cis>4"
+why = "第 28 小节左手和弦 A3 应为 E3"
