@@ -1,0 +1,20 @@
+title = "Aria from the Goldberg Variations, BWV 988"
+title_zh = "哥德堡变奏曲主题（Aria）BWV 988"
+aliases = ["Goldberg Aria", "Goldberg Variations", "哥德堡变奏曲", "哥德堡主题", "咏叹调"]
+level = 4
+license = "CC BY-SA 3.0"
+credit = "JD Erickson, Mutopia Project (Mutopia-2013/01/22-979)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV988/bwv-988-aria/bwv-988-aria.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 按书写顺序逐音比较：391 个音和 27 个倚音全部一致（展开版 MIDI 只有高声部做了反复，不能用来比）",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐小节比较：发声的音全部一致（第 11 小节只是同音双声部的写法不同）",
+    "和一份公开 MIDI（drengskapur/midi-classical-music）比较：不同处是它把颤音、波音、回音和倚音写成了实际音符",
+    "演奏顺序：两段各反复一次（1–16 1–32 17–32）",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 58（来源没有速度，按常见演奏取近似值）",
+]
+issues = []

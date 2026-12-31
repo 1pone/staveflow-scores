@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV988/bwv-988-aria/bwv-988-aria.ly"
+out = "scores/bach/goldberg-variations/bwv-988-aria.mxl"
+title = "Aria from the Goldberg Variations, BWV 988"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by JD Erickson for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 58
