@@ -1,0 +1,70 @@
+source = "ftp/Mendelssohn-BartholdyF/O30/LiederOhneWorte_-_Op30_No6/LiederOhneWorte_-_Op30_No6.ly"
+score = 1
+out = "scores/mendelssohn/songs-without-words/op-30-no-6.mxl"
+title = "Venetian Gondola Song, Op. 30 No. 6"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Ryan Prince for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''\su fis4._~ fis4 b8\rest					\nb	| % 21'''
+new = '''\repeat volta 2 {
+  \su fis4._~ fis4 b8\rest					\nb	| % 21'''
+why = "第 21–42 小节是反复段（Peters 版有反复记号），来源只画了小节线、没写 \\repeat，播放时不会反复；这里补上（右手开头）"
+
+[[edit]]
+old = '''fis4_\( gis8 eis4 gis8\)'''
+new = '''fis4_\( gis8 eis4 gis8\)
+  }'''
+why = "反复段结束（右手）"
+
+[[edit]]
+old = '''fis,, cis'\on <fis a> cis <fis a> cis'			| % 21'''
+new = '''\repeat volta 2 {
+  fis,, cis'\on <fis a> cis <fis a> cis'			| % 21'''
+why = "反复段开头（左手）"
+
+[[edit]]
+old = '''\sd cis, <gis' b> cis\off					| % 42'''
+new = '''\sd cis, <gis' b> cis\off					| % 42
+  }'''
+why = "反复段结束（左手）"
+
+[[edit]]
+old = '''s2.*18											| % 21-38
+  cis2.^~											| % 39
+  cis4 s2											| % 40
+  s2.*15											| % 41-55'''
+new = '''\repeat volta 2 { s2.*18 cis2.^~ cis4. s4. s2.*2 }
+  s2.*13'''
+why = "右手上声部同样加反复；第 40 小节升C 来源写成四分音符，Peters 版是附点四分"
+
+[[edit]]
+old = '''cis2.*2/3 _\> s2.*1/3 \stopTrillSpan'''
+new = '''\afterGrace cis2._\> { bis32[ \stopTrillSpan cis] }'''
+why = "第 34 小节颤音末尾的后倚音 升B、升C 来源漏了（Peters 版印有）"
+
+[[edit]]
+old = '''eis2.*1/5_\(_\markup
+  { \dynamic "sfz" } \afterGrace
+  s2.*4/5_\(_\markup { \italic "dim." }
+  { \su dis32[ \stopTrillSpan eis\)] }'''
+new = '''\afterGrace eis2._\(
+  _\markup { \dynamic "sfz" } _\markup { \italic "dim." }
+  { \su dis32[ \stopTrillSpan eis\)] }'''
+why = "第 50 小节的颤音长音应占满整小节（Peters 版是附点二分音符，同第 46 小节）；来源为放力度记号写成了五分之一时值"
+
+[[edit]]
+old = '''\su fis,8^( \sd fis'4*1/2) s\off			| % 44'''
+new = '''\su fis,8^( \sd fis'4)\off			| % 44'''
+why = "第 44 小节最后的升F 应是四分音符（Peters 版），来源为放踏板记号只给了一半时值"
+
+[[edit]]
+old = '''\su fis,8^( \sd fis'4*1/2) s\off
+  \su fis,8^( \sd fis'4)'''
+new = '''\su fis,8^( \sd fis'4)\off
+  \su fis,8^( \sd fis'4)'''
+why = "第 48 小节前一个升F 同样应是四分音符"
+
+[[tempo]]
+measure = 0
+quarter = 75

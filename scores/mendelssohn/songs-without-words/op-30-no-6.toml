@@ -1,0 +1,24 @@
+title = "Venetian Gondola Song, Op. 30 No. 6"
+title_zh = "无词歌 威尼斯船歌 Op. 30 No. 6"
+aliases = ["Venetian Gondola Song", "Venetianisches Gondellied", "Songs Without Words", "威尼斯船歌", "无词歌"]
+level = 3
+license = "Public Domain"
+credit = "Ryan Prince, Mutopia Project (Mutopia-2010/02/03-1741)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O30/LiederOhneWorte_-_Op30_No6/LiederOhneWorte_-_Op30_No6.ly"
+edition = "Breitkopf & Härtel, 1874-1877"
+status = "checked"
+checks = [
+    "没有找到独立的电子录入；对照 Peters 版印刷谱（6420，Kullak 校订全集）逐小节通读了 0–55 小节的音和时值",
+    "修正前的版本和 lilypond 由同一源文件生成的 MIDI 逐音比较一致",
+    "演奏顺序 0–42、21–55，和 Peters 版的反复记号一致",
+    "用 Staveflow 渲染看过开头、第 22–25、35–39 小节",
+]
+changes = [
+    "补上第 21–42 小节的反复（来源只画了反复小节线）",
+    "第 34 小节补后倚音 升B5、升C6（Peters 版）",
+    "第 40 小节上声部升C6 由四分音符改为附点四分（Peters 版）",
+    "第 44、48 小节左手升F3 改为四分音符（Peters 版）",
+    "第 50 小节颤音长音改为占满整小节（Peters 版）",
+    "速度取四分音符 = 75（附点四分 = 50）",
+]
+issues = []
