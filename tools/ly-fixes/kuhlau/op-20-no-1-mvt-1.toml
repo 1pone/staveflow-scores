@@ -4,6 +4,11 @@ title = "Sonatina Op. 20 No. 1 – I. Allegro"
 composer = "Friedrich Kuhlau"
 rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''d_\p g,16 a_ \markup'''
+new = '''<b d>_\p g16 a_ \markup'''
+why = "第 46 小节右手第一个音是 B4、D5 两个音：两种 19 世纪版本（海牙 Correspondance Musicale 约 1850、柏林 Paez 约 1846）的扫描件和独立 MIDI 都是这样"
+
 [[tempo]]
 measure = 1
 quarter = 120

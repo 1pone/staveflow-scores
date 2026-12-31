@@ -4,6 +4,11 @@ title = "Sonatina Op. 20 No. 1 – III. Rondo"
 composer = "Friedrich Kuhlau"
 rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''<c e g>8 r r4'''
+new = '''<c e>8 r r4'''
+why = "第 134 小节左手只有 C、E：两种 19 世纪版本（海牙 Correspondance Musicale 约 1850、柏林 Paez 约 1846）的扫描件都没有 G，和第 136、138 小节一样"
+
 [[tempo]]
 measure = 1
 quarter = 120
