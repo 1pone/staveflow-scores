@@ -1,0 +1,25 @@
+out = "waltzes/op-69-no-1"
+title = "Waltz in A-flat major, Op. 69 No. 1"
+title_zh = "降A大调圆舞曲 Op. 69 No. 1（告别）"
+aliases = ["Farewell Waltz", "L'adieu", "Valse de l'adieu", "告别圆舞曲", "离别圆舞曲", "告别"]
+level = 3
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+tempo = { 0 = 138 }
+changes = ["速度：初版只有 Lento，取录入者给出的参考值 ♩=138"]
+fix = [
+  { bar = 11, hand = "RH", at = 0.4, note = "Ab4", to = "A4", why = "@a" },
+  { bar = 11, hand = "RH", at = 0.8, note = "Ab4", to = "A4", why = "@a" },
+  { bar = 11, hand = "RH", at = 2.75, note = "Ab4", to = "A4", why = "@a" },
+  { bar = 39, hand = "LH", at = 1, note = "A3", to = "Ab3", why = "@b" },
+  { bar = 47, hand = "LH", at = 1, note = "A3", to = "Ab3", why = "@b" },
+]
+checks = [
+  "和德国初版（A. M. Schlesinger）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "两种初版一致、现代版不同的音（第 7、31、63、69、77、93、96、109、128 小节等）照初版",
+  "演奏顺序 0–64、33–63、65–129，和现代版一致",
+  "用 Staveflow 渲染看过开头和第 11 小节",
+]
+[why]
+a = "同一小节前面的还原 A 一直有效；第 27 小节的同一音型录入的是还原 A，现代版也是"
+b = "初版这里没有印还原号（录入者推为还原 A）；按调号是降 A，和声是降 B 属七，现代版也是降 A"

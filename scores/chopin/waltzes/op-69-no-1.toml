@@ -1,0 +1,23 @@
+title = "Waltz in A-flat major, Op. 69 No. 1"
+title_zh = "降A大调圆舞曲 Op. 69 No. 1（告别）"
+aliases = ["Farewell Waltz", "L'adieu", "Valse de l'adieu", "告别圆舞曲", "离别圆舞曲", "告别"]
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/069-1-MEIf-001.krn"
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（A. M. Schlesinger）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+    "两种初版一致、现代版不同的音（第 7、31、63、69、77、93、96、109、128 小节等）照初版",
+    "演奏顺序 0–64、33–63、65–129，和现代版一致",
+    "用 Staveflow 渲染看过开头和第 11 小节",
+]
+changes = [
+    "第 11 小节右手 @0.4 Ab4 改为 A4；右手 @0.8 Ab4 改为 A4；右手 @2.75 Ab4 改为 A4：同一小节前面的还原 A 一直有效；第 27 小节的同一音型录入的是还原 A，现代版也是",
+    "第 39 小节左手 @1 A3 改为 Ab3：初版这里没有印还原号（录入者推为还原 A）；按调号是降 A，和声是降 B 属七，现代版也是降 A",
+    "第 47 小节左手 @1 A3 改为 Ab3：初版这里没有印还原号（录入者推为还原 A）；按调号是降 A，和声是降 B 属七，现代版也是降 A",
+    "速度：初版只有 Lento，取录入者给出的参考值 ♩=138",
+]
+issues = []

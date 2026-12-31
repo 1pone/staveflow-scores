@@ -1,0 +1,20 @@
+title = "Waltz in B minor, Op. 69 No. 2"
+title_zh = "b小调圆舞曲 Op. 69 No. 2"
+aliases = ["Waltz No. 10", "b小调圆舞曲"]
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/069-1-MEIf-002.krn"
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（A. M. Schlesinger）的录入、Knute Snortum 的 LilyPond 版、Mutopia 版（版本不同，只作旁证）逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+    "两种初版一致、现代版不同的左手音（第 3、15、31、35、63 小节等）照初版",
+    "来源把反复全部写开，共 177 小节",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "速度：初版只有 Moderato，取录入者给出的参考值 ♩=152",
+]
+issues = []
