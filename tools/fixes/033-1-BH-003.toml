@@ -1,0 +1,31 @@
+out = "mazurkas/op-33-no-3"
+title = "Mazurka in C major, Op. 33 No. 3"
+title_zh = "C大调玛祖卡 Op. 33 No. 3"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 126 }
+changes = ["速度：来源只有 Semplice，按常见演奏取 ♩=126"]
+fix = [
+  { line = 143, find = "4ryy\t.\t4ryy\t2ryy\t.", replace = "!\t!\t!\t!\t!", note = "第 16 小节只有两拍，高音 C6 在第 2 拍；接反复时和弱起的一拍、接下一段时和升起的 C5 各凑成三拍", why = "来源多录了一拍空白；Mikuli 版这一小节的 C6 在第 2 拍、接着是 C5" },
+  { line = 145, find = "4G/ 4e/\t4ryy\t4ccc)\t.\t.", replace = "4G/ 4e/\t.\t4ccc)\t4ryy\t.", why = "配合上一条" },
+  { bar = 13, hand = "RH", at = 0, note = "F#4", to = "F4", why = "@f" },
+  { bar = 13, hand = "RH", at = 1, note = "F#4", to = "F4", why = "@f" },
+  { line = 152, find = "4cc^>", replace = "[4cc^>", note = "第 16 小节末尾弱起的 C5 连到下一小节第 1 个八分音符", why = "法国初版有延音线，Mikuli 版扫描页这里也是连着的" },
+  { line = 157, find = "(>8ccL\\", replace = "(>8ccL]\\", why = "配合上一条" },
+  { bar = 23, hand = "LH", at = 1, add = "C4", dur = 1, why = "@c" },
+  { bar = 31, hand = "LH", at = 1, add = "C4", dur = 1, why = "@c" },
+  { line = 283, find = "[<16qf/", replace = "16qf/", note = "末小节的琶音倚音不记延音线", why = "来源用延音线表示琶音保持，播放程序接不上" },
+  { line = 284, find = "[<16qb/J", replace = "16qb/J", why = "同上" },
+  { line = 287, find = "4b] 4f]", replace = "4b 4f", why = "同上" },
+]
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+  "第 13 小节右手两个和弦里的 F 取还原（法国初版和 Mikuli 版），德国初版录入是升 F",
+  "演奏顺序：第 16 小节前整段反复一次，全曲最后 Dal Segno al Fine 回到第 2 小节，到第 16 小节结束",
+  "用 Staveflow 渲染看过第 16 小节前后",
+]
+
+[why]
+f = "法国初版和 Mikuli 版都是还原 F"
+c = "法国初版和 Mikuli 版这一拍是 C、E 两个音，德国初版在相同的第 21、29 小节也是"

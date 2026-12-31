@@ -1,0 +1,29 @@
+title = "Mazurka in C major, Op. 33 No. 3"
+title_zh = "C大调玛祖卡 Op. 33 No. 3"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/033-1-BH-003.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "第 13 小节右手两个和弦里的 F 取还原（法国初版和 Mikuli 版），德国初版录入是升 F",
+    "演奏顺序：第 16 小节前整段反复一次，全曲最后 Dal Segno al Fine 回到第 2 小节，到第 16 小节结束",
+    "用 Staveflow 渲染看过第 16 小节前后",
+]
+changes = [
+    "第 13 小节右手 @0 F#4 改为 F4；右手 @1 F#4 改为 F4：法国初版和 Mikuli 版都是还原 F",
+    "第 16 小节第 16 小节只有两拍，高音 C6 在第 2 拍；接反复时和弱起的一拍、接下一段时和升起的 C5 各凑成三拍：来源多录了一拍空白；Mikuli 版这一小节的 C6 在第 2 拍、接着是 C5",
+    "第 16 小节原文“4G/ 4e/	4ryy	4ccc)	.	.”改为“4G/ 4e/	.	4ccc)	4ryy	.”：配合上一条",
+    "第 16 小节第 16 小节末尾弱起的 C5 连到下一小节第 1 个八分音符：法国初版有延音线，Mikuli 版扫描页这里也是连着的",
+    "第 17 小节原文“(>8ccL\\”改为“(>8ccL]\\”：配合上一条",
+    "第 23 小节左手 @1 补上 C4（1 拍）：法国初版和 Mikuli 版这一拍是 C、E 两个音，德国初版在相同的第 21、29 小节也是",
+    "第 31 小节左手 @1 补上 C4（1 拍）：法国初版和 Mikuli 版这一拍是 C、E 两个音，德国初版在相同的第 21、29 小节也是",
+    "第 33 小节末小节的琶音倚音不记延音线：来源用延音线表示琶音保持，播放程序接不上",
+    "第 33 小节原文“[<16qb/J”改为“16qb/J”；原文“4b] 4f]”改为“4b 4f”：同上",
+    "速度：来源只有 Semplice，按常见演奏取 ♩=126",
+]
+issues = []
