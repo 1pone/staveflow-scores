@@ -1,0 +1,20 @@
+title = "Trois Nouvelles Études No. 1 in F minor"
+title_zh = "三首新练习曲 第1首（f小调）"
+aliases = ["Trois Nouvelles Études", "Three New Etudes", "B. 130", "三首新练习曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum"
+source = "https://github.com/ksnortum/chopin-b130/blob/9f191991af80b71f23a52856eadea037c18d8fc8/etude-b130-no1-individual.ly"
+edition = "IMSLP 上的公版扫描（来源未写明版本）"
+status = "checked"
+checks = [
+    "和一份人工录入的 MIDI 逐小节比较音高和时值；差异逐条看过",
+    "和 Mutopia 上另一人据 Bote & Bock 版录入的 LilyPond（仅用于比较）逐小节比较：第 13、44 小节只有它不同（MIDI 和本版一致），第 57–58 小节它多出的内声部 MIDI 里没有，照本版",
+    "用 tools/lycheck.py 和 LilyPond 由同一源文件生成的 MIDI 比较过：起点和音高全部对上",
+    "用 Staveflow 渲染看过开头、第 52–53 小节和结尾",
+]
+changes = [
+    "第 52 小节左手改为 F2 D3 F3 G3 B3 G3 F3 D3（来源和第 51 小节相同）：Mutopia 的独立录入和 MIDI 都是这样",
+    "速度：来源给的二分音符 100 明显偏快，按常见演奏取二分音符 69（♩=138），结尾渐慢按原比例缩放",
+]
+issues = []

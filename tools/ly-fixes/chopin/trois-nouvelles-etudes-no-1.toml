@@ -1,0 +1,58 @@
+source = "../snortum/chopin-b130/etude-b130-no1-individual.ly"
+score = 2
+out = "scores/chopin/etudes/trois-nouvelles-etudes-no-1.mxl"
+title = "Trois Nouvelles Études No. 1 in F minor"
+composer = "Frédéric Chopin"
+rights = "Typeset by Knute Snortum. CC BY-SA 4.0"
+
+[[edit]]
+old = '''f,8 d' g b  d b g d |
+  f,8 df'! f bf!'''
+new = '''f,8 d' f g  b g f d |
+  f,8 df'! f bf!'''
+why = "第 52 小节左手是 F2 D3 F3 G3 B3 G3 F3 D3：Mutopia 的独立录入（Bote & Bock 版）和 MIDI 都是这样"
+
+[[tempo]]
+measure = 1
+at = 0
+quarter = 138
+
+[[tempo]]
+measure = 62
+at = 0
+quarter = 105
+
+[[tempo]]
+measure = 62
+at = 2
+quarter = 95
+
+[[tempo]]
+measure = 63
+at = 0
+quarter = 87
+
+[[tempo]]
+measure = 63
+at = 2
+quarter = 80
+
+[[tempo]]
+measure = 64
+at = 0
+quarter = 75
+
+[[tempo]]
+measure = 64
+at = 2
+quarter = 69
+
+[[tempo]]
+measure = 65
+at = 0
+quarter = 63
+
+[[tempo]]
+measure = 66
+at = 0
+quarter = 55

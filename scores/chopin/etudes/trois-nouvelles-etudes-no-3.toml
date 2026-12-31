@@ -1,0 +1,17 @@
+title = "Trois Nouvelles Études No. 3 in D-flat major"
+title_zh = "三首新练习曲 第3首（降D大调）"
+aliases = ["Trois Nouvelles Études", "Three New Etudes", "B. 130", "三首新练习曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum"
+source = "https://github.com/ksnortum/chopin-b130/blob/9f191991af80b71f23a52856eadea037c18d8fc8/etude-b130-no3-individual.ly"
+edition = "IMSLP 上的公版扫描（来源未写明版本）"
+status = "checked"
+checks = [
+    "和一份人工录入的 MIDI 逐小节比较音高和时值；差异逐条看过：第 7、12、16、22、37、38、39、41、44 小节 MIDI 不同，多是漏了临时记号的音，按和声判断照本版",
+    "用 tools/lycheck.py 和 LilyPond 由同一源文件生成的 MIDI 比较过：起点和音高全部对上",
+    "没有找到可用的第二份现代版数字乐谱",
+    "用 Staveflow 渲染看过开头、第 39–41 小节和结尾",
+]
+changes = []
+issues = []

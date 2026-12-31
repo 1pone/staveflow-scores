@@ -1,0 +1,6 @@
+source = "../snortum/chopin-b130/etude-b130-no2-individual.ly"
+score = 2
+out = "scores/chopin/etudes/trois-nouvelles-etudes-no-2.mxl"
+title = "Trois Nouvelles Études No. 2 in A-flat major"
+composer = "Frédéric Chopin"
+rights = "Typeset by Knute Snortum. CC BY-SA 4.0"
