@@ -1,0 +1,20 @@
+title = "Song Without Words in F major, Op. 85 No. 1"
+title_zh = "无词歌 F大调 Op. 85 No. 1"
+aliases = ["Songs Without Words Op. 85 No. 1", "无词歌"]
+level = 4
+license = "Public Domain"
+credit = "Ryan Prince, Mutopia Project (Mutopia-2010/02/28-1744)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O85/LiederOhneWorte_-_Op85_No1/LiederOhneWorte_-_Op85_No1.ly"
+edition = "Breitkopf & Härtel, 1874-1877"
+status = "checked"
+checks = [
+    "没有找到独立的电子录入；对照 Peters 版（6420）印刷谱逐小节通读了全部 50 小节的音和时值",
+    "改动前的版本和 lilypond 由同一源文件生成的 MIDI 逐音比较一致",
+    "演奏顺序 1–50，没有反复",
+    "用 Staveflow 渲染看过开头、第 29–30、48–50 小节",
+]
+changes = [
+    "第 29 小节旋律 G4 改为二分音符（Peters 版）",
+    "速度取四分音符 = 58",
+]
+issues = []

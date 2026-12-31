@@ -1,0 +1,15 @@
+source = "ftp/Mendelssohn-BartholdyF/O85/LiederOhneWorte_-_Op85_No1/LiederOhneWorte_-_Op85_No1.ly"
+score = 1
+out = "scores/mendelssohn/songs-without-words/op-85-no-1.mxl"
+title = "Song Without Words in F major, Op. 85 No. 1"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Ryan Prince for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''g2*1/2 s_\markup { \italic "cresc." }'''
+new = '''g2_\markup { \italic "cresc." }'''
+why = "第 29 小节旋律 G4 是二分音符（Peters 版，同第 25、27 小节），来源为放渐强记号只给了一半时值"
+
+[[tempo]]
+measure = 1
+quarter = 58
