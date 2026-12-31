@@ -24,7 +24,6 @@ fix = [
   { bar = 21, hand = "RH", at = 1, note = "Eb5", tie = true, why = "@tie" },
   { bar = 22, hand = "RH", at = 1, note = "Ab5", tie = true, why = "@tie" },
   { bar = 22, hand = "RH", at = 2.25, add = "Ab5", dur = 0.25, why = "@one" },
-  { bar = 22, hand = "RH", at = 1.5, note = "Ab5", tie = true, why = "@tie" },
   { bar = 29, hand = "RH", at = 0, note = "Ab5", to = "C6", why = "@one" },
   { bar = 29, hand = "RH", at = 0, note = "Ab6", to = "C7", why = "@one" },
   { bar = 71, hand = "RH", at = 1, add = "Ab4", dur = 0.5, why = "@one" },
@@ -51,6 +50,7 @@ fix = [
   { bar = 221, hand = "RH", at = 2.5, note = "Ab6", tie = false, why = "@one" },
   { bar = 225, hand = "RH", at = 2, add = "D5", dur = 0.5, why = "@one" },
   { bar = 226, hand = "RH", at = 0, note = "A5", to = "Ab5", why = "@one" },
+  { line = 241, find = "[<8.aa-]", replace = "8.aa-]", note = "右手 @1.5 的 Ab5 不再往后连", why = "法国初版和现代版在 @2.25 都重弹 Ab5" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",

@@ -48,6 +48,7 @@ fix = [
   { bar = 662, hand = "RH", at = 0, note = "C5", tie = true, why = "@tie" },
   { bar = 707, hand = "RH", at = 0, note = "Abb6", to = "Bbb6", why = "@oct" },
   { bar = 780, hand = "RH", at = 0, note = "F6", to = "F7", why = "@end" },
+  { line = 2683, find = "[<2c#]", replace = "[<2c#", note = "第 395 小节右手 @0 的 C#4 照常弹", why = "录入把前面的倚音 C#4 也连到这个音上；倚音是短音，主音照常弹" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过；结尾音另用两份 MIDI 核对",

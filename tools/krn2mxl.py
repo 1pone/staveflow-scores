@@ -613,10 +613,11 @@ class Krn:
                 _, b, d = recip(v)
                 ty = (shape(b)[0], d)
             m = re.search(r'[\[\]_]', p)
+            tie = '_' if '[' in p and ']' in p else m[0] if m else None  # “[2.g]”：前后都连，等于 _
             own = recip(p)
             if own and own[0] != n.dur and not n.grace:
                 ty = ty or (shape(own[1])[0], own[2])
-            n.pitches.append((q, m[0] if m else None, ty, own[0] if own and not n.grace else n.dur))
+            n.pitches.append((q, tie, ty, own[0] if own and not n.grace else n.dur))
         if not n.rest and not n.pitches:
             n.rest = n.hidden = True
         elif not n.rest:
