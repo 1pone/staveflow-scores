@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV854/BWV854_Praeludium_IX_rh/BWV854_Praeludium_IX_rh.ly"
+out = "scores/bach/well-tempered-clavier-1/no-09-bwv-854-prelude.mxl"
+title = "Prelude in E major, BWV 854 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 104
+
+[[edit]]
+old = '''b8 gis a a fis gis gis eis fis'''
+new = '''b8 gis a~ a fis gis~ gis eis fis'''
+why = "Bach-Gesellschaft 第 14 卷 p36：第 10 小节两处同音之间是延音线"
+
+[[edit]]
+old = '''r8 d,8 eis gis b gis'''
+new = '''r8 d,8 eis gis b a'''
+why = "Bach-Gesellschaft 第 14 卷 p36：第 11 小节左手第 5 个音是 A3"
+
+[[edit]]
+old = '''e8\prall dis e a4. d,!8 e fis e fis dis'''
+new = '''e8\prall d! e a4. d,!8 e fis e fis d!'''
+why = "Bach-Gesellschaft 第 14 卷 p36：第 16 小节两个 D 是还原 D"

@@ -1,0 +1,20 @@
+title = "Prelude in E major, BWV 854 (The Well-Tempered Clavier, Book I)"
+title_zh = "E大调前奏曲 BWV 854（平均律钢琴曲集第一册）"
+aliases = ["Prelude in E major", "WTC I No. 9", "E大调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Mutopia Project (Mutopia-2011/10/01-1791)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV854/BWV854_Praeludium_IX_rh/BWV854_Praeludium_IX_rh.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外音高不一致的地方逐处看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 36 页；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "按印刷谱 p36 改：第 10 小节两处同音接延音线，第 11 小节左手第 5 音改为 A3，第 16 小节两个 D 改为还原 D",
+    "速度取四分音符 = 104（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "只收前奏曲：这个来源没有同号赋格",
+]
