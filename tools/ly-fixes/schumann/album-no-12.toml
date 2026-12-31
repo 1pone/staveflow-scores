@@ -1,0 +1,11 @@
+source = "ftp/SchumannR/O68/schumann-op68-12-Pere-Fouettard/schumann-op68-12-Pere-Fouettard.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-12.mxl"
+title = "Album for the Young, Op. 68 No. 12: Knecht Ruprecht"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''des <des e!> <des f> <des f>'''
+new = '''des <d! e!> <d f> <d f>'''
+why = "初版第 39 小节左手第二个和弦的 D 前印有还原号（后两个和弦随之为 D），来源仍写成 Db"

@@ -1,0 +1,22 @@
+title = "Album for the Young, Op. 68 No. 12: Knecht Ruprecht"
+title_zh = "少年曲集第 12 首：鲁普雷希特仆人"
+aliases = ["Knecht Ruprecht", "Knight Rupert", "鲁普雷希特仆人", "仆人鲁普雷希特", "少年曲集", "Album for the Young"]
+level = 4
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-785)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-12-Pere-Fouettard/schumann-op68-12-Pere-Fouettard.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较（按书写顺序、反复展开各一遍）：一致",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了两遍全曲的音、时值和反复（一遍按行，一遍按半行放大）：除第 39 小节左手（已改）外一致",
+    "演奏顺序对照初版的反复记号：1–24、9–32、25–48、33–72",
+    "用 Staveflow 渲染看过第 39 小节附近",
+]
+changes = [
+    "第 39 小节左手后三个和弦下方音 Db3 改为 D3：初版在第二个和弦的 D 前印有还原号",
+    "速度：♩=126，初版标的节拍器数值（来源相同）",
+]
+issues = [
+    "第 39 小节右手高声部第 4 个八分音符，初版和来源印 Bb4（调号已有降 B）；Henle 版校勘报告认为手稿里可能是还原号，这里照初版保留 Bb4",
+]
