@@ -11,6 +11,7 @@ checks = [
     "lilypond 自己生成的 MIDI 逐音比对",
     "与一份独立 MIDI 逐音比对",
     "全部 333 音与独立 MIDI 一致",
+    "全曲逐小节对照 Schott 旧版（bsb00149920），音符、反复一致",
 ]
 changes = [
     "速度沿用底本 MIDI 速度",

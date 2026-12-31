@@ -5,16 +5,6 @@ composer = "Muzio Clementi"
 rights = "Typeset by Brian D. Rude for the Mutopia Project. CC0 1.0"
 score = 3
 
-[[edit]]
-old = '''<e g> r r             %67t'''
-new = '''<c e> r r             %67t'''
-why = "第 67 小节右手和弦改为 C、E（两份独立 MIDI 一致）"
-
-[[edit]]
-old = '''<e' g> r r'''
-new = '''<c' e> r r'''
-why = "第 69 小节右手和弦改为 C、E（两份独立 MIDI 一致）"
-
 [[tempo]]
 measure = 1
-quarter = 80
+quarter = 114

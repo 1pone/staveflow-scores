@@ -10,12 +10,11 @@ status = "checked"
 checks = [
     "lilypond 自己生成的 MIDI 逐音比对",
     "与一份独立 MIDI 逐音比对",
-    "第 34 小节左手一音两份 MIDI 不一致，保留底本",
+    "全曲逐小节对照 Schott 旧版（bsb00149920），音符与顺序一致；第 34 小节左手是 G3，Schott 也这样印",
+    "第 67、69 小节右手是 E4–G4、E5–G5，Riefenstahl（bsb11161440）、Peters（bsb00149926）、Schott（bsb00149920）三种旧版都这样印；早先依两份 MIDI 改成 C–E，已撤回",
 ]
 changes = [
-    "第 67 小节右手和弦改为 C、E（两份独立 MIDI 一致）",
-    "第 69 小节右手和弦改为 C、E（两份独立 MIDI 一致）",
-    "速度沿用底本 MIDI 速度",
     "底本没有力度记号，未补",
+    "速度取附点四分音符 = 76（四分音符 114）；底本 MIDI 是八分音符 = 160，对 Vivace 明显太慢",
 ]
 issues = []
