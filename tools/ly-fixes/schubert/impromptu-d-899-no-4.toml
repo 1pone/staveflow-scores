@@ -1,0 +1,24 @@
+source = "ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-899-no-4.mxl"
+title = "Impromptu in A-flat major, D. 899 No. 4"
+composer = "Franz Schubert"
+rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 116
+
+[[edit]]
+old = '''\KEYB \bar ".|:-|"
+  %--- 107'''
+new = '''\KEYB \bar ".|:"
+  %--- 107'''
+why = "第 107 小节的反复起始记号换成转换器认得的写法，否则中段会从第 1 小节反复"
+
+[[edit]]
+old = '''\KEYB \bar ".|:-|" \oneVoice
+  %--- 107'''
+new = '''\KEYB \bar ".|:" \oneVoice
+  %--- 107'''
+why = "第 107 小节下行谱表的反复起始记号换成转换器认得的写法，否则中段会从第 1 小节反复"

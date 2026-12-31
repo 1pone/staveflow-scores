@@ -1,0 +1,21 @@
+title = "Impromptu in A-flat major, D. 899 No. 4"
+title_zh = "即兴曲 降A大调 Op. 90 No. 4"
+aliases = ["Impromptu Op. 90 No. 4", "即兴曲"]
+level = 4
+license = "Public Domain"
+credit = "Ph. Raynaud, Mutopia Project (Mutopia-2008/09/28-1552)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly"
+edition = "Breitkopf & Härtel, 1888"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 ASAP 数据集里的 MusicXML（独立录入）逐小节比较起音：不同处是第 62、64、234、236 小节的八度（对方低八度，独立 MIDI 同本谱），第 7、24、67、70、174–181 小节的几个音和若干延音线（对方与本谱不同，独立 MIDI 同本谱，保留本谱）",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 77、108、131、155、171、183、249 小节不同，这些地方 ASAP 同本谱，保留本谱",
+    "演奏顺序 1–122、107–120、123–160、125–277：三声中部两段各反复一次，再现部在来源里是写出来的",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "把第 107 小节的反复起始记号换成转换器认得的写法，音符未改",
+    "速度取四分音符 = 116",
+]
+issues = []
