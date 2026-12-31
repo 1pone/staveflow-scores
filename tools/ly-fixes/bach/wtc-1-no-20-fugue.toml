@@ -7,3 +7,8 @@ rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
 [[tempo]]
 measure = 1
 quarter = 76
+
+[[edit]]
+old = '''a,8 b, cis dis e8 e16 d e8 fis g4'''
+new = '''a,8 b, cis dis e8 e16 dis e8 fis g4'''
+why = "第 11 小节低音第 3 拍后的十六分音符：Bach-Gesellschaft 第 14 卷第 71 页同一声部前面刚写过升 D3，这里没有还原号，照记谱规则仍是升 D3（同一谱要还原时会写还原号，例如第 28 小节的 G3）；来源和一份独立录入 MIDI 都作还原 D3"
