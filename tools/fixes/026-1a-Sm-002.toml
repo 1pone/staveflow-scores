@@ -1,0 +1,30 @@
+out = "polonaises/op-26-no-2"
+title = "Polonaise in E-flat minor, Op. 26 No. 2"
+title_zh = "降e小调波兰舞曲 Op. 26 No. 2"
+level = 5
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 96, 69 = 84, 105 = 96 }
+changes = ["速度：来源只有 Maestoso、meno mosso、Tempo primo，按常见演奏取 ♩=96、84、96"]
+fix = [
+  { bar = 13, hand = "LH", at = 2.5, add = "Bb3", dur = 0.5, why = "德国初版、现代版这一和弦都有降 B3" },
+  { bar = 61, hand = "LH", at = 2.5, add = "Bb3", dur = 0.5, why = "德国初版、现代版这一和弦都有降 B3" },
+  { bar = 117, hand = "LH", at = 2.5, add = "Bb3", dur = 0.5, why = "德国初版、现代版这一和弦都有降 B3" },
+  { bar = 165, hand = "LH", at = 2.5, add = "Bb3", dur = 0.5, why = "德国初版、现代版这一和弦都有降 B3" },
+  { bar = 94, hand = "RH", at = 2.875, note = "A#3", to = "B3", why = "德国初版和现代版是 B3" },
+  { bar = 132, hand = "LH", at = 0.5, note = "Cb4", to = "C4", why = "德国初版和现代版是还原 C，同一段落其余各处也是还原 C：法国初版漏了还原号" },
+  { bar = 132, hand = "LH", at = 0.75, note = "Cb4", to = "C4", why = "德国初版和现代版是还原 C，同一段落其余各处也是还原 C：法国初版漏了还原号" },
+  { bar = 132, hand = "LH", at = 1, note = "Cb4", to = "C4", why = "德国初版和现代版是还原 C，同一段落其余各处也是还原 C：法国初版漏了还原号" },
+  { bar = 132, hand = "LH", at = 1.5, note = "Cb4", to = "C4", why = "德国初版和现代版是还原 C，同一段落其余各处也是还原 C：法国初版漏了还原号" },
+  { bar = 132, hand = "LH", at = 1.75, note = "Cb4", to = "C4", why = "德国初版和现代版是还原 C，同一段落其余各处也是还原 C：法国初版漏了还原号" },
+  { bar = 152, hand = "RH", at = 0, note = "Db3", to = "D3", why = "左手同时响还原 D2；德国初版和现代版都是还原 D" },
+  { bar = 153, hand = "LH", at = 2.5, note = "Gb2", to = "", why = "德国初版和现代版左手只有降 E 和降 B，同一音型其余各处也没有这个降 G" },
+  { bar = 153, hand = "LH", at = 2.75, note = "Gb2", to = "", why = "德国初版和现代版左手只有降 E 和降 B，同一音型其余各处也没有这个降 G" },
+  { line = 1961, find = "4A-\t8A-L", replace = "4An\t8AnL", note = "第 166 小节左手第 1 拍的 A 改为还原 A", why = "德国初版、现代版和同一段落第 13、61、117、165 小节都是还原 A" },
+]
+checks = [
+  "用 Staveflow 渲染看过第 10–11 小节",
+  "和德国初版（Breitkopf & Härtel）的录入逐小节比较音高和起点，和 Knute Snortum 的 LilyPond 版（只用于核对）逐音比较，只有底本不同的地方逐条看过",
+  "两种初版一致而现代版不同的地方照初版，如第 90 小节第 2 拍后半的升 A3",
+  "没有找到这首的 MIDI",
+]

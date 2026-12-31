@@ -1,0 +1,29 @@
+title = "Polonaise in E-flat minor, Op. 26 No. 2"
+title_zh = "降e小调波兰舞曲 Op. 26 No. 2"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/026-1a-Sm-002.krn"
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "用 Staveflow 渲染看过第 10–11 小节",
+    "和德国初版（Breitkopf & Härtel）的录入逐小节比较音高和起点，和 Knute Snortum 的 LilyPond 版（只用于核对）逐音比较，只有底本不同的地方逐条看过",
+    "两种初版一致而现代版不同的地方照初版，如第 90 小节第 2 拍后半的升 A3",
+    "没有找到这首的 MIDI",
+]
+changes = [
+    "第 13 小节左手 @2.5 补上 Bb3（0.5 拍）：德国初版、现代版这一和弦都有降 B3",
+    "第 61 小节左手 @2.5 补上 Bb3（0.5 拍）：德国初版、现代版这一和弦都有降 B3",
+    "第 94 小节右手 @2.875 A#3 改为 B3：德国初版和现代版是 B3",
+    "第 117 小节左手 @2.5 补上 Bb3（0.5 拍）：德国初版、现代版这一和弦都有降 B3",
+    "第 132 小节左手 @0.5 Cb4 改为 C4；左手 @0.75 Cb4 改为 C4；左手 @1 Cb4 改为 C4；左手 @1.5 Cb4 改为 C4；左手 @1.75 Cb4 改为 C4：德国初版和现代版是还原 C，同一段落其余各处也是还原 C：法国初版漏了还原号",
+    "第 152 小节右手 @0 Db3 改为 D3：左手同时响还原 D2；德国初版和现代版都是还原 D",
+    "第 153 小节左手 @2.5 去掉 Gb2；左手 @2.75 去掉 Gb2：德国初版和现代版左手只有降 E 和降 B，同一音型其余各处也没有这个降 G",
+    "第 165 小节左手 @2.5 补上 Bb3（0.5 拍）：德国初版、现代版这一和弦都有降 B3",
+    "第 166 小节第 166 小节左手第 1 拍的 A 改为还原 A：德国初版、现代版和同一段落第 13、61、117、165 小节都是还原 A",
+    "速度：来源只有 Maestoso、meno mosso、Tempo primo，按常见演奏取 ♩=96、84、96",
+]
+issues = []
