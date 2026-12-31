@@ -1,0 +1,74 @@
+out = "other-works/fantasy-op-49"
+title = "Fantasy in F minor, Op. 49"
+title_zh = "F小调幻想曲 Op. 49"
+aliases = ["Fantaisie", "Fantasy", "幻想曲"]
+level = 5
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "draft"
+checks = [
+  "只和德国初版（Breitkopf）的录入逐音比较过（没有可用的现代版和 MIDI），两版不同处对照曲中重复的段落看过",
+  "转换前音数核对过；渲染看过开头和改动较多的段落",
+]
+issues = [
+  "还没有和任何现代版对照，两版初版共同的错误可能没发现",
+  "两版初版不同、没有旁证而照法国初版的地方：第 26、34 小节第四拍左手和弦的排列；第 28、36 小节第二拍左手没有 G3；第 73 小节末左手 Ab3；第 195 小节左手 Gb3；第 220 小节没有另弹 G4；第 234 小节末两个音的时值；第 266、294 小节和弦少一个音",
+]
+tempo = { 1 = 72, 43 = 144, 199 = 66, 223 = 144, 320 = 56, 322 = 144 }
+changes = [
+  "速度：来源只有 Tempo di marcia、doppio movimento、Lento sostenuto 等文字，数值按常见演奏取近似值",
+]
+fix = [
+  { line = 2538, find = "[[12B-<", replace = "12B-<", note = "右手 Bb3 不连到下一小节", why = "这个音在级进音型里，延到下一小节无法记出，改为重弹" },
+  { line = 2542, find = "4B-<]]", replace = "4B-<", note = "同上，下一小节一侧", why = "这个音在级进音型里，延到下一小节无法记出，改为重弹" },
+  { line = 4302, find = "*v\t*v\t*\t*\t*", replace = "*\t*v\t*v\t*\t*", note = "声部合并记号的列位置改正", why = "来源录入笔误（并的应是右手两个声部）" },
+  { line = 3315, find = "8bcb-L", replace = "8bbb-L", note = "右手 @0 录错的音改为 Bb", why = "来源录入笔误；德国初版同处（也录成同样的字样）按上下文为 Bb" },
+  { line = 100, find = ".\t[(>8qc/\t.\t.\t.", replace = ".\t(>8qc/\t.\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 101, find = "8.FL< 8.FF\t4ryy\t4ee-\\ 4a-\\ 4c\\)]\t.\t.", replace = "8.FL< 8.FF\t4ryy\t4ee-\\ 4a-\\ 4c\\)\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 979, find = ".\t[<8qddd-/\t.\t.", replace = ".\t<8qddd-/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 980, find = "12E-L\t8.cccc 8.ddd-]\t.\t.", replace = "12E-L\t8.cccc 8.ddd-\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 1080, find = ".\t[<8qdd-/\t.\t.", replace = ".\t<8qdd-/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 1081, find = "12E-L\t8.ccc 8.dd-]\t.\t.", replace = "12E-L\t8.ccc 8.dd-\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 2173, find = ".\t[<8qccc-/\t.\t.", replace = ".\t<8qccc-/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 2174, find = "12D-L\t8.bbb- 8.ccc-]\t.\t.", replace = "12D-L\t8.bbb- 8.ccc-\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 2275, find = ".\t[<8qcc-/\t.\t.", replace = ".\t<8qcc-/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 2276, find = "12D-L\t8.bb- 8.cc-]\t.\t.", replace = "12D-L\t8.bb- 8.cc-\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 3275, find = ".\t[<8qggg-/\t.\t.", replace = ".\t<8qggg-/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 3276, find = "12A-L\t8ffff 8ggg-]\t.\t.", replace = "12A-L\t8ffff 8ggg-\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 3375, find = ".\t[<8qgg-/\t.\t.", replace = ".\t<8qgg-/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 3376, find = "12AA-L\t8.fff 8.gg-]\t.\t.", replace = "12AA-L\t8.fff 8.gg-\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { bar = 43, hand = "RH", at = 2.6667, note = "F3", dur = 1.333333, why = "@p" },
+  { bar = 45, hand = "RH", at = 2.6667, note = "Ab3", dur = 1.333333, why = "@p" },
+  { bar = 47, hand = "RH", at = 2.6667, note = "C4", dur = 1.333333, why = "@p" },
+  { bar = 48, hand = "RH", at = 2.6667, note = "Eb4", dur = 1.333333, why = "@p" },
+  { bar = 49, hand = "RH", at = 2.6667, note = "G4", dur = 1.333333, why = "@p" },
+  { bar = 56, hand = "RH", at = 2.6667, note = "Gb3", dur = 1.333333, why = "@p" },
+  { bar = 58, hand = "RH", at = 2.6667, note = "Bb3", dur = 1.333333, why = "@p" },
+  { bar = 59, hand = "RH", at = 2.6667, note = "Db4", dur = 1.333333, why = "@p" },
+  { bar = 180, hand = "RH", at = 2.6667, note = "Eb3", dur = 1.333333, why = "@p" },
+  { bar = 182, hand = "RH", at = 2.6667, note = "Eb3", dur = 1.333333, why = "@p" },
+  { bar = 184, hand = "RH", at = 2.6667, note = "Eb3", dur = 1.333333, why = "@p" },
+  { bar = 186, hand = "RH", at = 2.6667, note = "Eb3", dur = 1.333333, why = "@p" },
+  { bar = 27, hand = "LH", at = 3, add = "C4", dur = 1, why = "德国初版和第 35 小节同一处（两版）都有 C4" },
+  { bar = 55, hand = "RH", at = 0, add = "Eb3", dur = 4, why = "@e" },
+  { bar = 55, hand = "RH", at = 0, note = "Eb3", tie = true, why = "@e" },
+  { bar = 106, hand = "LH", at = 3, note = "Db4", to = "D4", why = "德国初版作 D 本位音，和右手的 D 一致" },
+  { bar = 112, hand = "RH", at = 3.75, note = "Bb3", to = "Ab3", why = "德国初版和第 116 小节同一处（两版）都是 Ab3" },
+  { bar = 122, hand = "LH", at = 1, note = "Eb3", to = "E3", why = "@n" },
+  { bar = 122, hand = "LH", at = 1.5, note = "Eb3", to = "E3", why = "@n" },
+  { bar = 122, hand = "LH", at = 2, note = "Eb3", to = "E3", why = "@n" },
+  { bar = 122, hand = "LH", at = 2.5, note = "Eb3", to = "E3", why = "@n" },
+  { bar = 122, hand = "LH", at = 3, note = "Eb3", to = "E3", why = "@n" },
+  { bar = 122, hand = "LH", at = 3.5, note = "Eb3", to = "E3", why = "@n" },
+  { bar = 147, hand = "RH", at = 2.3333, note = "D4", to = "Db4", why = "德国初版和第 149 小节同一音型（两版）都是 Db4" },
+  { bar = 148, hand = "LH", at = 3.5, note = "Ab5", to = "A5", why = "同一组琶音下面两个八度都是 A 本位音，这里漏了本位号" },
+  { bar = 160, hand = "LH", at = 3.6667, note = "F3", to = "Gb3", why = "德国初版和第 161 小节同一处（两版）都是 Gb3" },
+  { bar = 175, hand = "RH", at = 3.6667, note = "Db3", to = "F3", why = "德国初版作 F3，下行琶音每个八度都是 Db–Ab–F" },
+  { bar = 239, hand = "LH", at = 3.6667, note = "Db3", to = "C3", why = "德国初版作 C3，和本小节前半的对称音型一致" },
+  { bar = 258, hand = "RH", at = 3.6667, note = "E7", to = "E6", why = "德国初版作 E6；每组第三个音都是第二个音高八度" },
+]
+
+[why]
+g = "初版把倚音和主音用弧线连着，应用里倚音不能延续"
+p = "分解和弦里按住的音要留到小节末，来源的时值录短了，延音线接不上"
+e = "第 44 小节等同一写法的和弦有根音，德国初版这里也有 Eb3"
+n = "这是 E 属七和弦（右手 G#–B–E），E 应是本位音，两版都漏了本位号"
