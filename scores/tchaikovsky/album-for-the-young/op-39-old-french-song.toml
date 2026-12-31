@@ -9,12 +9,13 @@ edition = "Schirmer, 1904"
 status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "32 小节全部对照印刷谱图像（Hamburg: D. Rahter，第 3 册，作曲家修订版，巴伐利亚州立图书馆藏本）逐小节看过：除第 18 小节外音符和延音都一致",
-    "第 8 小节末的 pp 只见于来源所据的 Schirmer 版，Rahter 版没有，保留来源写法",
+    "32 小节全部对照印刷谱图像（D. Rahter 封面、内页为 Max Vogrich 校订版的第 3 册，内页署 Copyright 1896 by G. Schirmer，巴伐利亚州立图书馆藏本 bsb11509787）逐小节看过：除第 18 小节外音符和延音都一致",
+    "第 18 小节另对照 Emil von Sauer 校订版（Leipzig: D. Rahter，波兰国家图书馆藏本）：两种印刷谱相同；没有看到 Jurgenson 初版",
+    "第 8 小节末的 pp 只见于来源所据的 Schirmer 1904 年版，上述 Vogrich 校订版没有，保留来源写法",
     "用 Staveflow 渲染看过改动的第 18 小节",
 ]
 changes = [
-    "第 18 小节左手后两音 C4 E♭4 改为 B♭3 D4：印刷谱如此，来源误抄成前后小节的和弦",
+    "第 18 小节左手后两音 C4 E♭4 改为 B♭3 D4：Vogrich 和 Sauer 两种校订版都如此，来源和前后小节的和弦相同",
     "速度取四分音符 = 72",
 ]
 issues = []
