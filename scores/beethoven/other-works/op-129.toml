@@ -1,0 +1,25 @@
+title = "Rondo a capriccio in G major, Op. 129 (Rage over a Lost Penny)"
+title_zh = "G大调随想回旋曲《丢失一分钱的愤怒》Op. 129"
+aliases = ["Rage over a Lost Penny", "Die Wut über den verlorenen Groschen", "Rondo a capriccio", "丢失一分钱的愤怒", "丢了一分钱的愤怒", "失去一分钱的愤怒"]
+level = 5
+license = "CC0 1.0"
+credit = "Magnus Lewis-Smith, Mutopia Project (Mutopia-2015/01/17-498)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly"
+edition = "Augener（来源所写）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的两份 MIDI（书写顺序、反复展开）逐音比较一致",
+    "和一份另行录入的 MIDI（huggingface drengskapur/midi-classical-music 的 beethoven-rage_over_a_lost_pennny）按小节比较起拍和音高；分歧逐处放大对照全集版印刷谱，除下面已改的三处外是那份 MIDI 写开的颤音、倚音、反复，或它自己的错音和节奏",
+    "对照 Breitkopf & Härtel 全集版（Serie 18 No. 191，巴伐利亚州立图书馆数字化 bsb00042429）：每页整页看过一遍、分歧处放大看；不是逐音通读",
+    "演奏顺序：1–64，反复两段（一房子换二房子），E 大调两段各反复一次，接到结尾；和全集版的反复记号一致",
+    "用 Staveflow 渲染看过开头和第 101 秒附近",
+]
+changes = [
+    "速度：取四分音符 = 152（来源没有写速度）",
+    "第 25 小节左手第三个和弦去掉 G2 B2，只留 E2 E3（全集版只印八度）",
+    "第 190 小节右手第二个十六分音符 E5 改为 F5（全集版印还原 F）",
+    "第 242 小节右手四分音符 D5 改为 C5（全集版）",
+]
+issues = [
+    "来源所据是 Augener 版（没有看到）；颤音和回音按记号，不展开弹",
+]

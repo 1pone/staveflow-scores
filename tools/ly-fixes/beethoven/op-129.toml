@@ -1,0 +1,26 @@
+source = "ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly"
+out = "scores/beethoven/other-works/op-129.mxl"
+title = "Rondo a capriccio in G major, Op. 129"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Magnus Lewis-Smith for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 152
+
+[[edit]]
+old = "<e g b e>8 <e g b e> r <e g b e> |"
+new = "<e g b e>8 <e g b e> r <e e'> |"
+why = "第 25 小节左手第三个和弦只留 E2 E3：旧全集版只印八度"
+
+[[edit]]
+old = "c e! c af f c' af f |"
+new = "c f c af f c' af f |"
+why = "第二个十六分音符应是 F5（旧全集版印还原 F），来源误作 E5"
+
+[[edit]]
+old = """g8 ef d4 |
+    } \\\\ { g,2 | g2 | }"""
+new = """g8 ef c4 |
+    } \\\\ { g2 | g2 | }"""
+why = "四分音符应是 C5（旧全集版），来源误作 D5；第二声部的 g 随相对音高改写，实际音不变"
