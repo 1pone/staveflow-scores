@@ -1,0 +1,19 @@
+# 用 tools/ly-fixes/patch.py 转（同一段文字出现不止一次）
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-15-baba-yaga.mxl"
+title = "Pictures at an Exhibition: The Hut on Fowl's Legs (Baba Yaga)"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''\\tag #'layout \{ r4 \}\s*\\tag #'midi\s*\{ r4 \\sustainOff \}'''
+new = '''r4 \\sustainOff'''
+regex = true
+count = 3
+why = "踏板：来源只在 MIDI 版里放开，排版版一直踩着"
+
+[[edit]]
+old = "| <bf' ef g bf>8 [ \\sf <d, d'> <ef ef'> <bf bf'> ]"
+new = "| <g' bf ef g>8 [ \\sf <d d'> <ef ef'> <bf bf'> ]"
+why = "第 155 小节第 1 个和弦：来源写成 B♭–E♭–G–B♭，Bessel 初版是 G–B♭–E♭–G，和来源自己的第 43、156 小节一致，独立 MIDI 有低音 G"

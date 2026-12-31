@@ -1,0 +1,26 @@
+title = "Pictures at an Exhibition: The Hut on Fowl's Legs (Baba Yaga)"
+title_zh = "图画展览会：鸡脚上的小屋（雅加婆婆）"
+aliases = ["Baba Yaga", "The Hut on Hen's Legs", "La cabane sur des pattes de poule", "鸡脚上的小屋", "巴巴雅嘎", "女巫的小屋", "Избушка на курьих ножках", "Баба-Яга", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按起音顺序比较：它大量做八度加倍、加低音，震音写法也不同，差异没有逐条裁定，以逐小节对照印刷谱为准",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读全曲：第 155 小节来源笔误，已改；后段与前段相同的小节还做了两段互相对照；其余除 issues 所列外一致",
+    "用 Staveflow 渲染看过第 27–30 小节",
+]
+changes = [
+    "第 155 小节第 1 个和弦 B♭–E♭–G–B♭ 改为 G–B♭–E♭–G",
+    "踏板：按来源 MIDI 版的位置放开（排版版一直踩着）",
+    "速度：Allegro con brio 四分音符 = 144，Andante mosso 72，Allegro molto 144（照来源）",
+]
+issues = [
+    "第 29 小节第 1 个和弦最低音：初版和独立 MIDI 是 G3，来源是 E3（和第 25、27 小节的八度模进一致），照来源",
+    "第 75–76 小节：初版比来源低八度（没有 8va），平行的第 187–188 小节初版印了 8va、和来源一致，照来源",
+    "第 89–92 小节左手：初版是单音，来源是八度，照来源",
+    "第 118 小节左手长音：初版是 G1，来源和独立 MIDI 是 E1，照来源",
+]
