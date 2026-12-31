@@ -5,10 +5,6 @@ title = "Intermezzo in A major, Op. 118 No. 2"
 composer = "Johannes Brahms"
 rights = "Typeset by Aron Fay for the Mutopia Project. Public Domain"
 
-[[tempo]]
-measure = 1
-quarter = 76
-
 [[edit]]
 old = '''      fis8[( d8) \m a,8( fis,)] \u <e a>4 |'''
 new = '''      a8[( d8) \m a,8( fis,)] \u <e a>4 |'''
@@ -32,3 +28,142 @@ why = "第 107 小节左手一处 E3 改为 D3"
 old = '''      <fis ais dis> <cis ais cis'>'''
 new = '''      <dis ais dis'> <cis ais cis'>'''
 why = "第 59 小节首个和弦高音补成 Eb5（来源漏了八度记号）"
+
+[[edit]]
+old = '''<e gis>[ cis'] <b fis>[ b] <e, b,>[ e] |
+      \voiceFour a,2'''
+new = '''<e gis>[ cis'] <b, fis>[ b] <e, b,>[ e] |
+      \voiceFour a,2'''
+why = "第 37 小节左手第二拍低音 B3 改为 B2（初版、独立 MIDI）"
+
+[[edit]]
+old = '''<e gis>[ cis'] <b fis>[ b] <e, b,>[ e] |
+      a,2 a,4~'''
+new = '''<e gis>[ cis'] <b, fis>[ b] <e, b,>[ e] |
+      a,2 a,4~'''
+why = "第 105 小节左手第二拍低音 B3 改为 B2（初版、独立 MIDI）"
+
+[[edit]]
+old = '''      <d e>4 <d e>  <d e>(  |
+      d2) <c f>4~           |
+
+      % measure 21, v2'''
+new = '''      <d e\repeatTie>4 <d e>  <d e>(  |
+      d2) <c f>4~           |
+
+      % measure 21, v2'''
+why = "第 18→19 小节 E4 延音（初版），来源分在两个声部里漏了"
+
+[[edit]]
+old = '''      <d e>4 <d e>  <d e>(  |
+      d2) <c f>4~           |
+
+      % measure 89, v2'''
+new = '''      <d e\repeatTie>4 <d e>  <d e>(  |
+      d2) <c f>4~           |
+
+      % measure 89, v2'''
+why = "第 86→87 小节 E4 延音（初版）"
+
+[[edit]]
+old = '''      % measure 17, v1
+      fis e) e( |
+      fis e) e\( |
+      b a gis |'''
+new = '''      % measure 17, v1
+      fis e) e( |
+      fis e) e\( |
+      b a gis~ |'''
+why = "第 19→20 小节 G#4 延音（初版、独立 MIDI）"
+
+[[edit]]
+old = '''      % measure 85, v1
+      fis e) e( |
+      fis e) e\( |
+      b a gis |'''
+new = '''      % measure 85, v1
+      fis e) e( |
+      fis e) e\( |
+      b a gis~ |'''
+why = "第 87→88 小节 G#4 延音（初版、独立 MIDI）"
+
+[[edit]]
+old = '''<d fis>2 <d fis a>4~ |
+      <fis a> <e gis>2 |'''
+new = '''<d fis>2 <d fis a>4( |
+      <fis a>) <e gis>2 |'''
+why = "第 40→41 小节是 F#4→A4、D4→F#4 的连线，不是延音线（初版；同第 108→109 小节）"
+
+[[tempo]]
+measure = 1
+quarter = 76
+
+[[tempo]]
+measure = 38
+at = 2
+quarter = 80      # un poco animato
+
+[[tempo]]
+measure = 45
+at = 1
+quarter = 70      # rit.
+
+[[tempo]]
+measure = 46
+at = 2
+quarter = 63      # più lento
+
+[[tempo]]
+measure = 49
+quarter = 76      # in tempo
+
+[[tempo]]
+measure = 56
+at = 1
+quarter = 66      # rit.
+
+[[tempo]]
+measure = 57
+quarter = 60      # più lento
+
+[[tempo]]
+measure = 63
+at = 1
+quarter = 54      # rit.
+
+[[tempo]]
+measure = 65
+quarter = 76      # Tempo primo
+
+[[tempo]]
+measure = 74
+at = 1
+quarter = 66      # rit.
+
+[[tempo]]
+measure = 76
+at = 2
+quarter = 76      # a tempo
+
+[[tempo]]
+measure = 106
+at = 2
+quarter = 80      # un poco animato
+
+[[tempo]]
+measure = 113
+at = 1
+quarter = 70      # rit.
+
+[[tempo]]
+measure = 114
+at = 2
+quarter = 63      # più lento
+
+[[dynamic]]
+measure = 30
+value = "f"      # 初版有，来源漏写
+
+[[dynamic]]
+measure = 98
+value = "f"      # 同上
