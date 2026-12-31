@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV988/bwv-988-v30/bwv-988-v30.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-30.mxl"
+title = "Goldberg Variations, BWV 988: Variation 30"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 70
+
+[[edit]]
+old = '''d,_\markup { "Aria da Capo e Fine." }'''
+new = '''d,'''
+why = "谱上的 Aria da Capo e Fine 指整套变奏结束后回到另一首 Aria，这里一个变奏一个文件，去掉这行字，免得播放时跳回本变奏开头"

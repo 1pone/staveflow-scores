@@ -1,0 +1,21 @@
+source = "ftp/BachJS/BWV988/bwv-988-v24/bwv-988-v24.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-24.mxl"
+title = "Goldberg Variations, BWV 988: Variation 24"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 90
+
+[[edit]]
+old = '''a8 [ \change Staff = "upper" \stemDown d cis ] d16 [ e fis8 e ] fis [ g16 fis e d ] | % 13'''
+new = '''a8 [ \change Staff = "upper" \stemDown d cis ] d16 [ e fis8 e ] fis [ a16 g fis e ] | % 13'''
+why = "第 13 小节末拍应是 F#4 A4 G4 F#4 E4（Bach-Gesellschaft 第 3 卷第 296 页），来源低了一级（G F# E D）"
+
+[[edit]]
+old = '''(?<![a-z\\])([a-g](?:is|es|s)?)([!?]?[',]*[0-9]*\.?)([\^_]?\s*)\(((?:\s|\||%[^\n]*\n|\\once[^\n]*\n|\\(?!\()[a-zA-Z]+|\}|\{|\[|\]|\\alternative)*)\1([!?]?(?:8|16|4|2|32)\.?)[\^_]?(\s*)\)'''
+new = '''\1\2\3~\4\1\5\6'''
+regex = true
+count = 9
+why = "来源用圆滑线记号 ( ) 连接同一个音，Bach-Gesellschaft 第 3 卷印的是延音线；按延音线处理，免得同音重弹"

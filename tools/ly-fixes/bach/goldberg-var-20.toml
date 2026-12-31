@@ -1,0 +1,31 @@
+source = "ftp/BachJS/BWV988/bwv-988-v20/bwv-988-v20.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-20.mxl"
+title = "Goldberg Variations, BWV 988: Variation 20"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 90
+
+[[edit]]
+old = '''r16 fis16 r16 d16 r16 b16 r16 g16 r16 \clef "bass" f16 e d | % 5'''
+new = '''r16 g16 r16 d16 r16 b16 r16 g16 r16 \clef "bass" f16 e d | % 5'''
+why = "第 5 小节第一个音应是 G4（Bach-Gesellschaft 第 3 卷第 290 页），来源误作 F#4"
+
+[[edit]]
+old = '''\tuplet 3/2  { cis16 [ b cis ] } \hideTuplet
+    \tuplet 3/2  { d16 [ cis d ] }'''
+new = '''\tuplet 3/2  { c16 [ b c ] } \hideTuplet
+    \tuplet 3/2  { d16 [ c d ] }'''
+why = "第 9 小节三个 C 没有升号（同上第 290 页），来源误作 C#"
+
+[[edit]]
+old = '''g8 [ \clef "bass" g, fis a fis d'] \clef "treble" | % 14'''
+new = '''g8 [ \clef "bass" g, fis a d, d'] \clef "treble" | % 14'''
+why = "第 14 小节第五个音应是 D3（同上第 290 页），来源误作 F#3"
+
+[[edit]]
+old = '''\tuplet 3/2 { c16 [ a fis } c8-. ] c8-. [c-. c-. c'-.] | % 28'''
+new = '''\tuplet 3/2 { c16 [ a fis } d8-. ] d8-. [d-. d-. c'-.] | % 28'''
+why = "第 28 小节四个重复的八分音符是 D4（同上第 291 页），来源误作 C4"

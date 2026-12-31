@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV988/bwv-988-v13/bwv-988-v13.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-13.mxl"
+title = "Goldberg Variations, BWV 988: Variation 13"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 52

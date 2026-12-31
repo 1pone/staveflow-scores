@@ -1,0 +1,30 @@
+source = "ftp/BachJS/BWV988/bwv-988-v26/bwv-988-v26.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-26.mxl"
+title = "Goldberg Variations, BWV 988: Variation 26"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 96
+
+[[edit]]
+old = '''\\time 18/16'''
+new = ''''''
+regex = true
+count = 10
+why = "18/16 是记谱写法：实际按 3/4 拍、每拍六连音处理（源文件用 scaleDurations 4:6 表示），去掉拍号切换"
+
+[[edit]]
+old = '''\\set Timing\.measureLength = #\(ly:make-moment 3/4\)'''
+new = ''''''
+regex = true
+count = 10
+why = "同上"
+
+[[edit]]
+old = '''\\(remove|consists) "Timing_translator"'''
+new = ''''''
+regex = true
+count = 2
+why = "两行谱各自计拍只是排版需要，这里按统一的 3/4 处理"

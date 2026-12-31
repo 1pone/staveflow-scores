@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV988/bwv-988-v16/bwv-988-v16.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-16.mxl"
+title = "Goldberg Variations, BWV 988: Variation 16"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = '''g,16 [ b a c a d ]| % 29'''
+new = '''g,16 [ b a c b d ]| % 29'''
+why = "这一小节第五个音应是 B3（Bach-Gesellschaft 第 3 卷第 285 页），来源误作 A3"

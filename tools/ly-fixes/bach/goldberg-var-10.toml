@@ -1,0 +1,16 @@
+source = "ftp/BachJS/BWV988/bwv-988-v10/bwv-988-v10.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-10.mxl"
+title = "Goldberg Variations, BWV 988: Variation 10"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 144
+
+[[edit]]
+old = '''(?<![a-z\\])([a-g](?:is|es|s)?)([!?]?[',]*[0-9]*\.?)([\^_]?\s*)\(((?:\s|\||%[^\n]*\n|\\once[^\n]*\n|\\(?!\()[a-zA-Z]+|\}|\{|\[|\]|\\alternative)*)\1([!?]?(?:8|16|4|2|32)\.?)([\^_]?\s*)\)'''
+new = '''\1\2\3~\4\1\5\6'''
+regex = true
+count = 1
+why = "来源用圆滑线记号 ( ) 连接同一个音，Bach-Gesellschaft 第 3 卷印的是延音线；按延音线处理，免得同音重弹"

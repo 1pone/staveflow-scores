@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV988/bwv-988-v22/bwv-988-v22.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-22.mxl"
+title = "Goldberg Variations, BWV 988: Variation 22"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 132

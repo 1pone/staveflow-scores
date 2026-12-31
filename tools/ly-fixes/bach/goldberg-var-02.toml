@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV988/bwv-988-v02/bwv-988-v02.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-02.mxl"
+title = "Goldberg Variations, BWV 988: Variation 2"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by JD Erickson for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 80

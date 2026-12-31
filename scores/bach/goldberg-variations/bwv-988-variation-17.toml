@@ -1,0 +1,21 @@
+title = "Goldberg Variations, BWV 988: Variation 17"
+title_zh = "哥德堡变奏曲 第17变奏 BWV 988"
+aliases = ["Goldberg Variation 17", "哥德堡变奏17", "哥德堡变奏曲"]
+level = 5
+license = "CC BY-SA 3.0"
+credit = "Hajo Dezelski, Mutopia Project (Mutopia-2014/03/24-1414)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV988/bwv-988-v17/bwv-988-v17.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值只在两个声部共用一个键的地方不同",
+    "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）逐小节比较：差别里的装饰音和倚音是对方把记号写成了实际音符",
+    "差别处对照 Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 286-287 页判断；没有逐小节通读",
+]
+changes = [
+    "来源用圆滑线记号 ( ) 连接同一个音，Bach-Gesellschaft 第 3 卷印的是延音线；按延音线处理，免得同音重弹",
+    "速度取四分音符 = 100（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "颤音、波音、回音只显示记号，应用不展开",
+]

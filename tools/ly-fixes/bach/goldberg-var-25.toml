@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV988/bwv-988-v25/bwv-988-v25.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-25.mxl"
+title = "Goldberg Variations, BWV 988: Variation 25"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 36
+
+[[edit]]
+old = '''\appoggiatura  f16 as8 ~'''
+new = '''\appoggiatura  c16 as'8 ~'''
+why = "第 2 小节 A-flat5 前的倚音应是 C5（Bach-Gesellschaft 第 3 卷第 298 页，和第 1 小节同型），来源误作 F5"
+
+[[edit]]
+old = '''{ g8 [ fis16 e ] fis4 r4 }'''
+new = '''{ g8\repeatTie [ fis16 e ] fis4 r4 }'''
+why = "第二结尾开头的 G4 和反复前的同音之间印有延音线（同上），来源没写 \\repeatTie"

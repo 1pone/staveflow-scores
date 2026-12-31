@@ -1,0 +1,21 @@
+source = "ftp/BachJS/BWV988/bwv-988-v28/bwv-988-v28.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-28.mxl"
+title = "Goldberg Variations, BWV 988: Variation 28"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 72
+
+[[edit]]
+old = '''g,8 [ d''8 ] | % 18'''
+new = '''g,8 [ b'8 ] | % 18'''
+why = "第 18 小节末一个八分音符应是 B4（Bach-Gesellschaft 第 3 卷第 304 页），来源误作 D5"
+
+[[edit]]
+old = '''g8 [  \clef "bass" fis,,8 ]| % 27
+    \liftBeam d8 ['''
+new = '''g8 [  \clef "bass" a,,8 ]| % 27
+    \liftBeam d,8 ['''
+why = "第 27 小节末一个八分音符应是 A3（同上第 305 页），来源误作 F#3；下一行第一个音改写八度记号是为了保持原音高"

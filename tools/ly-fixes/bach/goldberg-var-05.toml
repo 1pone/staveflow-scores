@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV988/bwv-988-v05/bwv-988-v05.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-05.mxl"
+title = "Goldberg Variations, BWV 988: Variation 5"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 130
+
+[[edit]]
+old = '''fis8 [ \clef "treble" d'8 fis8  a8 ] d4 | % 16'''
+new = '''d,8 [ \clef "treble" d'8 fis8  a8 ] d4 | % 16'''
+why = "第 16 小节第一个音应是 D3（Bach-Gesellschaft 第 3 卷第 269 页），来源误作 F#3"
+
+[[edit]]
+old = '''c16^[ e d e ] g^[ e d e ] c' [ a g a] \clef "treble" | % 25'''
+new = '''c16^[ e d e ] a^[ e d e ] c' [ a g a] \clef "treble" | % 25'''
+why = "第 25 小节第 5 个十六分音符应是 A3（同上第 269 页），来源误作 G3"

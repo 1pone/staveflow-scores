@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV988/bwv-988-v09/bwv-988-v09.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-09.mxl"
+title = "Goldberg Variations, BWV 988: Variation 9"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+[[edit]]
+old = '''g16 [ fis16 e16 d16 ] e16 [ fis16 g16 e16'''
+new = '''g16 [ fis16 e16 dis16 ] e16 [ fis16 g16 e16'''
+why = "第 12 小节第三拍末的十六分音符印有升号，应是 D#4（Bach-Gesellschaft 第 3 卷第 273 页），来源漏了升号"

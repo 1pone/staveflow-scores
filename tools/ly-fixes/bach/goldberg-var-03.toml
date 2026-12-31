@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV988/bwv-988-v03/bwv-988-v03.ly"
+out = "scores/bach/goldberg-variations/bwv-988-variation-03.mxl"
+title = "Goldberg Variations, BWV 988: Variation 3"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[edit]]
+old = '''a16 [ b c a g fis ] g16 [ a b g a b ]| % 12'''
+new = '''a8 [ b16 a g fis ] g16 [ a b g a b ]| % 12'''
+why = "第 12 小节第二声部应是延到八分音符再接 B A G F#（Bach-Gesellschaft 第 3 卷第 267 页，也和第 11 小节的卡农声部一致），来源误作 B C A G F#"
