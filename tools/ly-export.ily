@@ -101,7 +101,7 @@
        ((stem-interface e g src) (set! stems (cons g stems)))
        ((stem-tremolo-interface e g src) (set! trems (cons g trems)))
        ((beam-interface e g src) (if (not (lyx-hidden? g)) (set! beams (cons g beams))))
-       ((tie-interface e g src) (set! ties (cons g ties)))
+       ((tie-interface e g src) (if (eq? (grob::name g) 'Tie) (set! ties (cons g ties))))
        ((clef-interface e g src)
         (set! clefs (cons (list (t) (car (where src)) g) clefs)))
        ((bar-line-interface e g src) (set! bars (cons (cons (t) g) bars)))
@@ -175,6 +175,13 @@
    (music-map (lambda (x) (if (procedure? (ly:music-property x 'midi-length #f))
                               (set! (ly:music-property x 'midi-length) (lambda (len ctx) len))) x) m))
 
+%% 正常排版时 \layout 会接在 \paper 后面；这里单独用，把 \paper 里的量补进去，否则有的程序算符头大小时会出错。
+#(define (lyx-paper def)
+   (let ((to (ly:output-def-scope def)))
+     (module-for-each (lambda (k v) (if (and (variable-bound? v) (not (module-variable to k))) (module-define! to k (variable-ref v))))
+                      (ly:output-def-scope (ly:parser-lookup '$defaultpaper)))
+     def))
+
 #(define (lyx-score score)
    (if (ly:score? score)
        (let* ((music (ly:score-music score))
@@ -194,7 +201,7 @@
                               (if (markup? v) (lyx-out 'header k v))))
                           '(title subtitle composer opus piece))))
           (list (ly:parser-lookup '$defaultheader) (ly:score-header score)))
-         (let ((g (ly:run-translator (lyx-spread music) (or own (ly:parser-lookup '$defaultlayout)))))
+         (let ((g (ly:run-translator (lyx-spread music) (lyx-paper (or own (ly:parser-lookup '$defaultlayout))))))
            #t)
          (close-port lyx-port)
          (for-each

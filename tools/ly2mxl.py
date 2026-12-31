@@ -83,6 +83,8 @@ def export(src, tmp, edits=(), version=None, timeout=300):
         v = own[1] if own else version or next((m[1] for q in files if (m := re.search(r'\\version\s*"([\d.]+)"', q.read_text("utf-8")))), None)
         if not v:
             raise Fail(f"{p.name} 没有 \\version，用 version 指定")
+        if (u := re.sub(r"\(ly:make-moment\s+(\d+)\s+(\d+)\s+0\s+0\s*\)", r"(ly:make-moment \1 \2)", t)) != t:
+            p.write_text(u, "utf-8")  # 倚音部分写成 0/0，新版会除零
         r = subprocess.run([LILY / "bin/convert-ly", "-e", "-f", v, p], capture_output=True, text=True, cwd=tmp)
         log += [f"convert-ly {p.name}: {l}" for l in r.stderr.splitlines() if "error" in l.lower()]
     # convert-ly 会漏的写法
@@ -130,6 +132,8 @@ class Score:
         for l in Path(path).read_text("utf-8").splitlines():
             k, *v = l.split("\t")
             self.rec[k].append(v)
+        if not self.rec["end"]:
+            raise Fail("lilypond 中途出错，没有导出完")
         self.warn = []
         self.ctx = {int(a): (b, c) for a, b, c in self.rec["context"]}
         self.header = {k: v for k, v in self.rec["header"]}
@@ -137,7 +141,7 @@ class Score:
         self.notes = [Note(int(n), F(t), F(g), F(d), int(lg), int(dots), F(sc), int(o) + 4, int(st), int(2 * F(al)),
                            int(s), int(v), int(F(ott)), h == "1", r == "1", pos)
                       for n, t, g, d, lg, dots, sc, o, st, al, s, v, ott, h, r, pos in self.rec["note"]]
-        self.end = max([F(self.rec["end"][0][0])] + [n.t + n.dur for n in self.notes if n.g == 0]) if self.rec["end"] else F(0)
+        self.end = max([F(self.rec["end"][0][0])] + [n.t + n.dur for n in self.notes if n.g == 0])
 
     def cadenza(self, limit, scale):
         """一长串倚音（华彩）写成占真实时间的音：Staveflow 只会把倚音往前挤，超过 12 个就叠在一起。后面的内容整体后移。"""
@@ -186,6 +190,11 @@ class Score:
             if missing := [n for n in names if n not in want]:
                 raise Fail(f"staves 没有列出谱表 {missing}，全部谱表：{names}")
             return {c: want[name(c)] for c in used}
+        if len(names) > 2:  # 中途加出来的谱表按名字归
+            side = {n: 1 if re.match(r"up|rh|right|treble|haut|sup|top", n, re.I) else 2 if re.match(r"down|dn|lo|lh|left|bass|bas|bot|inf", n, re.I) else 0 for n in names}
+            if sorted(set(side.values())) == [1, 2]:
+                self.warn.append(f"{len(names)} 行谱表按名字并成两行：{side}")
+                return {c: side[name(c)] for c in used}
         if len(names) != 2:
             raise Fail(f"有音的谱表是 {len(names)} 行：{names}")
         m = {c: names.index(name(c)) + 1 for c in used}
@@ -347,16 +356,33 @@ def build(sc, cfg):
         t_start.add(a)
         t_stop.add(b)
 
-    # Staveflow 把同时同音的几个声部合成一次发声，只看排在最前的那个有没有延音线：给同伴都标上
+    # Staveflow 把同时同音的几个声部合成一次发声，只看声部号最小的那个有没有延音线：让带延音线的长音排在前面
     same = collections.defaultdict(list)
     for n in visible:
         if not n.g:
             same[(n.t, staff_of[n.id], n.oct * 12 + [0, 2, 4, 5, 7, 9, 11][n.step] + n.alter)].append(n.id)
-    for g in same.values():
+    before = collections.defaultdict(list)  # 小节 → [(先, 后)]，声部
+    leads = collections.defaultdict(list)   # 同上，音
+    for (t, *_), g in same.items():
         if len(g) > 1 and t_start & set(g):
             far = max(dur[i] for i in g)
-            if any(i in t_start and dur[i] == far for i in g):
-                t_start |= set(g)
+            for i in set(g) - t_start:
+                # 短的那个连着后面、长的不连：长的多响一截，应用就接不上延音线，会多弹一次。音符的样子不变，只把时值减到一样
+                if dur[i] == far > (d := max(dur[j] for j in set(g) & t_start)):
+                    dur[i] = d
+                    warn.append(f"{STEPS[by[i].step]}{by[i].oct} 和另一声部用延音线连下去的同一个音重叠，时值减短（{pos(t)}）")
+            far = max(dur[i] for i in g)
+            if lead := next((i for i in g if i in t_start and dur[i] == far), None):
+                b4 = before[at_measure(t)]
+                reach = {by[lead].voice}
+                while more := {a for a, b in b4 if b in reach} - reach:
+                    reach |= more
+                for i in set(g) - t_start:
+                    if by[i].voice in reach:  # 排不开，只好给短的也标上
+                        t_start.add(i)
+                    else:
+                        b4.append((by[lead].voice, by[i].voice))
+                        leads[at_measure(t)].append((lead, i))
 
     stems = {}
     for d, ids in sc.rec["stem"]:
@@ -607,12 +633,32 @@ def build(sc, cfg):
             goto(tick(t))
             xml.append(x)
         goto(tick(a))
+        # 源文件的一个声部里时值重叠的音分到几个声部去写
+        ends_at, lane, of = collections.defaultdict(list), {}, {}
+        items = [(x[0], 1, -x[2], x[3].voice, x) for x in out[m] if not x[1]] + [(r[0], 0, -r[1], r[6], r) for r in rests[m]]
+        for t, isnote, d, v, x in sorted(items, key=lambda i: i[:4]):
+            row = ends_at[v]
+            k = next((k for k, (t0, t1) in enumerate(row) if t1 <= t or (isnote and (t0, t1) == (t, t - d))), len(row))
+            row[k:k + 1] = [(t, t - d)]
+            lane[id(x)] = (v, k)
+            if isnote:
+                of[x[3].id] = (v, k)
+        for x in out[m]:
+            lane.setdefault(id(x), (x[3].voice, 0))  # 倚音
         voices = collections.defaultdict(collections.Counter)
         for x in out[m]:
-            voices[x[3].voice][staff_of[x[3].id]] += 1
+            voices[lane[id(x)]][staff_of[x[3].id]] += 1
         for r in rests[m]:
-            voices[r[6]][r[5]] += 1
+            voices[lane[id(r)]][r[5]] += 1
         home = sorted((c.most_common(1)[0][0], v) for v, c in voices.items())
+        moved = True
+        while moved:
+            moved = False
+            for i, j in leads[m]:
+                i, j = (next(k for k, h in enumerate(home) if h[1] == of[n]) for n in (i, j))
+                if i > j:
+                    home.insert(j, home.pop(i))
+                    moved = True
         number, nxt = {}, 1
         for s, v in home:
             if s == 2 and nxt < 5:
@@ -623,7 +669,7 @@ def build(sc, cfg):
             number = {v: min(i + 1, 15) for i, (s, v) in enumerate(home)}
             warn.append(f"{names[m]} 小节声部多于 15 个")
         for s, v in home:
-            items = [(x[0], x[1], 0, x) for x in out[m] if x[3].voice == v] + [(r[0], F(0), 1, r) for r in rests[m] if r[6] == v]
+            items = [(x[0], x[1], 0, x) for x in out[m] if lane[id(x)] == v] + [(r[0], F(0), 1, r) for r in rests[m] if lane[id(r)] == v]
             items.sort(key=lambda i: (i[0], i[1] or F(0), i[2], -i[3][2] if not i[2] else 0, i[3][3].oct * 7 + i[3][3].step if not i[2] else 0))
             last = None
             for t, g, isrest, x in items:
