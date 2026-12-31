@@ -1,0 +1,23 @@
+title = "Préludes, Book 1: II. Voiles"
+title_zh = "前奏曲第一册 第 2 首 帆"
+aliases = ["Voiles", "Sails", "Veils", "帆"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2015/01/16-1997)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2.ly"
+edition = "Durand, 1910"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致，只差第 62–63 小节倚音前后的算法和几处长音时值",
+    "64 小节全部对照初版谱图像（Durand 1910，波兰国家图书馆扫描件）逐小节看过音高、升降号、延音线和力度；除下面改动处外都一致",
+    "第 58、60 小节右手第一个和弦和第 54 小节的同一和弦互相对照，也是 G♯",
+    "用 Staveflow 渲染看过第 33–36、42–44、50、62 小节",
+]
+changes = [
+    "第 58、60 小节右手第一个和弦的最高音 F♯6 改为 G♯6：按初版",
+    "第 50–53 小节的快速上行音组各补上漏掉的最后一音（D5、E5、D5、E5），第 62、63 小节的三组补上漏掉的 E4 和 D5：按初版",
+    "第 59 小节的 G♯5 按初版写成 A♭5（同一个键）；第 46 小节力度 p、più p 改为 pp、più pp",
+    "第 33–36 小节的低音 B♭ 来源为排版另放一行谱，并回左手谱表",
+    "速度按谱面八分音符 = 88（四分音符 = 44）；第 26、32、41、44 小节 Cédez、第 40 小节 Serrez、第 42 小节 En animant、第 43 小节 Emporté、第 45 小节 Très retenu、第 58 小节 Très apaisé 和第 62–64 小节的延长号取近似值 30–58",
+]
+issues = []

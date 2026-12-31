@@ -1,0 +1,269 @@
+source = "ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2.ly"
+score = 1
+out = "scores/debussy/preludes-book-1/no-02-voiles.mxl"
+title = "Préludes, Book 1: II. Voiles"
+composer = "Claude Debussy"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''\new Staff \with { createSpacing = ##f \omit TimeSignature } {'''
+new = '''\new Voice {'''
+why = "bars 33-36: the held low B flat belongs to the lower staff (the source uses a third staff only for layout)"
+
+[[edit]]
+old = '''\scaleDurations 4/11 {
+    \stemUp \graceOn \shapeSlurFifteen'''
+new = '''\scaleDurations 4/12 {
+    \stemUp \graceOn \shapeSlurFifteen'''
+why = "bar 50: first edition (Durand 1910): the run has five notes in the upper staff"
+
+[[edit]]
+old = '''\scaleDurations 4/11 {
+    \stemUp \graceOn \shapeSlurSixteen'''
+new = '''\scaleDurations 4/12 {
+    \stemUp \graceOn \shapeSlurSixteen'''
+why = "bar 51: first edition (Durand 1910): the run has five notes in the upper staff"
+
+[[edit]]
+old = '''\scaleDurations 4/11 {
+    \stemUp \graceOn \shapeSlurSeventeen'''
+new = '''\scaleDurations 4/12 {
+    \stemUp \graceOn \shapeSlurSeventeen'''
+why = "bar 52: first edition (Durand 1910): the run has five notes in the upper staff"
+
+[[edit]]
+old = '''\scaleDurations 4/11 {
+    \stemUp \graceOn \shapeSlurEleven'''
+new = '''\scaleDurations 4/12 {
+    \stemUp \graceOn \shapeSlurEleven'''
+why = "bar 53: first edition (Durand 1910): the run has five notes in the upper staff"
+
+[[edit]]
+old = '''fs gs bf c ) \graceOff \staffDown'''
+new = '''fs gs bf c d ) \graceOff \staffDown'''
+why = "bar 50: last D of the run"
+
+[[edit]]
+old = '''af bf c d ) \staffDown \graceOff
+  }
+  s4 |
+  fs,,8 \rest
+'''
+new = '''af bf c d e ) \staffDown \graceOff
+  }
+  s4 |
+  fs,,8 \rest
+'''
+why = "bar 51: last E of the run"
+
+[[edit]]
+old = '''fs gs bf c ) \staffDown \graceOff'''
+new = '''fs gs bf c d ) \staffDown \graceOff'''
+why = "bar 52: last D of the run"
+
+[[edit]]
+old = '''af bf c d ) \staffDown \graceOff
+  }
+  s4 |
+  fs,,8 \rest <c'''
+new = '''af bf c d e ) \staffDown \graceOff
+  }
+  s4 |
+  fs,,8 \rest <c'''
+why = "bar 53: last E of the run"
+
+[[edit]]
+old = '''      \voiceThree
+      \mergeDifferentlyDottedOn
+      \scaleDurations 8/12 {
+        \stemUp \shapeSlurFourteen fs16. _( [
+        \set stemLeftBeamCount = #3
+        \set stemRightBeamCount = #1
+        \graceOn
+        gs32
+        \set stemLeftBeamCount = #1
+        bf c
+        \set stemRightBeamCount = #1
+        d
+        \staffUp \stemDown
+        \set stemLeftBeamCount = #1
+        fs gs bf c ] )
+        \graceOff \staffDown s
+      }
+      \scaleDurations 8/12 {
+        \stemUp \shapeSlurFourteen fs,,16. _( [
+        \set stemLeftBeamCount = #3
+        \set stemRightBeamCount = #1
+        \graceOn
+        gs32
+        \set stemLeftBeamCount = #1
+        bf c
+        \set stemRightBeamCount = #1
+        d
+        \staffUp \stemDown
+        \set stemLeftBeamCount = #1
+        fs gs bf c ] )
+        \staffDown \graceOff s
+      }
+      |
+      \scaleDurations 8/12 {
+        \stemUp \shapeSlurFourteen fs,,16. _( [
+        \set stemLeftBeamCount = #3
+        \set stemRightBeamCount = #1
+        \graceOn
+        gs32
+        \set stemLeftBeamCount = #1
+        bf c
+        \set stemRightBeamCount = #1
+        d
+        \staffUp \stemDown
+        \set stemLeftBeamCount = #1
+        fs gs bf c ] )
+        \staffDown \graceOff s
+      }
+    }
+  >>
+}'''
+new = '''      \voiceThree
+      \mergeDifferentlyDottedOn
+      \scaleDurations 8/14 {
+        \stemUp \shapeSlurFourteen fs16. _( [
+        \set stemLeftBeamCount = #3
+        \set stemRightBeamCount = #1
+        \graceOn
+        gs32
+        \set stemLeftBeamCount = #1
+        bf c
+        \set stemRightBeamCount = #1
+        d e
+        \staffUp \stemDown
+        \set stemLeftBeamCount = #1
+        fs gs bf c d ] )
+        \graceOff \staffDown s
+      }
+      \scaleDurations 8/14 {
+        \stemUp \shapeSlurFourteen fs,,16. _( [
+        \set stemLeftBeamCount = #3
+        \set stemRightBeamCount = #1
+        \graceOn
+        gs32
+        \set stemLeftBeamCount = #1
+        bf c
+        \set stemRightBeamCount = #1
+        d e
+        \staffUp \stemDown
+        \set stemLeftBeamCount = #1
+        fs gs bf c d ] )
+        \staffDown \graceOff s
+      }
+      |
+      \scaleDurations 8/14 {
+        \stemUp \shapeSlurFourteen fs,,16. _( [
+        \set stemLeftBeamCount = #3
+        \set stemRightBeamCount = #1
+        \graceOn
+        gs32
+        \set stemLeftBeamCount = #1
+        bf c
+        \set stemRightBeamCount = #1
+        d e
+        \staffUp \stemDown
+        \set stemLeftBeamCount = #1
+        fs gs bf c d ] )
+        \staffDown \graceOff s
+      }
+    }
+  >>
+}'''
+why = "bars 62-63: the runs are F# G# Bb C D E / F# G# Bb C D in the first edition; the source leaves out E and the last D"
+
+[[edit]]
+old = '''<bf' c fs>8_. ^\tresApaise'''
+new = '''<bf' c gs'>8_. ^\tresApaise'''
+why = "bar 58: G sharp on top, not F sharp (first edition; same chord as bar 54)"
+
+[[edit]]
+old = '''<bf c fs>8_. _( <fs gs e'>_. ) s4 |'''
+new = '''<bf c gs'>8_. _( <fs gs e'>_. ) s4 |'''
+why = "bar 60: as bar 58"
+
+[[edit]]
+old = '''<c' gs>32 <bf fs>4 ) |
+  r4 <gs e>8^-'''
+new = '''<c' af>32 <bf fs>4 ) |
+  r4 <gs e>8^-'''
+why = "bar 59: printed A flat"
+
+[[edit]]
+old = '''s16 \p \< s8. s16 \piuP \> s8 s16 \! |
+  s2 |'''
+new = '''s16 \pp \< s8. s16 \piuPP \> s8 s16 \! |
+  s2 |'''
+why = "bar 46: pp and piu pp in the first edition"
+
+[[tempo]]
+measure = 1
+quarter = 44      # printed: Modéré, eighth = 88
+
+[[tempo]]
+measure = 26
+at = 1.5
+quarter = 38      # Cédez
+
+[[tempo]]
+measure = 28
+quarter = 44      # a Tempo
+
+[[tempo]]
+measure = 32
+quarter = 38      # Cédez
+
+[[tempo]]
+measure = 33
+quarter = 44
+
+[[tempo]]
+measure = 40
+quarter = 50      # Serrez
+
+[[tempo]]
+measure = 41
+quarter = 38      # Cédez
+
+[[tempo]]
+measure = 42
+quarter = 48      # En animant
+
+[[tempo]]
+measure = 43
+quarter = 52
+
+[[tempo]]
+measure = 43
+at = 1.5
+quarter = 58      # Emporté
+
+[[tempo]]
+measure = 44
+at = 1
+quarter = 42      # Cédez
+
+[[tempo]]
+measure = 45
+quarter = 32      # Très retenu
+
+[[tempo]]
+measure = 48
+quarter = 44      # au Mouvt
+
+[[tempo]]
+measure = 58
+quarter = 40      # Très apaisé
+
+[[tempo]]
+measure = 62
+quarter = 34      # fermatas on the breaths
+
+[[tempo]]
+measure = 64
+quarter = 30      # fermata
