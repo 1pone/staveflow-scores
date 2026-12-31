@@ -1,0 +1,23 @@
+title = "Préludes, Book 1: III. Le vent dans la plaine"
+title_zh = "前奏曲第一册 第 3 首 平原上的风"
+aliases = ["Le vent dans la plaine", "The Wind in the Plain", "平原上的风", "原野上的风"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Glen Larsen, Mutopia Project (Mutopia-2014/12/14-1995)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3.ly"
+edition = "Durand, 1910"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致；MIDI 多出的音都是源文件里为画延音线而隐藏的音，其余只差几处重叠音的时值",
+    "59 小节全部对照初版谱图像（Durand 1910，波兰国家图书馆扫描件）逐小节看过音高、升降号、延音线和力度；除下面改动处外都一致",
+    "用 Staveflow 渲染看过第 4、13、17、21、28、39、46、54、58 小节",
+]
+changes = [
+    "第 12 小节左手第 3、4 拍改为 D♭2–G♭1、E♭2–A♭1；第 14 小节右手音型低八度（C♭4 B♭4 C♭5）；第 58 小节低八度（B♭3 C♭4，和弦 B♭4 B♭5）：按初版",
+    "第 17 小节左手第 2、4 拍 E𝄫4 改为 E♭4；第 19 小节左手 F♭4 改为 F4；第 21 小节第 4 拍左手和弦改为 D♭4 F4；第 29、32 小节第 2、4 拍低音 B♭1 改为 B𝄫1：按初版",
+    "第 39 小节最后一组改为左手 F4、右手 G♭4 F5 G♭5；第 42、43 小节第 2 拍多出的 E♮4 改为 E♭4；第 46 小节左手最后一音 B♭2 改为 C♭3：按初版",
+    "第 4→5 小节的 B♭3、第 55→56 和 56→57 小节的和弦按初版加延音线；第 42 小节按初版加 p",
+    "源文件里只管连线形状的 shapeII 宏在现在的 lilypond 里会把音挪位，已去掉",
+    "速度按谱面四分音符 = 126；第 10、12、51、53 小节 Cédez、第 57 小节 Un peu retenu 和末小节延长号取近似值 80–108",
+]
+issues = []

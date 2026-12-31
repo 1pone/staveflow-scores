@@ -1,0 +1,201 @@
+source = "ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3.ly"
+score = 1
+out = "scores/debussy/preludes-book-1/no-03-le-vent-dans-la-plaine.mxl"
+title = "Préludes, Book 1: III. Le vent dans la plaine"
+composer = "Claude Debussy"
+rights = "Typeset by Glen Larsen for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''\include "shapeII.ily"'''
+new = '''shapeII = #(define-music-function (o i) (list? symbol-list-or-music?) #{ #})'''
+why = "shapeII.ily (slur shapes only) does not run in current LilyPond and shifts the notes"
+
+[[edit]]
+old = '''ges8.. ees32( des2) bes4_-\)_('''
+new = '''ges8.. ees32( des2) s4\)'''
+why = "bars 4-5: the B flat is tied over the bar line, first edition (Durand 1910); kept in the lower voice so that it is not struck again"
+
+[[edit]]
+old = '''bes8_. r8 r4 | s1 }'''
+new = '''bes8_. r8 r4 | s2. bes4_-~ }'''
+why = "bars 4-5: the B flat is tied over the bar line, first edition (Durand 1910); kept in the lower voice so that it is not struck again"
+
+[[edit]]
+old = '''\voiceOne bes4)-\shape #'((0.0 . 0.0) (0.0 . 1.0) (0 . 1.0) (0 . 0.0)) (
+      \acciaccatura{ ges'16[ ees]} des4)'''
+new = '''\voiceOne s4
+      \acciaccatura{ ges'16[ ees]} des4'''
+why = "bars 4-5: the B flat is tied over the bar line, first edition (Durand 1910); kept in the lower voice so that it is not struck again"
+
+[[edit]]
+old = '''<bes ees,>2( <ees aes,>4_. <ees aes,>)_.'''
+new = '''<bes ees,>2( <des ges,>4_. <ees aes,>)_.'''
+why = "bar 12: D flat/G flat on beat 3, E flat/A flat on beat 4, first edition (Durand 1910)"
+
+[[edit]]
+old = '''    \repeat unfold 3 { \staffDown \once\stemUp bes \staffUp ces' bes' ces bes ces, }
+    \staffDown \once\stemUp bes, \staffUp ces' bes' ces bes ces,\) |
+
+    \shapeII #'((s -1 2) (s 0 5)) PhrasingSlur
+    \staffDown \once\stemUp beses,16'''
+new = '''    \repeat unfold 3 { \staffDown \once\stemUp bes \staffUp ces bes' ces bes ces, }
+    \staffDown \once\stemUp bes \staffUp ces bes' ces bes ces,\) |
+
+    \shapeII #'((s -1 2) (s 0 5)) PhrasingSlur
+    \staffDown \once\stemUp beses16'''
+why = "bar 14: same octave as the second half of bar 13, first edition (Durand 1910)"
+
+[[edit]]
+old = '''beses8_. s8 eeses4 }'''
+new = '''beses8_. s8 ees4 }'''
+why = "bar 17: E flat on beats 2 and 4 (only the thirty-second before it is E double flat), first edition (Durand 1910)"
+
+[[edit]]
+old = '''ees8..( fes32) ees8..( f32)'''
+new = '''ees8..( f32) ees8..( f32)'''
+why = "bar 19: F, no flat, first edition (Durand 1910)"
+
+[[edit]]
+old = '''{ d'4( g) d( g) }'''
+new = '''{ d'4( g) d( f) }'''
+why = "bar 21: F4 over D flat on beat 4, first edition (Durand 1910)"
+
+[[edit]]
+old = '''<a f>4( <des b>)'''
+new = '''<a f>4( des)'''
+why = "bar 21: no B on beat 4, first edition (Durand 1910)"
+
+[[edit]]
+old = '''ges,,1( |
+      \tuplet 6/4 {
+        \omit TupletNumber \omit TupletBracket \stemDown
+        ges16 des' ges, des' ges, des'
+        bes fes' bes, fes' bes, fes'
+        des aes' des, aes' des, aes'
+        bes, fes' bes, fes' bes, fes')'''
+new = '''ges,,1( |
+      \tuplet 6/4 {
+        \omit TupletNumber \omit TupletBracket \stemDown
+        ges16 des' ges, des' ges, des'
+        beses fes' beses, fes' beses, fes'
+        des aes' des, aes' des, aes'
+        beses, fes' beses, fes' beses, fes')'''
+why = "bars 28-29: the bass has B double flat on beats 2 and 4, first edition (Durand 1910)"
+
+[[edit]]
+old = '''    \slurDown\tieDown {
+      ges,1( |
+      \tuplet 6/4 {
+        \omit TupletNumber \omit TupletBracket \stemDown
+        ges16 des' ges, des' ges, des'
+        bes fes' bes, fes' bes, fes'
+        des aes' des, aes' des, aes'
+        bes, fes' bes, fes' bes, fes')'''
+new = '''    \slurDown\tieDown {
+      ges,1( |
+      \tuplet 6/4 {
+        \omit TupletNumber \omit TupletBracket \stemDown
+        ges16 des' ges, des' ges, des'
+        beses fes' beses, fes' beses, fes'
+        des aes' des, aes' des, aes'
+        beses, fes' beses, fes' beses, fes')'''
+why = "bars 31-32: the bass has B double flat on beats 2 and 4, first edition (Durand 1910)"
+
+[[edit]]
+old = '''\staffDown\stemUp a \staffUp\stemDown bes a' bes a\) bes, |
+
+    % 40
+    \staffDown\stemUp e,16'''
+new = '''\staffDown\stemUp f \staffUp\stemDown ges f' ges f\) ges, |
+
+    % 40
+    \staffDown\stemUp e16'''
+why = "bar 39: the last group is on F and G flat, first edition (Durand 1910)"
+
+[[edit]]
+old = '''\repeat unfold 2 { gis8_. s g_. s fis_. s a_. s | }'''
+new = '''gis8_. s g_. s fis_. s a_. s | gis8_. s g_. s fis_. s f_. s |'''
+why = "bar 39: F natural on beat 4, first edition (Durand 1910)"
+
+[[edit]]
+old = '''\staffDown\stemUp e \staffUp\stemDown fes ees' fes ees fes,
+    \staffDown\stemUp d '''
+new = '''\staffDown\stemUp ees \staffUp\stemDown fes ees' fes ees fes,
+    \staffDown\stemUp d '''
+why = "bar 42: E flat on beat 2, as in the lower voice, first edition (Durand 1910)"
+
+[[edit]]
+old = '''\staffDown\stemUp e \staffUp\stemDown fes ees' fes ees fes,
+    \staffDown\stemUp c '''
+new = '''\staffDown\stemUp ees \staffUp\stemDown fes ees' fes ees fes,
+    \staffDown\stemUp c '''
+why = "bar 43: E flat on beat 2, as in the lower voice, first edition (Durand 1910)"
+
+[[edit]]
+old = '''bes8.. bes32\)'''
+new = '''bes8.. ces32\)'''
+why = "bar 46: the last note is C flat, first edition (Durand 1910)"
+
+[[edit]]
+old = '''<g e c>2.\laissezVibrer |
+      q4 <aes f des>2._-\laissezVibrer |'''
+new = '''<g e c>2.~ |
+      q4 <aes f des>2._-~ |'''
+why = "bars 55-57: the chords are tied over the bar line, first edition (Durand 1910)"
+
+[[edit]]
+old = '''bes8_.( ces_. \staffUp\stemDown <bes'''''
+new = '''bes,8_.( ces_. \staffUp\stemDown <bes'''''
+why = "bar 58: an octave lower, first edition (Durand 1910)"
+
+[[tempo]]
+measure = 1
+quarter = 126      # printed: Animé, quarter = 126
+
+[[tempo]]
+measure = 10
+at = 2
+quarter = 104      # Cédez
+
+[[tempo]]
+measure = 11
+quarter = 126      # a Tempo
+
+[[tempo]]
+measure = 12
+at = 2
+quarter = 104      # Cédez
+
+[[tempo]]
+measure = 13
+quarter = 126      # a Tempo
+
+[[tempo]]
+measure = 51
+quarter = 104      # Cédez
+
+[[tempo]]
+measure = 51
+at = 2
+quarter = 126      # a Tempo
+
+[[tempo]]
+measure = 53
+quarter = 104      # Cédez
+
+[[tempo]]
+measure = 53
+at = 2
+quarter = 126      # a Tempo
+
+[[tempo]]
+measure = 57
+quarter = 108      # Un peu retenu
+
+[[tempo]]
+measure = 59
+quarter = 80      # fermata
+
+[[dynamic]]
+measure = 42
+value = "p"      # printed
