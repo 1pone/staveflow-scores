@@ -1,0 +1,23 @@
+source = "ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly"
+score = 1
+out = "scores/rachmaninoff/preludes/op-23-no-4.mxl"
+title = "Prelude in D major, Op. 23 No. 4"
+composer = "Sergei Rachmaninoff"
+rights = "Typeset by Abel Cheung for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''<c,=' d g c>2_(--'''
+new = '''<c,=' d a' c>2_(--'''
+why = "第 32 小节右手和弦的 G4 改 A4：Gutheil 版（A. 8341 G.）是 C4 D4 A4 C5，独立 MusicXML 也是"
+
+[[tempo]]
+measure = 1
+quarter = 50      # 谱上印的
+
+[[tempo]]
+measure = 42
+quarter = 44      # rit. e dim.
+
+[[tempo]]
+measure = 43
+quarter = 50      # a tempo

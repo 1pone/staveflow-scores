@@ -1,0 +1,22 @@
+title = "Prelude in D major, Op. 23 No. 4"
+title_zh = "前奏曲 D大调 Op. 23 No. 4"
+aliases = ["Prelude in D major", "拉赫玛尼诺夫前奏曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Abel Cheung, Mutopia Project (Mutopia-2014/08/15-1993)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly"
+edition = "A. Gutheil, Moscou（版号 A. 8341 G.）/ Muzyka"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI、Mutopia 网站 MIDI 逐音比较：除改动处外只有两处两个声部同音时 MIDI 合并造成的时值不同（第 24、34 小节）",
+    "77 小节全部对照 Gutheil 版扫描件（罗切斯特大学 Sibley 图书馆，A. 8341 G.）逐小节看过音高、临时记号、时值、延音线（力度、表情记号没有逐个核对）：只有第 32 小节一处不同",
+    "和独立录入的 MusicXML（ASAP 数据集，只用来比较）逐音比较：第 5、6、11、12、27、31、32、43、44、56、61、65、71、72、76 小节不同，逐处查印刷谱，第 32 小节是本来源有误，其余是本谱和印刷谱一致",
+    "和独立的演奏转写（GiantMIDI-Piano，只用来比较）对齐过，列出的不同处所在小节都在上面的通读范围内",
+    "演奏顺序 1–77，没有反复",
+    "用 Staveflow 渲染看过开头和约 116 秒处",
+]
+changes = [
+    "第 32 小节右手和弦的 G4 改为 A4（印刷谱如此）",
+    "速度：谱上印的四分音符 = 50；第 42 小节 rit. e dim. 取 44，第 43 小节 a tempo 回到 50",
+]
+issues = []
