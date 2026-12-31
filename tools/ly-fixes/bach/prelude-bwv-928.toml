@@ -1,0 +1,49 @@
+source = "ftp/BachJS/BWV928/bach-praeludium-10/bach-praeludium-10.ly"
+out = "scores/bach/little-preludes/bwv-928.mxl"
+title = "Little Prelude in F major, BWV 928"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''gis e gis b  d c d b'''
+new = '''gis e gis b  e c d b'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 10 小节第 4 拍首音是 E5"
+
+[[edit]]
+old = '''e a e  b' e, a8 g4}'''
+new = '''e a e  b' e, a8 gis4}'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 16 小节第 4 拍低声部是 G#4"
+
+[[edit]]
+old = '''g16 g, bes d  c a bes a |'''
+new = '''g16 g, bes d  c a d a |'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 18 小节左手倒数第 2 个音是 D4"
+
+[[edit]]
+old = '''{<g, d'> r}'''
+new = '''{<g, d'>8 s16 s}'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 19 小节开头的和弦是八分音符"
+
+[[edit]]
+old = '''{r8 <a c> <g d> <g c> <f c'>16}'''
+new = '''{r8 <a c> <g d'> <g c> <f c'>16}'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 20 小节第 2 拍和弦是 G4 D5"
+
+[[edit]]
+old = '''f f, a c  bes g a g'''
+new = '''f f, a c  bes g c g'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 20 小节左手第 2 拍第 3 音是 C3"
+
+[[edit]]
+old = '''f16 a f d  bes bes' a bes'''
+new = '''<f c'>16 a f d  bes bes' a bes'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 21 小节开头左手有 C4"
+
+[[edit]]
+old = '''{r <f, bes>8 <g bes>16}'''
+new = '''{r <f, bes>8 <g bes>16 s16 s8 r8 <e a>8 \resetRelativeOctave g'}'''
+why = "Bach-Gesellschaft 第 36 卷 p124–125：第 21 小节末的和弦还有 A4、E4"
+
+[[tempo]]
+measure = 1
+quarter = 80

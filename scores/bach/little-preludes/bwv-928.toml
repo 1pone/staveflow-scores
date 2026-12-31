@@ -1,0 +1,28 @@
+title = "Little Prelude in F major, BWV 928"
+title_zh = "F大调小前奏曲 BWV 928"
+aliases = ["小前奏曲 BWV 928", "十二首小前奏曲 第9首"]
+level = 3
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2013/01/06-63)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV928/bach-praeludium-10/bach-praeludium-10.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和另一位录入者按 Edition Peters 录的 Mutopia 版本（Andreas Scherer，只用于比较）逐音比较：修正后只剩第 21 小节第 2 拍一处不同（这里 B♭4，Peters 是 A4），印刷谱是 B♭4",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 124–125 页逐小节通读：音高、时值、延音线",
+    "演奏顺序核对过（无反复）",
+]
+changes = [
+    "第 10 小节第 4 拍首音 D5 改为 E5",
+    "第 16 小节第 4 拍 G4 改为 G#4",
+    "第 18 小节左手倒数第 2 个音 B♭3 改为 D4",
+    "第 19 小节开头和弦改为八分音符",
+    "第 20 小节第 2 拍 D4 改为 D5",
+    "第 20 小节左手 A2 改为 C3",
+    "第 21 小节开头补左手 C4",
+    "第 21 小节末和弦补 A4、E4",
+    "以上修正都以印刷谱为据",
+    "速度取四分音符 = 80（来源未给出，按常见演奏取近似值）",
+]
+issues = []
