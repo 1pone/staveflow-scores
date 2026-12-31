@@ -1,0 +1,22 @@
+title = "Pictures at an Exhibition: Il vecchio castello (The Old Castle)"
+title_zh = "图画展览会：古堡"
+aliases = ["Il vecchio castello", "The Old Castle", "老城堡", "Старый замок", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 3
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致；第 24、43 小节各有一个两声部同时弹的同一个键，Staveflow 按较短的时值发声",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按和弦顺序比较（持续低音 G#2 节奏记法不同，比较时去掉）：第 56、106 小节它漏了长音，第 36、45、67、72、86 小节的个别倚音和装饰写法不同，初版都支持本谱",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 55 小节下声部时值已改，第 15 小节见 issues，其余一致",
+    "用 Staveflow 渲染看过第 55–57 小节",
+]
+changes = [
+    "第 55 小节右手下声部 D4 F#4 由附点二分改为附点四分连四分（初版；第 74 小节同一段来源也如此）",
+    "速度取四分音符 = 76（附点四分音符约 50）",
+]
+issues = [
+    "第 15 小节末的 G#4：来源（Lamm 版）和独立 MIDI 是第 6 个八分音符上的八分音符，初版是第 5 个八分音符上的四分音符，保留来源",
+]

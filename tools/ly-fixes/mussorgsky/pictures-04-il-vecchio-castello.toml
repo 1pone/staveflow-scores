@@ -1,0 +1,19 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-04-il-vecchio-castello.mxl"
+title = "Pictures at an Exhibition: Il vecchio castello"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 76
+
+[[edit]]
+old = """| s2. * 7
+  \\forceShiftOn
+  | <ds fs>2."""
+new = """| s2. * 7
+  \\forceShiftOn
+  | <ds fs>4. ~ q4 s8"""
+why = "第 55 小节右手下声部：初版是附点四分连四分（后面八分休止），第 74 小节的同一段来源也是这样写"
