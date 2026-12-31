@@ -1,0 +1,42 @@
+source = "ftp/SchubertF/D899/SchubertF-D899-3-Impromptu/SchubertF-D899-3-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-899-no-3.mxl"
+title = "Impromptu in G-flat major, D. 899 No. 3"
+composer = "Franz Schubert"
+rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 132
+
+[[edit]]
+old = '''\tuplet 6/4 { reb[ lab reb fa reb lab] }
+  %5-8'''
+new = '''\tuplet 6/4 { reb[ lab reb fa reb la] }
+  %5-8'''
+why = "第 4 小节末的内声部应为还原 A（与同拍旋律一致）：独立录入、独立 MIDI 都是，来源后面同一段也写 la"
+
+[[edit]]
+old = '''sib2 s4 <si, re'>4'''
+new = '''sib2 s4 <re, re'>4'''
+why = "第 30 小节低音应为 D2（和 D3 成八度），不是 B♮1：独立录入和独立 MIDI 都是 D"
+
+[[edit]]
+old = '''sib2_( \tuplet 6/4 { sib8)[_( la sib dob sib la)] } sib2.'''
+new = '''sib2~ \tuplet 6/4 { sib8[_( la sib dob sib la)] } sib2.'''
+why = "第 43 小节低音 B♭ 是延音线（来源写成连线）：独立录入连着，独立 MIDI 不重弹"
+
+[[edit]]
+old = '''sib2_( \tuplet 6/4 { \TUPNO sib8)[_( la sib dob sib la)] }'''
+new = '''sib2~ \tuplet 6/4 { \TUPNO sib8[_( la sib dob sib la)] }'''
+why = "第 47 小节低音 B♭ 是延音线，同第 43 小节"
+
+[[edit]]
+old = '''fab8_([ mib re]) }'''
+new = '''fab8_([ mib reb]) }'''
+why = "第 51 小节末音应为 D♭（来源漏了降号）：独立录入和独立 MIDI 都是"
+
+[[edit]]
+old = '''dob1_( sib2) _(  \tuplet 6/4 { sib8) _([ dob sib reb dob sib)]) }'''
+new = '''dob1_( sib2)~  \tuplet 6/4 { sib8 _([ dob sib reb dob sib)]) }'''
+why = "第 52 小节低音 B♭ 是延音线，同第 43 小节"

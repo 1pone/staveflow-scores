@@ -1,0 +1,20 @@
+title = "Impromptu in E-flat major, D. 899 No. 2"
+title_zh = "即兴曲 降E大调 Op. 90 No. 2"
+aliases = ["Impromptu Op. 90 No. 2", "即兴曲"]
+level = 4
+license = "Public Domain"
+credit = "Ph. Raynaud, Mutopia Project (Mutopia-2008/09/28-1551)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly"
+edition = "Breitkopf & Härtel, 1888"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 ASAP 数据集里的 MusicXML（独立录入）逐小节比较起音：第 42、47、50、92 等小节它多出或合并了一些左手和弦，8 度记号处它低八度；这些地方独立 MIDI 都同本谱",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 15、141、158、164、183、275 小节个别音不同，独立录入同本谱，保留来源",
+    "演奏顺序 0–283（来源按写开的形式）",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 168",
+]
+issues = []

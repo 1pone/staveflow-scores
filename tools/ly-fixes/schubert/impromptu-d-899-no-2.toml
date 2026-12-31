@@ -1,0 +1,10 @@
+source = "ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-899-no-2.mxl"
+title = "Impromptu in E-flat major, D. 899 No. 2"
+composer = "Franz Schubert"
+rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 168

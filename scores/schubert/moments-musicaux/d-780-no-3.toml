@@ -1,0 +1,22 @@
+title = "Moment musical in F minor, D. 780 No. 3"
+title_zh = "音乐瞬间第 3 首 f小调"
+aliases = ["Moment Musical No. 3", "音乐瞬间", "瞬间音乐"]
+level = 3
+license = "Public Domain"
+credit = "Claude Chaudron, Mutopia Project (Mutopia-2007/08/11-1023)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D780/MomentsNo3/MomentsNo3.ly"
+edition = "Sauer & Leidersdorf, Wien, 1827"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 ASAP 数据集里的 MusicXML（独立录入）逐小节比较起音：修正后只有倚音不同（它没记倚音）",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：修正后完全一致",
+    "演奏顺序 1–78（来源按写开的形式）",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 8–10、16–18 小节左手整体低了八度（来源多写一个低八度记号）：独立录入和独立 MIDI 都高八度",
+    "第 56 小节第 2 拍后半左手和弦去掉多出的 A♭3：独立录入和独立 MIDI 都没有",
+    "速度取四分音符 = 92",
+]
+issues = []
