@@ -116,7 +116,7 @@ class Krn:
         for x in todo:
             if 'line' in x:
                 a = x['line'][0] if isinstance(x['line'], list) else x['line']
-                self.changes.append((self.bar_of(a), x.get('note') or f'原文“{x["find"]}”改为“{x["replace"]}”', x['why']))
+                self.changes.append((self.bar_of(a), x.get('note') or f'原文“{x["find"]}”改为“{x["replace"]}”'.replace('\n', '（换行）'), x['why']))
             else:
                 self.edit(x)
         self.structure()
@@ -985,7 +985,11 @@ def meta_toml(k, fix, name):
             lines[-1][1].append(what)
         else:
             lines.append([bar, [what], why])
-    text = [f'第 {b} 小节{"；".join(w)}：{why}' for b, w, why in lines] + fix.get('changes', [])
+    text = []
+    for b, w, why in lines:
+        w = [x.removeprefix(f'第 {b} 小节') for x in w]  # note 里自己写了小节号的，不重复写
+        text.append(('' if re.match(r'第 [\d、–-]+ 小节', w[0]) else f'第 {b} 小节') + f'{"；".join(w)}：{why}')
+    text += fix.get('changes', [])
     return f'''title = {q(fix["title"])}
 title_zh = {q(fix["title_zh"])}
 aliases = [{", ".join(q(x) for x in fix.get("aliases", []))}]
