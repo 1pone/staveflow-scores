@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Tak-Shing Chan, Federico Bruni, Mutopia Project (Mutopia-2014/02/24-445)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O59/prelude/prelude.ly"
 edition = "Dover 重印本（来源所写）"
-status = "checked"
+status = "draft"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
     "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：起点、音高、时值全部一致，只有它没录末尾的两个倚音",

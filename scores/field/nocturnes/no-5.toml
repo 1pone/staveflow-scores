@@ -6,7 +6,7 @@ license = "CC BY-SA 4.0"
 credit = "Alex Schreiber, Mutopia Project (Mutopia-2016/10/06-2137)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/FieldJ/H37/Field_Nocturne_5/Field_Nocturne_5.ly"
 edition = "Neue Musik-Zeitung, 1889（来源所写）"
-status = "checked"
+status = "draft"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的展开 MIDI 逐音比较：除第 9、31 小节两个倚音之后的同音主音这里重新弹以外一致",
     "和另一份独立录入的 MIDI（drengskapur/midi-classical-music 的 field-nocturne_2.mid，只用来比较）逐音比较，音高和时值上的不同逐类对过印刷谱",

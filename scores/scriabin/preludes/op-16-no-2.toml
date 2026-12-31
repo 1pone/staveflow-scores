@@ -6,7 +6,7 @@ license = "CC BY-SA 2.5"
 credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/17-760)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O16/scriabine-op16-no2/scriabine-op16-no2.ly"
 edition = "M.P. Belaieff (1897)（来源所写）"
-status = "checked"
+status = "draft"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
     "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：第 15、27 小节两处印刷谱支持 kern，已改；第 19 小节节奏不同，印刷谱支持来源",
