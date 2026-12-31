@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV850/bwv850a/bwv850a-lys/bwv850a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-05-bwv-850-prelude.mxl"
+title = "Prelude in D major, BWV 850 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Itay Perl for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 112

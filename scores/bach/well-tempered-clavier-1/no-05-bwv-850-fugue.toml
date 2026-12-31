@@ -1,0 +1,20 @@
+title = "Fugue in D major, BWV 850 (The Well-Tempered Clavier, Book I)"
+title_zh = "D大调赋格 BWV 850（平均律钢琴曲集第一册）"
+aliases = ["Fugue in D major", "WTC I No. 5", "D大调赋格"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Sven Reichard, Mutopia Project (Mutopia-2018/10/08-2233)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV850/bwv850b/bwv850b-lys/bwv850b.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高全部一致；几处时值差别是两声部同音合并造成的",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，对照 Bach-Gesellschaft 第 14 卷扫描页（公版）看了第 6、10、11、15、22 小节：第 10 小节来源漏了倚音，已补；第 6、11、15、22 小节印刷谱和本谱一致；其余差别是装饰音奏法",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–27，没有反复",
+]
+changes = [
+    "第 10 小节首音前补上倚音 D5：Bach-Gesellschaft 第 14 卷印有这个倚音",
+    "速度取四分音符 = 60（来源没有标速度，按常见演奏取近似值）",
+]
+issues = []
