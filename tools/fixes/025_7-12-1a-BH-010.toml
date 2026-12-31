@@ -12,10 +12,6 @@ fix = [
   { bar = 6, hand = "RH", at = 2, note = "F4", to = "F#4", why = "@f" },
   { bar = 6, hand = "LH", at = 3, note = "F2", to = "F#2", why = "@f" },
   { bar = 6, hand = "RH", at = 3, note = "F4", to = "F#4", why = "@f" },
-  { bar = 10, hand = "LH", at = 3.6667, note = "F2", to = "E2", why = "@e" },
-  { bar = 10, hand = "LH", at = 3.6667, note = "F3", to = "E3", why = "@e" },
-  { bar = 10, hand = "RH", at = 3.6667, note = "D4", to = "E4", why = "@e" },
-  { bar = 10, hand = "RH", at = 3.6667, note = "D5", to = "E5", why = "@e" },
   { bar = 21, hand = "RH", at = 3.6667, note = "Bb4", to = "B4", why = "@b" },
   { bar = 21, hand = "RH", at = 3.6667, note = "Bb5", to = "B5", why = "@b" },
   { bar = 25, hand = "RH", at = 0.3333, note = "G3", to = "F#3", why = "@g" },
@@ -49,6 +45,8 @@ fix = [
 checks = [
   "和法国初版（Lemoine）、ASAP 的现代版录入、一份人工录入的 MIDI 逐小节比较，差异逐条看过",
   "和来源 krn 核对过音数，多出少掉的都对应本文件的修正",
+  "第 10 小节最后一个音两种初版都是右手 D、左手 F（反向分开），3 份演奏录制也都这样弹，照初版（ASAP 和 MIDI 两手都是 E）",
+  "和 MAESTRO 数据集里的 3 份钢琴家演奏录制对齐比较",
   "用 Staveflow 渲染看过开头、第 29–33、104–106 小节和结尾",
 ]
 issues = []
@@ -56,7 +54,6 @@ issues = []
 459 = "原谱这一小节（Lento 之前）只写了 3 拍，末尾是带延长记号的休止"
 [why]
 f = "同一小节前面的还原 F 一直管到这里，初版漏印升号；和弦是 B7（B–D#–F#–A），ASAP 现代版和 MIDI 都是 F#"
-e = "两手应是同一条八度半音阶；ASAP 现代版和 MIDI 都是 E"
 b = "左手同时是还原 B，两手应同音；ASAP 现代版和 MIDI 都是还原 B"
 g = "法国初版、ASAP 现代版和 MIDI 都是 F#"
 n = "同一小节开头的 E# 管到这里，初版漏印还原号；和第 25 小节同一位置一致，ASAP 现代版和 MIDI 都是还原 E"
