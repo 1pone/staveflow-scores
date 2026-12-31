@@ -1,0 +1,18 @@
+title = "Piano Sonata No. 25, Op. 79 – I. Presto alla tedesca"
+title_zh = "第25号钢琴奏鸣曲 Op. 79 第一乐章"
+aliases = []
+level = 5
+license = "Public Domain"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/04/15-955)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O79/LVB_Sonate_79_1/LVB_Sonate_79_1.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 比较：一致",
+    "拿全集版扫描件（巴伐利亚州立图书馆 bsb00042386，第 1–5 页，扫描页 5–9）把全曲逐小节通读了一遍（音高和时值；连线、力度没有逐个核对）",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较）逐音比较：206 小节中 198 小节一致，其余看过扫描件，来源与扫描件一致",
+]
+changes = [
+    "速度沿用来源的四分音符 = 248（扫描件只有 Presto alla tedesca）",
+]
+issues = ["第 45、168 小节的颤音记号没有弹出来"]
