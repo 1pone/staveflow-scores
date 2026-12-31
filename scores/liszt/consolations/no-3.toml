@@ -1,0 +1,20 @@
+title = "Consolation No. 3 in D-flat major, S. 172"
+title_zh = "安慰曲第 3 首 降D大调"
+aliases = ["Consolation No. 3", "安慰曲", "安慰"]
+level = 4
+license = "CC BY 3.0"
+credit = "Ryan Prince, Mutopia Project (Mutopia-2019/06/23-1647)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/LisztF/S.172/liszt-consolation-no3/liszt-consolation-no3.ly"
+edition = "Breitkopf & Härtel, 1850"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 60",
+]
+issues = [
+    "未经独立资料校对",
+]

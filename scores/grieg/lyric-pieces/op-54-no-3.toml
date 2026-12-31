@@ -1,0 +1,27 @@
+title = "March of the Trolls, Op. 54 No. 3"
+title_zh = "侏儒进行曲 Op. 54 No. 3"
+aliases = ["March of the Trolls", "Troldtog", "矮人进行曲", "山妖进行曲", "抒情小品"]
+level = 5
+license = "Public Domain"
+credit = "Anonymous, Mutopia Project (Mutopia-2015/06/14-2014)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O54/Troldtog/Troldtog.ly"
+edition = "C.F. Peters, n.d.(ca.1891)"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab 的数字乐谱（NC 许可证，只用来比较）逐小节比较起音，并和独立 MIDI（drengskapur/midi-classical-music）比较：两份一致而本谱不同处已改（见 changes）；只有一份不同的地方（另一份同本谱）保留本谱；对方的八度跳记号写法、倚音时值、两处跨小节延音不计",
+    "演奏顺序 1–194，没有反复",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 46 小节下行音阶里的 E 改为 E♭",
+    "第 54 小节下行音阶里的 E 改为 E♭",
+    "第 169 小节下行音阶里的 E 改为 E♭",
+    "第 177 小节下行音阶里的 E 改为 E♭",
+    "第 57 小节右手和弦补上高音 A4",
+    "第 59–62 小节右手和弦补上高音 A4",
+    "第 180 小节右手和弦补上高音 A4",
+    "第 182–185 小节右手和弦补上高音 A4",
+    "速度取四分音符 = 126",
+]
+issues = []

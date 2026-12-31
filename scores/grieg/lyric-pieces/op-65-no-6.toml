@@ -1,0 +1,23 @@
+title = "Wedding Day at Troldhaugen, Op. 65 No. 6"
+title_zh = "特罗尔豪根的婚礼日"
+aliases = ["Wedding Day at Troldhaugen", "Bryllupsdag på Troldhaugen", "婚礼日", "抒情小品"]
+level = 5
+license = "Public Domain"
+credit = "David Whipple, Mutopia Project (Mutopia-2006/06/17-781)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O65/troldhaugen/troldhaugen.ly"
+edition = "Schirmer, 1903"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab 的数字乐谱（NC 许可证，只用来比较）逐小节比较起音：不同处见 changes 和 issues",
+    "演奏顺序 1–106、75–179（中段之后再现段按 D.C. 反复）",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 30、136 小节左手琶音第三个音 A♭3 改为 B♭3",
+    "速度取四分音符 = 112",
+]
+issues = [
+    "和 DCMLab 不同、只有一份资料可比、保留本谱的地方：第 31、137 小节 F#5（对方 F5），第 41、147 小节低音 C3（对方 B♭2），第 50、156 小节一个内声部音（本谱 A3 合乎琶音走向，对方 D3），第 71、103 小节对方多一个 A1，第 92 小节低音 D2（对方 D3），第 168 小节末装饰音型高一级",
+    "没有对到印刷谱",
+]

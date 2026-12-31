@@ -1,0 +1,10 @@
+source = "ftp/SatieE/Gnossienne/no_3/no_3.ly"
+score = 1
+out = "scores/satie/gnossiennes/no-3.mxl"
+title = "Gnossienne No. 3"
+composer = "Erik Satie"
+rights = "Typeset by Frédéric Duperray for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 66

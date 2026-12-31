@@ -1,0 +1,15 @@
+source = "ftp/GriegE/O65/troldhaugen/troldhaugen.ly"
+score = 1
+out = "scores/grieg/lyric-pieces/op-65-no-6.mxl"
+title = "Wedding Day at Troldhaugen, Op. 65 No. 6"
+composer = "Edvard Grieg"
+rights = "Typeset by David Whipple for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 112
+
+[[edit]]
+old = '''  <bes,, g'>16-2-( aes' ees'^3 g) r4'''
+new = '''  <bes,, g'>16-2-( bes' ees^3 g) r4'''
+why = "第 30、136 小节左手琶音第三个音 A♭3 改为 B♭3"

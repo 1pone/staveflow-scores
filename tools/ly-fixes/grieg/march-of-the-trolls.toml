@@ -1,0 +1,61 @@
+source = "ftp/GriegE/O54/Troldtog/Troldtog.ly"
+out = "scores/grieg/lyric-pieces/op-54-no-3.mxl"
+title = "March of the Trolls, Op. 54 No. 3"
+composer = "Edvard Grieg"
+rights = "Typeset anonymously for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 126
+
+[[edit]]
+old = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f e d8\staccato) | \noBreak %m46'''
+new = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f ef d8\staccato) | \noBreak %m46'''
+why = "第 46 小节下行音阶里的 E 改为 E♭"
+
+[[edit]]
+old = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f e d8\staccato) | \noBreak %m54'''
+new = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f ef d8\staccato) | \noBreak %m54'''
+why = "第 54 小节下行音阶里的 E 改为 E♭"
+
+[[edit]]
+old = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f e d8\staccato) | \noBreak %m169'''
+new = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f ef d8\staccato) | \noBreak %m169'''
+why = "第 169 小节下行音阶里的 E 改为 E♭"
+
+[[edit]]
+old = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f e d8\staccato) | \noBreak %m177'''
+new = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f ef d8\staccato) | \noBreak %m177'''
+why = "第 177 小节下行音阶里的 E 改为 E♭"
+
+[[edit]]
+old = '''  r8 <a, e'>4.^\tenuto | \break %m57'''
+new = '''  r8 <a, e' a>4.^\tenuto | \break %m57'''
+why = "第 57 小节右手和弦补上高音 A4"
+
+[[edit]]
+old = '''  r8 <a, e'>8 d'32\accent( c bf a g8\staccato) | \noBreak %m59
+  r8_\markup {\italic " dim."} <a, e'>8 d'32\accent( c bf a g8\staccato) | \noBreak %m60
+  r8 <a, e'>8 d'32\accent( c bf a g8\staccato) | \noBreak %m61
+  r8 <a, e'>8 d'32\accent( c bf a g8\staccato) | \break %m62'''
+new = '''  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m59
+  r8_\markup {\italic " dim."} <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m60
+  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m61
+  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \break %m62'''
+why = "第 59–62 小节右手和弦补上高音 A4"
+
+[[edit]]
+old = '''  r8 <a, e'>4.^\tenuto | \break %m180'''
+new = '''  r8 <a, e' a>4.^\tenuto | \break %m180'''
+why = "第 180 小节右手和弦补上高音 A4"
+
+[[edit]]
+old = '''  r8 <a, e'>8 d'32\accent( c bf a g8\staccato) | \noBreak %m182
+  r8_\markup {\italic " dim."} <a, e'>8 d'32\accent( c bf a g8\staccato) | \noBreak %m183
+  r8 <a, e'>8 d'32\accent( c bf a g8\staccato) | \noBreak %m184
+  r8 <a, e'>8 d'32\accent( c bf a g8\staccato) | \break %m185'''
+new = '''  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m182
+  r8_\markup {\italic " dim."} <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m183
+  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m184
+  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \break %m185'''
+why = "第 182–185 小节右手和弦补上高音 A4"

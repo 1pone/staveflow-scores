@@ -1,0 +1,9 @@
+source = "ftp/LisztF/S.172/liszt-consolation-no3/liszt-consolation-no3.ly"
+out = "scores/liszt/consolations/no-3.mxl"
+title = "Consolation No. 3 in D-flat major, S. 172"
+composer = "Franz Liszt"
+rights = "Typeset by Ryan Prince for the Mutopia Project. CC BY 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 60
