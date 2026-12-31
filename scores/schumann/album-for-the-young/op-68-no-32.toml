@@ -1,0 +1,19 @@
+title = "Album for the Young, Op. 68 No. 32: Sheherazade"
+title_zh = "少年曲集第 32 首：舍赫拉查达"
+aliases = ["Sheherazade", "Scheherazade", "舍赫拉查达", "天方夜谭", "山鲁佐德", "少年曲集", "Album for the Young"]
+level = 4
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-692)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-32-sheherazade/schumann-op68-32-sheherazade-lys/schumann-op68-32-sheherazade.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI（反复展开）逐音比较：起点和音高全部一致（784 音）；有 10 处同一个 B4 被另一声部重弹，MIDI 里按得更久，这里照记谱的八分时值",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节分段放大看过全曲：第 1–26 小节各两遍（第 9 小节以后的第二遍用初版写开的反复段），末两个小节一遍加末尾一遍；音和时值一致",
+    "演奏顺序和初版写开的 46 小节一致",
+    "用 Staveflow 渲染看过第 3–4 小节附近",
+]
+changes = []
+issues = [
+    "初版的琶音记号没有转进来（和弦同时弹），力度记号不全",
+]

@@ -1,0 +1,6 @@
+source = "ftp/SchumannR/O68/schumann-op68-32-sheherazade/schumann-op68-32-sheherazade-lys/schumann-op68-32-sheherazade.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-32.mxl"
+title = "Album for the Young, Op. 68 No. 32: Sheherazade"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
