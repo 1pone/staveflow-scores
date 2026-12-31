@@ -5,11 +5,62 @@ title = "Wedding Day at Troldhaugen, Op. 65 No. 6"
 composer = "Edvard Grieg"
 rights = "Typeset by David Whipple for the Mutopia Project. Public Domain"
 
-[[tempo]]
-measure = 1
-quarter = 112
-
 [[edit]]
 old = '''  <bes,, g'>16-2-( aes' ees'^3 g) r4'''
 new = '''  <bes,, g'>16-2-( bes' ees^3 g) r4'''
 why = "第 30、136 小节左手琶音第三个音 A♭3 改为 B♭3"
+
+[[edit]]
+old = '''\appoggiatura {fis'16^4[ g] } fis8'''
+new = '''\appoggiatura {f'16^4[ g] } f8'''
+why = "第 31、137 小节右手开头 F# 改还原 F（Peters 版 8800 印了还原号；DCMLab 相同）"
+
+[[edit]]
+old = '''<ees bis' f'>4->'''
+new = '''<ees bes' f'>4->'''
+why = "第 41、147 小节左手 B#2 是 B♭2 的笔误（Peters 版 8800；DCMLab 相同）"
+
+[[edit]]
+old = '''{ b,8 a4_1 g8_1 } \\ { <g, d>2 } >>'''
+new = '''{ b,8 a4_1 g8_1 } \\ { <g, d'>2 } >>'''
+why = "第 92 小节左手 D2 改 D3（Peters 版 8800；同第 60 小节；DCMLab 相同）"
+
+[[tempo]]
+measure = 1
+quarter = 112      # Tempo di Marcia un poco vivace
+
+[[tempo]]
+measure = 48
+quarter = 100      # poco rit.
+
+[[tempo]]
+measure = 49
+quarter = 112      # a tempo
+
+[[tempo]]
+measure = 57
+quarter = 92      # Poco tranquillo
+
+[[tempo]]
+measure = 107
+quarter = 112      # Tempo I
+
+[[tempo]]
+measure = 154
+quarter = 100      # poco rit.
+
+[[tempo]]
+measure = 155
+quarter = 112      # a tempo
+
+[[dynamic]]
+measure = 75
+value = "pp"      # Peters 版
+
+[[dynamic]]
+measure = 83
+value = "pp"      # Peters 版
+
+[[dynamic]]
+measure = 162
+value = "fff"      # Peters 版

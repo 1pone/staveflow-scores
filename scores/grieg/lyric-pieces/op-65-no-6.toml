@@ -6,18 +6,22 @@ license = "Public Domain"
 credit = "David Whipple, Mutopia Project (Mutopia-2006/06/17-781)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O65/troldhaugen/troldhaugen.ly"
 edition = "Schirmer, 1903"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "和 DCMLab 的数字乐谱（NC 许可证，只用来比较）逐小节比较起音：不同处见 changes 和 issues",
-    "演奏顺序 1–106、75–179（中段之后再现段按 D.C. 反复）",
-    "用 Staveflow 渲染看过一处",
+    "对照 Peters 版（版号 8800，1897 年版权，波兰国家图书馆扫描件）第 1–114 小节和第 163–179 小节；再现段（第 107–162 小节）与开头逐小节相同",
+    "和 DCMLab 的数字乐谱（NC 许可证，只用来比较）逐小节比较起音，不同处都查了 Peters 版：第 30、31、41、92 小节及再现处已改；第 50、71、103、168 小节印刷谱和本谱相同",
+    "第 164 小节左手偶数位八分音符：Peters 版只印 A1，本谱和 DCMLab 是 A1+A2，未改",
+    "演奏顺序 1–106、75–179（中段反复一次）",
+    "用 Staveflow 渲染看过第 31、41、57、92 小节及其前后",
 ]
 changes = [
     "第 30、136 小节左手琶音第三个音 A♭3 改为 B♭3",
-    "速度取四分音符 = 112",
+    "第 31、137 小节右手开头（连同倚音）F# 改为还原 F",
+    "第 41、147 小节左手第一个和弦 B#2 改为 B♭2",
+    "第 92 小节左手 D2 改为 D3",
+    "以上都依据 Peters 版，DCMLab 也相同",
+    "第 75、83 小节补 pp，第 162 小节补 fff（Peters 版）",
+    "速度：四分音符 = 112；谱上 poco rit. 的第 48、154 小节取 100，Poco tranquillo（第 57 小节起）取 92，Tempo I（第 107 小节）回到 112",
 ]
-issues = [
-    "和 DCMLab 不同、只有一份资料可比、保留本谱的地方：第 31、137 小节 F#5（对方 F5），第 41、147 小节低音 C3（对方 B♭2），第 50、156 小节一个内声部音（本谱 A3 合乎琶音走向，对方 D3），第 71、103 小节对方多一个 A1，第 92 小节低音 D2（对方 D3），第 168 小节末装饰音型高一级",
-    "没有对到印刷谱",
-]
+issues = []
