@@ -1,0 +1,27 @@
+title = "The Easy Winners"
+title_zh = "轻松的赢家"
+aliases = ["The Easy Winners", "Easy Winners", "轻松的赢家", "常胜者"]
+level = 4
+license = "Public Domain"
+credit = "Tom Harke, Mutopia Project (Mutopia-2013/01/08-352)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/winners/winners.ly"
+edition = "Scott Joplin, 1901（初版）"
+status = "checked"
+checks = [
+    "94 小节全部对照初版扫描件（1901，只用来阅读；craigsapp/joplin 仓库的 reference-edition）按每次一行谱逐小节看过音高、时值、延音线（力度、连线没有逐个核对）",
+    "和独立录入的 humdrum（craigsapp/joplin，CC BY-NC-SA，只用来比较）逐音比较：第 36、49、57、67、71、73、75、89、91–94 小节记法或读法不同，逐处查初版（大多是两个声部共用一个音的记法差别）",
+    "和 lilypond 由同一源文件生成的未改版本比较：实际发声只有下面列出的改动",
+    "演奏顺序 1–20、5–19、21–37、22–36、38–74、59–72、75–92、77–90、93–94：和初版的反复、房子一致",
+    "用 Staveflow 渲染看过第 34–35 小节",
+]
+changes = [
+    "第 16、50 小节右手四分音符 C6 和后面的八分音符补上延音线",
+    "第 74 小节延音过来的 D♭5 由四分音符改为八分音符",
+    "第 76、92 小节 D♭5 接上延音线，不再重弹",
+    "第 80 小节左手第一个八度由 F2 F3 改为 A♭2 A♭3",
+    "以上都依据初版",
+    "速度：初版只写 Not fast，按常见演奏取四分音符 = 80",
+]
+issues = [
+    "初版第 49 小节第一个右手和弦没有印 E 的还原号、第 75 小节（第二房子）第二个 G 没有印降号；平行处（第 7、15、41 小节；第 73、91、93 小节）都印了，判为初版漏印，照来源取 E♮5 和 G♭4",
+]

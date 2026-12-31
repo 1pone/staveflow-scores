@@ -1,0 +1,70 @@
+source = "ftp/JoplinS/winners/winners.ly"
+score = 1
+out = "scores/joplin/rags/the-easy-winners.mxl"
+title = "The Easy Winners"
+composer = "Scott Joplin"
+rights = "Typeset by Tom Harke for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''
+    | \voiceOne <c g e>4(  c8) g16 aes'''
+new = '''
+    | \voiceOne <c g e>4~  c8 g16 aes'''
+why = "bar 16: the C6 quarter is tied to the eighth (Joplin 1901)"
+
+[[edit]]
+old = '''
+  | \voiceOne <c g e>4(  c8) g16 aes'''
+new = '''
+  | \voiceOne <c g e>4~  c8 g16 aes'''
+why = "bar 50: as bar 16"
+
+[[edit]]
+old = '''\voiceThree g,16 <bes des>8. ges16 <c ees>8 des16 ~
+      | des4 s4'''
+new = '''\voiceThree g,16 <bes des>8. ges16 <c ees>8 des16 ~
+      | des8 s8 s4'''
+why = "bar 74: the tied D-flat5 is an eighth, sharing its stem with the F4 (Joplin 1901)"
+
+[[edit]]
+old = '''| g,16 <bes des>8. ges16 <c ees>8 des16 ~
+      | des4 s4'''
+new = '''| g,16 <bes des>8. ges16 <c ees>8 des16 ~
+      | des4~ des16 s16 s8'''
+why = "bar 76: the D-flat5 is tied on to the sixteenth like the F4 (Joplin 1901)"
+
+[[edit]]
+old = '''<des f,>4 s4
+    }
+    {'''
+new = '''<des~ f,>4 des16 s16 s8
+    }
+    {'''
+why = "bar 92: the D-flat5 is tied on to the sixteenth like the F4 (Joplin 1901)"
+
+[[edit]]
+old = '''<f, f'>8 <aes' des f> <des, des'> <d d'>'''
+new = '''<aes, aes'>8 <aes' des f> <des, des'> <d d'>'''
+why = "bar 80: the first left-hand octave is A-flat2 A-flat3, not F2 F3 (Joplin 1901)"
+
+[[edit]]
+old = '''f4 ~ <f des'>16 <aes aes'> <bes bes'> <b b'>
+    }
+  }'''
+new = '''f4 ~ f16 <aes aes'> <bes bes'> <b b'>
+    }
+  }'''
+why = "bar 76: the D-flat5 is held by the tie (other voice), not struck again"
+
+[[edit]]
+old = '''f4 ~ <f des'>16 <aes aes'> <bes bes'> <b b'>
+    }
+    {'''
+new = '''f4 ~ f16 <aes aes'> <bes bes'> <b b'>
+    }
+    {'''
+why = "bar 92: as bar 76"
+
+[[tempo]]
+measure = 1
+quarter = 80
