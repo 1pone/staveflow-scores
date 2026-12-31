@@ -1,0 +1,20 @@
+source = "ftp/ScriabinA/O59/prelude/prelude.ly"
+score = 1
+out = "scores/scriabin/preludes/op-59-no-2.mxl"
+title = "Prelude Op. 59 No. 2"
+composer = "Alexander Scriabin"
+rights = "Typeset by Federico Bruni and Tak-Shing Chan for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 108
+
+[[edit]]
+old = '''<bes bes'>-- <a a'>-- <d d'>4.-> ~ |'''
+new = '''<bes bes'>8.-- <a a'>16-- <d d'>4.-> ~ |'''
+why = "第 40 小节应是八分、附点八分、十六分（印刷谱和独立 kern 一致，平行的第 44、48、58 小节来源也这样写），来源写成三个八分音符"
+
+[[edit]]
+old = '''<bes'' fes' bes>->'''
+new = '''<bes'' f' bes>->'''
+why = "第 50 小节左手和弦中间音是 F 还原（印刷谱无降号，独立 kern 和第 51 小节都是 F），来源误作 F♭"
