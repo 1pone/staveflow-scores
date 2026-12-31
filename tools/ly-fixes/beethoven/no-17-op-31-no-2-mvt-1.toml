@@ -1,0 +1,20 @@
+source = "ftp/BeethovenLv/O31/LVB_Sonate_31no2_1/LVB_Sonate_31no2_1.ly"
+out = "scores/beethoven/piano-sonatas/no-17-op-31-no-2-mvt-1.mxl"
+title = "Piano Sonata No. 17, Op. 31 No. 2 “Tempest” – I. Largo – Allegro"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''<< { a,4 <d f>2.\sf } \\ { a,1 } >> <a, d f>4 <a, d f> <a, e g> <a, e g>'''
+new = '''<< { a,4 <d f>2.\sf~ <d f>4 <d f> <e g> <e g> } \\ { a,1 a,4 a, a, a, } >>'''
+why = "第 19–20 小节左手 D、F 补上跨小节延音线（两份独立资料一致）"
+
+[[edit]]
+old = "bes' a' <d' f'> a' a a' <d' f'> a' a a' <d' f'> a' a a' <d' f'> a' a a' <d' f'> a'"
+new = "bes' a' <d' f'> a' a a' <d' f'> a' bes' a' <d' f'> a' a a' <d' f'> a' bes' a' <d' f'> a'"
+why = "第 177、178 小节左手第三拍的 A 改为降 B（两份独立资料一致，且与呈示部对应处一致）"
+
+[[edit]]
+old = '''d,8 a,, f,, f, d, a,, a, f, d,8 a,, f,, f, d, a,, a, f,\sustainOff d,1'''
+new = '''d,8 a,, a, f, d, a,, a, f, d,8 a,, a, f, d, a,, a, f,\sustainOff d,1'''
+why = "第 224、225 小节左手第二拍的低音 F 改为 A（两份独立资料一致）"
