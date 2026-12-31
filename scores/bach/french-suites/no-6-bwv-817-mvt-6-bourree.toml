@@ -1,0 +1,19 @@
+title = "French Suite No. 6 in E major, BWV 817: 6. Bourree"
+title_zh = "E大调第六法国组曲 6. 布列舞曲 BWV 817"
+aliases = ["French Suite 6 Bourree", "法国组曲第6号 布列舞曲", "法国组曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2014/04/27-1935)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV817/french-suite-6/french-suite-6-lys/bach-french-suite-6-bourree.ly"
+edition = "来源未注明所据版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐小节比较：装饰音以外不一致的地方看 Bach-Gesellschaft 第 13 卷第 2 册扫描页（公版，Badische Landesbibliothek）第 124、125 页；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "速度取四分音符 = 160（照来源的标记）",
+]
+issues = [
+    "装饰音只显示记号或没有导出，应用不展开",
+]

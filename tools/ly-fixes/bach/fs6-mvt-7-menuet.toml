@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV817/french-suite-6/french-suite-6-lys/bach-french-suite-6-menuet.ly"
+out = "scores/bach/french-suites/no-6-bwv-817-mvt-7-menuet.mxl"
+title = "French Suite No. 6 in E major, BWV 817: 7. Menuet"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 116
+
+[[edit]]
+old = '''e8 gs fs a b cs'''
+new = '''e8 fs gs a b cs'''
+why = "印刷谱 p125 第 15 小节是上行音阶 E F# G# A B C#，来源中间两个音写反了"

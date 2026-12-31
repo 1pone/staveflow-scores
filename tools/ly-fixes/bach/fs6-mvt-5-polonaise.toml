@@ -1,0 +1,10 @@
+source = "ftp/BachJS/BWV817/french-suite-6/french-suite-6-lys/bach-french-suite-6-polonaise.ly"
+out = "scores/bach/french-suites/no-6-bwv-817-mvt-5-polonaise.mxl"
+title = "French Suite No. 6 in E major, BWV 817: 5. Polonaise"
+composer = "Johann Sebastian Bach"
+score = 1
+rights = "Typeset by Javier Ruiz-Alma for the Mutopia Project. CC BY 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 100
