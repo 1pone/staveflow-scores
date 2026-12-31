@@ -1,0 +1,32 @@
+out = "waltzes/op-70-no-2"
+title = "Waltz in F minor, Op. 70 No. 2"
+title_zh = "f小调圆舞曲 Op. 70 No. 2"
+aliases = ["Waltz No. 12", "f小调圆舞曲"]
+level = 3
+edition = "A. M. Schlesinger, Berlin 1855（遗作德国初版，方塔纳整理）"
+status = "checked"
+fix = [
+  { line = 129, find = "4B- 4B-\\", replace = "4B- 4A-\\", note = "第 13 小节左手和弦里重复的降 B 改为降 A", why = "@c" },
+  { line = 131, find = "4B- 4B-\\", replace = "4B- 4A-\\", note = "第 13 小节左手和弦里重复的降 B 改为降 A", why = "@c" },
+  { line = 418, find = "[<8qdd-", replace = ".", note = "与和弦相连的倚音并进和弦（第 418 行）", why = "@a" },
+  { line = 420, find = "2dd-]", replace = "2dd-:", note = "和弦加琶音记号（第 420 行）", why = "@a" },
+  { line = 485, find = "[<8qg", replace = ".", note = "与和弦相连的倚音并进和弦（第 485 行）", why = "@a" },
+  { line = 488, find = "2g]", replace = "2g:", note = "和弦加琶音记号（第 488 行）", why = "@a" },
+  { line = 554, find = "[8qdd-", replace = ".", note = "与和弦相连的倚音并进和弦（第 554 行）", why = "@a" },
+  { line = 556, find = "2dd-/]", replace = "2dd-/:", note = "和弦加琶音记号（第 556 行）", why = "@a" },
+  { line = 851, find = "[<8qdd-", replace = ".", note = "与和弦相连的倚音并进和弦（第 851 行）", why = "@a" },
+  { line = 853, find = "2dd-]", replace = "2dd-:", note = "和弦加琶音记号（第 853 行）", why = "@a" },
+  { line = 917, find = "[<8qg", replace = ".", note = "与和弦相连的倚音并进和弦（第 917 行）", why = "@a" },
+  { line = 919, find = "2g]", replace = "2g:", note = "和弦加琶音记号（第 919 行）", why = "@a" },
+  { line = 981, find = "[<8qdd-", replace = ".", note = "与和弦相连的倚音并进和弦（第 981 行）", why = "@a" },
+  { line = 983, find = "2dd-/]", replace = "2dd-/:", note = "和弦加琶音记号（第 983 行）", why = "@a" },
+]
+checks = [
+  "和法国初版（Meissonnier fils）的录入、Knute Snortum 的 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较；差异逐条看过",
+  "现代版左手有些和弦的排列、时值和两种初版不同（第 12、33、41、46 小节等的同类位置），照初版",
+  "反复写开的位置和小节数与现代版一致（共 125 小节）",
+  "用 Staveflow 渲染看过开头和第 44–47 小节",
+]
+[why]
+c = "一个和弦里不会有两个同样的音；第 33 小节同一句在本版是降 A，现代版和 MIDI 也是降 A"
+a = "来源把琶音写成连进和弦的倚音，照抄会弹两遍"

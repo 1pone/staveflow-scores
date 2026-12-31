@@ -1,0 +1,19 @@
+title = "Waltz in G-flat major, Op. 70 No. 1"
+title_zh = "降G大调圆舞曲 Op. 70 No. 1"
+aliases = ["Waltz No. 11", "降G大调圆舞曲"]
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/070-1-MEIf-001.krn"
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（A. M. Schlesinger）的录入逐音比较，两版完全一致",
+    "和 Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过：第 49–50、65–66 小节左手和弦排列、第 56、72 小节右手和弦、第 24 小节倚音，两种初版一致，照初版",
+    "这首没有找到可用的 MIDI",
+    "反复写开的位置和小节数与现代版一致（共 97 小节）",
+    "用 Staveflow 渲染看过开头和第 49 小节附近",
+]
+changes = []
+issues = []
