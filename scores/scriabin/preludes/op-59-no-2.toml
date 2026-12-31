@@ -6,16 +6,18 @@ license = "Public Domain"
 credit = "Tak-Shing Chan, Federico Bruni, Mutopia Project (Mutopia-2014/02/24-445)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O59/prelude/prelude.ly"
 edition = "Dover 重印本（来源所写）"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
-    "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：起点、音高、时值全部一致，只有它没录末尾的两个倚音",
-    "和 Peters 版（Günter Philipp 编，Mysterium 仓库附的参考谱；不是 1912 年初版）逐小节通读全曲：除第 40、50 小节两处来源错误（已改）外一致",
+    "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：第 40 小节节奏初版支持来源；第 50 小节初版支持 kern（已改）；另外只差 kern 没录末尾的两个倚音",
+    "和 1912 年 Russischer Musikverlag 初版（Gallica bpt6k7059231t，Wikimedia Commons 公版扫描）逐小节通读全曲：除第 50 小节来源错误（已改）和第 41 小节一处（见 issues）外音和时值一致",
     "用 Staveflow 渲染看过第 40–42 小节",
 ]
 changes = [
-    "第 40 小节右手三个八分音符改为八分、附点八分、十六分",
-    "第 50 小节左手和弦中的 F♭ 改为 F",
+    "第 50 小节左手和弦中的 F♭ 改为 F（依据 1912 年初版）",
     "速度：附点四分音符 = 72（四分 108，按常见演奏；来源 MIDI 是附点四分 84）",
 ]
-issues = []
+issues = [
+    "第 41 小节右手中声部的 F#5：初版没有这个音，来源和平行的第 45 小节有，保留来源",
+    "第 40 小节初版是三个平均的八分音符（来源相同），平行的第 44、48、58 小节是附点节奏，Peters 版和 kern 把第 40 小节也改成附点，照初版和来源",
+]
