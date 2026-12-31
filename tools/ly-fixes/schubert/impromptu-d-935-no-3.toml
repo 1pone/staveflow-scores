@@ -1,0 +1,93 @@
+source = "ftp/SchubertF/D935/SchubertF-D935-3-Impromptu/SchubertF-D935-3-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-935-no-3.mxl"
+title = "Impromptu in B-flat major, D. 935 No. 3"
+composer = "Franz Schubert"
+rights = "Typeset by Simon Otten for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[edit]]
+old = '''          b[ es, g c] es[ es, ges c] b[ c, f b] a[ c, f a]'''
+new = '''          b[ es, g c] es[ es, ges c] b[ d, f b] a[ c, f a]'''
+why = "第 22 小节内声部 C4 改为 D4"
+
+[[edit]]
+old = '''          { f[ f, c' es] d[ f, a c] bes[ d, \> f \! c'] bes[ c, f d'] }'''
+new = '''          { f[ f, c' es] d[ f, a c] bes[ d, \> f \! c'] bes[ d, f d'] }'''
+why = "第 35 小节内声部 C4 改为 D4"
+
+[[edit]]
+old = '''    c8.[( ^\turn bes16] b[ c! cis \< d] f8.[( \> e16 \! es8]) r \pageBreak \ottava #1 \crescTextCresc'''
+new = '''    a8.[( ^\turn bes16] b[ c! cis \< d] f8.[( \> e16 \! es8]) r \pageBreak \ottava #1 \crescTextCresc'''
+why = "第 43 小节旋律首音 C6 改为 A5"
+
+[[edit]]
+old = '''    f,,8->[ a16 c] e[ f a c] bes,8 <f' d' f>4 <f d' f>8'''
+new = '''    f,,8->[ a16 c] e[ f a c] bes,8 <g' d' f>4 <g d' f>8'''
+why = "第 48 小节左手和弦里的 F3 改为 G3"
+
+[[edit]]
+old = '''    c8 <f bes c e>4 <c' e>8 f,16[( es') c-. a-.] f16-.[ es-. c-. f-.]'''
+new = '''    c8 <g bes c e>4 <c e>8 f,16[( es') c-. a-.] f16-.[ es-. c-. f-.]'''
+why = "第 49 小节左手和弦里的 F3 改为 G3"
+
+[[edit]]
+old = '''    bes8[( cis16 d] cis[ d f d]) c4->( bes8) r16. bes32('''
+new = '''    d'8[( cis16 d] cis[ d f d]) c4->( bes8) r16. bes32('''
+why = "第 50 小节旋律首音 Bb5 改为 D6"
+
+[[edit]]
+old = '''    c,-. <<
+      {
+        <es'! f>8*2/3[ e8] s8*1/3'''
+new = '''    c,-. <<
+      {
+        <es'! f>8[ e8]'''
+why = "第 57、61 小节左手第二个三连音：来源为排版缩短了前一个和弦，使 E3 提早出现，改回等长三连音"
+
+[[edit]]
+old = '''    c, <<
+      {
+        <es'! f>8*2/3[ e8] s8*1/3'''
+new = '''    c, <<
+      {
+        <es'! f>8[ e8]'''
+why = "第 57、61 小节左手第二个三连音：来源为排版缩短了前一个和弦，使 E3 提早出现，改回等长三连音"
+
+[[edit]]
+old = '''    bes, <des' f>[ <des e>] <des f> <des ges> <des f>'''
+new = '''    des, <des' f>[ <des e>] <des f> <des ges> <des f>'''
+why = "第 69 小节后半低音 Bb2 改为 Db3"
+
+[[edit]]
+old = '''    ges, bes' des, bes' as bes des, bes' c,, c' es c as' c, beses' c,'''
+new = '''    ges, bes' des, bes' ges bes des, bes' c,, c' es c as' c, beses' c,'''
+why = "第 90 小节左手 Ab3 改为 Gb3"
+
+[[edit]]
+old = '''  ges,,-. bes'( des, bes' ges bes des, bes')  \break'''
+new = '''  ges,-. bes'( des, bes' ges bes des, bes')  \break'''
+why = "第 101 小节后半左手整体低了八度，改正"
+
+[[edit]]
+old = '''  bes,-. ces''[( <f, des> ces'] <f, eses> ces' <f, des> ces')'''
+new = '''  des,,-. ces''[( <f, des> ces'] <f, eses> ces' <f, des> ces')'''
+why = "第 102 小节首个低音 Bb 改为 Db2"
+
+[[edit]]
+old = '''  f,-. a'( es a f a d, a')'''
+new = '''  f,-. a'( es a f a es a)'''
+why = "第 105 小节左手一处 D3 改为 Eb3"
+
+[[edit]]
+old = '''    bes8-! <d, fis c'! d>4-> <d fis c' d>8 r <d g bes d>4-> <g bes d g>8'''
+new = '''    d8-! <d, fis c'! d>4-> <d fis c' d>8 r <d g bes d>4-> <g bes d g>8'''
+why = "第 115 小节旋律首音 Bb5 改为 D6"
+
+[[edit]]
+old = '''  <bes, f' bes>4-.( <bes f' bes>8-. <bes f' bes>-. <d bes d'>4-. <d bes d'>4-.)'''
+new = '''  <bes, f' bes>4-.( <bes f' bes>8-. <bes f' bes>-. <d f d'>4-. <d f d'>4-.)'''
+why = "第 126 小节左手后两个和弦 Bb1 改为 F2"

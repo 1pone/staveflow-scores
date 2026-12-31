@@ -1,0 +1,35 @@
+title = "Impromptu in B-flat major, D. 935 No. 3"
+title_zh = "即兴曲 降B大调 Op. 142 No. 3"
+aliases = ["Impromptu Op. 142 No. 3", "Rosamunde Variations", "罗莎蒙德变奏曲", "即兴曲"]
+level = 4
+license = "Public Domain"
+credit = "Simon Otten, Mutopia Project (Mutopia-2009/11/01-1721)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D935/SchubertF-D935-3-Impromptu/SchubertF-D935-3-Impromptu.ly"
+edition = "Breitkopf & Härtel, 1888"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 ASAP 数据集里的 MusicXML（独立录入）按小节对齐比较起音：两份独立资料一致而本谱不同处已改（见 changes）；对方变奏四、五大量低八度、个别节奏写法不同，以及第 20、63、106、127 小节的个别音，独立 MIDI 同本谱，保留本谱",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：剩下倚音、颤音展开、延音线重弹，以及第 76、78、88、109 小节的个别音（第 76、78 小节 ASAP 同本谱），保留本谱",
+    "演奏顺序和来源的反复、两个房子一致，和独立 MIDI 吻合",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 22 小节内声部 C4 改为 D4",
+    "第 35 小节内声部 C4 改为 D4",
+    "第 43 小节旋律首音 C6 改为 A5",
+    "第 48 小节左手和弦里的 F3 改为 G3",
+    "第 49 小节左手和弦里的 F3 改为 G3",
+    "第 50 小节旋律首音 Bb5 改为 D6",
+    "第 57、61 小节左手第二个三连音：来源为排版缩短了前一个和弦，使 E3 提早出现，改回等长三连音",
+    "第 57、61 小节左手第二个三连音：来源为排版缩短了前一个和弦，使 E3 提早出现，改回等长三连音",
+    "第 69 小节后半低音 Bb2 改为 Db3",
+    "第 90 小节左手 Ab3 改为 Gb3",
+    "第 101 小节后半左手整体低了八度，改正",
+    "第 102 小节首个低音 Bb 改为 Db2",
+    "第 105 小节左手一处 D3 改为 Eb3",
+    "第 115 小节旋律首音 Bb5 改为 D6",
+    "第 126 小节左手后两个和弦 Bb1 改为 F2",
+    "速度取四分音符 = 84",
+]
+issues = []
