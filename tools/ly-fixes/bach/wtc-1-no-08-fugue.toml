@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV853/bwv853b/bwv853b.ly"
+out = "scores/bach/well-tempered-clavier-1/no-08-bwv-853-fugue.mxl"
+title = "Fugue in D-sharp minor, BWV 853 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 74
+
+[[edit]]
+old = 'sid dod red mid fad sold lad si ~ |'
+new = 'si dod red mid fad sold lad si ~ |'
+why = "第 15 小节高声部第一个音是还原 B4（Bach-Gesellschaft 第 14 卷第 34 页没有临时记号，另一份录入一致），来源作升 B"
+
+[[edit]]
+old = 'fad4 dod ~ dod8 sid dod red |'
+new = 'fad4 dod ~ dod8 si dod red |'
+why = "第 30 小节高声部是还原 B4（印刷谱第 34 页没有临时记号，另一份录入一致），来源作升 B"
+
+[[edit]]
+old = '''lad'4 lad, red2_\fermata'''
+new = '''lad'4 lad, red,2_\fermata'''
+why = "末小节左手最后一个音是 D#2（印刷谱第 35 页，另一份录入一致），来源高了八度"

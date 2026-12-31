@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV853/bwv853a/bwv853a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-08-bwv-853-prelude.mxl"
+title = "Prelude in E-flat minor, BWV 853 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 80

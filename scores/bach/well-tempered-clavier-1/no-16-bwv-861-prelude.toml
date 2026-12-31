@@ -1,0 +1,21 @@
+title = "Prelude in G minor, BWV 861 (The Well-Tempered Clavier, Book I)"
+title_zh = "g小调前奏曲 BWV 861（平均律钢琴曲集第一册）"
+aliases = ["Prelude in G minor", "WTC I No. 16", "g小调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2006/08/17-806)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/BWV861/BWV861_Praeludium16/BWV861_Praeludium16.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 10、12、15、17 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 12 小节来源有错已改，第 10、15、17 小节印刷谱和本谱一致；其余差别是颤音奏法和时值",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–19，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 12 小节左手第 1 拍最后一个音由 G3 改为 G2",
+    "速度取八分音符 = 54（照来源的标记）",
+]
+issues = []

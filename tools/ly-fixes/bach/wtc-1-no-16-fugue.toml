@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV861/BWV861_Fuga16/BWV861_Fuga16.ly"
+out = "scores/bach/well-tempered-clavier-1/no-16-bwv-861-fugue.mxl"
+title = "Fugue in G minor, BWV 861 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 68
+
+[[edit]]
+old = '''d'' f' ees'4 f' '''
+new = '''d'' f' e'4 f' '''
+why = "第 15 小节第 3 拍的 E4 是还原音（Bach-Gesellschaft 第 14 卷第 58 页有还原号，另一份录入一致），来源作降 E"

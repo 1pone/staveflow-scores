@@ -1,0 +1,23 @@
+title = "Fugue in D-sharp minor, BWV 853 (The Well-Tempered Clavier, Book I)"
+title_zh = "升d小调赋格 BWV 853（平均律钢琴曲集第一册）"
+aliases = ["Fugue in D-sharp minor", "WTC I No. 8", "升d小调赋格"]
+level = 5
+license = "CC0 1.0"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2006/07/02-597)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV853/bwv853b/bwv853b.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致，只有一处时值因声部合并而不同",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 15、21、30、54、59、65、67、87 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 15、30、87 小节来源有错已改，其余印刷谱和本谱一致；第 74 小节是装饰音奏法",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–87，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 15 小节高声部第一个音由升 B4 改为还原 B4",
+    "第 30 小节高声部一个升 B4 改为还原 B4",
+    "末小节左手最后一个音由 D#3 改为 D#2",
+    "速度取四分音符 = 74（照来源的标记）",
+]
+issues = []

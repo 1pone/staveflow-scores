@@ -1,0 +1,20 @@
+title = "Prelude in E-flat minor, BWV 853 (The Well-Tempered Clavier, Book I)"
+title_zh = "降e小调前奏曲 BWV 853（平均律钢琴曲集第一册）"
+aliases = ["Prelude in E-flat minor", "WTC I No. 8", "降e小调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2008/05/21-563)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV853/bwv853a/bwv853a.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 11、24 小节和同时响半音的第 33、34 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版），印刷谱和本谱一致；其余差别是琶音、装饰音奏法和时值",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–40，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 80（照来源的标记）",
+]
+issues = []

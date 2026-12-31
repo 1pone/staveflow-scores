@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV861/BWV861_Praeludium16/BWV861_Praeludium16.ly"
+out = "scores/bach/well-tempered-clavier-1/no-16-bwv-861-prelude.mxl"
+title = "Prelude in G minor, BWV 861 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 27
+
+[[edit]]
+old = 'c16[ g,32 f, ees, f, g16]'
+new = 'c16[ g,32 f, ees, f, g,16]'
+why = "第 12 小节左手第 1 拍最后一个十六分音符是 G2（Bach-Gesellschaft 第 14 卷第 57 页，另一份录入一致），来源作 G3"
