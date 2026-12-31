@@ -1,0 +1,20 @@
+title = "Berceuse in D-flat major, Op. 57"
+title_zh = "降D大调摇篮曲 Op. 57"
+aliases = ["Berceuse", "Lullaby", "摇篮曲"]
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/057-2-BH.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Meissonnier）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
+    "现代版和两种初版不同的地方照初版，如第 29、30 小节左手 C4、第 35 小节右手 Ab5",
+    "用 Staveflow 渲染看过开头、第 44 小节",
+]
+changes = [
+    "第 2 小节左手 @1 D4 改为 Db4：法国初版和现代版都是降 D",
+    "速度：来源只有 Andante，按常见演奏取 ♩=46",
+]
+issues = []
