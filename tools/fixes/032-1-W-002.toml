@@ -28,11 +28,14 @@ fix = [
   { bar = 72, hand = "RH", at = 3, note = "B4", to = "Bb4", why = "@a" },
   { bar = 72, hand = "RH", at = 4, note = "B4", grace = true, to = "Bb4", why = "@a" },
   { bar = 73, hand = "LH", at = 0, note = "G3", to = "", why = "法国初版、现代版 MIDI 和相同段落（第 9、17、25、57、65 小节）都没有这个音" },
+  { line = 614, find = "16qcc/", replace = "16qdd-/", note = "倚音 C5 改为 Db5", why = "第 73 小节同一处是 Db5，MIDI 和演奏录制也是" },
+  { bar = 73, hand = "RH", at = 3.833, note = "B4", to = "Bb4", why = "漏还原到降 B 的记号：第 25 小节同一处印明降 B，MIDI 和演奏录制也是" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过：法国初版漏的升降号较多，所以用英国初版作底本",
   "和一份人工录入的现代版 MIDI 比较音高，差异逐条看过；没有找到第二份现代版",
   "中段（第 27–38 小节）和高半音再现的段落（第 39–50 小节）互相核对过；用 check.py --twins 核对其余相近的小节",
+  "和演奏录制对齐并互相核对第 25、73 小节，两处各补改一个音",
   "用 Staveflow 渲染看过第 22、28、37–38、70 小节",
 ]
 [why]

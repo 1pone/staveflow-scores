@@ -33,12 +33,15 @@ fix = [
   { bar = 67, hand = "LH", at = 2, note = "A3", to = "Ab3", why = "漏降号：第 63 小节相同的地方印了降号，现代版和 MIDI 相同" },
   { bar = 69, hand = "RH", at = 0, note = "Ab5", nth = 2, to = "", hide = true, why = "@u" },
   { bar = 69, hand = "RH", at = 1.5, note = "Ab5", to = "", hide = true, why = "@u" },
+  { bar = 9, hand = "RH", at = 1.5, note = "F5", tie = true, why = "漏延音线：Snortum 版（依据波兰国家版）连，4 份演奏录制都不重弹" },
+  { bar = 21, hand = "RH", at = 2.875, note = "Eb5", tie = false, why = "Snortum 版（依据波兰国家版）和 4 份演奏录制都在第 22 小节重弹，初版的弧线应是连线" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）、法国初版（Schlesinger）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum 的 LilyPond 版（依据波兰国家版）逐音比较，并和一份人工录入的 MIDI 比较音高",
-  "三种初版一致、只有现代版不同的地方照初版：第 9→10、53→54 小节右手 F5、Bb5 和第 12、21 小节的 C5、Eb5 连或不连，第 55 小节 @1.5 左手 Bb2（现代版 Eb3），第 56 小节 @2.5 的节奏",
+  "三种初版一致、只有现代版不同的地方照初版：第 53→54 小节右手 Bb5 和第 12 小节的 C5 连或不连，第 55 小节 @1.5 左手 Bb2（现代版 Eb3），第 56 小节 @2.5 的节奏",
   "用 check.py --twins 找出曲中相近的小节互相核对",
+  "和 4 份演奏录制对齐比较，改了第 9→10、21→22 小节右手延音线",
   "用 Staveflow 渲染看过第 38、52、60、69–70 小节",
 ]
 [why]
