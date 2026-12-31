@@ -9,7 +9,7 @@ edition = "Pavel Lamm 版（来源所写）"
 status = "checked"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
-    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）比较：第 1–18 小节按起音顺序对音名，只有个别装饰音和长音记法不同（第 9、11 小节的倚音它记 A♭，初版和来源是 B𝄫♭ 体系的 A𝄫）；第 19–29 小节它在重音处另加了装饰邻音（初版没有），此外没有别的差异；它支持第 7、28、29 小节修正后的音",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）比较：第 1–18 小节按起音顺序对音名，只有个别装饰音和长音记法不同（第 9、11 小节的倚音它记 A♭，初版和来源是 A𝄫）；第 19–29 小节它在重音处另加了装饰邻音（初版没有），此外没有别的差异；它支持第 7、28、29 小节修正后的音",
     "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 7、28、29 小节来源笔误，已改；其余一致（初版用反复记号的两处，来源写开了）",
     "用 Staveflow 渲染看过第 5–6 小节",
 ]
