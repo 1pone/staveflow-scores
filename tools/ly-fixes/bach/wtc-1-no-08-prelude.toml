@@ -7,3 +7,8 @@ rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
 [[tempo]]
 measure = 1
 quarter = 80
+
+[[edit]]
+old = '''{ s2 sol!1 } >> |'''
+new = '''{ s2 sol!2 s2 } >> |'''
+why = "第 19 小节：第 2 拍（二分音符为一拍）和弦里的还原 G 印刷谱是二分音符，和同一符干上的降 E 一样长（Bach-Gesellschaft 第 14 卷第 32 页），来源录成了全音符"

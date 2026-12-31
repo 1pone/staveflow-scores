@@ -10,7 +10,7 @@ status = "checked"
 checks = [
     "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致，只有一处时值因声部合并而不同",
     "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 15、21、30、54、59、65、67、87 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 15、30、87 小节来源有错已改，其余印刷谱和本谱一致；第 74 小节是装饰音奏法",
-    "没有逐小节通读印刷谱",
+    "Bach-Gesellschaft 第 14 卷第 34–35 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线；第 48 小节低音 E#3 印刷谱在音符下方加了一个编者的小还原号（只是建议），本谱照正文",
     "演奏顺序：1–87，没有反复",
     "用 Staveflow 渲染看过开头",
 ]
