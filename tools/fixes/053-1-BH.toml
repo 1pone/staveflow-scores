@@ -1,0 +1,53 @@
+out = "polonaises/op-53"
+title = "Polonaise in A-flat major, Op. 53 (Heroic)"
+title_zh = "降A大调波兰舞曲 Op. 53（英雄）"
+aliases = ["Heroic", "Héroïque", "Heroic Polonaise", "英雄", "英雄波兰舞曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1843（德国初版）"
+status = "checked"
+tempo = { 1 = 88 }
+changes = ["速度：来源只有 Maestoso，按常见演奏取 ♩=88"]
+fix = [
+  { bar = 1, hand = "RH", at = 1.5, note = "Eb3", to = "E3", why = "@acc" },
+  { bar = 5, hand = "RH", at = 2.75, note = "B3", to = "Bb3", why = "法国初版、现代版和 MIDI 都是降 B；两手平行上行的和弦，这里应是降 B" },
+  { bar = 9, hand = "LH", at = 2.25, note = "Ab3", to = "A3", why = "两种初版都漏还原号：低音是半音上行 F#、G、G#、A、降B、B，现代版和 MIDI 都是 A" },
+  { bar = 29, hand = "RH", at = 0.5, note = "G4", to = "Gb4", why = "法国初版和现代版是降 G（MIDI 同），同时响的左手也是降 G" },
+  { bar = 40, hand = "RH", at = 1.875, note = "Eb4", to = "Eb6", why = "录入时八度记号提前结束：法国初版、现代版和 MIDI 都是降 E6" },
+  { bar = 44, hand = "LH", at = 2.5, note = "C4", to = "", why = "@c" },
+  { bar = 48, hand = "RH", at = 0.5, note = "Eb4", tie = false, why = "法国初版、现代版和 MIDI 在第 2 拍重弹这个降 E" },
+  { bar = 68, hand = "LH", at = 0.5, add = "C4", dur = 0.5, why = "法国初版和现代版的和弦里有 C4" },
+  { bar = 76, hand = "RH", at = 0.5, add = "G5", dur = 0.25, why = "同一段落第 28、44 小节和其余各版本都有 G5" },
+  { bar = 76, hand = "LH", at = 2.5, note = "C4", to = "", why = "@c" },
+  { bar = 96, hand = "RH", at = 1.75, note = "A4", to = "B4", why = "法国初版、现代版和 MIDI 是 B4" },
+  { bar = 96, hand = "RH", at = 2.75, note = "A#4", tie = false, why = "法国初版、现代版和 MIDI 在下一小节重弹" },
+  { bar = 97, hand = "RH", at = 1.5, note = "F##4", tie = false, why = "@u" },
+  { bar = 97, hand = "RH", at = 2, note = "D#5", tie = false, why = "@u" },
+  { bar = 117, hand = "RH", at = 1.5, note = "F##4", tie = false, why = "@u" },
+  { bar = 117, hand = "RH", at = 2, note = "D#5", tie = false, why = "@u" },
+  { bar = 142, hand = "RH", at = 2.25, note = "Ab4", to = "A4", why = "法国初版、现代版和 MIDI 都是还原 A" },
+  { bar = 148, hand = "LH", at = 0, note = "E3", to = "Eb3", why = "两种初版写法不同（德国版还原 E，法国版降 E），取和现代版一致的降 E；MIDI 在部分同类小节弹还原 E" },
+  { bar = 150, hand = "LH", at = 0, note = "E3", to = "Eb3", why = "两种初版写法不同（德国版还原 E，法国版降 E），取和现代版一致的降 E；MIDI 在部分同类小节弹还原 E" },
+  { bar = 155, hand = "LH", at = 0.5, add = "C4", dur = 0.5, why = "法国初版和现代版的和弦里有 C4" },
+  { bar = 165, hand = "LH", at = 1.5, note = "Eb4", to = "E4", why = "德国版漏还原号：法国初版、现代版和 MIDI 都是还原 E" },
+  { bar = 165, hand = "LH", at = 2.5, note = "F3", to = "", why = "法国初版和现代版这一拍没有 F3" },
+  { bar = 166, hand = "LH", at = 2.5, note = "C4", to = "", why = "@r" },
+  { bar = 166, hand = "LH", at = 2.5, note = "A3", to = "F3", why = "@r" },
+  { bar = 170, hand = "RH", at = 0.5, add = "Ab5", dur = 0.5, why = "法国初版、现代版和 MIDI 有 Ab5" },
+  { bar = 170, hand = "LH", at = 1.5, add = "C4", dur = 0.5, why = "法国初版、现代版和 MIDI 有 C4" },
+  { line = 759, find = "6Bn", replace = "16Bn", note = "第 44 小节左手 B3 改为十六分音符", why = "录入笔误，和弦里其余的音都是十六分音符" },
+  { line = 3057, find = "8E'<", replace = "16E'<", note = "第 179 小节右手和弦里的 E3 改为十六分音符", why = "录入笔误，和弦里其余的音都是十六分音符" },
+  { bar = 47, hand = "RH", at = 2, note = "A6", to = "Ab6", why = "@a" },
+  { bar = 47, hand = "RH", at = 2.5, note = "A5", to = "Ab5", why = "@a" },
+  { bar = 52, hand = "LH", at = 1.125, note = "Eb4", to = "E4", why = "这个琶音是 C 大三和弦，右手同时响还原 E，现代版是还原 E（录入按调号记成了降 E）" },
+]
+checks = [
+  "用 Staveflow 渲染看过第 29–30、179–181 小节",
+  "和法国初版（M. Schlesinger）的录入、一份现代版 MusicXML（ASAP 数据集，只用于核对）和一份人工录入的 MIDI 逐音比较，只有底本不同的地方逐条看过原文",
+  "两种初版一致而现代版不同的地方照初版，如第 124 小节第 2 拍末的 D4（现代版和 MIDI 是降 D）、第 144、146 小节左手末的 Db3、第 153 小节的 Fb3、第 180 小节的降 E4",
+]
+[why]
+a = "现代版和 MIDI 都是降 A，第 169 小节同一处也是"
+acc = "法国初版和现代版是还原 E，和两手平行的半音进行一致"
+c = "只有德国版在这里多一个 C4：同一段落其他几处、法国初版、现代版和 MIDI 都没有"
+u = "只有德国版把这两个音连住：法国初版、现代版和 MIDI 都重弹"
+r = "德国版这一和弦录成 A3 C4：同一段落第 28、44、76 小节以及现代版、MIDI 都是 F3"
