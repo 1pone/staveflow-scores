@@ -1,0 +1,113 @@
+out = "piano-sonatas/no-2-op-35-mvt-2"
+title = "Piano Sonata No. 2 in B-flat minor, Op. 35: II. Scherzo"
+title_zh = "降b小调第二钢琴奏鸣曲 Op. 35：第二乐章 谐谑曲"
+aliases = ["Sonata No. 2", "Scherzo", "第二奏鸣曲", "葬礼奏鸣曲谐谑曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 0 = 208, 81 = 132, 191 = 208 }
+changes = ["速度：来源只有 Più lento 和 Tempo primo，数值按常见演奏取近似值", "颤音没有展开，按本音演奏"]
+checks = [
+  "和法国初版（Troupenas）的录入逐音比较；和 3 份演奏 MIDI（网上的 1 份、MAESTRO 2 份，只作旁证）对齐比较",
+  "相同段落（主题的几次出现、第 27–55 小节和第 217–245 小节）逐小节对比过",
+  "版本或演奏有分歧的地方对照公版的 Breitkopf & Härtel 全集版扫描核对",
+]
+issues = []
+fix = [
+  { bar = 4, hand = "LH", at = 1, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 4, hand = "LH", at = 2, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 24, hand = "LH", at = 1, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 24, hand = "LH", at = 2, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 68, hand = "LH", at = 1, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 68, hand = "LH", at = 2, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 194, hand = "LH", at = 1, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 194, hand = "LH", at = 2, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 214, hand = "LH", at = 1, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 214, hand = "LH", at = 2, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 258, hand = "LH", at = 1, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 258, hand = "LH", at = 2, note = "Gb3", to = "G#3", why = "@gs" },
+  { bar = 6, hand = "RH", at = 2, add = "Bb3", dur = 1, why = "@b6" },
+  { bar = 12, hand = "RH", at = 0, note = "Db6", tie = true, why = "@tie" },
+  { bar = 12, hand = "LH", at = 0, note = "Db4", tie = true, why = "@tie" },
+  { bar = 202, hand = "RH", at = 1, note = "Gb5", to = "Gb6", why = "@o" },
+  { bar = 202, hand = "RH", at = 1, note = "Db5", to = "Db6", why = "@o" },
+  { bar = 202, hand = "RH", at = 1, note = "Gb4", to = "Gb5", why = "@o" },
+  { bar = 202, hand = "RH", at = 0, note = "Db6", tie = true, why = "@tie" },
+  { bar = 202, hand = "LH", at = 0, note = "Db4", tie = true, why = "@tie" },
+  { bar = 200, hand = "RH", at = 2.5, note = "Bb6", to = "Bb5", why = "@p200" },
+  { bar = 27, hand = "LH", at = 2, note = "Ab2", to = "A2", why = "@a27" },
+  { bar = 27, hand = "LH", at = 2, note = "Ab3", to = "A3", why = "@a27" },
+  { bar = 29, hand = "LH", at = 1, note = "Cb3", to = "C#3", why = "@cs" },
+  { bar = 219, hand = "LH", at = 1, note = "Cb3", to = "C#3", why = "@cs" },
+  { bar = 30, hand = "RH", at = 2.5, note = "A5", tie = true, why = "@tie" },
+  { bar = 220, hand = "RH", at = 2.5, note = "A5", tie = true, why = "@tie" },
+  { bar = 37, hand = "LH", at = 2, note = "E3", to = "E#3", why = "@es" },
+  { bar = 39, hand = "LH", at = 0.5, note = "Db4", to = "D4", why = "@d39" },
+  { bar = 54, hand = "RH", at = 1, note = "F4", to = "F#4", grace = true, why = "@g54" },
+  { bar = 54, hand = "RH", at = 1, note = "F5", to = "F#5", grace = true, why = "@g54" },
+  { bar = 244, hand = "RH", at = 1, note = "F4", to = "F#4", grace = true, why = "@g54" },
+  { bar = 244, hand = "RH", at = 1, note = "F5", to = "F#5", grace = true, why = "@g54" },
+  { bar = 89, hand = "RH", at = 0, note = "Bb4", tie = true, why = "@tie" },
+  { bar = 118, hand = "RH", at = 0, note = "Cb5", tie = true, why = "@tie" },
+  { bar = 119, hand = "RH", at = 0, note = "Cb5", tie = true, why = "@tie" },
+  { bar = 165, hand = "RH", at = 0, note = "Bb4", tie = true, why = "@tie" },
+  { bar = 173, hand = "RH", at = 0, note = "Cb5", tie = true, why = "@tie" },
+  { bar = 275, hand = "LH", at = 2, note = "Gb3", tie = false, why = "录入把句子的连线当成了延音线：下一小节开头没有接收记号，全集版扫描是连线收尾" },
+  { bar = 279, hand = "RH", at = 0, note = "Db5", to = "Bb4", why = "相同段落（第 89、165 小节）和法国初版这里是延续的降 Si" },
+  { bar = 278, hand = "RH", at = 0, note = "Bb4", tie = true, why = "@tie" },
+  { bar = 158, hand = "RH", at = 1, note = "Db4", tie = true, why = "@tie" },
+  { bar = 95, hand = "RH", at = 2, note = "Cb5", to = "C5", why = "@c95" },
+  { bar = 111, hand = "LH", at = 2, note = "D4", to = "Db4", why = "@c111" },
+  { bar = 111, hand = "LH", at = 2, note = "Eb4", to = "E4", why = "@c111" },
+  { bar = 130, hand = "RH", at = 1, note = "G4", to = "Ab4", why = "@a130" },
+  { bar = 131, hand = "LH", at = 1, note = "Fb3", to = "Eb3", why = "@e131" },
+  { bar = 215, hand = "LH", at = 1.5, note = "Cb2", to = "C2", why = "@c215" },
+  { bar = 215, hand = "LH", at = 1.5, note = "Cb3", to = "C3", why = "@c215" },
+  { bar = 222, hand = "RH", at = 1, note = "C6", to = "C#6", why = "@c222" },
+  { bar = 224, hand = "LH", at = 1, note = "Ab3", to = "A3", why = "@a224" },
+  { bar = 231, hand = "RH", at = 0, note = "Eb6", to = "Eb7", why = "@o" },
+  { bar = 231, hand = "RH", at = 0, note = "Eb5", to = "Eb6", why = "@o" },
+  { bar = 235, hand = "RH", at = 1, note = "E#4", to = "E4", why = "@e45" },
+  { bar = 235, hand = "RH", at = 1.5, note = "E#4", to = "E4", why = "@e45" },
+  { bar = 235, hand = "RH", at = 2.5, note = "E#4", to = "E4", why = "@e45" },
+  { bar = 235, hand = "RH", at = 1, note = "E#5", to = "E5", why = "@e45" },
+  { bar = 235, hand = "RH", at = 1.5, note = "E#5", to = "E5", why = "@e45" },
+  { bar = 235, hand = "RH", at = 2.5, note = "E#5", to = "E5", why = "@e45" },
+  { bar = 235, hand = "RH", at = 0, note = "E6", to = "E7", why = "@o" },
+  { bar = 235, hand = "RH", at = 0, note = "E5", to = "E6", why = "@o" },
+  { bar = 246, hand = "RH", at = 0, note = "Eb6", to = "Eb7", why = "@o" },
+  { bar = 246, hand = "RH", at = 0, note = "F#5", to = "F#6", why = "@o" },
+  { bar = 252, hand = "RH", at = 2, note = "Bb5", to = "Bb6", why = "@o" },
+  { bar = 252, hand = "RH", at = 2, note = "Bb4", to = "Bb5", why = "@o" },
+  { bar = 254, hand = "RH", at = 2, note = "Bb5", to = "Bb6", why = "@o" },
+  { bar = 254, hand = "RH", at = 2, note = "Bb4", to = "Bb5", why = "@o" },
+  { bar = 266, hand = "RH", at = 2, add = "G#5", dur = 1, why = "@g266" },
+]
+[allow]
+1 = "反复记号在第 144 小节（全集版扫描），不是从头反复"
+
+934 = "两个声部的时值本来就不同"
+943 = "两个声部的时值本来就不同"
+1043 = "两个声部的时值本来就不同"
+1207 = "第一房子的不完全小节"
+
+[why]
+gs = "录入把升 Sol 记成了和升 Fa 同音的降 Sol（同一和弦里两个 F#3）：全集版印的是升 Sol，演奏也是"
+b6 = "前四个和弦和另外几处相同段落都有降 Si：法国初版和全集版扫描里这里也有"
+tie = "法国初版和全集版扫描里有延音线"
+o = "录入漏了八度记号或音高低了八度：全集版扫描、相同段落和法国初版（及演奏）是高八度"
+p200 = "第 10 小节的相同段落和法国初版末音是降 Si5"
+a27 = "半音上行，漏了还原号：法国初版、全集版扫描和第 217 小节是还原 La"
+cs = "本小节开头的升号延续，应为升 Do：全集版扫描这个音在 Do 的位置，演奏也是"
+es = "漏了升号：全集版扫描和法国初版是升 Mi"
+d39 = "半音上行，漏了还原号：全集版扫描和第 229 小节是还原 Re"
+g54 = "倚音漏了升号：全集版扫描、法国初版和演奏是升 Fa"
+c95 = "全集版扫描是还原 Do，演奏也是"
+c111 = "全集版扫描是降 Re 和还原 Mi，演奏也是"
+a130 = "法国初版和演奏是降 La"
+e131 = "法国初版和演奏是降 Mi"
+c215 = "半音上行 La–Si–Do–升Do：全集版扫描是还原 Do，演奏和第 5 小节相同"
+c222 = "第 32 小节的相同段落是升 Do6"
+a224 = "第 34 小节的相同段落是还原 La，演奏也是"
+e45 = "全集版扫描这几个 Mi 前面是还原号，法国初版、第 45 小节和演奏都是还原 Mi"
+g266 = "法国初版和相同段落的这个和弦有升 Sol"
