@@ -1,0 +1,32 @@
+out = "waltzes/op-64-no-3"
+title = "Waltz in A-flat major, Op. 64 No. 3"
+title_zh = "降A大调圆舞曲 Op. 64 No. 3"
+aliases = ["Waltz No. 8", "降A大调圆舞曲"]
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 156, 149 = 180 }
+changes = ["速度：来源只有 Moderato，末尾有 poco a poco accelerando al Fine；按常见演奏取 ♩=156，末段取 ♩=180（不做逐渐加快）"]
+fix = [
+  { bar = 64, hand = "RH", at = 3, note = "C5", to = "C#5", grace = true, why = "漏升号：法国初版和现代版的倚音都是升 C" },
+  { bar = 72, hand = "LH", at = 1, note = "Db3", to = "D3", why = "@d" },
+  { bar = 72, hand = "LH", at = 2, note = "Db3", to = "D3", why = "@d" },
+  { bar = 75, hand = "LH", at = 2, note = "C3", tie = true, why = "@t" },
+  { bar = 90, hand = "RH", at = 0, note = "F5", to = "D5", why = "法国初版和现代版都是 D" },
+  { bar = 92, hand = "RH", at = 1, note = "C4", tie = true, why = "@t" },
+  { bar = 103, hand = "RH", at = 2, note = "Cb5", tie = true, why = "@t" },
+  { bar = 103, hand = "RH", at = 2, note = "Eb5", tie = true, why = "@t" },
+  { bar = 143, hand = "RH", at = 2, note = "D5", to = "Db5", why = "@a" },
+  { bar = 143, hand = "RH", at = 2.5, note = "Bb4", to = "B4", why = "@a" },
+  { bar = 144, hand = "RH", at = 1.5, note = "Db5", to = "D5", why = "@a" },
+]
+checks = [
+  "和法国初版（Brandus）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "两种初版一致、现代版不同的地方（第 73、98、102、106、160–164、166 小节等）照初版",
+  "来源把反复全部写开，共 171 小节",
+  "用 Staveflow 渲染看过第 111–115 小节",
+]
+[why]
+d = "和声是 G 大三和弦，同一小节右手和前一小节左手都是还原 D，初版漏了还原号；现代版是还原 D"
+t = "漏录延音线：法国初版和现代版都连着"
+a = "升降号录错：法国初版和现代版都是这样"
