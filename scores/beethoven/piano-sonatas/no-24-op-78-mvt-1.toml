@@ -1,0 +1,21 @@
+title = "Piano Sonata No. 24, Op. 78 – I. Adagio cantabile - Allegro ma non troppo"
+title_zh = "第24号钢琴奏鸣曲 Op. 78 第一乐章"
+aliases = []
+level = 5
+license = "Public Domain"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/11/10-1137)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O78/LVB_Sonate_78_1/LVB_Sonate_78_1.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI 比较：一致",
+    "拿全集版扫描件（巴伐利亚州立图书馆 bsb00042385，扫描页 1–5）把全曲逐小节通读了一遍（音高和时值；连线、力度没有逐个核对）",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较）逐音比较：108 小节中 98 小节一致；其余 10 小节逐处对过扫描件，保留来源（第 18 小节两条弧线分属两个声部进行，按连句处理，G#4 重新弹一次）",
+]
+changes = [
+    "第 84 小节第 2 拍最后一个音 E#6 改为 G#6",
+    "速度沿用来源：引子四分音符 = 40，快板 = 132",
+]
+issues = [
+    "第 27、43、88 小节的颤音和第 3、17、78 小节的回音记号没有弹出来",
+]

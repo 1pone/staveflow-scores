@@ -1,0 +1,12 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O78/LVB_Sonate_78_1/LVB_Sonate_78_1.ly"
+out = "scores/beethoven/piano-sonatas/no-24-op-78-mvt-1.mxl"
+title = "Piano Sonata No. 24 in F-sharp major, Op. 78 – I. Adagio cantabile - Allegro ma non troppo"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
+
+# 以下照旧全集版扫描件（bsb00042385）
+[[edit]]
+old = "eis''' b'' gis'' eis''' gis''' b'' gis'' eis''' cis''' b'' gis'' cis''' dis'''! b'' gis'' dis'''"
+new = "eis''' b'' gis'' eis''' gis''' b'' gis'' gis''' cis''' b'' gis'' cis''' dis'''! b'' gis'' dis'''"
+why = "第 84 小节第 2 拍最后一个十六分音符是 G#6（同第 82 小节），来源写成 E#6"

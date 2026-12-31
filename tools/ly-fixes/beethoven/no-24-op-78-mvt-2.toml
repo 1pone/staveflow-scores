@@ -1,0 +1,55 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O78/LVB_Sonate_78_2/LVB_Sonate_78_2.ly"
+out = "scores/beethoven/piano-sonatas/no-24-op-78-mvt-2.mxl"
+title = "Piano Sonata No. 24 in F-sharp major, Op. 78 – II. Allegro vivace"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
+
+# 以下均照旧全集版扫描件（bsb00042385）
+[[edit]]
+old = "<eis' gis'>8 r r <fis' ais'>\\p \\set doubleSlurs"
+new = "<eis' gis'>4 r8 <fis' ais'>\\p \\set doubleSlurs"
+why = "第 33 小节右手和弦是四分音符（第 2 小节才是八分加两个八分休止）"
+
+[[edit]]
+old = """r8 bis,16( cis) r8
+      <d fis>4.\\f( <cis gis>8) <b,! cis>8 r r"""
+new = """r8 bis,16( cis) r8
+      <d fis>4.\\f( <cis gis>8) <b,! cis>4 r8"""
+why = "第 33 小节左手和弦同样是四分音符"
+
+[[edit]]
+old = "b8\\staccato[ b,\\staccato]"
+new = "b8\\staccato[ cis\\staccato]"
+why = "第 42 小节左手最后一个音是 C#3（同第 11 小节）"
+
+[[edit]]
+old = "<gis bis>8\\p"
+new = "<b dis'>8\\p"
+why = "第 90 小节末尾的弱起和弦是 B3、D#4"
+
+[[edit]]
+old = "<ais cis'>8.( <fis ais>16)"
+new = "<a! cis'>8.( <fis a>16)"
+why = "第 95 小节有还原号，是 A♮"
+
+[[edit]]
+old = "ais'''8 ais'16^\\p([ cis'']) fis'([ cis'']) ais'([ cis''])"
+new = "ais'''8 a'16^\\p([ cis'']) fis'([ cis'']) a'([ cis''])"
+count = 2
+why = "第 118、122 小节有还原号，是 A♮4"
+
+[[edit]]
+old = "fis\\f) fis[( cis' cis] fis[ fis, cis cis,])"
+new = "fis,\\f) fis[( cis' cis] fis[ fis, cis cis,])"
+why = "第 126 小节左手第一个音是 F#2"
+
+[[edit]]
+old = "eis'8.[ fis'16 ais'8 cis''\\sf]"
+new = "eis'8.[ fis'16 gis'8 cis''\\sf]"
+why = "第 170 小节左手第三个音是 G#4（同第 168 小节）"
+
+[[edit]]
+old = "d8[ b, eis cis])"
+new = "dis8[ b, eis cis])"
+why = "第 178 小节左手是 D#3（扫描件没有还原号）"
