@@ -10,11 +10,12 @@ status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致",
     "和两份独立 MIDI（drengskapur/midi-classical-music 的 satie-gymnopedie_no1 和 unknown_artist gymnopedie_2）逐音比较：前者第 1–36、40–44 小节完全一致，第 45、47 小节它是 F#4（本谱和后者是 F4），第二房子前几小节它少 8 个低音和和弦；后者第 18、22、34 小节低音高一个八度（本谱和前者一致），第 39 小节少一个 D3",
+    "逐小节对照 1888 年初版（Wikimedia Commons 上的扫描件）全部音高、延音线：没有不同（初版不用反复记号，全曲写出）",
     "演奏顺序 1–39、1–31、40–47",
     "用 Staveflow 渲染看过若干小节",
 ]
 changes = [
     "速度取四分音符 = 72（来源只有文字）",
-    "开头补力度记号 p（来源在开头没有能播放的力度）",
+    "开头补力度记号 pp（初版印在第一拍）",
 ]
 issues = []

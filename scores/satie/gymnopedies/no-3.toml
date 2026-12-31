@@ -10,6 +10,7 @@ status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（修正前）：完全一致",
     "和独立 MIDI（drengskapur/midi-classical-music，是带自由速度的演奏版）比较音的先后和音高：修正后 325 个音全部一致",
+    "逐小节对照 1888 年初版（Wikimedia Commons 上的扫描件）全部音高、延音线：只有第 12–13 小节的延音线不同，初版没有，E.P. 13392 重印版有，独立 MIDI 也不重弹，保留",
     "演奏顺序 1–60，没有反复",
     "用 Staveflow 渲染看过若干小节",
 ]

@@ -6,16 +6,16 @@ license = "Public Domain"
 credit = "Evin Robertson, Mutopia Project (Mutopia-2012/12/23-38)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SatieE/gymnopedie_2/gymnopedie_2.ly"
 edition = "Dover（来源只写 Dover Edition）"
-status = "draft"
+status = "checked"
 checks = [
-    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：完全一致",
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（修正前）：完全一致",
+    "逐小节对照 1888 年初版（Wikimedia Commons 上的扫描件）全部音高、延音线：只有第 12 小节一处是来源有误，已改；这处也对过 E.P. 13392 重印版",
     "演奏顺序 1–65，没有反复",
-    "用 Staveflow 渲染看过若干小节",
+    "用 Staveflow 渲染看过第 12 小节及其前后",
 ]
 changes = [
-    "速度取四分音符 = 72（来源只有文字）",
-    "开头补力度记号 p（来源在开头没有能播放的力度）",
+    "第 12 小节右手第一个音 D5 改为 F5（两种印刷谱都是 F，同第 47 小节）",
+    "速度取四分音符 = 72（谱上只有文字）",
+    "开头补力度记号 pp（初版印在第一拍）",
 ]
-issues = [
-    "没有找到能下载的独立资料或公版印刷谱图像，音符只核对过转换，没有核对录入",
-]
+issues = []

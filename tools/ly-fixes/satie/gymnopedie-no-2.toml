@@ -4,10 +4,17 @@ title = "Gymnop\u00e9die No. 2"
 composer = "Erik Satie"
 rights = "Typeset by Evin Robertson for the Mutopia Project. Public Domain"
 
+[[edit]]
+old = '''  e f  g\! |
+  d  c2) |'''
+new = '''  e f  g\! |
+  f  c2) |'''
+why = "第 12 小节右手第一个音 D5 改 F5（1888 年初版和 E.P. 13392 重印版都是 F；同第 47 小节）"
+
 [[tempo]]
 measure = 1
 quarter = 72
 
 [[dynamic]]
 measure = 1
-value = "p"
+value = "pp"
