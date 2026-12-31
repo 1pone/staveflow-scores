@@ -1,0 +1,10 @@
+source = "ftp/ClementiM/O36/sonatina-1/sonatina-1.ly"
+out = "scores/clementi/sonatinas/op-36-no-1-mvt-2.mxl"
+title = "Sonatina Op. 36 No. 1 – II. Andante"
+composer = "Muzio Clementi"
+rights = "Typeset by Brian D. Rude for the Mutopia Project. CC0 1.0"
+score = 2
+
+[[tempo]]
+measure = 1
+quarter = 92

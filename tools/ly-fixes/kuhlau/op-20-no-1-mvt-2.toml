@@ -1,0 +1,14 @@
+source = "ftp/KuhlauF/O20/sonatine-1-andante/sonatine-1-andante.ly"
+out = "scores/kuhlau/sonatinas/op-20-no-1-mvt-2.mxl"
+title = "Sonatina Op. 20 No. 1 – II. Andante"
+composer = "Friedrich Kuhlau"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''<e a>16._\markup'''
+new = '''<e g>16._\markup'''
+why = "第 2 小节右手二度音型的 A 改为 G（独立 MIDI 与前后三度进行一致）"
+
+[[tempo]]
+measure = 1
+quarter = 72

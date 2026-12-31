@@ -1,0 +1,20 @@
+title = "Sonatina Op. 20 No. 1 – III. Rondo"
+title_zh = "小奏鸣曲 Op.20 No.1 第三乐章"
+aliases = ["库劳小奏鸣曲", "C 大调小奏鸣曲", "Kuhlau Sonatina in C"]
+level = 3
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/KuhlauF/O20/sonatine-1-rondo/sonatine-1-rondo.ly"
+edition = "B. Schott's Söhne (19 世纪)"
+status = "draft"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "其余差异属个别和弦音，保留底本",
+]
+changes = [
+    "速度沿用底本 MIDI 速度",
+]
+issues = [
+    "第 56、60 小节与独立 MIDI 不一致，没有第二份资料可判断，保留底本",
+]

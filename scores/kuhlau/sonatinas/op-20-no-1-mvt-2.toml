@@ -1,0 +1,19 @@
+title = "Sonatina Op. 20 No. 1 – II. Andante"
+title_zh = "小奏鸣曲 Op.20 No.1 第二乐章"
+aliases = ["库劳小奏鸣曲", "C 大调小奏鸣曲", "Kuhlau Sonatina in C"]
+level = 3
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/KuhlauF/O20/sonatine-1-andante/sonatine-1-andante.ly"
+edition = "B. Schott's Söhne (19 世纪)"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "第 11 小节低音：底本的降 D 构成增六和弦，MIDI 的降 B 不合和声，保留底本",
+]
+changes = [
+    "第 2 小节右手二度音型的 A 改为 G（独立 MIDI 与前后三度进行一致）",
+    "速度沿用底本 MIDI 速度",
+]
+issues = []

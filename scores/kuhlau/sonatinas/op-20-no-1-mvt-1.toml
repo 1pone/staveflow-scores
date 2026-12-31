@@ -1,0 +1,18 @@
+title = "Sonatina Op. 20 No. 1 – I. Allegro"
+title_zh = "小奏鸣曲 Op.20 No.1 第一乐章"
+aliases = ["库劳小奏鸣曲", "C 大调小奏鸣曲", "Kuhlau Sonatina in C"]
+level = 3
+license = "CC0 1.0"
+credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/KuhlauF/O20/sonatine-1-allegro/sonatine-1-allegro.ly"
+edition = "B. Schott's Söhne (19 世纪)"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "第 38、46、64 小节个别音与 MIDI 不同，只有这一份独立资料，保留底本",
+]
+changes = [
+    "速度沿用底本 MIDI 速度",
+]
+issues = []

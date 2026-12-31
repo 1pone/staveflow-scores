@@ -1,0 +1,9 @@
+source = "ftp/KuhlauF/O20/sonatine-1-allegro/sonatine-1-allegro.ly"
+out = "scores/kuhlau/sonatinas/op-20-no-1-mvt-1.mxl"
+title = "Sonatina Op. 20 No. 1 – I. Allegro"
+composer = "Friedrich Kuhlau"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 120

@@ -1,0 +1,19 @@
+title = "Sonatina Op. 36 No. 1 – II. Andante"
+title_zh = "小奏鸣曲 Op.36 No.1 第二乐章"
+aliases = ["克莱门蒂小奏鸣曲", "C 大调小奏鸣曲", "Clementi Sonatina in C"]
+level = 2
+license = "CC0 1.0"
+credit = "Typeset by Brian D. Rude for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ClementiM/O36/sonatina-1/sonatina-1.ly"
+edition = "Sonatina Album, G. Schirmer (1893)"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与一份独立 MIDI 逐音比对",
+    "其余差异只是颤音的写法",
+]
+changes = [
+    "速度沿用底本 MIDI 速度",
+    "底本没有力度记号，未补",
+]
+issues = []

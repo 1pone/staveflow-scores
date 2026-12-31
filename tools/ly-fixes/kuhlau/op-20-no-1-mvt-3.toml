@@ -1,0 +1,9 @@
+source = "ftp/KuhlauF/O20/sonatine-1-rondo/sonatine-1-rondo.ly"
+out = "scores/kuhlau/sonatinas/op-20-no-1-mvt-3.mxl"
+title = "Sonatina Op. 20 No. 1 – III. Rondo"
+composer = "Friedrich Kuhlau"
+rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 120
