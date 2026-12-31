@@ -1,0 +1,38 @@
+out = "etudes/op-10-no-08"
+title = "Etude in F major, Op. 10 No. 8"
+title_zh = "F大调练习曲 Op. 10 No. 8"
+aliases = ["Sunshine", "阳光练习曲"]
+level = 5
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+fix = [
+  { line = 138, find = "[<16qqC", replace = "<16qqC", note = "第 5 小节倚音 C3 到和弦的延音线去掉", why = "@g" },
+  { line = 141, find = "4C]", replace = "4C", note = "同上", why = "@g" },
+  { line = 473, find = "[<16qqC", replace = "<16qqC", note = "第 19 小节倚音 C3 到和弦的延音线去掉", why = "@g" },
+  { line = 474, find = "4C]", replace = "4C", note = "同上", why = "@g" },
+  { line = 780, find = "[<16qqAA", replace = "<16qqAA", note = "第 33 小节倚音 A2 到和弦的延音线去掉", why = "@g" },
+  { line = 782, find = "4AA]", replace = "4AA", note = "同上", why = "@g" },
+  { line = 1580, find = "[[>16BBn\\LL\t.\t8.BBn<", replace = ">16BBn\\LL\t.\t[8.BBn<", note = "第 71 小节左手连到下一小节的延音线改记在附点八分 B2 上", why = "持续到下一小节的是附点八分这一声部" },
+  { line = 1584, find = "1BBnX]]", replace = "1BBnX]", note = "同上", why = "持续到下一小节的是附点八分这一声部" },
+  { bar = 40, hand = "RH", at = 1.5, note = "C6", to = "C#6", why = "@x" },
+  { bar = 41, hand = "RH", at = 2.75, note = "F5", to = "F#5", why = "@x" },
+  { bar = 42, hand = "RH", at = 1.75, note = "C5", to = "C#5", why = "@x" },
+  { bar = 43, hand = "LH", at = 0.25, note = "F3", to = "F#3", why = "漏了升号：左手这一串逐拍下行模进，前一拍是 F#–G–A，这一拍应是 E–F#–G；现代版和 MIDI 都是 F#3" },
+  { bar = 59, hand = "LH", at = 2.25, note = "C#5", to = "C5", why = "@n" },
+  { bar = 60, hand = "LH", at = 3.25, note = "C#5", to = "C5", why = "@n" },
+  { bar = 76, hand = "RH", at = 3.25, note = "E4", to = "Eb4", why = "漏了降号：是同一小节第 1 拍音型（Eb5）低八度的模进；现代版和 MIDI 都是 Eb4" },
+  { line = 1728, find = "2E-y", replace = "2F", note = "第 79 小节左手八度的低音改为 F3", why = "和第 75 小节同一和弦一致；德国初版和现代版都是 F3" },
+  { bar = 95, hand = "LH", at = 0, add = "F4", dur = 4, why = "末和弦左手最高的 F4 漏录：德国初版和现代版都有" },
+  { bar = 71, hand = "RH", at = 3.25, note = "B2", staff = "LH", why = "这个音连到下一小节左手的 B2，放在同一行谱表才能接上" },
+]
+checks = [
+  "和德国初版（Kistner）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "两种初版一致而现代版不同的照初版：第 56 小节两手和弦音的分配与现代版不同，第 80 小节两个 E 现代版为降 E（初版第一个印了还原号）",
+  "初版之间不同的地方照本版（和现代版一致），如第 51 小节",
+  "用 Staveflow 渲染看过第 5、40–43、95 小节附近",
+]
+[why]
+g = "Staveflow 不能从倚音连延音线，去掉后和弦里的这个音会重弹一次（踏板踩着，听感几乎一样）"
+x = "漏了升号：同样的下行音型前后都是升的；德国初版同样漏录，现代版和 MIDI 都有升号"
+n = "漏了还原号：半音上行 B–C–C#–G；现代版和 MIDI 都是还原 C"
