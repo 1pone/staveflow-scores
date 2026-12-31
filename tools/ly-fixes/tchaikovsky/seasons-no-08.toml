@@ -1,0 +1,66 @@
+# 同一段文字出现多次，用 tools/ly-fixes/patch.py 生成
+source = "ftp/TchaikovskyPI/O37/Tschaikowsky-op37.8/Tschaikowsky-op37.8.ly"
+out = "scores/tchaikovsky/seasons/op-37a-no-08.mxl"
+title = "The Seasons, Op. 37a No. 8: August (The Harvest)"
+composer = "Pyotr Ilyich Tchaikovsky"
+rights = "Typeset by Till Rettig for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''s s  \bar "||"'''
+new = '''s s \change Staff = "upper" \bar "||"'''
+why = "第一结尾用 \\m 换到下行谱后没换回，整个中段的右手都落在下行谱上"
+
+[[edit]]
+old = '''<g d>(<fis cis>)
+  <g d>4('''
+new = '''<g d>( cis,)
+  <g' d>4('''
+why = "再现部第一小节末音只有 C#4（Forberg 版），来源多了 F#4"
+
+[[edit]]
+old = '''g4.->( g8) gis4'''
+new = '''g4.->~ g8 gis4'''
+why = "左手 G3 是延音线"
+
+[[edit]]
+old = '''eis4.->( fis8)  <ais fis'>4('''
+new = '''eis4.->( fis8)  <ais fis'~>4('''
+why = "左手上声部 F#4 的延音线（Forberg 版）"
+
+[[edit]]
+old = '''<gis fis'>8) <ais fis'>4( <gis fis'>8) <ais fis'>4('''
+new = '''<gis fis'>8) <ais fis'~>4( <gis fis'>8) <ais fis'~>4('''
+why = "同上"
+
+[[tempo]]
+measure = 0
+quarter = 172
+
+[[tempo]]
+measure = 68
+quarter = 138
+
+[[tempo]]
+measure = 129
+at = 1.5
+quarter = 172
+
+[[edit]]
+old = '''<f ais>) r <b, d gis>-.'''
+new = '''<f a>) r <b, d gis>-.'''
+why = "第 24、153 小节首个和弦是还原 A（印刷谱只标了 F 的还原号，A 的升号不跨小节）"
+
+[[edit]]
+old = '''<a, dis> <a' e a,>4.'''
+new = '''<a, dis,> <a' e a,>4.'''
+why = "第 81 小节右手应为 D#4+A4，来源高了一个八度"
+
+[[edit]]
+old = '''d''4.( cis'') b'( ais') gis'\(( ais')'''
+new = '''d''4.( cis'') b'4( ais'8) ais'4. gis'4.\(( ais')'''
+why = "第 121 小节左手节奏应为 B4 A#4 A#4（四分、八分、附点四分），来源少了一个八分音符的 A#"
+
+[[edit]]
+old = '''fis, a, g, gis, fis, g, a, d,'''
+new = '''fis, a, g, gis, a, g, a, d,'''
+why = "第 112 小节左手下声部应为 A2，来源写成 F#2"

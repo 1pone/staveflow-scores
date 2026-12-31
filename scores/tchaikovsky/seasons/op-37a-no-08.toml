@@ -1,0 +1,29 @@
+title = "The Seasons, Op. 37a No. 8: August (The Harvest)"
+title_zh = "四季 八月《收获》Op. 37a No. 8"
+aliases = ["August", "The Harvest", "The Seasons August", "八月", "收获", "四季 八月"]
+level = 5
+license = "CC0 1.0"
+credit = "Till Rettig, Mutopia Project (Mutopia-2006/08/21-803)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O37/Tschaikowsky-op37.8/Tschaikowsky-op37.8.ly"
+edition = "来源依据 Rob. Forberg（莱比锡）版；本谱对照该版扫描件通读"
+status = "checked"
+checks = [
+    "和 DCMLab tchaikovsky_seasons 的独立音符表（NC，只用来比较）逐小节比较起音和音高，剩下的差异看印刷谱定过：第 25/154 小节是 C4（来源正确），第 65–66/194–195 小节印刷谱有那些音",
+    "对照 Forberg 版扫描件（巴伐利亚国立图书馆 bsb11794603）逐系统通读了全曲（弱起加 198 小节）",
+    "修正后的版本和原转换逐音比较：只有下面列出的改动",
+    "演奏顺序 0–198，没有反复记号",
+]
+changes = [
+    "中段（第 68 小节起）的右手原来整个排在下行谱上，改回上行谱",
+    "第 15、144 小节左手 G3 补延音线",
+    "第 24、153 小节首个和弦 A#4 改为还原 A4",
+    "第 37、166 小节右手末音去掉多出的 F#4",
+    "第 46–48、175–177 小节左手 F#4 补延音线",
+    "第 81 小节右手 D#5 改为 D#4",
+    "第 112 小节左手下声部 F#2 改为 A2",
+    "第 121 小节左手补上漏掉的一个八分音符 A#4（节奏改为四分、八分、附点四分）",
+    "速度取四分音符 = 172（附点四分约 115，印刷谱只标 Allegro vivace），tranquillo 中段 138，a tempo 回到 172",
+]
+issues = [
+    "第 23、152 小节第三拍和弦的 A：印刷谱按临时记号延续应读作 A#4（本谱照此），从模进看作曲者本意可能是还原 A（DCMLab 录作 A4）",
+]
