@@ -1,0 +1,90 @@
+source = "ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1.ly"
+out = "scores/beethoven/piano-sonatas/no-32-op-111-mvt-1.mxl"
+score = 1
+title = "Piano Sonata No. 32 in C minor, Op. 111 – I. Maestoso – Allegro con brio ed appassionato"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 用 tools/ly-fixes/patch.py 转。以下对照旧全集版扫描件（bsb00042393）
+# 第 2、4 小节的上行装饰音原来写在 \cadenzaOn 里占时值，两小节连成一个长小节；改成真正的倚音，左手在前、右手在后
+[[edit]]
+old = '''s32 s32 s32 s64
+  \override NoteHead #'font-size = #-2 d'64[ g' b']'''
+new = '''\grace { s64 s64 s64 s64 s64 s64 s64 \override NoteHead #'font-size = #-2 d'64[ g' b'] }'''
+why = "第 2 小节右手装饰音"
+
+[[edit]]
+old = '''b,,64_\sustainDown[ d, g, b, d g b] s32 s64'''
+new = '''\grace { b,,64_\sustainDown[ d, g, b, d g b] s64 s64 s64 }'''
+why = "第 2 小节左手装饰音"
+
+[[edit]]
+old = '''s32 s32 s32
+  \override NoteHead #'font-size = #-2 e'64[ g' c'' e'']'''
+new = '''\grace { s64 s64 s64 s64 s64 s64 \override NoteHead #'font-size = #-2 e'64[ g' c'' e''] }'''
+why = "第 4 小节右手装饰音"
+
+[[edit]]
+old = '''e,64_\sustainDown[ g, c e g c'] s32 s32'''
+new = '''\grace { e,64_\sustainDown[ g, c e g c'] s64 s64 s64 s64 }'''
+why = "第 4 小节左手装饰音"
+
+# 装饰音改成倚音后第 2、4 小节正好 4 拍，去掉自由节奏开关
+[[edit]]
+regex = true
+old = '''\\cadenzaOn '''
+new = ''
+count = 4
+why = "第 2、4 小节按 4 拍记"
+
+[[edit]]
+regex = true
+old = '''\\cadenzaOff \\bar "\|"'''
+new = ''
+count = 4
+why = "同上"
+
+[[edit]]
+old = '''<ees aes c'>8..( <d g b>32)'''
+new = '''<ees a c'>8..( <d g b>32)'''
+why = "第 14 小节第 4 拍的和弦是 A 还原：同小节开头印着的还原号延续到这里"
+
+[[edit]]
+old = '''g, aes,32 b,\!'''
+new = '''g, a,!32 b,\!'''
+why = "第 18 小节右手末尾两个音是 A 还原、B 还原"
+
+[[edit]]
+old = '''g,, aes,,32 b,,\!'''
+new = '''g,, a,,!32 b,,\!'''
+why = "第 18 小节左手同上"
+
+[[edit]]
+old = '''<aes f'>16 bes aes g'''
+new = '''<aes aes'>16 bes aes g'''
+why = "第 84 小节第一个和弦是 Ab3+Ab4，不是 Ab3+F4"
+
+[[edit]]
+old = '''fis,,! fis,, <'''
+new = '''fis,,!~ fis,, <'''
+why = "第 86 小节左手两个 F#1 之间有延音线"
+
+[[edit]]
+old = '''ees''16 f'' ees'' d'' c'' }'''
+new = '''ees''16 f'' ees'' d'' c''8 }'''
+why = "第 96 小节第 4 拍的 C5 是八分音符"
+
+[[edit]]
+old = '''<c' g' c''>4 <c' g' bes'>8'''
+new = '''<c' g' des''>4 <c' g' bes'>8'''
+why = "第 100 小节中间的和弦上声是 Db5（小节开头的降号延续）"
+
+[[edit]]
+old = '''des'( ees' g' bes'~'''
+new = '''des'( e' g' bes'~'''
+why = "第 101 小节第 4 拍第二个音是 E 还原（同小节前面的还原号延续）"
+
+[[edit]]
+old = '''aes,!( bes,) aes,( bes,)'''
+new = '''aes,!( b,) aes,( b,)'''
+why = "第 134 小节左手下声部是 B2 还原（同小节前面 B2 的还原号延续），和上声部的 B3 成八度"

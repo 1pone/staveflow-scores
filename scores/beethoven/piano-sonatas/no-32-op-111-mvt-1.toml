@@ -1,0 +1,30 @@
+title = "Piano Sonata No. 32 in C minor, Op. 111 – I. Maestoso – Allegro con brio ed appassionato"
+title_zh = "第三十二钢琴奏鸣曲 Op. 111 第一乐章"
+aliases = ["Op. 111", "贝多芬最后一首钢琴奏鸣曲"]
+level = 5
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/08/11-1022)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1.ly"
+edition = "Breitkopf & Härtel 1862–1865（来源所注）"
+status = "checked"
+checks = [
+    "改音之后和 LilyPond 从同一份改过的源文件生成的 MIDI 比较（展开反复），音高、起点、时值一致",
+    "对照贝多芬全集旧版（Breitkopf & Härtel，Serie 16 Nr. 155，bsb00042393 扫描第 1–8 页）逐小节读过全曲，下面的修改都以它为据",
+    "和 craigsapp/beethoven-piano-sonatas 的 kern 录入比较过（仅用于比较），不同处对照扫描看过；剩下照来源的有：第 7–8 小节的 A（全集印着还原号）、第 32 小节开头的低音 G、第 64 小节颤音里的 D 还原、第 69 小节第一结尾的位置、第 72 小节和弦里的 Db、第 83 小节的 F5 时值、第 89 小节的 Ab4、第 91 小节的附点 B、第 94 小节左手 C 的位置、第 96 小节末尾八度的时值、第 99、100 小节的和弦、第 102、110 小节的左手、第 116 小节的 C7、第 147 小节的和弦；装饰音只有占时先后的差别",
+    "用 Staveflow 渲染看过第 2–3 小节附近",
+]
+changes = [
+    "第 2、4 小节的上行装饰音改成倚音（原来占时值，两小节连成一个 8 拍多的长小节）",
+    "第 14 小节第 4 拍和弦里是 A 还原，不是 Ab",
+    "第 18 小节两手末尾是 A 还原、B 还原",
+    "第 84 小节第一个和弦是 Ab3+Ab4，不是 Ab3+F4",
+    "第 86 小节左手两个 F#1 之间加延音线",
+    "第 96 小节第 4 拍的 C5 是八分音符",
+    "第 100 小节中间的和弦上声是 Db5，不是 C5",
+    "第 101 小节第 4 拍第二个音是 E 还原",
+    "第 134 小节左手下声部是 B2 还原，不是 Bb2",
+    "速度照来源：Maestoso 四分音符 = 52，Allegro 四分音符 = 128",
+]
+issues = [
+    "颤音记号不按装饰音弹出（来源里写出尾音的地方照弹）",
+]
