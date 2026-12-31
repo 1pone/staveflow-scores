@@ -1,0 +1,70 @@
+out = "etudes/op-25-no-11"
+title = "Etude in A minor, Op. 25 No. 11"
+title_zh = "a小调练习曲 Op. 25 No. 11"
+aliases = ["Winter Wind", "冬风", "冬风练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+tempo = { 1 = 50, 5 = 138 }
+fix = [
+  { bar = 8, hand = "RH", at = 3.5, note = "C3", to = "E3", why = "@b" },
+  { bar = 13, hand = "RH", at = 1, note = "D#7", to = "D7", why = "@b" },
+  { bar = 16, hand = "RH", at = 3.667, note = "Eb4", to = "E4", why = "漏了还原号：半音上行 D4–D#4–E4；两种现代资料都是 E4" },
+  { bar = 17, hand = "LH", at = 2, note = "B3", to = "Bb3", why = "@b" },
+  { bar = 22, hand = "RH", at = 1.167, note = "G6", to = "G5", why = "@b" },
+  { bar = 22, hand = "RH", at = 3.333, note = "D#7", to = "D7", why = "漏了还原号：半音上行 C#7–D7–D#7；现代版和 MIDI 都是 D7" },
+  { bar = 25, hand = "RH", at = 3.833, note = "E3", to = "G3", why = "@b" },
+  { bar = 34, hand = "RH", at = 1.833, note = "Bb2", to = "B2", why = "@y" },
+  { bar = 34, hand = "RH", at = 2.5, note = "Bb2", to = "B2", why = "@y" },
+  { bar = 34, hand = "RH", at = 3.5, note = "G#3", to = "G3", why = "@b" },
+  { bar = 34, hand = "RH", at = 3.667, note = "Bb3", to = "B3", why = "漏了还原号：半音上行 A3–A#3–B3；现代版和 MIDI 都是 B3" },
+  { bar = 35, hand = "RH", at = 0.667, note = "C5", to = "E5", why = "@b" },
+  { bar = 39, hand = "RH", at = 3.667, note = "Db6", to = "D6", why = "漏了还原号：这一拍是 G 上的属和弦（左手 G–D–F）；现代版和两份 MIDI 都是 D6" },
+  { bar = 42, hand = "LH", at = 3, note = "E2", to = "C#2", why = "@b" },
+  { bar = 46, hand = "RH", at = 2.333, note = "A5", to = "Ab5", why = "@a" },
+  { bar = 46, hand = "RH", at = 3, note = "A5", to = "Ab5", why = "@a" },
+  { bar = 46, hand = "RH", at = 3.667, note = "A5", to = "Ab5", why = "@a" },
+  { bar = 47, hand = "LH", at = 0, add = "B2", dur = 1, why = "低音应是八度：法国初版、现代版和 MIDI 都有 B2" },
+  { bar = 57, hand = "RH", at = 2.333, note = "F6", to = "F#6", why = "@f" },
+  { bar = 57, hand = "RH", at = 2.667, note = "G#6", to = "G#5", why = "@v" },
+  { bar = 57, hand = "RH", at = 2.833, note = "D6", to = "D5", why = "@v" },
+  { bar = 57, hand = "RH", at = 3, note = "F5", to = "F#5", why = "@f" },
+  { bar = 57, hand = "RH", at = 3.667, note = "F4", to = "F#4", why = "@f" },
+  { bar = 59, hand = "RH", at = 2.667, note = "C#5", to = "C5", why = "初版这个音前面没有印升号（录入者推的）；现代版和两份 MIDI 都是还原 C" },
+  { bar = 61, hand = "RH", at = 3.167, note = "Bb5", to = "B5", why = "漏了还原号：同一和弦分解里是还原 B；现代版和两份 MIDI 都是 B5" },
+  { bar = 62, hand = "RH", at = 1, note = "D#6", to = "D6", why = "漏了还原号：半音下行 E6–D#6–D6–C#6；现代版和两份 MIDI 都是 D6" },
+  { bar = 69, hand = "RH", at = 2.333, note = "B6", to = "Bb6", why = "@b" },
+  { line = 2088, find = "12BL\t(<4G#X", replace = "12eL\t(<4G#X 4B", note = "第 75 小节左手第 2 拍补上保持的 B3，三连音第一个音由 B3 改为 E4", why = "法国初版、现代版和两份 MIDI 都是这样" },
+  { bar = 85, hand = "LH", at = 1.833, note = "B3", to = "A3", why = "@b" },
+  { bar = 89, hand = "RH", at = 3, note = "C#6", to = "C6", why = "@n" },
+  { bar = 89, hand = "RH", at = 3.833, note = "C#5", to = "C5", why = "@n" },
+  { bar = 91, hand = "RH", at = 0.5, note = "E4", to = "C4", why = "@b" },
+  { line = 2609, find = "1AA 1EE 1AAA\t.\t1a^> 1e 1c 1A<)\t.\t.", replace = "*^\t*\t*^\t*\t*", note = "第 95 小节的小音符音阶原来排在全音符和弦之后（小节长 18 拍），改为两个声部：和弦保持全音符，音阶放在第 2–4 拍", why = "@r" },
+  { line = 2610, find = "*cue\t*\t*cue\t*\t*", replace = "1AA 1EE 1AAA\t4ryy\t.\t1a^> 1e 1c 1A<)\t4ryy\t.\t.", note = "同上：和弦和休止", why = "@r" },
+  { line = [2611, 2640], regex = true, find = "8(?=[A-Ga-g])", replace = "112%3", note = "第 95 小节音阶的时值压进 3 拍", why = "@r" },
+  { line = [2611, 2640], regex = true, find = "^([^\t]*)\t([^\t]*)\t([^\t]*)\t", replace = ".\t\\1\t\\2\t.\t\\3\t", note = "第 95 小节音阶移到第二声部", why = "@r" },
+  { line = 2629, find = "*\t*\t*8va\t*\t*", replace = "*\t*\t*\t*\t*8va\t*\t*", note = "第 95 小节分声部后的记号对齐", why = "@r" },
+  { line = 2630, find = "*clefG2\t*\t*\t*\t*", replace = "*\t*clefG2\t*\t*\t*\t*\t*", note = "第 95 小节分声部后的记号对齐", why = "@r" },
+  { line = 2641, find = "*Xcue\t*\t*X8va\t*\t*", replace = "*\t*\t*\t*\t*X8va\t*\t*", note = "第 95 小节分声部后的记号对齐", why = "@r" },
+  { line = 2642, find = "*\t*\t*Xcue\t*\t*", replace = "*v\t*v\t*\t*v\t*v\t*\t*", note = "第 95 小节两个声部合回", why = "@r" },
+  { line = 2631, find = "eee", replace = "ee", note = "第 95 小节音阶右手 E 高了一个八度", why = "@o" },
+  { line = 2632, find = "fff#X", replace = "ff#X", note = "第 95 小节音阶右手 F# 高了一个八度", why = "@o" },
+  { line = 2633, find = "ggg#X", replace = "gg#X", note = "第 95 小节音阶右手 G# 高了一个八度", why = "@o" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 以及两份来源不同的 MIDI（按音高序列对齐）逐音比较，差异逐条看过",
+  "右手的半音下行和分解和弦逐小节对过（奇数位应是连续半音），据此确认漏掉的升降号和还原号",
+  "两种初版一致而现代版不同的照初版：第 72 小节右手第 2 拍末是 G（现代版 E），第 24、33、62、83 小节个别和弦音不同，第 10、18、20、28、34、74、79 小节个别音与 ASAP 不同",
+  "用 Staveflow 渲染看过第 5、57、95 小节附近",
+]
+
+[why]
+b = "只有本版这样，法国初版、现代版和 MIDI 都是改后的音"
+y = "初版这里没有印降号（录入里是推断的），按谱面是还原 B；现代版和两份 MIDI 都是 B"
+a = "漏了降号：左手是降 A 大调和弦；现代版和两份 MIDI 都是 Ab5（第三处有一份 MIDI 是别的音）"
+f = "漏了升号：同一音型的第 75 小节印了升号，第 58 小节也是 F#；现代版和两份 MIDI 都是 F#"
+v = "8va 虚线录长了两个音：同一音型的第 75 小节在这个位置之前收掉 8va，现代版和两份 MIDI 都是低八度"
+n = "半音下行应为 C# 之后接还原 C；现代版和两份 MIDI 都是 C"
+r = "原谱是全音符和弦上的自由小音符音阶；现代版同样把音阶放在第 2–4 拍"
+o = "音阶 D5–E5–F#5–G#5–A5 应当连续；MIDI 和同时的左手都是这样"
