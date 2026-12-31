@@ -1,0 +1,24 @@
+source = "ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly"
+score = 1
+out = "scores/rachmaninoff/preludes/op-23-no-1.mxl"
+title = "Prelude in F-sharp minor, Op. 23 No. 1"
+composer = "Sergei Rachmaninoff"
+rights = "Typeset by Abel Cheung for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''\partial 16 \afterGrace s16 { s4*2/3 } \bar ""'''
+new = ''''''
+why = "来源为左手开头倚音另加的空白小节（只在排版上有用），去掉，免得导入后多出一个空小节"
+
+[[edit]]
+old = '''\partial 16 \relative c, {
+    \afterGrace s16 { \scaleDurations 2/3 { fis8[( cis'8] } }
+  } \bar ""'''
+new = '''\grace \relative c, { fis8[( cis'8] }'''
+why = "同上：倚音直接写在第 1 小节开头（Gutheil 版的位置）"
+
+[[edit]]
+old = '''\partial 16 s16 |'''
+new = ''''''
+count = 2
+why = "同上：力度、踏板等声部里对应的空白小节一并去掉"

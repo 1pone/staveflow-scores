@@ -1,0 +1,22 @@
+title = "Prelude in F-sharp minor, Op. 23 No. 1"
+title_zh = "前奏曲 升f小调 Op. 23 No. 1"
+aliases = ["Prelude in F-sharp minor", "拉赫玛尼诺夫前奏曲"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Abel Cheung, Mutopia Project (Mutopia-2014/08/15-1958)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly"
+edition = "Muzyka / Gutheil"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：一致（1174 音，另有倚音 9 个）",
+    "全曲逐小节对照 Gutheil 版（Moscou，版号 A. 8338 G.，罗切斯特大学 Sibley 图书馆扫描件）音高、临时记号、延音线：没有不同（力度、表情记号没有逐个核对）",
+    "和独立录入（GiantMIDI-Piano 的演奏转写）逐音比较（94.3%），第 2、5、8、12、14、18、23、29、33、34 小节（本文件小节号）的不同处查了上述印刷谱，都是本谱和印刷谱一致",
+    "用 Staveflow 渲染看过开头和约 95 秒处",
+]
+changes = [
+    "去掉来源为左手开头倚音另加的空白小节，倚音写在第 1 小节开头",
+]
+issues = [
+    "印刷谱第 23–24、25–26、27–28 小节（带装饰音群处）在文件里各连成一个长小节，此后小节号比印刷谱少 3",
+    "装饰音群按来源写成占时值的音，这几处长小节比 4/4 多出少许",
+]
