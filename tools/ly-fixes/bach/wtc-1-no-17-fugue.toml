@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV862/bach-fugue17/bach-fugue17.ly"
+out = "scores/bach/well-tempered-clavier-1/no-17-bwv-862-fugue.mxl"
+title = "Fugue in A-flat major, BWV 862 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Andrew Hawryluk for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = '''r4 g'8 c af c d b'''
+new = '''r4 g'8 c af f d' b'''
+why = "第 28 小节左手 C4 按 Bach-Gesellschaft 第 14 卷 p63 是 F3"

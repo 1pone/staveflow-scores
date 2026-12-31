@@ -1,0 +1,18 @@
+title = "Fugue in A-flat major, BWV 862 (The Well-Tempered Clavier, Book I)"
+title_zh = "降A大调赋格 BWV 862（平均律钢琴曲集第一册）"
+aliases = ["Fugue in A-flat major", "WTC I No. 17", "降A大调赋格"]
+level = 5
+license = "CC0 1.0"
+credit = "Andrew Hawryluk, Mutopia Project (Mutopia-2016/12/23-1375)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV862/bach-fugue17/bach-fugue17.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值不同 1 处是两个声部共用同一个键",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不一致的地方逐处看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 62–63 页；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "第 28 小节左手 C4 改为 F3（印刷谱 p63）",
+    "速度取四分音符 = 60（照来源的标记）",
+]
+issues = []

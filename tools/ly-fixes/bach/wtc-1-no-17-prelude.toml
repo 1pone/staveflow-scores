@@ -1,0 +1,16 @@
+source = "ftp/BachJS/BWV862/bach-prelude17/bach-prelude17.ly"
+out = "scores/bach/well-tempered-clavier-1/no-17-bwv-862-prelude.mxl"
+title = "Prelude in A-flat major, BWV 862 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Andrew Hawryluk for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 108
+
+[[edit]]
+old = '''{aes16 g aes bes bes4.\prall aes8}\\
+    {s4 g2}'''
+new = '''{aes16 g aes bes bes4.\prall aes8}
+    \new Voice {\voiceTwo s4 g2}'''
+why = "第 33–34 小节的 Ab4 连线在来源里断了（unterminated tie），按 Bach-Gesellschaft 第 14 卷 p61 接上"
