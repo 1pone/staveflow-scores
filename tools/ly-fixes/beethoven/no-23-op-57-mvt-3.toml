@@ -6,11 +6,6 @@ rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
 score = 1
 
 [[edit]]
-old = '''d'16 c' b a g f ees d c d ees f g a b c' d' c' b a g f ees d'''
-new = '''d'16 c' b aes g f ees d c d ees f g a b c' d' c' b aes g f ees d'''
-why = "第 105、107 小节下行音阶的 A 改为降 A（两份独立资料一致）"
-
-[[edit]]
 old = "f'' aes'' c''' f''' "
 new = "f'' aes'' des''' f''' "
 why = "第 264 小节一个 C 改为降 D（两份独立资料一致）"
