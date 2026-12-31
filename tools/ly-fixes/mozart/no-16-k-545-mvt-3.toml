@@ -1,0 +1,48 @@
+source = "ftp/MozartWA/KV545/K545-3/K545-3.ly"
+out = "scores/mozart/piano-sonatas/no-16-k-545-mvt-3.mxl"
+title = "Piano Sonata No. 16 in C major, K. 545 – III. Rondo. Allegretto grazioso"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Alejandro Sierra for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''c,8 r r4
+  e'16-2\p'''
+new = '''e,8 r r4
+  e'16-2\p'''
+why = "第 40 小节左手是 E3，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''<c e> cis-2'''
+new = '''<< { e4 } \\ { c8 cis-2 } >>'''
+why = "第 45 小节左手 E4 是四分音符，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''bes-2 f'-5 d-4 b-2'''
+new = '''bes-2 f'-5 d-4 bes-2'''
+why = "第 47 小节右手是 Bb4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''a c d c  g d' f d'''
+new = '''a c e c  g d' f d'''
+why = "第 51 小节左手第三个音是 E4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''f, d' g, d''''
+new = '''f, d' a d'''
+why = "第 62、66 小节左手是 F3 D4 A3 D4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''g16 g e g  \cllha'''
+new = '''c'16 g' e' g'  \cllha'''
+why = "第 64 小节左手前半是 C4 G4 E4 G4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''g8 r g r
+  c16(-2'''
+new = '''g8 r g, r
+  c'16(-2'''
+why = "第 69 小节左手第二个 G 低一个八度（G2），旧全集版和新全集版的两份录入都是这样"
+
+[[tempo]]
+measure = 0
+quarter = 104

@@ -1,0 +1,19 @@
+source = "ftp/MozartWA/KV545/K545-1/K545-1.ly"
+out = "scores/mozart/piano-sonatas/no-16-k-545-mvt-1.mxl"
+title = "Piano Sonata No. 16 in C major, K. 545 – I. Allegro"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Alejandro Sierra for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''dvlha = \relative c' {'''
+new = '''dvlha = \relative c {'''
+why = "第 31 小节左手音阶低一个八度（从 G2 起），旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''\transpose c d \dvlha'''
+new = '''\relative c { r16 a( b cis d e fis gis a4-.\sf) r }'''
+why = "第 32 小节左手从 A2 起，第三个音是 C#3 不是 C，旧全集版和新全集版的两份录入都是这样"
+
+[[tempo]]
+measure = 1
+quarter = 132

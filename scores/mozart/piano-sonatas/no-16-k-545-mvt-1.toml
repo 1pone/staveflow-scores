@@ -1,0 +1,22 @@
+title = "Piano Sonata No. 16 in C major, K. 545 – I. Allegro"
+title_zh = "第16号钢琴奏鸣曲 K. 545 第一乐章"
+aliases = ["Sonata facile", "Sonata semplice", "简易奏鸣曲", "初学者奏鸣曲"]
+level = 3
+license = "CC BY-SA 3.0"
+credit = "Alejandro Sierra, Mutopia Project (Mutopia-2013/09/01-998)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV545/K545-1/K545-1.ly"
+edition = "IMSLP 上的公版谱（来源未写明版本）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 比较过：改音之前全部音的音高和起点一致，改音之后的不同就是下面列的修改",
+    "和 craigsapp/mozart-piano-sonatas（旧全集版，仅用于比较）比较：73 小节里 63 小节完全一致，其余只是颤音、倚音在两份录入里写法不同，和第 23 小节一个 G#5/G5（新全集版和来源一样是 G#5）",
+    "和 DCMLab/mozart_piano_sonatas（新全集版，仅用于比较）比较：只有最后一个和弦多一个 C3（旧全集版和来源都有）",
+    "演奏顺序：两段各反复一次，和旧全集版录入标的一致",
+    "用 Staveflow 渲染看过开头和靠前的一处",
+]
+changes = [
+    "第 31 小节左手音阶低一个八度（从 G2 起），旧全集版和新全集版的两份录入都是这样",
+    "第 32 小节左手从 A2 起，第三个音是 C#3 不是 C，旧全集版和新全集版的两份录入都是这样",
+    "速度取四分音符 = 132（源文件里的数）",
+]
+issues = []

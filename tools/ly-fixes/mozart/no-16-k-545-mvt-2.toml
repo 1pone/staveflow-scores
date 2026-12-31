@@ -1,0 +1,106 @@
+source = "ftp/MozartWA/KV545/K545-2/K545-2.ly"
+out = "scores/mozart/piano-sonatas/no-16-k-545-mvt-2.mxl"
+title = "Piano Sonata No. 16 in C major, K. 545 – II. Andante"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Alejandro Sierra for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''g16-3(  b-5-> a g a)'''
+new = '''g16-3(  << { b16-5-> a g a) } \\ { fis4 } >>'''
+why = "第 15、31、63 小节右手第 3 拍补上持续的 F#4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''fis_>( ~ fis16 e g e  b'->-5 a g fis)'''
+new = '''fis_>( ~ fis16 e g fis  b->-5 a g fis)'''
+why = "第 21 小节右手第 2 拍末一个音是 F#5，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''e d d8  d16 a d fis <fis c> e d e'''
+new = '''e d d8~  d16 a d fis << { fis e d e } \\ { cis4 } >>'''
+why = "第 23 小节右手 D5 连到第 2 拍，第 3 拍下声部是 C#5 四分音符，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''g,8.-1\p\) g16-3( <fis-2 b-5>-> a g a)
+  g\(\< fis'''
+new = '''g,8.-1\p\) g16-3( << { b16-5-> a g a) } \\ { fis4 } >>
+  g16\(\< fis'''
+why = "第 67 小节右手 F#4 是四分音符，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''<fis b>8 a)'''
+new = '''<< { b8 a) } \\ { fis4 } >>'''
+why = "第 71 小节右手 F#4 是四分音符，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''<c,-5 e-3>4( g'-1) e\)'''
+new = '''<< { e4( g2\)) } \\ \absolute { c2 e4 } >>'''
+why = "第 7、55 小节左手 C3、G3 是二分音符，两版录入都是这样"
+
+[[edit]]
+old = '''<d-4 g-1>4( fis) r'''
+new = '''<< { g4( fis) r } \\ \absolute { d2 s4 } >>'''
+why = "第 8、56 小节低音是二分音符，两版录入都是这样"
+
+[[edit]]
+old = '''g16\p d' b d g, d' b d  g, d' b d'''
+new = '''g16\p d' b d g, d' b d  a d c d'''
+why = "第 9、57 小节左手第 3 拍是 A3 D4 C4 D4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''<c-1 g-4>4( b) r'''
+new = '''<< { c4( b) r } \\ \absolute { g2 s4 } >>'''
+why = "第 16、32、64 小节低音是二分音符，两版录入都是这样"
+
+[[edit]]
+old = '''<d g>4 fis r'''
+new = '''<< { g4 fis r } \\ \absolute { d'2 s4 } >>'''
+why = "第 24 小节低音是二分音符，两版录入都是这样"
+
+[[edit]]
+old = '''a, fis' d fis  a, g' d g'''
+new = '''a, fis' d fis  a, g' e g'''
+why = "第 22 小节左手第 3 拍第三个音是 E4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''g16-4 d' bes d   g, d' bes d   g,-5 ees' bes ees'''
+new = '''g16-4 d' bes d   g, d' bes d   a d c d'''
+why = "第 33 小节左手第 3 拍是 A3 D4 C4 D4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''\repeat unfold 3 { fis, d' a d }'''
+new = '''\repeat unfold 2 { fis, d' a d } d, d' fis, d''''
+why = "第 35 小节左手第 3 拍是 D3 D4 F#3 D4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''f, ees' a, ees''''
+new = '''f, ees' c ees'''
+why = "第 39 小节左手第 3 拍第三个音是 C4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''<ees bes>4 d r4'''
+new = '''<< { ees4 d r4 } \\ \absolute { bes2 s4 } >>'''
+why = "第 40 小节低音是二分音符，两版录入都是这样"
+
+[[edit]]
+old = '''cis,-5 bes' e, b'  d,-5 b' g b  ees,-4 b' g b'''
+new = '''cis,-5 bes' e, bes'  d,-5 bes' g bes  ees,-4 bes' g bes'''
+why = "第 43 小节左手的 B3 都是 Bb3，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''d,-5 a'-1 g-2 a  d, c' fis, c''''
+new = '''d,-5 bes'-1 g-2 bes  d, c' a c'''
+why = "第 47 小节左手第 2 拍上方音是 Bb3、第 3 拍是 D3 C4 A3 C4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''<g c>4 bes r'''
+new = '''<< { c4 bes r } \\ \absolute { g2 s4 } >>'''
+why = "第 48 小节低音是二分音符，两版录入都是这样"
+
+[[edit]]
+old = '''c,-5 g' e g  c, g' ees g'''
+new = '''c,-5 g' e g  c, a' ees a'''
+why = "第 70 小节左手第 2 拍是 C3 A3 Eb3 A3，旧全集版和新全集版的两份录入都是这样"
+
+[[tempo]]
+measure = 1
+quarter = 60

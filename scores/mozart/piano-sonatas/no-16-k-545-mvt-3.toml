@@ -1,0 +1,27 @@
+title = "Piano Sonata No. 16 in C major, K. 545 – III. Rondo. Allegretto grazioso"
+title_zh = "第16号钢琴奏鸣曲 K. 545 第三乐章"
+aliases = ["Sonata facile", "Sonata semplice", "简易奏鸣曲", "初学者奏鸣曲"]
+level = 3
+license = "CC BY-SA 3.0"
+credit = "Alejandro Sierra, Mutopia Project (Mutopia-2007/08/22-1027)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV545/K545-3/K545-3.ly"
+edition = "IMSLP 上的公版谱（来源未写明版本）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 比较过：改音之前全部音的音高和起点一致，改音之后的不同就是下面列的修改",
+    "和 craigsapp/mozart-piano-sonatas（旧全集版，仅用于比较）比较：改完后 74/74 小节的音高、时值、倚音完全一致",
+    "和 DCMLab/mozart_piano_sonatas（新全集版，仅用于比较）比较：第 4、8、56、60 小节几个音的时值不同（旧全集版和来源一致），照来源",
+    "演奏顺序：只有开头一段反复，和旧全集版录入标的一致",
+    "用 Staveflow 渲染看过开头和靠前的一处",
+]
+changes = [
+    "第 40 小节左手是 E3，旧全集版和新全集版的两份录入都是这样",
+    "第 45 小节左手 E4 是四分音符，旧全集版和新全集版的两份录入都是这样",
+    "第 47 小节右手是 Bb4，旧全集版和新全集版的两份录入都是这样",
+    "第 51 小节左手第三个音是 E4，旧全集版和新全集版的两份录入都是这样",
+    "第 62、66 小节左手是 F3 D4 A3 D4，旧全集版和新全集版的两份录入都是这样",
+    "第 64 小节左手前半是 C4 G4 E4 G4，旧全集版和新全集版的两份录入都是这样",
+    "第 69 小节左手第二个 G 低一个八度（G2），旧全集版和新全集版的两份录入都是这样",
+    "速度取四分音符 = 104（源文件 MIDI 的数）",
+]
+issues = []
