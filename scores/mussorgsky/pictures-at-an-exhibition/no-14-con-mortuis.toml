@@ -1,0 +1,20 @@
+title = "Pictures at an Exhibition: Con mortuis in lingua mortua"
+title_zh = "图画展览会：与死者用死亡的语言交谈"
+aliases = ["Con mortuis in lingua mortua", "Cum mortuis in lingua mortua", "与死者对话", "С мёртвыми на мёртвом языке", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致（第 19 小节一个同音重叠处时值记法不同）",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）：它的震音记法不同，无法按起音逐个对齐，只比了右手高声部的音名走向，它支持第 7 小节修正后的 F♯",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 7 小节来源笔误，已改；其余一致",
+    "用 Staveflow 渲染看过一处震音段",
+]
+changes = [
+    "第 7 小节后三拍右手震音的 D 改为 F♯",
+    "踏板：按来源 MIDI 版的位置放开（排版版一直踩到下一个踏板记号）",
+    "速度：四分音符 = 69（来源的 MIDI 版是 76）",
+]

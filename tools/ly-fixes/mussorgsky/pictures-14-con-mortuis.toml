@@ -1,0 +1,23 @@
+# 用 tools/ly-fixes/patch.py 转（同一段文字出现不止一次）
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ly"
+score = 1
+staves = { up = 1, down = 2, "#13" = 1 }
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-14-con-mortuis.mxl"
+title = "Pictures at an Exhibition: Con mortuis in lingua mortua"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 69
+
+[[edit]]
+old = "\\tag #'layout { cs-. ) }"
+new = "\\tag #'layout { cs-. ) \\sustainOff }"
+count = 2
+why = "踏板：来源只在 MIDI 版里放开，排版版一直踩到下一个踏板记号"
+
+[[edit]]
+old = "\\repeat tremolo 12 { d32 d, }"
+new = "\\repeat tremolo 12 { fs'32 fs, }"
+why = "第 7 小节后三拍的右手震音：来源写成 D，Bessel 初版是 F♯（附点二分音符），独立 MIDI 同"
