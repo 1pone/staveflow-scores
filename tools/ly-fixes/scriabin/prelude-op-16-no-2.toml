@@ -6,11 +6,6 @@ composer = "Alexander Scriabin"
 rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
 
 [[edit]]
-old = '''{b16 cis b ais b}'''
-new = '''{b16 cis b a! b}'''
-why = "第 15 小节第 2 拍第 4 个音应为还原 A（印刷谱和独立 kern 都是 A），来源作 A#"
-
-[[edit]]
 old = '''<cis fis cis'> <b fisis' b>'''
 new = '''<cis fisis cis'> <b fisis' b>'''
-why = "第 27 小节第 2 个和弦中声部应沿用重升 F（同小节前面已标重升），来源作 F#"
+why = "第 27 小节第 2 个和弦中声部沿用同小节前面的重升 F（1897 年 Belaieff 初版这里没有另写记号），来源作 F#"
