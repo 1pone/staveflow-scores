@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://polona.pl/preview/26b50b96-c518-4e49-a661-e569b74f73ce"
 edition = "Klavier-Werke von Robert Schumann，克拉拉·舒曼编订的带指法教学版（Instructive Ausgabe），第三卷，Breitkopf & Härtel，莱比锡与布鲁塞尔，V. A. 619（Polona 记为约 1890 年印；第 106–111 页）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起。小节号按印出来的小节线数，反复记号切开的半个小节各算一个，共 228 个
 checks = [
     "底本是扫描件（波兰国家图书馆，Polona 标为公版），每两三小节裁成一张图抄写",
@@ -15,6 +15,7 @@ checks = [
     "和 MAESTRO 数据集里两份比赛演奏的 MIDI（只用来比较）按反复展开后逐音对齐：其中一份 2545 个音里只有 13 个对不上谱子，多是装饰音提前、个别错音；另一份会重弹延音线接到的音，还固定不弹第 10、12、13 小节一类地方低音上面的那个音，这些音底本和 Richault 版都有，照底本",
     "反复展开后的演奏顺序 1–49、42–154、146–163、155–228，和底本的反复记号一致",
     "用 Staveflow 渲染看过开头、第 21–28、42–49、67–73、86–105、133–137、147–150、159–162、178–182、187–190、198–200、211–228 小节",
+    "转写之后另对着底本裁图复查了没把握的第 3、54、217、218、226、227 小节",
 ]
 changes = [
     "底本印的速度（四分音符 126、Minore I 112、Minore II 144，结尾二分音符 58）比通行的弹法快得多，这里按两份比赛演奏量出的速度取：主部 92，Minore I 86，过渡段 60 上下，Minore II 108，结尾四分音符 62；ritardando、ritard. 和延长记号的地方另放慢",

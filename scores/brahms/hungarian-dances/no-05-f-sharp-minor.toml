@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://polona.pl/preview/4d5a094c-d76d-4de4-a1f2-68c0c6f2e179"
 edition = "Ungarische Tänze für das Pianoforte，Heft I，N. Simrock，柏林，版号 7196（勃拉姆斯自己的独奏改编，1872 年初版；扫描的这本 Polona 记为约 1890 年印；第 20–23 页）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是 Simrock 独奏版的扫描件（波兰国家图书馆，Polona 标为公版），每两三小节裁成一张图抄写",
@@ -15,6 +15,7 @@ checks = [
     "和一份公开的 MIDI（移成 g 小调、右手添了些八度的同一个独奏改编，只用来比较）按展开后的 126 小节逐音比较：每小节的音级几乎全部一致，不同的地方都回到底本图像看过，照底本",
     "反复展开后的演奏顺序 1–48、33–54、49–104，和底本的反复记号一致",
     "用 check.py --twins 找出相近的小节，差别都回到底本看过；用 Staveflow 渲染看过开头、第 25–29、45–52、101–104 小节",
+    "转写之后另对着底本裁图复查了没把握的第 63、64 小节",
 ]
 changes = [
     "速度底本只有文字，按常见演奏取四分音符：Allegro 112，Vivace 138；第 41–44、95–98 小节 poco rit. 取 92，第 55–56、59–60、63–64、67–68 小节 poco rit. 取 108",
