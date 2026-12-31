@@ -1,0 +1,30 @@
+title = "Italian Concerto in F major, BWV 971: 2. Andante"
+title_zh = "F大调意大利协奏曲 2. 行板 BWV 971"
+aliases = ["Italian Concerto 2nd movement Andante", "意大利协奏曲 2. 行板", "意大利协奏曲", "Italian Concerto"]
+level = 4
+license = "CC BY-SA 3.0"
+credit = "Boris Dušek and Jay Anderson, Mutopia Project (Mutopia-2012/02/05-1826)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV971/piano/piano-lys/piano.ly"
+edition = "Breitkopf & Härtel 1853（Bach-Gesellschaft 第 3 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 ASAP 数据集的乐谱（只用于比较）逐音比较，剩下的分歧：装饰音和倚音的写法（含第 8–9 小节的时间差）；第 12 小节 F4 的时值记法；第 36 小节 F#4（ASAP 为 F 还原，印刷谱同小节前面的升号有效，三份演奏都弹 F#，保留）；第 41 小节 G5（ASAP 重弹，印刷谱是延音线，保留）",
+    "和三份 MAESTRO 钢琴演奏 MIDI（只用于比较）按音符对齐比较，改过的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）",
+    "第 10 小节 B4 和低音降 B 同时出现：印刷谱如此（右手 B 前有还原号），保留",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 20 小节第 2 音应为 A4：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 26 小节倒数第 2 音应为 F4：Bach-Gesellschaft 第 3 卷和 ASAP 的乐谱如此",
+    "第 32 小节两个 G5 之间是延音线：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 34 小节第 3 拍的四个 E 应为降 E：Bach-Gesellschaft 第 3 卷同小节前面的降号有效，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 36 小节第 3 拍的两个 F 应为 F#：Bach-Gesellschaft 第 3 卷同小节前面的升号有效，三份 MAESTRO 演奏 MIDI 相同",
+    "第 37 小节第 2 拍的两个 C 应为 C#：Bach-Gesellschaft 第 3 卷同小节前面的升号有效，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 46 小节第 5 音应为 D4：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 48 小节首音应为 G#4：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 6 小节末音应为 C#4：Bach-Gesellschaft 第 3 卷在小节开头有升号，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+    "第 30 小节末音应为 C#4：Bach-Gesellschaft 第 3 卷在小节开头有升号，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同",
+]
+issues = []

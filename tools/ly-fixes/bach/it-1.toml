@@ -1,0 +1,56 @@
+source = "ftp/BachJS/BWV971/piano/piano-lys/piano.ly"
+score = 1
+out = "scores/bach/italian-concerto/bwv-971-mvt-1-allegro.mxl"
+title = "Italian Concerto in F major, BWV 971: 1. (Allegro)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Boris Dušek and Jay Anderson for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = "    }\n    \\\\\n    {\n      s2 |\n      s2 |\n      e4 f |\n      s4\n    }\n  >>\n  r16 c16 bes a |\n  bes8 g'~ g16 bes,16 a g |\n  a g f g a bes c d |\n  es8 c'~ c16 es, d c |\n  d c bes c d e f g |\n  as16 g32 f g8~ g16 f32 e f8~ |\n  f16 e32 d e8~ e16 g e c |\n  bes-. g'( e c) bes-. g'( e c) |\n  bes-. g'( e c) bes-. g'( e bes) |\n  a-. a'( f des) c-. a'( f des) |\n  c-. a'( f des) c-. a'( f es) |\n  d-. b'( as f) d-. b'( as f) |\n  d-. b'( as f) d-. b'( as f) |\n  e c' g e c e d f |\n  e g e c g bes a c |\n  bes d bes g e g f a |\n  g bes g e c bes' a g |\n  a f g a bes c d e |\n  f e d c\n  <<\n    {\n      c'8 f, |\n      <c f>4 <c e>~ |\n      e16 f8. r4 |\n      r16 c f8~ f <c e> |\n      <a c f>4"
+new = "    }\n    \\\\\n    {\n      s2 |\n      s2 |\n      e4 f |\n      s4\n    }\n  >>\n  r16 c16 bes a |\n  bes8 g'~ g16 bes,16 a g |\n  a g f g a bes c d |\n  es8 c'~ c16 es, d c |\n  d c bes c d e f g |\n  as16 g32 f g8~ g16 f32 e f8~ |\n  f16 e32 d e8~ e16 g e c |\n  bes-. g'( e c) bes-. g'( e c) |\n  bes-. g'( e c) bes-. g'( e c) |\n  a-. a'( f des) c-. a'( f des) |\n  c-. a'( f des) c-. a'( f es) |\n  d-. b'( as f) d-. b'( as f) |\n  d-. b'( as f) d-. b'( as f) |\n  e c' g e c e d f |\n  e g e c g bes a c |\n  bes d bes g e g f a |\n  g bes g e c bes' a g |\n  a f g a bes c d e |\n  f e d c\n  <<\n    {\n      c'8 f, |\n      <c f>4 <c e>~ |\n      <c~ e>16 <c f~>16 f8 r4 |\n      r16 c f8~ f <c e> |\n      <a c f>4"
+why = "第 16 小节末音应为 C5：Bach-Gesellschaft 第 3 卷如此，三份 MAESTRO 演奏 MIDI 也是如此；第 27–28 小节的 C5 应延音（Bach-Gesellschaft 第 3 卷画有两条延音线），源文件只连了 E5，C5 被重弹"
+
+[[edit]]
+old = "      c8 b~b16 d c bes |"
+new = "      c8\\rest b~b16 d c bes |"
+why = "第 27–28 小节的 C5 应延音（Bach-Gesellschaft 第 3 卷画有两条延音线），源文件只连了 E5，C5 被重弹"
+
+[[edit]]
+old = "      f, d' e d |\n      f, d' e d"
+new = "      f, d' e d |\n      g, d' e d"
+why = "第 72 小节右手首音应为 G4：Bach-Gesellschaft 第 3 卷如此，三份 MAESTRO 演奏 MIDI 也是如此"
+
+[[edit]]
+old = "      e16 d8. r4 |"
+new = "      <cis~ e>16 <cis d~>16 d8 r4 |"
+why = "第 87–88 小节的 C#5 应延音：Bach-Gesellschaft 第 3 卷画有延音线"
+
+[[edit]]
+old = "      cis16 d gis,8~ gis16 bes a g |"
+new = "      cis16\\rest d gis,8~ gis16 bes a g |"
+why = "第 87–88 小节的 C#5 应延音：Bach-Gesellschaft 第 3 卷画有延音线"
+
+[[edit]]
+old = "      r4 f,8 g |\n      a4 bes |"
+new = "      r4 f,8 g |\n      a4 bes~ |"
+why = "第 140–141 小节的降 B4 应延音：Bach-Gesellschaft 第 3 卷画有延音线"
+
+[[edit]]
+old = "      b4 c |"
+new = "      b4 c~ |"
+why = "第 144–145 小节的 C5 应延音：Bach-Gesellschaft 第 3 卷画有延音线"
+
+[[edit]]
+old = "    }\n    \\\\\n    {\n      s2 |\n      s2 |\n      e4 f |\n      s4\n    }\n  >>\n  r16 c16 bes a |\n  bes8 g'~ g16 bes,16 a g |\n  a g f g a bes c d |\n  es8 c'~ c16 es, d c |\n  d c bes c d e f g |\n  as16 g32 f g8~ g16 f32 e f8~ |\n  f16 e32 d e8~ e16 g e c |\n  bes-. g'( e c) bes-. g'( e c) |\n  bes-. g'( e c) bes-. g'( e bes) |\n  a-. a'( f des) c-. a'( f des) |\n  c-. a'( f des) c-. a'( f es) |\n  d-. b'( as f) d-. b'( as f) |\n  d-. b'( as f) d-. b'( as f) |\n  e c' g e c e d f |\n  e g e c g bes a c |\n  bes d bes g e g f a |\n  g bes g e c bes' a g |\n  a f g a bes c d e |\n  f e d c\n  <<\n    {\n      c'8 f, |\n      <c f>4 <c e>~ |\n      e16 f8. r4 |\n      r16 c f8~ f <c e> |\n      <a c f>2\\fermata"
+new = "    }\n    \\\\\n    {\n      s2 |\n      s2 |\n      e4 f |\n      s4\n    }\n  >>\n  r16 c16 bes a |\n  bes8 g'~ g16 bes,16 a g |\n  a g f g a bes c d |\n  es8 c'~ c16 es, d c |\n  d c bes c d e f g |\n  as16 g32 f g8~ g16 f32 e f8~ |\n  f16 e32 d e8~ e16 g e c |\n  bes-. g'( e c) bes-. g'( e c) |\n  bes-. g'( e c) bes-. g'( e c) |\n  a-. a'( f des) c-. a'( f des) |\n  c-. a'( f des) c-. a'( f es) |\n  d-. b'( as f) d-. b'( as f) |\n  d-. b'( as f) d-. b'( as f) |\n  e c' g e c e d f |\n  e g e c g bes a c |\n  bes d bes g e g f a |\n  g bes g e c bes' a g |\n  a f g a bes c d e |\n  f e d c\n  <<\n    {\n      c'8 f, |\n      <c f>4 <c e>~ |\n      <c~ e>16 <c f~>16 f8 r4 |\n      r16 c f8~ f <c e> |\n      <a c f>2\\fermata"
+why = "第 178 小节（再现第 16 小节）末音应为 C5：Bach-Gesellschaft 第 3 卷，三份 MAESTRO 演奏 MIDI 也是如此；第 189–190 小节的 C5 应延音（同第 27–28 小节）"
+
+[[edit]]
+old = "      c8 b~ b16 d c bes |"
+new = "      c8\\rest b~ b16 d c bes |"
+why = "第 189–190 小节的 C5 应延音（同第 27–28 小节）"
+
+[[edit]]
+old = "      g16 r16 r8 r4 |"
+new = "      c16 r16 r8 r4 |"
+why = "第 52 小节低音声部应为 C3（和另一声部同音）：Bach-Gesellschaft 第 3 卷只印了一个双符干的 C"

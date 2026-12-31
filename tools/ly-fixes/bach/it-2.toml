@@ -1,0 +1,56 @@
+source = "ftp/BachJS/BWV971/piano/piano-lys/piano.ly"
+score = 2
+out = "scores/bach/italian-concerto/bwv-971-mvt-2-andante.mxl"
+title = "Italian Concerto in F major, BWV 971: 2. Andante"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Boris Dušek and Jay Anderson for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = "  bes,16( c) a'8~ a32 g f g a g f e d c bes a g f e f |"
+new = "  bes,16( a) a'8~ a32 g f g a g f e d c bes a g f e f |"
+why = "第 20 小节第 2 音应为 A4：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  c32 g f e f16 d' a32 bes a g a g f g g8.\\upprall d32 g |"
+new = "  c32 g f e f16 d' a32 bes a g a g f g g8.\\upprall f32 g |"
+why = "第 26 小节倒数第 2 音应为 F4：Bach-Gesellschaft 第 3 卷和 ASAP 的乐谱如此"
+
+[[edit]]
+old = "  f32 g f e f16 bes~ bes a8 g16 g f32 e d c bes a |"
+new = "  f32 g f e f16 bes~ bes a8 g16~ g f32 e d c bes a |"
+why = "第 32 小节两个 G5 之间是延音线：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  e32 f ees d ees16 c'~ c32 bes a16~ a32 g f16~ f32 e d e f e d e |"
+new = "  e32 f ees d ees16 c'~ c32 bes a16~ a32 g f16~ f32 ees d ees f ees d ees |"
+why = "第 34 小节第 3 拍的四个 E 应为降 E：Bach-Gesellschaft 第 3 卷同小节前面的降号有效，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  bes d bes a bes d bes a g fis g8.~ g32 bes g f g e' g, f |"
+new = "  bes d bes a bes d bes a g fis g8.~ g32 bes g fis g e' g, fis |"
+why = "第 36 小节第 3 拍的两个 F 应为 F#：Bach-Gesellschaft 第 3 卷同小节前面的升号有效，三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  g16( bes cis e~) e32 d c d e d c b a16 g32 f g16. e'32 |"
+new = "  g16( bes cis e~) e32 d cis d e d cis b a16 g32 f g16. e'32 |"
+why = "第 37 小节第 2 拍的两个 C 应为 C#：Bach-Gesellschaft 第 3 卷同小节前面的升号有效，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  d16 e32 fis g f g a bes g bes c d a cis d e f g a bes d, cis d |"
+new = "  d16 e32 fis g d g a bes g bes c d a cis d e f g a bes d, cis d |"
+why = "第 46 小节第 5 音应为 D4：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  cis16 a8 d,32 g f16~ f64 g f e f e d e d cis d e e8.\\upprall d32 e |"
+new = "  gis16 a8 d,32 g f16~ f64 g f e f e d e d cis d e e8.\\upprall d32 e |"
+why = "第 48 小节首音应为 G#4：Bach-Gesellschaft 第 3 卷如此，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  g \\ba d, d \\tre f' e d |\n  cis \\ba d, d \\tre e' d c |\n  d \\ba d, d g f e |"
+new = "  g \\ba d, d \\tre f' e d |\n  cis \\ba d, d \\tre e' d cis |\n  d \\ba d, d g f e |"
+why = "第 6 小节末音应为 C#4：Bach-Gesellschaft 第 3 卷在小节开头有升号，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"
+
+[[edit]]
+old = "  g \\ba d, d \\tre f' e d |\n  cis \\ba d, d \\tre e' d c |\n  d \\ba d, d \\tre d' e f |"
+new = "  g \\ba d, d \\tre f' e d |\n  cis \\ba d, d \\tre e' d cis |\n  d \\ba d, d \\tre d' e f |"
+why = "第 30 小节末音应为 C#4：Bach-Gesellschaft 第 3 卷在小节开头有升号，ASAP 的乐谱和三份 MAESTRO 演奏 MIDI 相同"

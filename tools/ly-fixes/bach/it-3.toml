@@ -1,0 +1,41 @@
+source = "ftp/BachJS/BWV971/piano/piano-lys/piano.ly"
+score = 3
+out = "scores/bach/italian-concerto/bwv-971-mvt-3-presto.mxl"
+title = "Italian Concerto in F major, BWV 971: 3. Presto"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Boris Dušek and Jay Anderson for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = "      r8 g,4 f8 r g f e |"
+new = "      r8 g,4 g8 r g f e |"
+why = "第 22 小节下声部第 2 音应为 G4：Bach-Gesellschaft 第 3 卷如此，第 208 小节的同一句也是"
+
+[[edit]]
+old = "      a4 a~ a <g~ c> |"
+new = "      a4 a~ a <g~ cis> |"
+why = "第 103 小节应为 C#5：Bach-Gesellschaft 第 3 卷印有升号，三份 MAESTRO 演奏 MIDI 也是如此"
+
+[[edit]]
+old = "      c4 <g bes> <a c>2~ |"
+new = "      a4 <g bes> <a c>2~ |"
+why = "第 110 小节首音应为 A5：Bach-Gesellschaft 第 3 卷如此，三份 MAESTRO 演奏 MIDI 也是如此"
+
+[[edit]]
+old = "      b b8 a b4 a |"
+new = "      b b8 a b4 c |"
+why = "第 137 小节末音应为 C6：Bach-Gesellschaft 第 3 卷如此，三份 MAESTRO 演奏 MIDI 也是如此"
+
+[[edit]]
+old = "      c4 e e d |"
+new = "      c4 e e <d gis> |"
+why = "第 149 小节第 4 拍漏了 G#4：Bach-Gesellschaft 第 3 卷的和弦有升 G"
+
+[[edit]]
+old = "      f8 f e d c2 |"
+new = "      r8 f e d c2 |"
+why = "第 191 小节第 1 个八分音符应为休止：Bach-Gesellschaft 第 3 卷如此，第 5 小节的同一句也是"
+
+[[edit]]
+old = "  gis, d' e, fis g a b c |"
+new = "  gis, d' e, fis gis a b c |"
+why = "第 139 小节左手第 5 音应为 G#3：Bach-Gesellschaft 第 3 卷同小节前面的升号有效，三份 MAESTRO 演奏 MIDI 也是如此"
