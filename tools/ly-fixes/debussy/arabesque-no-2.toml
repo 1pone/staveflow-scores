@@ -1,0 +1,59 @@
+source = "ftp/DebussyC/L66/debussy_Arabesque_2/debussy_Arabesque_2.ly"
+out = "scores/debussy/arabesques/no-2.mxl"
+title = "Arabesque No. 2"
+composer = "Claude Debussy"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 120
+
+[[edit]]
+old = '''  | <d, g b d>8 r r4 r4 \clef bass <d, g a cs>8 \arpeggio r'''
+new = '''  | <d, g b d>8 r r4 r4 \clef bass <d, g a c>8 \arpeggio r'''
+why = "第 23 小节末和弦 C#4 改为 C4"
+
+[[edit]]
+old = '''  | <d' g b d>8 r r4 r4 \clef bass <d, g a cs>8 \arpeggio r'''
+new = '''  | <d' g b d>8 r r4 r4 \clef bass <d, g a c>8 \arpeggio r'''
+why = "第 24 小节末和弦 C#4 改为 C4"
+
+[[edit]]
+old = '''  | \tuplet 3/2 { a16 _\enDim ( [ b a ) } e8-. ]
+  \staffDown c-. <e, g>-. <ds fs>-. b'-. \staffUp ds-. fs-.
+  | \tuplet 3/2 { a16 [ ( b a ) } e8-.
+  \staffDown c-. <e, g>-. ] <ds fs>-. b'-. \staffUp ds-. fs-.'''
+new = '''  | \tuplet 3/2 { g16 _\enDim ( [ a g ) } e8-. ]
+  \staffDown c-. <e, g>-. <ds fs>-. b'-. \staffUp ds-. fs-.
+  | \tuplet 3/2 { g16 [ ( a g ) } e8-.
+  \staffDown c-. <e, g>-. ] <d fs>-. b'-. \staffUp d-. fs-.'''
+why = "第 76、77 小节首个回音 A-B-A 改为 G-A-G，第 77 小节 D# 改为还原 D"
+
+[[edit]]
+old = '''    { f,,4 s d s }'''
+new = '''    { fs,,4 s d s }'''
+why = "第 81 小节低音 F3 改为 F#3"
+
+[[edit]]
+old = '''  \tuplet 3/2 { c16 ( d c ) } f,8 ~ f r
+  | r4 c8-. r f-. r a-. r ^\fermata'''
+new = '''  \tuplet 3/2 { c16 ( d c ) } a8 ~ a r
+  | r4 c,8-. r f-. r a-. r ^\fermata'''
+why = "第 88 小节一处 F5 改为 A5"
+
+[[edit]]
+old = '''  | << { d4 ( e fs g ) } \\ { d1 } >>
+  | <d c>4 ( <d b> <d a> <d g,>'''
+new = '''  | << { e4 ( fs g a ) } \\ { d,1 } >>
+  | <d c>4 ( <d b> <d a> <d g,>'''
+why = "第 97 小节上声部 D-E-F#-G 改为 E-F#-G-A"
+
+[[edit]]
+old = '''    { g'2 ( | <d' a g> <d c a> ) }'''
+new = '''    { g'2 ( | <c a g> <d c a> ) }'''
+why = "第 101 小节首和弦 D4 改为 C4"
+
+[[edit]]
+old = '''  | <c a g d>2 \tieNeutral <fs e a>'''
+new = '''  | <c a g d>2 \tieNeutral <fs e c>'''
+why = "第 103 小节后半和弦 A4 改为 C4"

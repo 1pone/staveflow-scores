@@ -1,0 +1,28 @@
+title = "Arabesque No. 2"
+title_zh = "阿拉伯风格曲第 2 首"
+aliases = ["Arabesque No. 2", "Deux Arabesques", "阿拉伯风格曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2014/12/14-1994)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L66/debussy_Arabesque_2/debussy_Arabesque_2.ly"
+edition = "Paris: Durand et Schoenewerk, n.d.[1891]. Plates D.S. 4395-96"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab 的数字乐谱（NC 许可证，只用来比较）逐小节比较起音，并和独立 MIDI（drengskapur/midi-classical-music）比较：两份一致而本谱不同处已改（见 changes）；剩下第 25、31、83、99 小节和第 103 小节一个音只有 DCMLab 不同（MIDI 同本谱），保留本谱",
+    "演奏顺序 1–110，没有反复",
+    "没有对到印刷谱",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 23 小节末和弦 C#4 改为 C4",
+    "第 24 小节末和弦 C#4 改为 C4",
+    "第 76、77 小节首个回音 A-B-A 改为 G-A-G，第 77 小节 D# 改为还原 D",
+    "第 81 小节低音 F3 改为 F#3",
+    "第 88 小节一处 F5 改为 A5",
+    "第 97 小节上声部 D-E-F#-G 改为 E-F#-G-A",
+    "第 101 小节首和弦 D4 改为 C4",
+    "第 103 小节后半和弦 A4 改为 C4",
+    "速度取四分音符 = 120",
+]
+issues = []
