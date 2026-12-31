@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV869/BWV869_Praeludium24/BWV869_Praeludium24.ly"
+out = "scores/bach/well-tempered-clavier-1/no-24-bwv-869-prelude.mxl"
+title = "Prelude in B minor, BWV 869 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Heikki Junes for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 90
