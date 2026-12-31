@@ -11,8 +11,8 @@ checks = [
   "和法国初版（Schlesinger）的录入逐音比较，差异逐处看过",
   "对照公版的 Universal Edition 版（Raoul Pugno 校订）扫描从头到尾逐小节通读；再现部另和呈示部逐小节比对",
   "和 MAESTRO 的 1 份演奏录音对齐比较（只作旁证）",
-  "第 18、44、70、277、303 小节：法国初版和普尼奥版多一个内声部 C#3，德国初版和演奏没有（第 70 小节只有普尼奥版有），照德国初版",
   "第 311、313 小节普尼奥版有的和弦是 D#，两种初版是 D，照初版",
+  "第二个人复查过：对着 Breitkopf 全集扫描和演奏逐页核对延音线，补改第 144、160、166、175、199、219 小节；第 18、44、70、277、303 小节补上内声部 C#3",
   "用 Staveflow 渲染看过开头、第 89–96、142–143、217–220、262–264、314–315 小节和结尾",
 ]
 issues = []
@@ -134,11 +134,40 @@ fix = [
   { bar = 283, hand = "RH", at = 0.5, add = "D5", dur = 0.167, why = "@d3" },
   { bar = 76, hand = "LH", at = 0, add = "D3", dur = 0.167, why = "@d3" },
   { bar = 309, hand = "LH", at = 0, add = "D3", dur = 0.167, why = "@d3" },
+  { bar = 18, hand = "LH", at = 1, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 18, hand = "LH", at = 1.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 18, hand = "LH", at = 2, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 18, hand = "LH", at = 2.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 44, hand = "RH", at = 1, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 44, hand = "RH", at = 1.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 44, hand = "RH", at = 2, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 44, hand = "RH", at = 2.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 70, hand = "RH", at = 1, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 70, hand = "RH", at = 1.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 70, hand = "RH", at = 2, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 70, hand = "RH", at = 2.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 277, hand = "RH", at = 1, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 277, hand = "RH", at = 1.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 277, hand = "RH", at = 2, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 277, hand = "RH", at = 2.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 303, hand = "RH", at = 1, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 303, hand = "RH", at = 1.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 303, hand = "RH", at = 2, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 303, hand = "RH", at = 2.5, add = "C#3", dur = 0.5, why = "@cs3" },
+  { bar = 144, hand = "LH", at = 1, note = "E3", longest = true, tie = true, why = "@lt" },
+  { bar = 160, hand = "LH", at = 0, note = "E3", longest = true, tie = true, why = "@lt" },
+  { bar = 175, hand = "LH", at = 0, note = "E3", longest = true, tie = true, why = "@lt" },
+  { bar = 199, hand = "RH", at = 0, note = "B3", longest = true, tie = true, why = "@lt" },
+  { bar = 219, hand = "RH", at = 0, note = "F#4", longest = true, tie = true, why = "@lt" },
+  { bar = 166, hand = "LH", at = 0, note = "E4", tie = false, why = "@nt" },
 ]
 [allow]
 3739 = "和弦里两个音的时值本来就不同"
 
 [why]
+nt = "只有德奥初版在这里连到下一小节：法国初版和 Breitkopf 全集扫描没有延音线，演奏重弹"
+lt = "漏录了延音线：Breitkopf 全集扫描连到下一小节，相同段落也连，演奏不重弹"
+cs3 = "德奥初版漏了内声部 C#3：法国初版、普尼奥版和 Breitkopf 全集扫描都有（第 70 小节法国初版的录入没有；演奏也没弹）"
 ds41 = "德国初版漏了升号：法国初版、普尼奥版和演奏是 D#"
 d3 = "德国初版漏了和弦里的内声部 D：法国初版、普尼奥版和演奏都有"
 g129 = "倚音和主音之间的连线应用接不上，主音照常连到下一小节"
