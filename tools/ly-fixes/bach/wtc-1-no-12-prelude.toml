@@ -17,3 +17,19 @@ why = "Bach-Gesellschaft 第 14 卷 p44：第 2 小节左手最后一个音是 G
 old = '''g, f' es bes c2'''
 new = '''g, f' es des c2'''
 why = "Bach-Gesellschaft 第 14 卷 p44：第 8 小节左手第 4 个 16 分音符是降 D4"
+
+
+[[edit]]
+old = '''e,8 g c4 f,,16 a c f ges, f' es ges |'''
+new = '''e,8 g s4 f,16 a c f ges, f' es ges |'''
+why = "Bach-Gesellschaft 第 14 卷 p44：第 4 小节左手第 2 拍的 C4 只有低音声部的八分音符，来源在次中音声部又录了一个四分音符"
+
+[[edit]]
+old = '''f8 r r f r16 f e g s4 |'''
+new = '''f8 r r f r16 f << e4. \new Voice { s16 g s4 } >> |'''
+why = "Bach-Gesellschaft 第 14 卷 p45：第 14 小节中声部第 3 拍的 E4 是八分音符，用延音线连到第 4 拍的四分音符，来源只录成十六分音符"
+
+[[edit]]
+old = '''e4 f4 r16 d b c r bes c e |'''
+new = '''e4 << f2 \new Voice { s4 r16 d b c } >> << { r16 bes8. } \new Voice { s8 c } \new Voice { s8. e16 } >> |'''
+why = "Bach-Gesellschaft 第 14 卷 p45：第 21 小节高声部的 F4 是二分音符（来源录成四分音符）；第 4 拍的降 B3 是附点八分音符、C4 是八分音符，都延续到小节末（来源都录成十六分音符）"

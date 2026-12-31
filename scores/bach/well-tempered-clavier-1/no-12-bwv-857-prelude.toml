@@ -9,9 +9,11 @@ edition = "Bach-Gesellschaft 第 14 卷"
 status = "checked"
 checks = [
     "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值不同 1 处是两个声部共用同一个键",
-    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外音高不一致的地方逐处看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 44–45 页；其余没有逐小节通读印刷谱",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外音高不一致的地方逐处看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 44–45 页",
+    "Bach-Gesellschaft 第 14 卷第 44–45 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线",
 ]
 changes = [
+    "第 4 小节左手 C4 去掉重复录入的四分音符；第 14 小节中声部 E4 由十六分音符改为八分音符并延到第 4 拍；第 21 小节高声部 F4 改为二分音符，末拍降 B3 改为附点八分音符、C4 改为八分音符，照印刷谱",
     "第 2 小节左手最后一音改为 G4、第 8 小节左手第 4 音改为降 D4（印刷谱 p44）",
     "速度取四分音符 = 72（照来源的标记）",
 ]

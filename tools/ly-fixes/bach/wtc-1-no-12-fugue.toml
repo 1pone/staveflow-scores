@@ -27,3 +27,8 @@ why = "Bach-Gesellschaft 第 14 卷 p47：第 31 小节是 E4 F4 降 G4"
 old = '''g16 as bes f es d |'''
 new = '''g16 as bes f es des |'''
 why = "Bach-Gesellschaft 第 14 卷 p47：第 54 小节最后一个音是降 D3（没有还原号）"
+
+[[edit]]
+old = '''as4 r r2 |'''
+new = '''f4 r r2 |'''
+why = "Bach-Gesellschaft 第 14 卷 p47：第 37 小节次中音声部第一个音是 F3，和低音同一个音（一个符头、两个符干）；来源录成降 A3，和中声部的降 A3 重了"
