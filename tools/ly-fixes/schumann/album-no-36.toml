@@ -1,0 +1,41 @@
+source = "ftp/SchumannR/O68/schumann-op68-36-chant-de-marins-italiens/schumann-op68-36-chant-de-marins-italiens.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-36.mxl"
+title = "Album for the Young, Op. 68 No. 36: Lied italienischer Marinari"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 0
+at = 0
+quarter = 60
+
+[[tempo]]
+measure = 2
+at = 1.5
+quarter = 34
+
+[[tempo]]
+measure = 2
+at = 2.5
+quarter = 168
+
+[[tempo]]
+measure = 47
+at = 2
+quarter = 30
+
+[[tempo]]
+measure = 47
+at = 2.5
+quarter = 52
+
+[[tempo]]
+measure = 49
+at = 1.5
+quarter = 32
+
+[[tempo]]
+measure = 49
+at = 2.5
+quarter = 168
