@@ -1,0 +1,48 @@
+out = "mazurkas/op-56-no-3"
+title = "Mazurka in C minor, Op. 56 No. 3"
+title_zh = "c小调玛祖卡 Op. 56 No. 3"
+level = 5
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 120 }
+changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=120"]
+fix = [
+  { line = 145, find = "16E-Jk", replace = "16EnJk", note = "第 20 小节左手是还原 E3", why = "@d" },
+  { line = 151, find = "[>2.an/ 2.d/_<", replace = "[>2.an/", note = "第 21 小节的 D4 一直连着，不重新弹", why = "@d" },
+  { line = 110, find = "2d 2D<)", replace = "2d)<", note = "第 14 小节第 2 拍没有 D3", why = "@d" },
+  { line = 279, find = "2.D_", replace = "[2.D", note = "第 41 小节开头的低音 D3 重新弹", why = "@d" },
+  { line = 507, find = "(>N[>4F<^>/", replace = "(>N>4F<^>/", why = "@d" },
+  { line = 512, find = "[2.FN]", replace = "[2.FN", note = "第 73 小节开头的 F3 重新弹", why = "@d" },
+  { line = 285, find = "2.D]", replace = "2.D_", note = "第 43 小节的低音 D3 是连过来的", why = "@d" },
+  { line = 290, find = "[2.D", replace = "2.D_", why = "@d" },
+  { line = 348, find = "4d> 4E-", replace = "4d-> 4E-", note = "第 51 小节第 2 拍是降 D4", why = "@d" },
+  { line = 512, find = "2.B-", replace = "[2.B-", note = "第 74、79 小节开头的降 B3 是连过来的", why = "@d" },
+  { line = 518, find = "8.B-", replace = "8.B-]", why = "@d" },
+  { line = 539, find = "2.C", replace = "[2.C", note = "第 78、126 小节开头的 C3 是连过来的", why = "@d" },
+  { line = 545, find = "4C\\ 4CC\\", replace = "4C]\\ 4CC\\", why = "@d" },
+  { line = 548, find = "2B-", replace = "[2B-", why = "@d" },
+  { line = 552, find = "4B-", replace = "4B-]", why = "@d" },
+  { line = 878, find = "2.C", replace = "[2.C", why = "@d" },
+  { line = 884, find = "4C\\ 4CC\\", replace = "4C]\\ 4CC\\", why = "@d" },
+  { line = 887, find = "[<2B-)", replace = "<2B-)", note = "第 127 小节开头的降 B3 重新弹", why = "@d" },
+  { line = 891, find = "4B-]", replace = "4B-", why = "@d" },
+  { line = 729, find = ")4f\t.", replace = "8f\t.\n.\t8cc\t.", note = "第 103 小节第 2、3 拍右手是四个八分音符 F4、C5、降 E5、降 D5", why = "@d" },
+  { line = 731, find = "(>4cc\t.", replace = "8ee-\t.\n.\t8dd-\t.", why = "@d" },
+  { line = 737, find = "4en 4B- 4C", replace = "4en 4G 4C", note = "第 104 小节左手和弦是 C、G、E", why = "@d" },
+  { line = 739, find = "4e 4B- 4C", replace = "4e 4G 4C", why = "@d" },
+  { line = 923, find = "4EE-", replace = "4EEn", note = "第 131 小节第 3 拍低音是还原 E2", why = "@d" },
+  { line = 967, find = "[<2.gN)", replace = "<2.gN)", note = "第 138 小节开头的 G4 重新弹，连到第 139 小节", why = "@d" },
+  { line = 974, find = "2.g\\_<", replace = "[2.g\\<", why = "@d" },
+  { line = 1092, find = "16fnJk", replace = "16enJk", note = "第 156 小节第 1 拍的十六分音符是还原 E4", why = "@d" },
+  { line = 1143, find = "8d>L", replace = "8r", note = "第 165 小节开头左手不重复弹 D4", why = "@d" },
+  { line = 1287, find = "2E-X/", replace = "[2E-X/", note = "第 187 小节开头的降 E3 是连过来的", why = "@d" },
+  { line = 1291, find = "4E-", replace = "4E-]", why = "@d" },
+  { line = 1317, find = "8ddL", replace = "8dd-L", note = "第 190 小节第 1 拍是降 D5", why = "@d" },
+  { line = 1331, find = "4enX", replace = "4ryy", note = "第 192 小节第 1 拍右手没有还原 E4", why = "@d" },
+  { line = 1396, find = "8dddX/)", replace = "8ddd-/)", note = "第 199 小节第 1 拍是降 D6", why = "@d" },
+  { line = 1480, find = "4r\t2.C", replace = "4CC\t2.C", note = "第 209 小节开头有低音 C2", why = "@d" },
+]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 103–104 小节"]
+
+[why]
+d = "德国初版和 Mikuli 版一致"
