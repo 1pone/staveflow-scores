@@ -1,0 +1,12 @@
+out = "preludes/op-28-no-06"
+title = "Prelude in B minor, Op. 28 No. 6"
+title_zh = "b小调前奏曲 Op. 28 No. 6"
+level = 3
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "用 Staveflow 渲染看过开头",
+]
