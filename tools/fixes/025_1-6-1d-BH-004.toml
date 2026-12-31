@@ -1,0 +1,17 @@
+out = "etudes/op-25-no-04"
+title = "Etude in A minor, Op. 25 No. 4"
+title_zh = "a小调练习曲 Op. 25 No. 4"
+aliases = []
+level = 4
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+fix = [
+  { bar = 49, hand = "RH", at = 1.5, note = "C5", to = "E5", why = "法国初版、现代版和 MIDI 都是 E5" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "两种初版一致而现代版不同的照初版：第 32 小节右手两处 E4（初版印了还原号，现代版降 E）、第 22、38 小节左手个别低音、第 37 小节第 1 拍左手和弦没有 G3",
+  "初版之间不同的地方照本版（和现代版一致），如第 21、23 小节左手",
+  "用 Staveflow 渲染看过第 1、32、49 小节附近",
+]
