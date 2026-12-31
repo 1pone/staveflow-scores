@@ -7,7 +7,7 @@ edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 checks = [
   "和法国初版（Troupenas）的录入及一份 MIDI 逐音比较，差异逐条看过",
-  "转换前音数核对过；渲染看过第 18–21 小节",
+  "转换前音数核对过；渲染看过第 20–21 小节",
 ]
 issues = []
 tempo = { 1 = 54 }
