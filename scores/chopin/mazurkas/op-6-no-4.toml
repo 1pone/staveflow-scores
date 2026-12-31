@@ -1,0 +1,21 @@
+title = "Mazurka in E-flat minor, Op. 6 No. 4"
+title_zh = "降e小调玛祖卡 Op. 6 No. 4"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/006-1-KI-004.krn"
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "用 Staveflow 渲染看过第 3–5 小节",
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "左手持续的降 E：Mikuli 版录入个别小节重弹，两个初版连着，照初版",
+    "演奏顺序和 Mikuli 版的反复记号一致",
+]
+changes = [
+    "第 2 小节右手 @2 Bb4 连到下一个同音：同一音型在弱起到第 1 小节、第 6–7、22–23 小节初版都有延音线，这里照它们补上；Mikuli 版也连着",
+    "第 18 小节右手 @2 Bb4 连到下一个同音：同一音型在弱起到第 1 小节、第 6–7、22–23 小节初版都有延音线，这里照它们补上；Mikuli 版也连着",
+]
+issues = []

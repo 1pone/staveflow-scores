@@ -1,0 +1,15 @@
+out = "mazurkas/op-6-no-2"
+title = "Mazurka in C-sharp minor, Op. 6 No. 2"
+title_zh = "升c小调玛祖卡 Op. 6 No. 2"
+level = 3
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 150 }
+changes = ["速度：德国初版的录入没有数值（Mikuli 版印附点二分音符 = 63，明显快于常见演奏），按常见演奏取 ♩=150"]
+checks = [
+  "用 Staveflow 渲染看过开头",
+  "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、Mutopia 的现代版 LilyPond 核对音高，它们只用来核对",
+  "第 13、61 小节左手和弦取升 A：两个初版没有印升号（Mutopia 版同），来源录入者更正为升 A，Mikuli 版印了升号",
+  "第 67 小节右手倚音位置照两个初版和 Mikuli 版（Mutopia 版不同）",
+  "演奏顺序和 Mikuli 版、Mutopia 版的反复记号一致",
+]

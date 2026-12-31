@@ -1,0 +1,27 @@
+title = "Mazurka in E major, Op. 6 No. 3"
+title_zh = "E大调玛祖卡 Op. 6 No. 3"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/006-1-KI-003.krn"
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "用 Staveflow 渲染看过第 9–11 小节",
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "Mikuli 版录入里缺少的几处倚音，扫描页上有，照初版",
+    "演奏顺序和 Mikuli 版的反复记号一致",
+]
+changes = [
+    "第 11 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 13 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 23 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 25 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 71 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 73 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 83 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+    "第 85 小节右手 @2 E#5 改为 E5：两个初版没有印还原号；Mikuli 版印了还原 E，与同时响的上方声部构成三度（E–G#）",
+]
+issues = []
