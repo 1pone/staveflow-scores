@@ -1,0 +1,18 @@
+title = "Sinfonia No. 9 in F minor, BWV 795"
+title_zh = "f小调三部创意曲 第9首 BWV 795"
+aliases = ["Sinfonia 9", "三部创意曲9", "创意曲"]
+level = 4
+license = "Public Domain"
+credit = "Olivier Vermersch, Mutopia Project (Mutopia-2011/06/14-199)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV795/bwv795/bwv795.ly"
+edition = "来源未注明版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外的不一致逐处看印刷谱定夺",
+    "Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 30–31 页逐小节通读：音高、时值、延音线",
+]
+changes = [
+    "速度取四分音符 = 50（来源未给出，按常见演奏取近似值）",
+]
+issues = []
