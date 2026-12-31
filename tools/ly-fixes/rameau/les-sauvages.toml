@@ -1,0 +1,16 @@
+source = "ftp/RameauJP/sauvages/sauvages.ly"
+score = 1
+out = "scores/rameau/pieces-de-clavecin/les-sauvages.mxl"
+title = "Les Sauvages"
+composer = "Jean-Philippe Rameau"
+rights = "Typeset by Ludovic Sardain for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+at = 0
+quarter = 150
+
+[[edit]]
+old = "  \\key sol \\minor\n  sib2 re,8 sol sib do |\n  la4 re, fad la |\n  do2 re,8 la' do re |\n  sib4 re, sol sib |\n  re2 sol,8 sib re sol |\n  mib mib re re do do sib sib |\n  la la sol sol fad sol \\appoggiatura la8 \\afterGrace sol4^\\trill {fad16[sol]} |\n  la8 sol fad! mi re r r4 |\n  sib'2 re,8 sol sib do |"
+new = "  \\key sol \\minor\n  sib2 re,8 sol sib do |\n  la4 re, fad la |\n  do2 re,8 la' do re |\n  sib4 re, sol sib |\n  re2 sol,8 sib re sol |\n  mib mib re re do do sib sib |\n  la la sol sol fad sol \\appoggiatura la8 \\afterGrace sol4^\\trill {fad16[sol]} |\n  la8 sol fad! mi re r r4 |\n  sib'2 re,8 sol sib re |"
+why = "Durand 版第 9 小节末音是 D5，来源照第 1 小节写成 C5"

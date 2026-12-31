@@ -1,0 +1,20 @@
+title = "Les Sauvages (Nouvelles suites de pièces de clavecin)"
+title_zh = "野蛮人（新羽管键琴组曲）"
+aliases = ["Les Sauvages", "The Savages", "野蛮人", "野人舞曲", "印第安人之舞"]
+level = 4
+license = "Public Domain"
+credit = "Ludovic Sardain, Mutopia Project (Mutopia-2013/02/21-407)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RameauJP/sauvages/sauvages.ly"
+edition = "Durand, Paris 1895（圣-桑主编全集第 1 卷）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较（按书写顺序、反复展开各一遍）：一致",
+    "没有找到独立录入；改为和 Durand 版（巴伐利亚州立图书馆扫描件 bsb11463048，第 92–93 页）逐小节通读了两遍全曲（两遍是同一人做的）：除第 9 小节一个音（已改）外，音和时值一致",
+    "演奏顺序：印刷谱把回旋曲全部写出，没有反复记号，共 80 小节",
+    "用 Staveflow 渲染看过第 50–51 小节",
+]
+changes = [
+    "第 9 小节右手末音由 C5 改为 D5，按印刷谱；印刷谱里回旋主题再现时的对应处（第 41、73 小节）是 C5，照原样保留",
+    "速度：印刷谱没有速度标记，取二分音符 = 75",
+]
+issues = []
