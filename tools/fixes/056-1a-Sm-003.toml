@@ -27,7 +27,7 @@ fix = [
   { line = 887, find = "[<2B-)", replace = "<2B-)", note = "第 127 小节开头的降 B3 重新弹", why = "@d" },
   { line = 891, find = "4B-]", replace = "4B-", why = "@d" },
   { line = 729, find = ")4f\t.", replace = "8f\t.\n.\t8cc\t.", note = "第 103 小节第 2、3 拍右手是四个八分音符 F4、C5、降 E5、降 D5", why = "@d" },
-  { line = 731, find = "(>4cc\t.", replace = "8ee-\t.\n.\t8dd-\t.", why = "@d" },
+  { line = 731, find = "(>4cc\t.", replace = "8ee-\t.\n.\t8dd-\t.", note = "这一小节后两个八分音符（降 E5、降 D5）", why = "@d" },
   { line = 737, find = "4en 4B- 4C", replace = "4en 4G 4C", note = "第 104 小节左手和弦是 C、G、E", why = "@d" },
   { line = 739, find = "4e 4B- 4C", replace = "4e 4G 4C", why = "@d" },
   { line = 923, find = "4EE-", replace = "4EEn", note = "第 131 小节第 3 拍低音是还原 E2", why = "@d" },
