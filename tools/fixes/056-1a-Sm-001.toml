@@ -1,0 +1,31 @@
+out = "mazurkas/op-56-no-1"
+title = "Mazurka in B major, Op. 56 No. 1"
+title_zh = "B大调玛祖卡 Op. 56 No. 1"
+level = 5
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 144 }
+changes = ["速度：来源只有 Allegro non tanto，取 Mikuli 版的 ♩=144"]
+fix = [
+  { line = 83, find = "2.DnX]", replace = "2.DnX_", note = "第 9–10 小节低音 D3 一直连着", why = "@d" },
+  { line = 335, find = "4g# 4d#", replace = "4g# 4e", note = "第 40 小节第 2 拍右手是 E4", why = "@d" },
+  { line = 369, find = "2a#", replace = "2an", note = "第 44 小节第 2 拍是还原 A4", why = "@d" },
+  { line = 722, find = "4f)#", replace = "4f#)", note = "第 82 小节第 3 拍是升 F4（Mikuli 版同）", why = "升号写在连线记号后面，会读成还原" },
+  { line = 817, find = "4F#", replace = "[4F#", note = "第 95 小节第 1 拍左手升 F3 是连过来的", why = "@d" },
+  { line = 819, find = "2F#", replace = "2F#]", why = "@d" },
+  { line = 880, find = "[4cn", replace = "4cn", note = "第 103 小节开头的 C4 重新弹", why = "@t" },
+  { line = 887, find = "4c>]", replace = "4c>", why = "@t" },
+  { line = 1193, find = "8f#", replace = "8fn", note = "第 138 小节两个 F 是还原 F4", why = "@d" },
+  { line = 1197, find = "8f#J", replace = "8fnJ", why = "@d" },
+  { line = 1285, find = "4d#)", replace = "4dn)", note = "第 150 小节第 3 拍是还原 D4", why = "@d" },
+  { line = 1307, find = "4an", replace = "4an 4f#", note = "第 153 小节第 3 拍右手有升 F4", why = "@d" },
+  { line = 1314, find = "2b 2e#X", replace = "2e#X", note = "第 154 小节没有 B4", why = "@d" },
+  { line = 1630, find = "4aa# 4cc#", replace = "4aa#", note = "第 190 小节第 3 拍不重复弹升 C5", why = "@d" },
+  { line = 1754, find = "4BB[<\t<8.BB[L", replace = "4BB<\t<8.BBL", note = "末小节低音 B2 在最后和弦上重新弹", why = "@t" },
+  { line = 1756, find = "2BB] 2FF#]", replace = "2BB 2FF#]", why = "@t" },
+]
+checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+
+[why]
+d = "德国初版和 Mikuli 版一致"
+t = "原谱的延音线跨行或跨声部，程序接不上"

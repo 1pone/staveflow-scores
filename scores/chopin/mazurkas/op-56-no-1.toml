@@ -1,0 +1,32 @@
+title = "Mazurka in B major, Op. 56 No. 1"
+title_zh = "B大调玛祖卡 Op. 56 No. 1"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/056-1a-Sm-001.krn"
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "全曲没有反复记号",
+]
+changes = [
+    "第 9 小节第 9–10 小节低音 D3 一直连着：德国初版和 Mikuli 版一致",
+    "第 40 小节第 40 小节第 2 拍右手是 E4：德国初版和 Mikuli 版一致",
+    "第 44 小节第 44 小节第 2 拍是还原 A4：德国初版和 Mikuli 版一致",
+    "第 82 小节第 82 小节第 3 拍是升 F4（Mikuli 版同）：升号写在连线记号后面，会读成还原",
+    "第 94 小节第 95 小节第 1 拍左手升 F3 是连过来的：德国初版和 Mikuli 版一致",
+    "第 95 小节原文“2F#”改为“2F#]”：德国初版和 Mikuli 版一致",
+    "第 102 小节第 103 小节开头的 C4 重新弹：原谱的延音线跨行或跨声部，程序接不上",
+    "第 103 小节原文“4c>]”改为“4c>”：原谱的延音线跨行或跨声部，程序接不上",
+    "第 138 小节第 138 小节两个 F 是还原 F4；原文“8f#J”改为“8fnJ”：德国初版和 Mikuli 版一致",
+    "第 150 小节第 150 小节第 3 拍是还原 D4：德国初版和 Mikuli 版一致",
+    "第 153 小节第 153 小节第 3 拍右手有升 F4：德国初版和 Mikuli 版一致",
+    "第 154 小节第 154 小节没有 B4：德国初版和 Mikuli 版一致",
+    "第 190 小节第 190 小节第 3 拍不重复弹升 C5：德国初版和 Mikuli 版一致",
+    "第 204 小节末小节低音 B2 在最后和弦上重新弹；原文“2BB] 2FF#]”改为“2BB 2FF#]”：原谱的延音线跨行或跨声部，程序接不上",
+    "速度：来源只有 Allegro non tanto，取 Mikuli 版的 ♩=144",
+]
+issues = []
