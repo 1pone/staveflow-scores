@@ -1,0 +1,41 @@
+out = "mazurkas/op-59-no-3"
+title = "Mazurka in F-sharp minor, Op. 59 No. 3"
+title_zh = "升f小调玛祖卡 Op. 59 No. 3"
+level = 5
+edition = "Stern, Berlin（初版）"
+status = "checked"
+tempo = { 1 = 180 }
+changes = ["速度：♩=180（和 Mikuli 版的标记一致）"]
+fix = [
+  { line = 105, find = "8b/J", replace = "8b#/J", note = "第 9 小节第 3 拍后半是升 B4", why = "@d" },
+  { line = 194, find = "4E\\ 4d\\", replace = "4E\\ 4G#\\ 4d\\", note = "第 19 小节第 3 拍左手和弦有升 G3", why = "@d" },
+  { line = 368, find = "4F#/ 4B/", replace = "4F#/ [4B/", note = "第 38、40、110 小节第 2、3 拍的 B3 是连音线", why = "@d" },
+  { line = 369, find = "4B/)", replace = "4B/])", why = "@d" },
+  { line = 382, find = "4F#/ 4B/", replace = "4F#/ [4B/", why = "@d" },
+  { line = 384, find = "4B/)", replace = "4B/])", why = "@d" },
+  { line = 961, find = "4F#/ 4B/", replace = "4F#/ [4B/", why = "@d" },
+  { line = 962, find = "4B/)", replace = "4B/])", why = "@d" },
+  { line = 416, find = "8dd 8bnJ", replace = "8dd# 8bnJ", note = "第 44 小节第 3 拍后半是升 D5", why = "@d" },
+  { line = 526, find = "[4d#/", replace = "4d#/", note = "第 57 小节的 D4 不连到后面", why = "原谱的延音线没有终点" },
+  { line = 533, find = "(16cc#/Jk", replace = "([16cc#/Jk", note = "第 58 小节开头的升 C5 是上一小节的延续", why = "@d" },
+  { line = 537, find = "8cc#\\", replace = "8cc#]\\", why = "@d" },
+  { line = 622, find = "4d#\\ 4an\\", replace = "4d#\\ 4a#\\", note = "第 67 小节第 3 拍是升 A4", why = "@d" },
+  { line = 629, find = "4E#\\", replace = "4En\\", note = "第 68、91 小节左手是还原 E3", why = "@d" },
+  { line = 632, find = "4E#\\", replace = "4En\\", why = "@d" },
+  { line = 801, find = "8E#\\", replace = "8En\\", why = "@d" },
+  { line = 649, find = "4A#^ 8a#\\", replace = "4A#^", note = "第 70 小节第 3 拍的升 A4 只记一次", why = "@d" },
+  { line = 816, find = "8AA#/", replace = "8AAn/", note = "第 93 小节第 3 拍是还原 A2", why = "@d" },
+  { line = 841, find = "4d#'\\", replace = "4dn'\\", note = "第 96 小节第 3 拍是还原 D4", why = "@d" },
+  { line = 914, find = "4FFF#", replace = "4FFF# 4FF#", note = "第 105 小节开头低音是八度", why = "@d" },
+  { line = 998, find = "4r", replace = "4B", note = "第 115 小节第 2 拍有 B3", why = "@d" },
+  { line = 1018, find = "4e\\", replace = "4e\\ 4a#\\", note = "第 118 小节第 2 拍有升 A4", why = "@d" },
+  { line = 1109, find = "4.e^", replace = "4.e#^", note = "第 129 小节右手下声部是升 E4", why = "@d" },
+  { line = 1110, find = "8e", replace = "8e#", why = "@d" },
+  { line = 1201, find = "4FF#/", replace = "4BB/", note = "第 142 小节开头左手是 B2 和升 F3", why = "@d" },
+  { line = 1238, find = "4c#\\", replace = "4ryy", note = "第 146 小节第 3 拍的升 C4 是八分音符", why = "@d" },
+  { line = 1269, find = "4CC#", replace = "4FF#", note = "第 150 小节第 3 拍左手是升 F2 和升 C3", why = "@d" },
+]
+checks = ["和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 57–58 小节"]
+
+[why]
+d = "法国版和 Mikuli 版一致"
