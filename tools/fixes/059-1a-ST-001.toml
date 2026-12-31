@@ -1,0 +1,26 @@
+out = "mazurkas/op-59-no-1"
+title = "Mazurka in A minor, Op. 59 No. 1"
+title_zh = "a小调玛祖卡 Op. 59 No. 1"
+level = 4
+edition = "Stern, Berlin（初版）"
+status = "checked"
+tempo = { 1 = 120 }
+changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=120"]
+fix = [
+  { line = 122, find = "(<2g#X)", replace = "(<[2g#X)", note = "第 15 小节开头的降 A4 是上一小节升 G4 的延续", why = "@d" },
+  { line = 127, find = "(>8a-XL)", replace = "(>8a-XL])", why = "@d" },
+  { line = 176, find = "4A 4F", replace = "4A 4F#", note = "第 20 小节第 2、3 拍是升 F", why = "@d" },
+  { line = 178, find = "4d 4A 4F\t8.f", replace = "4d 4A 4F#\t8.f#", why = "@d" },
+  { line = 240, find = "4d# ", replace = "4dn ", note = "第 26 小节第 3 拍是还原 D4", why = "@d" },
+  { line = 270, find = "4f 4d 4G", replace = "4f 4B 4G", note = "第 30 小节第 3 拍左手是 G3、B3、F4", why = "@d" },
+  { line = 328, find = "(>4c#\t4c#", replace = "(>4c#\t4ryy", note = "第 37 小节第 2 拍的升 C4 只弹一次", why = "@d" },
+  { line = 354, find = "4c# 4E", replace = "4E", note = "第 41 小节第 2 拍左手没有升 C4", why = "@d" },
+  { line = 460, find = "[<8c#J", replace = "<8c#J", note = "第 53 小节开头的升 C4 重新弹", why = "@t" },
+  { line = 465, find = "4c/]", replace = "4c/", why = "@t" },
+  { line = 1015, find = "4cnX", replace = "4c#", note = "第 112 小节第 3 拍是升 C4", why = "@d" },
+]
+checks = ["和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+
+[why]
+d = "法国版和 Mikuli 版一致"
+t = "原谱的延音线跨行，程序接不上"

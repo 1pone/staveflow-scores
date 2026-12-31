@@ -1,0 +1,28 @@
+title = "Mazurka in A minor, Op. 59 No. 1"
+title_zh = "a小调玛祖卡 Op. 59 No. 1"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/059-1a-ST-001.krn"
+edition = "Stern, Berlin（初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "全曲没有反复记号",
+]
+changes = [
+    "第 14 小节第 15 小节开头的降 A4 是上一小节升 G4 的延续：法国版和 Mikuli 版一致",
+    "第 15 小节原文“(>8a-XL)”改为“(>8a-XL])”：法国版和 Mikuli 版一致",
+    "第 20 小节第 20 小节第 2、3 拍是升 F；原文“4d 4A 4F	8.f”改为“4d 4A 4F#	8.f#”：法国版和 Mikuli 版一致",
+    "第 26 小节第 26 小节第 3 拍是还原 D4：法国版和 Mikuli 版一致",
+    "第 30 小节第 30 小节第 3 拍左手是 G3、B3、F4：法国版和 Mikuli 版一致",
+    "第 37 小节第 37 小节第 2 拍的升 C4 只弹一次：法国版和 Mikuli 版一致",
+    "第 41 小节第 41 小节第 2 拍左手没有升 C4：法国版和 Mikuli 版一致",
+    "第 52 小节第 53 小节开头的升 C4 重新弹：原谱的延音线跨行，程序接不上",
+    "第 53 小节原文“4c/]”改为“4c/”：原谱的延音线跨行，程序接不上",
+    "第 112 小节第 112 小节第 3 拍是升 C4：法国版和 Mikuli 版一致",
+    "速度：来源只有 Moderato，按常见演奏取 ♩=120",
+]
+issues = []
