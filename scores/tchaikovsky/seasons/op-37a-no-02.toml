@@ -1,0 +1,24 @@
+title = "The Seasons, Op. 37a No. 2: February (Carnival)"
+title_zh = "四季 二月《狂欢节》Op. 37a No. 2"
+aliases = ["February", "Carnival", "The Seasons February", "二月", "狂欢节", "四季 二月"]
+level = 4
+license = "CC0 1.0"
+credit = "Till Rettig, Mutopia Project (Mutopia-2008/04/21-1398)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O37/Tschaikowsky-op37.2/Tschaikowsky-op37.2.ly"
+edition = "来源依据 Rob. Forberg（莱比锡）版；本谱对照该版扫描件通读"
+status = "checked"
+checks = [
+    "和 DCMLab tchaikovsky_seasons 的独立音符表（NC，只用来比较）逐小节比较起音和音高，差异都看印刷谱定过：第 70 小节左手印的是还原 C，第 84、90 小节是延音线，这三处保留来源",
+    "对照 Forberg 版扫描件（巴伐利亚国立图书馆 bsb11794603）逐小节通读了全部 169 小节（含反复结构）的音",
+    "修正后的版本和原转换逐音比较：只有下面列出的改动",
+    "演奏顺序 1–96、85–169，和印刷谱的反复记号一致",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 9、67、139 小节左手最后一个八分和弦由 Eb3+Ab3 改为 Ab2+Eb3",
+    "第 37 小节右手末音 G4 改为 G#4，第 41 小节右手末音 A4 改为 A#4（漏掉的临时记号）",
+    "第 109–110 小节右手旋律整句上移一级：E4 A4 G#4 | F#4 G#4 A4",
+    "第 161 小节左手末音 A2 改为 G2",
+    "速度取四分音符 = 120（印刷谱只标 Allegro giusto）",
+]
+issues = []

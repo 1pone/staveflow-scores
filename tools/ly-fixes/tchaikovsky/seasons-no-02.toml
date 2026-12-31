@@ -1,0 +1,38 @@
+# 同一段文字出现两次，用 tools/ly-fixes/patch.py 生成
+source = "ftp/TchaikovskyPI/O37/Tschaikowsky-op37.2/Tschaikowsky-op37.2.ly"
+out = "scores/tchaikovsky/seasons/op-37a-no-02.mxl"
+title = "The Seasons, Op. 37a No. 2: February (Carnival)"
+composer = "Pyotr Ilyich Tchaikovsky"
+rights = "Typeset by Till Rettig for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''as8( <es as>)'''
+new = '''as8( <es as,>)'''
+count = 2
+why = "第 9、67、139 小节左手最后一个八分和弦应为 Ab2+Eb3（Forberg 版），来源写成 Eb3+Ab3"
+
+[[edit]]
+old = '''fisis8 g('''
+new = '''fisis8 gis('''
+why = "第 37 小节右手末音应为 G#4（同小节的 # 号延续），来源写成还原 G"
+
+[[edit]]
+old = '''gisis8-. a^>('''
+new = '''gisis8-. ais^>('''
+why = "第 41 小节右手末音应为 A#4（同上）"
+
+[[edit]]
+old = '''  \sup r8 d( g[ fis
+  e fis] g) r'''
+new = '''  \sup r8 e( a[ gis
+  fis gis] a) r'''
+why = "第 109-110 小节右手旋律应为 E4 A4 G#4 | F#4 G#4 A4（Forberg 版），来源整句低写了一级"
+
+[[edit]]
+old = '''g'8-. g-. g16( a bes a)'''
+new = '''g'8-. g-. g16( a bes g)'''
+why = "第 161 小节左手末音应为 G2（Forberg 版），来源写成 A2"
+
+[[tempo]]
+measure = 1
+quarter = 120
