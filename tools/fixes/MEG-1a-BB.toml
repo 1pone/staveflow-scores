@@ -1,9 +1,10 @@
-out = "mazurkas/a-minor-chomturc-105"
-title = "Mazurka in A minor (no opus number)"
-title_zh = "a小调玛祖卡（无作品号）"
+out = "mazurkas/a-minor-emile-gaillard"
+title = "Mazurka in A minor, B. 140 (dedicated to Émile Gaillard)"
+title_zh = "a小调玛祖卡 B. 140（献给埃米尔·加亚尔）"
+aliases = ["À Émile Gaillard", "Gaillard", "KK IIb No. 5", "加亚尔玛祖卡"]
 level = 4
 edition = "Bote & Bock, Berlin"
-status = "draft"
+status = "checked"
 tempo = { 1 = 120 }
 changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=120"]
 fix = [

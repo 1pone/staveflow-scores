@@ -1,12 +1,12 @@
-title = "Mazurka in A minor (no opus number)"
-title_zh = "a小调玛祖卡（无作品号）"
-aliases = []
+title = "Mazurka in A minor, B. 140 (dedicated to Émile Gaillard)"
+title_zh = "a小调玛祖卡 B. 140（献给埃米尔·加亚尔）"
+aliases = ["À Émile Gaillard", "Gaillard", "KK IIb No. 5", "加亚尔玛祖卡"]
 level = 4
 license = "CC BY 4.0"
 credit = "The Fryderyk Chopin Institute, chopinscores.org"
 source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/MEG-1a-BB.krn"
 edition = "Bote & Bock, Berlin"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "和 Mikuli 版（G. Schirmer，第 51 首，题献 Émile Gaillard）的 Humdrum 录入及其扫描页逐音比较，它们只用来核对；差异逐条看过",
