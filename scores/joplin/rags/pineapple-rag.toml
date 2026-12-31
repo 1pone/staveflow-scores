@@ -1,0 +1,25 @@
+title = "Pineapple Rag"
+title_zh = "菠萝拉格"
+aliases = ["Pineapple Rag", "Pine Apple Rag", "菠萝拉格"]
+level = 4
+license = "Public Domain"
+credit = "Coyau, Mutopia Project (Mutopia-2014/01/12-1899)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/PineappleRag/PineappleRag.ly"
+edition = "Seminary Music Co., New York 1908（初版）"
+status = "checked"
+checks = [
+    "89 小节全部对照初版扫描件（Seminary Music 1908，只用来阅读；craigsapp/joplin 仓库的 reference-edition）按每次一行谱逐小节看过音高、时值、延音线（力度、连线没有逐个核对）",
+    "和独立录入的 humdrum（craigsapp/joplin，CC BY-NC-SA，只用来比较）逐音比较：改音后仍不同的第 25–26、52、66、85–86 小节逐处查初版，都是本谱和印刷相同（第 66、85–86 小节是两个声部共用音头的记法差别）",
+    "和 lilypond 由同一源文件生成的未改版本比较：只有下面列出的改动",
+    "演奏顺序 1–20、5–18、21–38、23–37、39–71、56–70、72–88、73–87、89：和初版的反复、房子一致",
+    "check.py 0 处错误；唯一一条留意（第 71 小节 F#4 对左手 F3）初版如此",
+    "用 Staveflow 渲染看过第 9–12 小节",
+]
+changes = [
+    "第 9、17、52 小节最后一个和弦和延续到下一小节的右手下方音由 E♭5 改为 D5",
+    "第 20、22 小节延音过来的 D4 由四分音符改为八分音符",
+    "第 62 小节右手 C5、F#5 补上延音线（和上方的 A5 一样）",
+    "第 70 小节右手第一个下方和弦 A♭3 C4 改为 A♭3 D4",
+    "以上都依据初版；速度是谱上印的四分音符 = 100",
+]
+issues = []

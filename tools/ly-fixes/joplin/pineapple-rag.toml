@@ -1,0 +1,47 @@
+source = "ftp/JoplinS/PineappleRag/PineappleRag.ly"
+score = 1
+out = "scores/joplin/rags/pineapple-rag.mxl"
+title = "Pineapple Rag"
+composer = "Scott Joplin"
+rights = "Typeset by Coyau for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''bes16(\f <ees bes'>8) bes16( <ees bes'>8)  bes16( <ees bes'>)~
+    <ees bes'> d'( bes d,)'''
+new = '''bes16(\f <ees bes'>8) bes16( <ees bes'>8)  bes16( <d bes'>)~
+    <d bes'> d'( bes d,)'''
+why = "bar 9 last chord and bar 10: D5, not Eb5 (Seminary 1908)"
+
+[[edit]]
+old = '''bes16(\f <ees bes'>8) bes16( <ees bes'>8)  bes16( <ees bes'>)~
+    <ees bes'> d'( bes f)'''
+new = '''bes16(\f <ees bes'>8) bes16( <ees bes'>8)  bes16( <d bes'>)~
+    <d bes'> d'( bes f)'''
+why = "bar 17 last chord and bar 18: D5, not Eb5 (Seminary 1908)"
+
+[[edit]]
+old = '''bes16(\f <ees bes'>8) bes16( <ees bes'>8)  bes16( <ees bes'>)~
+  <ees bes'> d'( bes f)'''
+new = '''bes16(\f <ees bes'>8) bes16( <ees bes'>8)  bes16( <d bes'>)~
+  <d bes'> d'( bes f)'''
+why = "bar 52 last chord and bar 53: D5, not Eb5 (Seminary 1908)"
+
+[[edit]]
+old = '''\stemUp d4 s'''
+new = '''\stemUp d8 s s4'''
+why = "bar 20: the tied D4 is an eighth, sharing its stem with the Bb4 (Seminary 1908)"
+
+[[edit]]
+old = '''\stemNeutral d4 s'''
+new = '''\stemNeutral d8 s s4'''
+why = "bar 22: the tied D4 is an eighth (Seminary 1908)"
+
+[[edit]]
+old = '''<c' fis>8. <c fis>16 <c fis>8 <c fis>'''
+new = '''<c' fis>8. <c fis>16~ <c fis>8 <c fis>'''
+why = "bar 62: C5 and F#5 are tied across the middle of the bar like the A5 (Seminary 1908)"
+
+[[edit]]
+old = '''<aes, c>8. d16~ d8 <aes d>'''
+new = '''<aes, d>8. d16~ d8 <aes d>'''
+why = "bar 70: the first lower chord is Ab3 D4, not Ab3 C4 (Seminary 1908)"
