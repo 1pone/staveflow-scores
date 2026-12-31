@@ -1,0 +1,18 @@
+out = "mazurkas/a-minor-chomturc-105"
+title = "Mazurka in A minor (no opus number)"
+title_zh = "a小调玛祖卡（无作品号）"
+level = 4
+edition = "Bote & Bock, Berlin"
+status = "draft"
+tempo = { 1 = 120 }
+changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=120"]
+fix = [
+  { line = 511, find = "4ddd]", replace = "4ddd", note = "第 69 小节的高音照常弹", why = "来源把倚音上的延音线记成没有起点的收尾" },
+  { line = 552, find = "4gg#]", replace = "4gg#", note = "第 73 小节同上", why = "同上" },
+]
+checks = ["只有这一份电子录入，查过延音线和升降号写法，并和曲中相近的小节互相对照"]
+issues = [
+  "没有第二个版本对照，音没有核实",
+  "曲中相近的小节有出入，看不出哪个对：右手第 11/87、12/16、25/29、27/31、32/108、109/111、114/118 小节，左手第 122/123、126/127 小节",
+  "这首无作品号的 a 小调玛祖卡是哪一首（常见编号）没有核实，按 RISM 的 ChomTurC 105 记",
+]
