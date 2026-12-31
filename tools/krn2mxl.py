@@ -28,7 +28,10 @@ class Sub:
 
 
 class Note:
-    __slots__ = 'start dur pitches rest full hidden grace slash type dots tm beam stem marks staff voice line order'.split()
+    __slots__ = 'start dur pitches rest full hidden grace slash type dots tm beam stem marks staff voice line order cross'.split()
+
+    def __init__(self):
+        self.cross = False
 
 
 class Bar:
@@ -113,6 +116,8 @@ class Krn:
         self.parse()
         self.number()
         self.rolled()
+        for first, last, why in fix.get('cross', []) if use_fixes else []:
+            self.cross(first, last, fix['why'][why[1:]] if why.startswith('@') else why)
         for x in todo:
             if 'line' in x:
                 a = x['line'][0] if isinstance(x['line'], list) else x['line']
@@ -328,6 +333,41 @@ class Krn:
                 for n in run:
                     b.notes.remove(n)
                 self.info.append((run[0].line, f'{len(qs)} 个连进和弦的倚音改成琶音记号'))
+
+    def cross(self, first, last, why):
+        """cross = [[起, 止, why]]：这些小节里原文标明印在另一行谱表的音，真的移过去（默认留在原来那行）。"""
+        for bar in self.bars:
+            if not first <= int(bar.number) <= last:
+                continue
+            groups, open_ = [], {}
+            for n in sorted((n for n in bar.notes if not n.grace), key=lambda n: n.start):
+                key = n.staff, n.voice
+                if n.beam == 'begin':
+                    open_[key] = [n]
+                elif key in open_ and n.beam:
+                    open_[key].append(n)
+                    if n.beam == 'end':
+                        groups.append(open_.pop(key))
+            moved = [n for n in sorted(bar.notes, key=lambda n: n.start) if n.cross and not n.rest and not n.grace]
+            for n in moved:
+                other = 3 - n.staff
+                rest = Note()
+                for a in Note.__slots__:
+                    setattr(rest, a, getattr(n, a))
+                rest.pitches, rest.marks, rest.rest, rest.hidden, rest.beam, rest.stem, rest.cross = [], [], True, True, None, None, False
+                taken = [o for o in bar.notes if o.staff == other]
+                free = [o.voice for o in taken if o.order == -1
+                        and not any(p.voice == o.voice and p.start < n.start + n.dur and n.start < p.start + p.dur for p in taken)]
+                n.voice = free[0] if free else max([o.voice for o in taken], default=0) + 1
+                n.staff, n.order, n.stem = other, -1, None
+                bar.notes.append(rest)
+            for g in groups:  # 一组符杠分到了两行，各自重新连
+                if not any(n in moved for n in g):
+                    continue
+                for part in ([n for n in g if n in moved], [n for n in g if n not in moved]):
+                    for i, n in enumerate(part):
+                        n.beam = None if len(part) < 2 else 'begin' if not i else 'end' if i == len(part) - 1 else 'continue'
+        self.changes.append((str(first), f'第 {first}–{last} 小节原文标明印在另一行谱表的音移过去', why))
 
     def apply(self, fixes):
         """按行号改原文；find 必须在那一行出现，免得来源更新后改错地方。"""
@@ -562,6 +602,8 @@ class Krn:
         n = Note()
         parts = tok.split(' ')
         n.start, n.line, n.staff, n.voice = t0, ln, s.staff, s.voice
+        marked = [bool(re.search(r'[a-gA-G][#n-]*[Xy]*' + '<>'[s.staff - 1], p)) for p in parts]  # 原文 RDF：> 印在上行谱表，< 印在下行
+        n.cross = all(marked)  # 整个和弦都印在另一行谱表
         n.grace = 'q' in tok
         n.slash = n.grace and 'qq' not in tok
         n.rest = 'r' in parts[0] or 'yy' in parts[0] and not re.search('[a-gA-G]', parts[0])  # “2yy”是隐藏的休止
