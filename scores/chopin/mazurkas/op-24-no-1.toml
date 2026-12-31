@@ -1,0 +1,16 @@
+title = "Mazurka in G minor, Op. 24 No. 1"
+title_zh = "g小调玛祖卡 Op. 24 No. 1"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/024-1-Sm-001.krn"
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "第 49 小节第 3 拍左手：三个初版都是还原 A3，现代版是降 A3。这里和声上是降 E 低音的增六和弦，还原 A 成立，照初版",
+]
+changes = []
+issues = []

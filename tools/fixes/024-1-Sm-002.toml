@@ -1,0 +1,14 @@
+out = "mazurkas/op-24-no-2"
+title = "Mazurka in C major, Op. 24 No. 2"
+title_zh = "C大调玛祖卡 Op. 24 No. 2"
+level = 3
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+fix = [
+  { bar = 47, hand = "LH", at = 2, note = "G3", tie = false, why = "德国初版和现代版下一小节重弹 G3，不是延音" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+  "第 37 小节第 2 拍左手：三个初版都是 E4，现代版是 F4（第 5 小节相同位置两版不一）。照初版",
+  "第 54、55 小节第 1 拍右手照初版重弹 C5，现代版是延音",
+]

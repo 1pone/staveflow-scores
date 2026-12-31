@@ -1,0 +1,19 @@
+title = "Mazurka in C major, Op. 24 No. 2"
+title_zh = "C大调玛祖卡 Op. 24 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/024-1-Sm-002.krn"
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "第 37 小节第 2 拍左手：三个初版都是 E4，现代版是 F4（第 5 小节相同位置两版不一）。照初版",
+    "第 54、55 小节第 1 拍右手照初版重弹 C5，现代版是延音",
+]
+changes = [
+    "第 47 小节左手 @2 G3 不连到下一个同音：德国初版和现代版下一小节重弹 G3，不是延音",
+]
+issues = []
