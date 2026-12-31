@@ -1,0 +1,21 @@
+title = "Album for the Young, Op. 68 No. 10: Fröhlicher Landmann"
+title_zh = "快乐的农夫"
+aliases = ["Fröhlicher Landmann", "Happy Farmer", "快乐的农夫", "少年曲集第 10 首", "少年曲集", "Album for the Young"]
+level = 2
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-659)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-10-gai-laboureur/schumann-op68-10-gai-laboureur.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和独立 MIDI（op_68_10）逐音比较：修正后完全一致",
+    "第 1–8 小节对照过 Edition Peters 印刷谱（Wikimedia Commons 公版扫描）",
+    "演奏顺序 0–20",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 3 小节右手 B♭3–C4–E4 改为 E4–B♭4–C5（印刷谱和独立 MIDI 都是这样，第 7 小节来源自己也这样写）",
+    "速度取四分音符 = 116（来源的数值只在 MIDI 部分）",
+]
+issues = []

@@ -1,0 +1,19 @@
+title = "Album for the Young, Op. 68 No. 8: Wilder Reiter"
+title_zh = "少年曲集第 8 首：野蛮的骑士"
+aliases = ["Wilder Reiter", "野蛮的骑士", "勇敢的骑手", "Wild Horseman", "少年曲集", "Album for the Young"]
+level = 2
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-655)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-08-cavalier-sauvage/schumann-op68-08-cavalier-sauvage.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和独立 MIDI（op_68_08）逐音比较：音高和起点完全一致（它末尾多 1 个音）",
+    "演奏顺序 0–8、0–24",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 152（来源的数值只在 MIDI 部分）",
+]
+issues = []

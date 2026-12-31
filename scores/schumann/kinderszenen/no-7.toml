@@ -1,0 +1,24 @@
+title = "Kinderszenen, Op. 15 No. 7: Träumerei"
+title_zh = "梦幻曲"
+aliases = ["Träumerei", "Traumerei", "Reverie", "梦幻曲", "童年情景第 7 首", "Kinderszenen", "童年情景"]
+level = 3
+license = "Public Domain"
+credit = "Ying-Chun Liu, Mutopia Project (Mutopia-2005/12/27-504)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07.ly"
+edition = "Leichte Stücke, 1900（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab schumann_kinderszenen 的独立录入逐小节比较起音：修正后只有第 2、6、18 小节倚音的处理不同",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：第 11、12、15、16、24 小节它和本谱有个别内声部音不同（DCMLab 同本谱，保留来源）",
+    "第 23 小节对照过 Edition Peters 印刷谱（Wikimedia Commons 公版扫描）",
+    "演奏顺序 0–8、1–24",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 23 小节第 2 拍补 C4（DCMLab、独立 MIDI 和印刷谱都有）",
+    "速度取四分音符 = 60（来源的数值只在 MIDI 部分，仅供参考）",
+]
+issues = [
+    "第 2、6、18 小节用延音线连到主音的倚音，应用无法连接，会弹两次",
+]
