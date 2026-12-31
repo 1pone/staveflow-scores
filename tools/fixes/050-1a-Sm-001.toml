@@ -1,0 +1,32 @@
+out = "mazurkas/op-50-no-1"
+title = "Mazurka in G major, Op. 50 No. 1"
+title_zh = "G大调玛祖卡 Op. 50 No. 1"
+level = 4
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 144 }
+changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=144"]
+fix = [
+  { line = 319, find = "2.b-X", replace = "[2.b-X", note = "第 45 小节第 1 拍的降 B4 是上一小节长音的延续", why = "@d" },
+  { line = 324, find = "4b-)", replace = "4b-])", why = "@d" },
+  { line = 326, find = "4g 4e", replace = "4g 4e-", note = "第 45 小节第 2 拍是降 E4", why = "@d" },
+  { line = 342, find = "8.-ee", replace = "8.ee-", note = "第 47 小节第 3 拍是降 E5", why = "@d" },
+  { line = 531, find = "8.enL", replace = "8.e-L", note = "第 76 小节第 1 拍是降 E4", why = "@d" },
+  { line = 573, find = "2.b-", replace = "2.bn", note = "第 82 小节的长音是还原 B4", why = "@d" },
+  { line = 679, find = "4cc 4f#", replace = "4cc 4g", note = "第 96 小节第 1 拍是 G4", why = "@d" },
+  { line = 99, find = "2f])", replace = "2f)", note = "第 12、36、68 小节开头的 F4 照常弹", why = "@t" },
+  { line = 271, find = "2f]", replace = "2f", why = "@t" },
+  { line = 484, find = "2f]", replace = "2f", why = "@t" },
+  { line = 394, find = "[2c<:", replace = "2c<:", note = "第 54–55 小节的 C4 重新弹", why = "@t" },
+  { line = 397, find = "4c]", replace = "4c", why = "@t" },
+  { line = 67, find = "N[2G", replace = "N2G", why = "@t" },
+  { line = 77, find = "[[8c", replace = "8c", note = "第 9–10 小节的 C4 按各拍重新弹", why = "@t" },
+  { line = 85, find = "4c]]", replace = "4c", why = "@t" },
+  { line = 79, find = "2c__", replace = "2c", note = "第 9 小节第 2 拍的 C4 重新弹", why = "@t" },
+  { line = 71, find = "4G<N]", replace = "4G<N", note = "第 7–8 小节的 G3 重新弹", why = "@t" },
+]
+checks = ["和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号"]
+
+[why]
+d = "德国初版和 Mikuli 版一致"
+t = "原谱是跨行或倚音上的延音线，程序接不上"
