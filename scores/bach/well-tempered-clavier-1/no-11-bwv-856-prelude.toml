@@ -1,0 +1,20 @@
+title = "Prelude in F major, BWV 856 (The Well-Tempered Clavier, Book I)"
+title_zh = "F大调前奏曲 BWV 856（平均律钢琴曲集第一册）"
+aliases = ["Prelude in F major, BWV 856", "WTC I No. 11", "F大调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/04/21-963)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV856/BWV856_Praeludium11/BWV856_Praeludium11.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较：本谱 572 个音全部对上，对方多出的是写开的颤音",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–18，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 104（照来源的标记）",
+]
+issues = []

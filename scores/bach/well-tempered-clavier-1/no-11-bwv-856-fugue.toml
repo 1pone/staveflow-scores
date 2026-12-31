@@ -1,0 +1,20 @@
+title = "Fugue in F major, BWV 856 (The Well-Tempered Clavier, Book I)"
+title_zh = "F大调赋格 BWV 856（平均律钢琴曲集第一册）"
+aliases = ["Fugue in F major, BWV 856", "WTC I No. 11", "F大调赋格"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/04/21-964)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV856/BWV856_Fugue11/BWV856_Fugue11.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 48、55–60、65–68 小节对照 Bach-Gesellschaft 第 14 卷第 43 页扫描（公版），印刷谱和本谱一致；其余差别是装饰音和连音奏法",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：弱起小节、1–72，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "速度取四分音符 = 92（照来源的标记）",
+]
+issues = []

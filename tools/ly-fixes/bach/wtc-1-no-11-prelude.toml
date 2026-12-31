@@ -1,0 +1,5 @@
+source = "ftp/BachJS/BWV856/BWV856_Praeludium11/BWV856_Praeludium11.ly"
+out = "scores/bach/well-tempered-clavier-1/no-11-bwv-856-prelude.mxl"
+title = "Prelude in F major, BWV 856 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
