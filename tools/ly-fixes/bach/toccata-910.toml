@@ -31,8 +31,8 @@ why = "第 16 小节最后一组：BG 第 3 卷 p.312 这一小节前一拍已�
 
 [[edit]]
 old = '''<<{r16 fis gis a h4 ais fis}'''
-new = '''<<{r16 fis, gis a h4 ais fis}'''
-why = "第 107 小节右手两个声部整小节高了一个八度（relative 模式笔误），BG 第 3 卷 p.316"
+new = '''<<{r16 fis, gis a h4 ais2}'''
+why = "第 107 小节右手两个声部整小节高了一个八度（relative 模式笔误）；A# 是二分音符，来源写成四分；BG 第 3 卷 p.316"
 
 [[edit]]
 old = '''e e,4 dis?8 cis cis' dis eis'''
@@ -43,3 +43,33 @@ why = "第 62 小节左手：BG 第 3 卷 p.314 这个 D 没有升号（本小�
 old = '''fis16 gis fis eis d cis \stemNeutral h8 gis cis'''
 new = '''fis16 gis fis e d cis \stemNeutral h8 gis cis'''
 why = "第 146 小节左手：BG 第 3 卷 p.319 这个 E 没有升号，来源写成 eis"
+
+[[edit]]
+old = '''r16 his16 cis8}>>'''
+new = '''r16 his16 cis8}\\{s2. fis4}>>'''
+why = "第 107 小节右手 A# 持续两拍，第四拍的 F# 在它下面另起（Bach-Gesellschaft 第 3 卷 p.316）"
+
+[[edit]]
+old = '''<<{r16 a''[ h8] fis4 r16 gis a fis}\\{r8 r16 fis~ his,4 r4}>>'''
+new = '''<<{r16 a''[ h8] s4 r16 gis a fis}\\{r8 r16 fis~ <his, fis'>4 r4}>>'''
+why = "第 8 小节左手的 F# 十六分音符连到第三拍的 F#（Bach-Gesellschaft 第 3 卷 p.311），来源的延音线跨声部，转换时丢失，改放到同一声部"
+
+[[edit]]
+old = '''{gis'1.}'''
+new = '''{gis'2. s2.}'''
+why = "第 26 小节左手上声部的 G# 印刷谱是附点二分音符（Bach-Gesellschaft 第 3 卷 p.312），来源写成附点全音符"
+
+[[edit]]
+old = '''{fis,2 h1}'''
+new = '''{fis,2 h h}'''
+why = "第 30 小节右手下声部的 B 是两个二分音符（Bach-Gesellschaft 第 3 卷 p.312），来源写成一个全音符"
+
+[[edit]]
+old = '''{cis'2|cis8 [h16'''
+new = '''{cis'2~|cis8 [h16'''
+why = "第 46–47 小节左手上声部的 C# 有延音线（Bach-Gesellschaft 第 3 卷 p.313），来源缺"
+
+[[edit]]
+old = '''<<{dis8. e!16 fis8 fis fis ^(e) r4}'''
+new = '''<<{dis8. e!16 <fis dis>8 <fis dis> fis ^(e) r4}'''
+why = "第 116 小节右手第二拍两个八分音符里还有 D#（Bach-Gesellschaft 第 3 卷 p.317），来源漏掉"
