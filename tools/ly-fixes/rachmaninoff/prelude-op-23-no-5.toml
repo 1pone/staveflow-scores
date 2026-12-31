@@ -1,9 +1,92 @@
 source = "ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly"
+score = 1
 out = "scores/rachmaninoff/preludes/op-23-no-5.mxl"
 title = "Prelude in G minor, Op. 23 No. 5"
 composer = "Sergei Rachmaninoff"
 rights = "Typeset by Joram Berger for the Mutopia Project. CC BY-SA 4.0"
 
+[[edit]]
+old = '''f4.->) f16( a b4.->) d,16( f |'''
+new = '''f4.->) f16( a b4.->) d,16( fis |'''
+why = "第 13 小节末右手 F4 改 F#4：同一小节里前面印了升号，没有还原号；独立 MIDI 也是 F#"
+
+[[edit]]
+old = '''<f, f'>4.->) f'16[( a] <b, b'>4.->) d16[( f] |'''
+new = '''<f, f'>4.->) f'16[( a] <b, b'>4.->) d16[( fis] |'''
+why = "第 13 小节末左手 F3 改 F#3：理由同右手"
+
+[[edit]]
+old = '''<g b d g>8->) s4 d'16( f |
+  <a, d a'>8->) s2.
+  \clef treble
+  g,,16^( a |'''
+new = '''<g b d g>8->) s4 d'16( g |
+  <a, d a'>8->) s2.
+  \clef treble
+  g,,16^( a |'''
+why = "第 21 小节最后一个音 F6 改 G6：左手同时是 G4，Gutheil 1904 年版（A. 8342 G.）和独立 MIDI 都是这样"
+
+[[edit]]
+old = '''  d'16( f |
+  <a, d a'>8->) s2.
+  \clef treble \once'''
+new = '''  d'16( g |
+  <a, d a'>8->) s2.
+  \clef treble \once'''
+why = "第 68 小节最后一个音 F6 改 G6：同第 21 小节"
+
+[[edit]]
+old = '''    c,( a' d g c es g es c g d a)'''
+new = '''    d,( a' d g c es g es c g d a)'''
+why = "第 36 小节左手第一个音 C2 改 D2（持续低音 D）：Gutheil 1904 年版（A. 8342 G.）和独立 MIDI 都是这样"
+
+[[edit]]
+old = '''  <g, g'>4. es''8-. <g,, g'>4. es''8-. |'''
+new = '''  <g, g'>4. es''8-. <g,, g'>4. e''8-. |'''
+why = "第 74 小节最后左手 Eb3 改 E3：前面和弦印了还原号，右手同时是 E4；独立 MIDI 也是 E"
+
+[[edit]]
+old = '''  s8 <es b>16[     q q8]'''
+new = '''  s8 <es b'>16[     q q8]'''
+why = "第 77 小节右手和弦的 Bb3 改 Bb4：Gutheil 1904 年版（A. 8342 G.）和独立 MIDI 都是这样"
+
+[[edit]]
+old = '''  <es, es'>4. <b' b'>8-. <d, d'>4. d''8-. |'''
+new = '''  <es, es'>4. <b'' b'>8-. <d,, d'>4. d''8-. |'''
+why = "第 79 小节左手 Bb1+Bb2 改 Bb2+Bb3：Gutheil 1904 年版（A. 8342 G.）和独立 MIDI 都是这样"
+
+[[edit]]
+old = '''  r8 <es as>16[    q q8] r r <d b'>16['''
+new = '''  r8 <es a>16[    q q8] r r <d b'>16['''
+why = "第 79 小节左手和弦的 Ab3 改 A3：谱上没有降号，Gutheil 1904 年版（A. 8342 G.）和独立 MIDI 都是这样"
+
+[[edit]]
+old = '''  \oneVoice
+  s8 q16[ q q8] s
+  \voiceTwo
+  r b-. a-.'''
+new = '''  \oneVoice
+  s8 <g d'>16[ q q8] s
+  \voiceTwo
+  r b-. a-.'''
+why = "第 83 小节左手和弦 A2+D3 改 G2+D3：来源用 q 重复了上一个和弦，应当同第 82 小节开头；Gutheil 1904 年版和独立 MIDI 都是 G2"
+
 [[tempo]]
 measure = 1
-quarter = 108
+quarter = 108      # 谱上印的
+
+[[tempo]]
+measure = 35
+quarter = 84      # Un poco meno mosso
+
+[[tempo]]
+measure = 50
+quarter = 90
+
+[[tempo]]
+measure = 54
+quarter = 100      # 第 52 小节起 poco a poco accelerando al Tempo I
+
+[[tempo]]
+measure = 58
+quarter = 108      # Tempo I

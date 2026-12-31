@@ -6,16 +6,24 @@ license = "CC BY-SA 4.0"
 credit = "Joram Berger, Mutopia Project (Mutopia-2015/09/28-2001)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly"
 edition = "IMSLP - Muzyka and Gutheil editions"
-status = "draft"
+status = "checked"
 checks = [
-    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "只和一份独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：大体一致，仍有不同（见 issues）",
-    "用 Staveflow 渲染看过一处",
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：除改正的地方外一致",
+    "逐小节对照 Gutheil 版（Moscou，版号 A. 8342 G.，罗切斯特大学 Sibley 图书馆扫描件）全部音高、临时记号、延音线",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较，不同处都查了上述印刷谱：第 13、21、36、68、74、77、79、83 小节是来源有误，已改；其余（第 3、4、6、8、14、19、20、23、27、29、32、40–42、48–50、60、61、67 小节）印刷谱和本谱相同",
+    "演奏顺序 1–86，没有反复",
+    "用 Staveflow 渲染看过第 13、21、36、74、77、83 小节及其前后",
 ]
 changes = [
-    "速度取四分音符 = 108",
+    "第 13 小节两手最后一个音 F 改为 F#",
+    "第 21、68 小节右手最后一个音 F6 改为 G6",
+    "第 36 小节左手第一个音 C2 改为 D2",
+    "第 74 小节左手最后一个音 E♭3 改为 E3",
+    "第 77 小节右手前三个和弦的 B♭3 改为 B♭4",
+    "第 79 小节左手前三个和弦的 A♭3 改为 A3，接着的八度 B♭1+B♭2 改为 B♭2+B♭3",
+    "第 83 小节左手前三个和弦的 A2 改为 G2",
+    "以上都依据 Gutheil 版，独立 MIDI 也相同",
+    "速度：开头和第 58 小节起四分音符 = 108（谱上印的）；中段 Un poco meno mosso 取 84；第 50–57 小节渐快分两步，取 90、100",
+    "来源文件里有两份乐谱，原先误用了只供生成 MIDI 的那一份（没有调号和低音谱号，音符也被截短），现改用排版的那一份",
 ]
-issues = [
-    "和独立 MIDI 不同、没法判定、未改的地方：第 6、8、13、21、32、36、40、48–49、68、74、79、83 小节个别音",
-    "只有一份独立资料，没有对到印刷谱",
-]
+issues = []
