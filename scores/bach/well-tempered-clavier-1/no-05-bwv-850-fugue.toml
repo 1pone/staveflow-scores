@@ -10,7 +10,7 @@ status = "checked"
 checks = [
     "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高全部一致；几处时值差别是两声部同音合并造成的",
     "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，对照 Bach-Gesellschaft 第 14 卷扫描页（公版）看了第 6、10、11、15、22 小节：第 10 小节来源漏了倚音，已补；第 6、11、15、22 小节印刷谱和本谱一致；其余差别是装饰音奏法",
-    "没有逐小节通读印刷谱",
+    "Bach-Gesellschaft 第 14 卷第 20–21 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线",
     "演奏顺序：1–27，没有反复",
     "用 Staveflow 渲染看过开头",
 ]
