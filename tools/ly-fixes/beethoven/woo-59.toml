@@ -1,0 +1,9 @@
+source = "ftp/BeethovenLv/WoO59/fur_Elise_WoO59/fur_Elise_WoO59.ly"
+out = "scores/beethoven/other-works/woo-59.mxl"
+title = "Für Elise, WoO 59"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 0
+quarter = 63
