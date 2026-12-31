@@ -1,0 +1,24 @@
+title = "Mazurka in A-flat major, Op. 50 No. 2"
+title_zh = "降A大调玛祖卡 Op. 50 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/050-1a-Sm-002.krn"
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "演奏顺序：第 60–67、68–83 小节各反复一次，和德国初版一致",
+]
+changes = [
+    "第 4 小节第 4 小节的 G3 照常弹；原文“2G<]”改为“2G<”：倚音上的延音线程序接不上",
+    "第 77 小节第 78 小节第 1 拍的 C4 重新弹：德国初版和 Mikuli 版一致",
+    "第 78 小节原文“8c]”改为“8c”；第 79 小节第 1 拍的降 B3 重新弹：德国初版和 Mikuli 版一致",
+    "第 79 小节原文“8B-]”改为“8B-”：德国初版和 Mikuli 版一致",
+    "第 91 小节第 92 小节第 1 拍的降 E3 是上一拍的延续：德国初版和 Mikuli 版一致",
+    "第 92 小节原文“(<4E- 4AA-)”改为“(<4E-] 4AA-)”：德国初版和 Mikuli 版一致",
+    "速度：来源只有 Allegretto，按常见演奏取 ♩=120",
+]
+issues = []

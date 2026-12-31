@@ -1,0 +1,23 @@
+out = "mazurkas/op-50-no-2"
+title = "Mazurka in A-flat major, Op. 50 No. 2"
+title_zh = "降A大调玛祖卡 Op. 50 No. 2"
+level = 3
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "checked"
+tempo = { 1 = 120 }
+changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=120"]
+fix = [
+  { line = 640, find = "[<4c^", replace = "<4c^", note = "第 78 小节第 1 拍的 C4 重新弹", why = "@d" },
+  { line = 643, find = "8c]", replace = "8c", why = "@d" },
+  { line = 647, find = "[<4B-^", replace = "<4B-^", note = "第 79 小节第 1 拍的降 B3 重新弹", why = "@d" },
+  { line = 651, find = "8B-]", replace = "8B-", why = "@d" },
+  { line = 754, find = "(<4E- 4GG", replace = "(<[4E- 4GG", note = "第 92 小节第 1 拍的降 E3 是上一拍的延续", why = "@d" },
+  { line = 759, find = "(<4E- 4AA-)", replace = "(<4E-] 4AA-)", why = "@d" },
+  { line = 42, find = "[<8qG<", replace = "<8qG<", note = "第 4 小节的 G3 照常弹", why = "@t" },
+  { line = 43, find = "2G<]", replace = "2G<", why = "@t" },
+]
+checks = ["和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 60–67、68–83 小节各反复一次，和德国初版一致"]
+
+[why]
+d = "德国初版和 Mikuli 版一致"
+t = "倚音上的延音线程序接不上"
