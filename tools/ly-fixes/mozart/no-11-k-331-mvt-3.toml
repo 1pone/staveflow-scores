@@ -1,0 +1,14 @@
+source = "ftp/MozartWA/KV331/KV331_3_RondoAllaTurca/KV331_3_RondoAllaTurca-lys/KV331_3_RondoAllaTurca.ly"
+out = "scores/mozart/piano-sonatas/no-11-k-331-mvt-3.mxl"
+title = "Piano Sonata No. 11 in A major, K. 331 – III. Rondo alla turca"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Rune Zedeler and Chris Sawer for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''c'4*1/2) s8 a8-.-2 h-. |'''
+new = '''c'4) a8-.-2 h-. |'''
+why = "第 20、84 小节的 C6 是四分音符（源文件把它缩成了八分）：旧全集版和新全集版的两份录入都是四分音符"
+
+[[tempo]]
+measure = 0
+quarter = 126
