@@ -1,0 +1,22 @@
+title = "Pictures at an Exhibition: Ballet of the Unhatched Chicks"
+title_zh = "图画展览会：雏鸟的芭蕾"
+aliases = ["Ballet of the Chicks", "未出壳雏鸟的舞蹈", "蛋壳里的小鸡芭蕾", "Балет невылупившихся птенцов", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 按书写顺序逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按和弦顺序比较：第 2 小节它多一个 F4，第 10 小节一个和弦它是 B4（初版是 Db5，同本谱），中段的颤音它写开了所以没法逐音对，第 31–38 小节一致（末和弦它接到了后面），它没有尾声",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：（含尾声 4 小节）一致；中段颤音前的小音符本谱没有",
+    "用 Staveflow 渲染看过一屏",
+]
+changes = [
+    "来源把尾声写成单独一段乐谱，接到主谱后面（第 39–42 小节），按初版的文字加上 D.C.（跳过中段）和尾声跳转",
+    "速度取四分音符 = 168",
+]
+issues = [
+    "中段的颤音 Staveflow 不弹；初版颤音前的小音符（提示颤音从哪个音起）来源没有录",
+]

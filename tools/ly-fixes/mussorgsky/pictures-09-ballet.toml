@@ -1,0 +1,47 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-09-ballet.mxl"
+title = "Pictures at an Exhibition: Ballet of the Unhatched Chicks"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 168
+
+
+[[edit]]
+old = """\\repeat volta 2 { \\highVoiceThree }"""
+new = """\\repeat volta 2 { \\highVoiceThree }
+        \\relative c''' {
+          \\acciaccatura { c8 } df2-^ ~ \\mf | df4 ~ df8 r |
+          \\acciaccatura { c8 } df8 \\p r \\acciaccatura { c8 } gs-> ( a ) |
+          \\acciaccatura { gs'8 } <c, f a>4 \\pp r \\fermata \\bar \"|.\"
+        }"""
+why = "尾声在来源里是单独的一段乐谱，接到主谱后面（上行）"
+
+[[edit]]
+old = """\\new Voice { \\voiceFour \\lowVoiceThree }
+          >>
+        }"""
+new = """\\new Voice { \\voiceFour \\lowVoiceThree }
+          >>
+        }
+        \\relative c'' {
+          \\acciaccatura { c8 } df2-^ ~ | df4 ~ df8 r |
+          \\acciaccatura { c8 } df8 r \\acciaccatura { c8 } gs-> ( a ) |
+          <f' a>4 r \\fermata
+        }"""
+why = "尾声，接到主谱后面（下行）"
+
+[[jump]]
+measure = 22
+kind = "tocoda"
+
+[[jump]]
+measure = 38
+kind = "dacapo"
+
+[[jump]]
+measure = 39
+kind = "coda"
