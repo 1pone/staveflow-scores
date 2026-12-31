@@ -4,6 +4,13 @@ title = "25 Études, Op. 100 – No. 9. La Chasse"
 composer = "Friedrich Burgmüller"
 rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''<g c e>4-.-- <e g c>8-. <e g c>4-.-- <g b d>8-.
+  <g b d>4. ~ <g b d>4 <g-3 d'-1>8'''
+new = '''<g c e>4-.-- <g b d>8-. <g b d>4-.-- <e g c>8-.
+  <e g c>4. ~ <e g c>4 <g-3 d'-1>8'''
+why = "第 51、52 小节左手和弦改为 C、G、G、C / C（1851 年初版与独立 MIDI 都是如此，底本把前面第 47、48 小节的四个和弦照抄了过来）"
+
 [[tempo]]
 measure = 1
 quarter = 198

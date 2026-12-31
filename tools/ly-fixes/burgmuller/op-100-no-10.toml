@@ -4,6 +4,11 @@ title = "25 Études, Op. 100 – No. 10. Tendre Fleur"
 composer = "Friedrich Burgmüller"
 rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''d8-1_\p ( e)-.-3_\delicato'''
+new = '''d8-1_\p ( fis)-.-3_\delicato'''
+why = "第 1 小节右手第二个音改为升 F（1851 年初版、独立 MIDI、再现的第 17 小节都是升 F）"
+
 [[tempo]]
 measure = 1
 quarter = 152

@@ -4,6 +4,24 @@ title = "25 Études, Op. 100 – No. 15. Ballade"
 composer = "Friedrich Burgmüller"
 rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''  r8 <g b d> <g b d>
+  r <g b d> <g b d>
+  <c e> r r'''
+new = '''  r8 <b d f> <b d f>
+  r <b d f> <b d f>
+  <c e> r r'''
+why = "第 47、48 小节左手和弦改为 B D F（1851 年初版与独立 MIDI 一致）"
+
+[[edit]]
+old = '''  r8 <g b d> <g b d>
+  r <g b d> <g b d>
+  as4.-2'''
+new = '''  r8 <b d f> <b d f>
+  r <b d f> <b d f>
+  as4.-2'''
+why = "第 51、52 小节左手和弦改为 B D F（同上）"
+
 [[tempo]]
 measure = 1
 quarter = 156

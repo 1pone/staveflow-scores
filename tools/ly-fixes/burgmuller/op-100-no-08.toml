@@ -7,3 +7,11 @@ rights = "Typeset by Bas Wassink for the Mutopia Project. CC0 1.0"
 [[tempo]]
 measure = 1
 quarter = 100
+
+[[jump]]
+measure = 8
+kind = "fine"
+
+[[jump]]
+measure = 16
+kind = "dacapo"
