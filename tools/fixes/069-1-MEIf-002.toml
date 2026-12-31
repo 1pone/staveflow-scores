@@ -7,9 +7,19 @@ edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
 status = "checked"
 tempo = { 0 = 152 }
 changes = ["速度：初版只有 Moderato，取录入者给出的参考值 ♩=152"]
+fix = [
+  { bar = 3, hand = "LH", at = 1, note = "A#3", to = "C#4", why = "@v3" },
+  { bar = 131, hand = "LH", at = 1, note = "A#3", to = "C#4", why = "@v3" },
+  { bar = 35, hand = "LH", at = 2, note = "C#4", to = "E4", why = "@v35" },
+  { bar = 67, hand = "LH", at = 2, note = "C#4", to = "E4", why = "@v35" },
+  { bar = 147, hand = "LH", at = 2, note = "C#4", to = "E4", why = "@v35" },
+]
 checks = [
   "和德国初版（A. M. Schlesinger）的录入、Knute Snortum 的 LilyPond 版、Mutopia 版（版本不同，只作旁证）逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
-  "两种初版一致、现代版不同的左手音（第 3、15、31、35、63 小节等）照初版",
+  "两种初版一致、现代版不同的左手音（第 15、31、63、118 小节等）照初版",
   "来源把反复全部写开，共 177 小节",
   "用 Staveflow 渲染看过开头和中段",
 ]
+[why]
+v35 = "初版自己第 43、75、155 小节同一处是 E4，两份现代版也是"
+v3 = "初版自己第 19、51、83、163 小节同一处是 C#4，两份现代版也是"

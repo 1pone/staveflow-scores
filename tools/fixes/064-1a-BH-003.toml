@@ -19,6 +19,7 @@ fix = [
   { bar = 143, hand = "RH", at = 2, note = "D5", to = "Db5", why = "@a" },
   { bar = 143, hand = "RH", at = 2.5, note = "Bb4", to = "B4", why = "@a" },
   { bar = 144, hand = "RH", at = 1.5, note = "Db5", to = "D5", why = "@a" },
+  { bar = 42, hand = "RH", at = 0.5, note = "G4", to = "Gb4", why = "两种初版都漏降号：和第 2 小节是同一音型移低五度，和声是降 G 大三和弦（后面印了降 C），现代版也是降 G" },
 ]
 checks = [
   "和法国初版（Brandus）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
