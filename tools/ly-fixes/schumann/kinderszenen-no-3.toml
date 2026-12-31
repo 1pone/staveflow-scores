@@ -6,4 +6,8 @@ rights = "Typeset by Ying-Chun Liu for the Mutopia Project. CC BY 3.0"
 
 [[tempo]]
 measure = 1
-quarter = 116
+quarter = 138      # 初版 M.M. ♩=138
+
+[[dynamic]]
+measure = 1
+value = "p"      # 初版是 sfp

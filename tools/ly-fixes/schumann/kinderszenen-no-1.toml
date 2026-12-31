@@ -4,6 +4,118 @@ title = "Kinderszenen, Op. 15 No. 1: Von fremden L\u00e4ndern und Menschen"
 composer = "Robert Schumann"
 rights = "Typeset by Ying-Chun Liu for the Mutopia Project. Public Domain"
 
+[[edit]]
+old = '''g,8 e'
+        \change Staff=up g
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        g,8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        <g,-2>8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        fis,8 c'
+        \fingerL
+        \change Staff=up <fis-2>
+      }
+
+      \fingerU'''
+new = '''s8 e
+        \change Staff=up g
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        g,8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        <g,-2>8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        fis,8 c'
+        \fingerL
+        \change Staff=up <fis-2>
+      }
+
+      \fingerU'''
+why = "第 6 小节第 1 拍的 G3 初版只有一个符头，从第 5 小节延过来，不重弹；来源在另一个声部又写了一次"
+
+[[edit]]
+old = '''g,8 e'
+        \change Staff=up g
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        g,8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        <g,-2>8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        fis,8 c'
+        \fingerL
+        \change Staff=up <fis-2>
+      }
+      \fingerU'''
+new = '''s8 e
+        \change Staff=up g
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        g,8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        <g,-2>8 c
+        \change Staff=up g'
+      }
+
+      \change Staff=down
+      \tuplet 3/2 {
+        fis,8 c'
+        \fingerL
+        \change Staff=up <fis-2>
+      }
+      \fingerU'''
+why = "第 20 小节第 1 拍的 G3 初版只有一个符头，从第 19 小节延过来，不重弹；来源在另一个声部又写了一次"
+
+[[edit]]
+old = '''s2 s2 s2 s2 s4 g4~ g4 s4
+'''
+new = '''s2 s2 s2 s2 s4 g4~ \tuplet 3/2 {g8 s4} s4
+'''
+why = "延过来的 G3 按初版只有三连音里一个八分音符长"
+
+[[edit]]
+old = '''d2 s2 s2 s2 s2 s4 g4~ g4 s4 s2'''
+new = '''d2 s2 s2 s2 s2 s4 g4~ \tuplet 3/2 {g8 s4} s4 s2'''
+why = "同上"
+
 [[tempo]]
 measure = 1
 quarter = 76

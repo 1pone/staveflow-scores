@@ -6,4 +6,8 @@ rights = "Typeset by Ying-Chun Liu for the Mutopia Project. Public Domain"
 
 [[tempo]]
 measure = 1
-quarter = 84
+quarter = 66      # 初版 M.M. ♪=132
+
+[[jump]]      # 初版末尾写着 D.C.：全曲再弹一遍
+measure = 24
+kind = "dacapo"
