@@ -4,10 +4,6 @@ title = "March of the Trolls, Op. 54 No. 3"
 composer = "Edvard Grieg"
 rights = "Typeset anonymously for the Mutopia Project. Public Domain"
 
-[[tempo]]
-measure = 1
-quarter = 126
-
 [[edit]]
 old = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f e d8\staccato) | \noBreak %m46'''
 new = '''  ef32\accent( f g a bf8\staccato) a32\accent( g f ef d8\staccato) | \noBreak %m46'''
@@ -59,3 +55,30 @@ new = '''  r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m182
   r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \noBreak %m184
   r8 <a, e' a>8 d'32\accent( c bf a g8\staccato) | \break %m185'''
 why = "第 182–185 小节右手和弦补上高音 A4"
+
+[[edit]]
+old = '''      cs8 a4 cs8) | %m81'''
+new = '''      cs4 a8 cs) | %m81'''
+why = "第 81 小节右手节奏（Peters 版和独立 MIDI：四分音符后接两个八分音符，同第 111 小节），来源误作切分"
+
+[[edit]]
+old = '''      cs8 fs,4 cs'8) | %m85'''
+new = '''      cs4 fs,8 cs') | %m85'''
+why = "第 85 小节右手节奏（Peters 版和独立 MIDI：四分音符后接两个八分音符，同第 111 小节），来源误作切分"
+
+[[edit]]
+old = '''      fs8 d4 fs8) | %m107'''
+new = '''      fs4 d8 fs) | %m107'''
+why = "第 107 小节右手节奏（Peters 版和独立 MIDI：四分音符后接两个八分音符，同第 111 小节），来源误作切分"
+
+[[tempo]]
+measure = 1
+quarter = 126
+
+[[dynamic]]
+measure = 71
+value = "p"      # p cantabile，来源写成了文字
+
+[[dynamic]]
+measure = 113
+value = "p"      # Peters 版有，来源漏写
