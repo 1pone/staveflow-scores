@@ -71,7 +71,10 @@ def pitch(tok):
     m = runs[0]
     s = m[0]
     octave = 3 + len(s) if s[0].islower() else 4 - len(s)
-    acc = re.match(r'(#+|-+)?', tok[m.end():])[0]
+    # “n#”是先还原再升（重升改回单升），实际就是升；“#n”看不出是哪个，当录入错误报出来
+    acc, wrong = re.match(r'\.?n?(#+|-+|)(n?)', tok[m.end():]).groups()
+    if acc and wrong:
+        return None
     return s[0].upper(), (len(acc) if '#' in acc else -len(acc)), octave
 
 
@@ -103,6 +106,7 @@ class Krn:
         self.apply([x for x in todo if 'line' in x])
         self.parse()
         self.number()
+        self.rolled()
         for x in todo:
             if 'line' in x:
                 a = x['line'][0] if isinstance(x['line'], list) else x['line']
@@ -148,9 +152,9 @@ class Krn:
         t = bars[0].start + F(x['at']).limit_denominator(5000)
         close = lambda a, b: abs(a - b) < F(1, 100)
         bar = next((b for b in reversed(bars) if b.start <= t + F(1, 100)), bars[0])
-        if x.get('grace') and 'add' not in x and close(t, bar.start) and not any(n.grace and close(n.start, t) for n in bar.notes) and len(bars) > 1:
+        if (x.get('grace') or 'spread' in x) and 'add' not in x and close(t, bar.start) and not any(n.grace and close(n.start, t) for n in bar.notes) and len(bars) > 1:
             bar = bars[0]
-        here = [n for n in bar.notes if n.staff == st and close(n.start, t) and n.grace == bool(x.get('grace'))]
+        here = [n for n in bar.notes if n.staff == st and close(n.start, t) and n.grace == bool(x.get('grace') or 'spread' in x)]
         say = lambda what: self.changes.append((str(x['bar']), f'{"右手" if st == 1 else "左手"} @{float(x["at"]):g} {what}', x['why']))
         every = sorted((n for b in self.bars for n in b.notes if not n.grace), key=lambda n: n.start)
 
@@ -159,6 +163,29 @@ class Krn:
             q, end = n.pitches[k][0], n.start + n.pitches[k][3]
             c = [(m, i) for m in every if close(m.start, end) for i, p in enumerate(m.pitches) if p[0] == q]
             return min(c, key=lambda c: (c[0].staff != n.staff, c[0].voice != n.voice), default=None)
+        if 'spread' in x:  # 这里的一串倚音改成正常的音，平均占前面 spread 拍（到 before 拍之前为止），同声部的长音让出这段时间；keep=true 时长音不动，倚音另立声部
+            run = sorted((n for n in here if n.grace), key=lambda n: n.order)
+            if not run:
+                sys.exit(f'这里没有倚音：{x}')
+            span = F(x['spread']).limit_denominator(5000)
+            m = 2 ** (len(run).bit_length() - 1)
+            t -= F(x.get('before', 0)).limit_denominator(5000)
+            free = max(n.voice for n in bar.notes if n.staff == st) + 1
+            for n in bar.notes:
+                if not x.get('keep') and n.staff == st and not n.grace and n.voice == run[0].voice and n.start < t and n.start + n.dur > t - span:
+                    n.dur = t - span - n.start
+                    if n.dur <= 0:
+                        sys.exit(f'前面的音不够长：{x}')
+                    base = n.dur * F(2, 3) if (n.dur * F(2, 3)).numerator == 1 or n.dur in (3, 6) else n.dur
+                    n.dots, (n.type, n.tm) = int(base != n.dur), shape(base)
+                    n.pitches = [(p[0], p[1], None, n.dur) for p in n.pitches]
+            for i, n in enumerate(run):
+                n.voice = free if x.get('keep') else n.voice
+                n.start, n.dur, n.grace, n.slash, n.order, n.dots = t - span + span * i / len(run), span / len(run), False, False, 0, 0
+                n.type, n.tm = shape(span / m)[0], F(len(run), m)
+                n.beam = 'begin' if not i else 'end' if i == len(run) - 1 else 'continue'
+                n.pitches = [(p[0], p[1], None, n.dur) for p in n.pitches]
+            return say(f'前的 {len(run)} 个小音符写成匀速的 {round(float(span), 2):g} 拍')
         if 'add' in x:
             q = pitch_name(x['add'])
             if x.get('grace'):
@@ -260,6 +287,27 @@ class Krn:
                 n.rest = n.hidden = True
             return say(f'{x["note"]} 移到{"上" if other == 1 else "下"}行谱表')
         sys.exit(f'看不懂的修正：{x}')
+
+    def rolled(self):
+        """一串倚音个个都用延音线连进紧接着的和弦：这是写开的琶音，照抄会弹两遍，改成琶音记号。"""
+        for b in self.bars:
+            groups = {}
+            for n in b.notes:
+                if n.grace:
+                    groups.setdefault((n.staff, n.start), []).append(n)
+            for (st, t), run in groups.items():
+                main = [n for n in b.notes if n.staff == st and n.start == t and not n.grace]
+                ends = {p[0]: (n, k) for n in main for k, p in enumerate(n.pitches) if p[1] in (']', '_')}
+                qs = [p for n in run for p in n.pitches]
+                if len(qs) < 2 or any(p[1] not in ('[', '_') or p[0] not in ends for p in qs):
+                    continue
+                for p in qs:
+                    n, k = ends[p[0]]
+                    n.pitches[k] = (p[0], {'_': '['}.get(n.pitches[k][1]), *n.pitches[k][2:])
+                    n.marks.append(':')
+                for n in run:
+                    b.notes.remove(n)
+                self.info.append((run[0].line, f'{len(qs)} 个连进和弦的倚音改成琶音记号'))
 
     def apply(self, fixes):
         """按行号改原文；find 必须在那一行出现，免得来源更新后改错地方。"""
@@ -494,7 +542,7 @@ class Krn:
         n.start, n.line, n.staff, n.voice = t0, ln, s.staff, s.voice
         n.grace = 'q' in tok
         n.slash = n.grace and 'qq' not in tok
-        n.rest = 'r' in parts[0]
+        n.rest = 'r' in parts[0] or 'yy' in parts[0] and not re.search('[a-gA-G]', parts[0])  # “2yy”是隐藏的休止
         n.hidden = 'yy' in parts[0]
         r = recip(parts[0])
         if r is None:

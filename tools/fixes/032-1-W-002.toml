@@ -1,0 +1,44 @@
+out = "nocturnes/op-32-no-2"
+title = "Nocturne in A-flat major, Op. 32 No. 2"
+title_zh = "降A大调夜曲 Op. 32 No. 2"
+level = 4
+edition = "Wessel, London 1837（初版）"
+status = "checked"
+tempo = { 1 = 60, 27 = 93, 51 = 60, 75 = 52 }
+changes = ["速度：来源只有 Lento，按常见演奏取 ♩=60；中段 12/8 取附点四分音符 = 62（♩=93）；最后两小节再写 Lento，取 ♩=52"]
+fix = [
+  { bar = 20, hand = "LH", at = 0.33333, note = "G4", to = "Gb4", why = "漏降号：法国初版、现代版 MIDI 和第 12、60、68 小节相同的音都是降 G" },
+  { bar = 30, hand = "LH", at = 1.5, note = "Ebb3", to = "Eb3", why = "@e" },
+  { line = 757, find = "8a-L 8\\", replace = "8a-L 8f\\", note = "右手 @4.5 补上 F4", why = "录入漏了音名；法国初版和现代版 MIDI 都是 F，第 28 小节相同段落也是" },
+  { bar = 34, hand = "LH", at = 1.5, note = "Ebb3", to = "Eb3", why = "@e" },
+  { bar = 34, hand = "LH", at = 3.5, note = "Ebb4", to = "Eb4", why = "@e2" },
+  { bar = 34, hand = "LH", at = 4, note = "Ebb4", to = "Eb4", why = "@e2" },
+  { bar = 36, hand = "LH", at = 5, note = "G4", to = "Gb4", why = "@g" },
+  { bar = 36, hand = "LH", at = 5.5, note = "G4", to = "Gb4", why = "@g" },
+  { bar = 38, hand = "LH", at = 3.5, note = "Ab3", to = "A3", why = "漏还原号：右手同时是还原 A，现代版 MIDI 也是；第 50 小节高半音的相同段落也对得上" },
+  { line = 1009, find = "4C.#", replace = "4.C#", note = "左手 @1.5 C#3 是附点四分音符", why = "录入时附点的位置写错，声部少半拍" },
+  { bar = 45, hand = "RH", at = 4, note = "E#4", tie = true, why = "本小节 @1、第 29、33、41 小节相同的音都连着，这里漏了延音线" },
+  { bar = 50, hand = "LH", at = 3.5, note = "Db4", to = "D4", why = "@d" },
+  { bar = 50, hand = "LH", at = 4, note = "Db4", to = "D4", why = "@d" },
+  { bar = 68, hand = "RH", at = 1.5, note = "Bb4", to = "", hide = true, why = "@r" },
+  { bar = 68, hand = "RH", at = 1, note = "C5", dur = 0.75, why = "@r" },
+  { bar = 68, hand = "RH", at = 1.75, add = "Bb4", dur = 0.25, why = "@r" },
+  { bar = 72, hand = "RH", at = 2, note = "A4", grace = true, to = "Ab4", why = "@a" },
+  { bar = 72, hand = "RH", at = 2, note = "A4", to = "Ab4", why = "@a" },
+  { bar = 72, hand = "RH", at = 3, note = "B4", to = "Bb4", why = "@a" },
+  { bar = 72, hand = "RH", at = 4, note = "B4", grace = true, to = "Bb4", why = "@a" },
+  { bar = 73, hand = "LH", at = 0, note = "G3", to = "", why = "法国初版、现代版 MIDI 和相同段落（第 9、17、25、57、65 小节）都没有这个音" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过：法国初版漏的升降号较多，所以用英国初版作底本",
+  "和一份人工录入的现代版 MIDI 比较音高，差异逐条看过；没有找到第二份现代版",
+  "中段（第 27–38 小节）和高半音再现的段落（第 39–50 小节）互相核对过；用 check.py --twins 核对其余相近的小节",
+  "用 Staveflow 渲染看过第 22、28、37–38、70 小节",
+]
+[why]
+e = "法国初版和现代版 MIDI 都是降 E；高半音的第 46 小节相同位置也不降"
+e2 = "同小节前面的重降号没有取消；这里已经是降 A 上的属七和弦，现代版 MIDI 是降 E，高半音的第 46 小节对应的音也对得上"
+g = "漏降号：现代版 MIDI 是降 G，高半音的第 48 小节对应的是还原 G（小三和弦）"
+d = "漏还原号：现代版 MIDI 是还原 D；第 38 小节低半音的相同段落也对得上"
+r = "法国初版和第 12、20、60 小节相同的音都是附点节奏"
+a = "临时记号是录入者推的（初版没有印）；左手是 f 小三和弦和降 b 小三和弦，现代版 MIDI 是降 A 和降 B 上的颤音"

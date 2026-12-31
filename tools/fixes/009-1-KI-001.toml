@@ -1,0 +1,27 @@
+out = "nocturnes/op-09-no-1"
+title = "Nocturne in B-flat minor, Op. 9 No. 1"
+title_zh = "降b小调夜曲 Op. 9 No. 1"
+level = 4
+edition = "Kistner, Leipzig 1832（初版）"
+status = "checked"
+fix = [
+  { bar = 5, hand = "RH", at = 0, note = "Ab5", nth = 2, to = "", hide = true, why = "同一个音在两个声部各写了一次，只留连到后面的那个" },
+  { bar = 17, hand = "LH", at = 5, note = "Fb3", nth = 1, to = "F3", why = "@y" },
+  { bar = 17, hand = "LH", at = 5, note = "Fb3", nth = 1, to = "F3", why = "@y" },
+  { bar = 19, hand = "LH", at = 5.5, note = "Abb2", to = "Ab2", why = "@y" },
+  { bar = 27, hand = "LH", at = 5.5, note = "Abb2", to = "Ab2", why = "@y" },
+  { bar = 40, hand = "RH", at = 3, note = "Bb3", to = "B3", why = "@b" },
+  { bar = 40, hand = "RH", at = 3, note = "Bb4", to = "B4", why = "@b" },
+  { bar = 79, hand = "LH", at = 5, note = "Fb3", to = "F3", why = "@y" },
+  { bar = 83, hand = "RH", at = 5, note = "C4", to = "Cb4", why = "法、英初版和现代版都是降 C" },
+]
+checks = [
+  "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐音比较，差异逐条看过",
+  "和 Mutopia 的现代版（Schirmer 1915）逐音比较；这首没有找到第二份现代版",
+  "三种初版一致、只有现代版不同的地方照初版：第 61 小节 @2 右手 Db5（现代版 Eb5），第 73、75 小节装饰音型的疏密，第 76 小节 @5.5 左手 F4（现代版 A4）",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 5–6、17–18、73、84–85 小节",
+]
+[why]
+y = "三种初版这里都没有印临时记号，降号是录入者按另一个八度推的；按谱面读和现代版一致"
+b = "漏还原号：法、英初版和现代版都是还原 B"

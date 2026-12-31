@@ -1,0 +1,62 @@
+out = "nocturnes/op-32-no-1"
+title = "Nocturne in B major, Op. 32 No. 1"
+title_zh = "B大调夜曲 Op. 32 No. 1"
+level = 4
+edition = "M. Schlesinger, Paris 1837（初版）"
+status = "checked"
+tempo = { 1 = 66, 64 = 52 }
+changes = ["速度：来源只有 Andante sostenuto 和结尾的 Adagio，按常见演奏取 ♩=66 和 52"]
+fix = [
+  { bar = 23, hand = "RH", at = 3.33333, note = "B#4", to = "B4", why = "@b" },
+  { bar = 44, hand = "RH", at = 3.33333, note = "B#4", to = "B4", why = "@b" },
+  { bar = 45, hand = "RH", at = 3, note = "F4", to = "F#4", why = "英国初版、现代版 MIDI 和第 24 小节相同的和弦都是升 F" },
+  { bar = 49, hand = "LH", at = 1.5, note = "D##4", to = "D#4", why = "英国初版、现代版 MIDI 和第 28 小节相同的音都是升 D" },
+  { line = [1033, 1033], find = "(<4qqBn/", replace = ".", note = "右手 @0 去掉写成大音符的琶音 B3、D#4、G#4", why = "@g" },
+  { line = [1034, 1034], find = "(<4qqd#/", replace = ".", note = "琶音记号写在和弦上", why = "@g" },
+  { line = [1035, 1035], find = "(<4qqg#/", replace = ".", note = "和弦的 D、G 都是还原", why = "@g" },
+  { line = 1039, find = "(>1b &(>1g#) &&(<1d#) &&&(<1Bny)", replace = "[1b: [1gn: [1dn: [1Bn:", note = "和弦连到下一小节", why = "@g" },
+  { line = 1053, find = "2.bn;) 2.g&) 2.dn&&) 2.Bn&&&)", replace = "2.b]; 2.g] 2.d] 2.B]", note = "和上一小节的和弦相连", why = "@g" },
+  { line = 1056, find = "32c#nJJJ", replace = "32c#JJJ", note = "右手 @3.375 是 C#4", why = "录入时多了一个还原号；后面 @3.75 和 @7.375 相同的音是升 C，现代版 MIDI 也是" },
+  { line = 1077, find = "4FF#y 4BB 4D#y 4F#y 4G#y", replace = "4FFn 4BB 4Dn 4Fn 4Gn", note = "左手 @9 的和弦是 F、B、D、F、G（都是还原）", why = "@r" },
+  { line = 1077, find = "4B 4d 4g#y", replace = "4B 4d 4gn", note = "右手 @9 的和弦是 B、D、G（都是还原）", why = "@r" },
+  { bar = 63, hand = "RH", at = 24, note = "C#4", dur = 3, why = "@c" },
+  { bar = 63, hand = "RH", at = 24, note = "C#4", tie = true, why = "@c" },
+  { bar = 64, hand = "LH", at = 0, note = "A#2", to = "", grace = true, why = "@q" },
+  { bar = 64, hand = "RH", at = 0, note = "A#3", to = "", grace = true, why = "@q" },
+  { bar = 64, hand = "LH", at = 4, note = "E2", to = "", grace = true, why = "@q" },
+  { bar = 64, hand = "RH", at = 4, note = "G3", to = "", grace = true, why = "@q" },
+  { bar = 64, hand = "RH", at = 4, note = "E3", to = "", grace = true, why = "@q" },
+  { bar = 65, hand = "LH", at = 0, note = "B1", to = "", grace = true, why = "@q" },
+  { bar = 65, hand = "RH", at = 0, note = "D3", to = "", grace = true, why = "@q" },
+  { bar = 65, hand = "RH", at = 0, note = "F#3", to = "", grace = true, why = "@q" },
+  { bar = 64, hand = "LH", at = 0, note = "B2", to = "", hide = true, why = "@q" },
+  { bar = 64, hand = "RH", at = 0, note = "B3", to = "", hide = true, why = "@q" },
+  { bar = 64, hand = "LH", at = 0, add = "A#2", dur = 1, why = "@q" },
+  { bar = 64, hand = "RH", at = 0, add = "A#3", dur = 1, why = "@q" },
+  { bar = 64, hand = "LH", at = 1, add = "B2", dur = 3, why = "@q" },
+  { bar = 64, hand = "LH", at = 1, note = "B2", tie = true, why = "@q" },
+  { bar = 64, hand = "RH", at = 1, add = "B3", dur = 3, why = "@q" },
+  { bar = 64, hand = "RH", at = 1, note = "B3", tie = true, why = "@q" },
+  { bar = 64, hand = "LH", at = 3, add = "E2", dur = 1, why = "@q" },
+  { bar = 64, hand = "RH", at = 3, add = "E3", dur = 1, why = "@q" },
+  { bar = 64, hand = "RH", at = 3, add = "G3", dur = 1, why = "@q" },
+  { bar = 65, hand = "LH", at = 0, add = "B1", dur = 1, why = "@q" },
+  { bar = 65, hand = "RH", at = 0, add = "D3", dur = 1, why = "@q" },
+  { bar = 65, hand = "RH", at = 0, add = "F#3", dur = 1, why = "@q" },
+]
+checks = [
+  "和英国初版（Wessel）的录入逐音比较，差异逐条看过",
+  "和一份人工录入的现代版 MIDI 比较音高和宣叙调的节奏，差异逐条看过；没有找到第二份现代版",
+  "两种初版一致、只有现代版 MIDI 不同的地方照初版：第 8 小节 @1 左手 D4（MIDI 为升 D），第 12 小节 @3 右手 A#4（MIDI 为还原 A），第 45 小节 @0.667 右手 E4（MIDI 为升 F）",
+  "第 63 小节 @24 起的鼓点：两种初版先弹完两个和弦再敲三连音，照初版；MIDI 的三连音和第二个和弦重叠",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 24、63（开头）、64–65 小节",
+]
+[allow]
+1050 = "第 63 小节起是不分小节的宣叙调，本来就超出拍号"
+[why]
+b = "漏还原号：英国初版和现代版 MIDI 都是还原 B"
+g = "英国初版和现代版 MIDI 都是 G 大三和弦，写成一次琶音后保持；来源把写开的琶音和保持的和弦各录了一次，会弹两遍"
+r = "临时记号是录入者推的（初版没有印）；谱面没有新的小节线，前面的还原号仍然有效，英国初版和现代版 MIDI 都是还原"
+c = "初版画成二分音符并连到后面的三连音，录入时为了对齐缩成四分音符"
+q = "初版把结尾写成加在长音前后的大号小音符，软件会当成一闪而过的倚音；按现代版 MIDI 展开成四分音符：A#，B（保持），E–G，D–F#"

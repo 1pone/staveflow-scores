@@ -1,0 +1,29 @@
+out = "nocturnes/op-55-no-1"
+title = "Nocturne in F minor, Op. 55 No. 1"
+title_zh = "f小调夜曲 Op. 55 No. 1"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig 1844（初版）"
+status = "checked"
+tempo = { 0 = 72, 48 = 100, 73 = 72, 77 = 92, 97 = 72 }
+changes = ["速度：来源只有 Andante、più mosso、tempo 1、stretto、in tempo，按常见演奏取 ♩=72、100、72、92、72"]
+fix = [
+  { bar = 30, hand = "LH", at = 1, add = "C4", dur = 1, why = "法国初版和两份现代版都有这个音，相同段落（第 14 小节）也有" },
+  { bar = 44, hand = "RH", at = 1.142857, note = "Bb4", to = "B4", why = "漏还原号：法国初版和两份现代版都是还原 B" },
+  { bar = 55, hand = "LH", at = 1, note = "Db3", to = "D3", why = "@d" },
+  { bar = 55, hand = "LH", at = 3, note = "Db3", to = "D3", why = "@d" },
+  { bar = 74, hand = "RH", at = 2, note = "C5", tie = true, why = "法国初版写成一个长音，现代版也连着" },
+  { bar = 92, hand = "RH", at = 3, note = "Ab6", to = "A6", why = "漏还原号：这里是 F 大三和弦的琶音，法国初版和两份现代版都是还原 A" },
+  { bar = 46, hand = "RH", at = 4, note = "Ab4", to = "A4", grace = true, why = "漏还原号：第 14、30 小节相同的颤音尾是还原 A，两份现代版也是" },
+  { bar = 93, hand = "LH", at = 0, note = "F2", tie = true, why = "@pedal" },
+  { bar = 93, hand = "LH", at = 0, note = "C3", tie = true, why = "@pedal" },
+  { bar = 93, hand = "LH", at = 0, note = "A3", tie = true, why = "@pedal" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的 LilyPond 版（依据布赖特科普夫 1878 年全集）逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 56 小节 @1 左手 Bb3、第 59 小节 @2.667 的 Db3 各有一份现代版不同，两种初版一致，照初版",
+  "用 Staveflow 渲染看过第 14–15、55–56、76–77 小节",
+]
+[why]
+pedal = "两份现代版的低音和弦从第 89 小节一直保持到第 97 小节，法国初版的低音 F2 和 A3 也是；本版在第 94 小节断开"
+d = "同小节前面左手的 D3 已经还原，降号没有再出现；右手同时是还原 D，两份现代版也都是还原 D"

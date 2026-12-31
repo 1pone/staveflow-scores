@@ -1,0 +1,52 @@
+out = "nocturnes/op-37-no-1"
+title = "Nocturne in G minor, Op. 37 No. 1"
+title_zh = "g小调夜曲 Op. 37 No. 1"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig 1840（初版）"
+status = "checked"
+tempo = { 0 = 66 }
+changes = [
+  "速度：来源只有 Andante sostenuto，按常见演奏取 ♩=66",
+  "第 5、21、71 小节右手 @2：来源把写开的琶音和随后的和弦各录了一次（用延音线相连），改成一次琶音",
+]
+fix = [
+  { bar = 14, hand = "RH", at = 1, note = "Eb5", to = "D5", grace = true, why = "法国初版和两份现代版的第一个倚音都是 D" },
+  { bar = 16, hand = "RH", at = 1, note = "D4", to = "", hide = true, why = "@d" },
+  { bar = 16, hand = "RH", at = 0.5, add = "D4", dur = 3, why = "@d" },
+  { bar = 23, hand = "RH", at = 2, note = "C4", dur = 2, why = "法国初版和现代版都保持两拍，第 7 小节相同" },
+  { line = 373, find = "4bn]&))", replace = "4bn&))", note = "右手 @1 B4 前面没有延音线", why = "从降 B 到还原 B 的连线被录成延音线" },
+  { bar = 26, hand = "RH", at = 1, add = "D5", grace = true, why = "倚音少了一个 D5：法国初版、两份现代版和第 76 小节都有" },
+  { bar = 32, hand = "RH", at = 1, note = "D4", to = "", hide = true, why = "@d" },
+  { bar = 32, hand = "RH", at = 0.5, add = "D4", dur = 3, why = "@d" },
+  { bar = 35, hand = "LH", at = 3, add = "C4", dur = 1, why = "法国初版、现代版和第 3、19、69、85 小节相同的和弦都有 C4" },
+  { bar = 51, hand = "RH", at = 0, note = "A4", to = "Ab4", why = "@a" },
+  { bar = 51, hand = "RH", at = 3, note = "A3", to = "Ab3", why = "@a" },
+  { bar = 52, hand = "RH", at = 0, note = "A4", to = "Ab4", why = "@a" },
+  { bar = 52, hand = "RH", at = 3, note = "A3", to = "Ab3", why = "@a" },
+  { bar = 60, hand = "LH", at = 3, note = "Eb2", tie = true, why = "法国初版和现代版都连着" },
+  { bar = 76, hand = "LH", at = 3, note = "F4", tie = false, why = "法国初版和现代版都重弹；第 11、27 小节相同段落也是" },
+  { bar = 82, hand = "RH", at = 1, note = "D4", to = "", hide = true, why = "@d" },
+  { bar = 82, hand = "RH", at = 0.5, add = "D4", dur = 3, why = "@d" },
+  { bar = 85, hand = "RH", at = 1.5, note = "Bb4", to = "", hide = true, why = "@dot" },
+  { bar = 85, hand = "RH", at = 1, note = "A4", dur = 0.75, why = "@dot" },
+  { bar = 85, hand = "RH", at = 1.75, add = "Bb4", dur = 0.25, why = "@dot" },
+  { bar = 90, hand = "RH", at = 3.75, note = "B4", tie = false, why = "法国初版和两份现代版都重弹" },
+  { line = 1010, find = "1D;>]", replace = "1D;>", note = "左手 @0 D3 前面没有延音线", why = "录入时把弧线当成了延音线：前面没有同音" },
+  { line = 1021, find = "1bb-", replace = "1bbn", note = "右手最后的长音是还原 B5", why = "结尾是 G 大三和弦，前面的 B 都是还原，两份现代版也是；初版没有给高音再标还原号" },
+  { bar = 91, hand = "LH", at = 4, spread = 1.33333, before = 1.66667, keep = true, why = "@run" },
+  { bar = 91, hand = "RH", at = 4, spread = 1.66667, keep = true, why = "@run" },
+]
+checks = [
+  "和法国初版（Troupenas）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的 LilyPond 版（依据波兰国家版）逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "两种初版一致、只有现代版不同的地方照初版：第 51、52 小节 @1 右手 D4（现代版为降 D），第 8、24、74 小节的颤音写法",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 5–6、15、44–46、91 小节",
+]
+[allow]
+1008 = "结尾的琶音不分小节，本来就超出拍号"
+[why]
+d = "法国初版（第 16、32 小节）和两份现代版的 D4 都从半拍处进来"
+a = "漏降号：法国初版和两份现代版都是降 A（f 小三和弦）"
+dot = "录入漏了附点（第二个音标着十六分音符的符杠）；法国初版、现代版和第 3、19、35 小节都是附点节奏"
+run = "初版用大号小音符写的琶音，两只手前后接着弹；软件会让两手的倚音同时响，改成和弦响后匀速接着弹，和现代版一致"

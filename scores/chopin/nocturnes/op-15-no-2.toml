@@ -1,0 +1,26 @@
+title = "Nocturne in F-sharp major, Op. 15 No. 2"
+title_zh = "升F大调夜曲 Op. 15 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/015-1a-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig 1834（初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过：不同的几处本版和现代版一致",
+    "和一份人工录入的现代版 MIDI 比较音高，差异逐条看过",
+    "两种初版一致、只有现代版 MIDI 不同的地方照初版：第 22 小节 @0.5 左手 C#4（MIDI 为重升 C），第 39、40 小节 @1 左手 E#2（MIDI 为 C#2），第 44、46 小节 @1 起的 A#（MIDI 为还原 A）",
+    "用 check.py --twins 找出曲中相近的小节互相核对",
+    "用 Staveflow 渲染看过第 11–12、29–30、41–42、60–61 小节",
+]
+changes = [
+    "第 11 小节右手 @1.6 A4 改为 A#4；右手 @1.66667 G4 改为 G#4；右手 @1.93333 G4 改为 G#4：漏升号：这里是属七和弦，两处相同的下行装饰（第 11、51 小节）互相对照，现代版 MIDI 也是升号；下一小节开头接的也是 G#",
+    "第 33 小节左手 @0 D#2 改为 D2：和上方的还原 D3 是八度，初版漏了低音的还原号；第 34、37 小节和现代版都是还原 D",
+    "第 49 小节左手 @1 A#3 改为 B3：同一主题的第 1、9 小节和现代版都是 B（属七和弦），两种初版此处印错",
+    "第 51 小节右手 @1.75 G4 改为 G#4；右手 @1.95 G4 改为 G#4：漏升号：这里是属七和弦，两处相同的下行装饰（第 11、51 小节）互相对照，现代版 MIDI 也是升号；下一小节开头接的也是 G#",
+    "第 61 小节左手 @0 F1 改为 F#1：低八度漏了升号：调号里就是升 F，结尾的主和弦",
+    "速度：开头照来源（四分音符 = 40）；第 25 小节 doppio movimento 是快一倍；第 48 小节末 a tempo 回到开头的速度",
+]
+issues = []

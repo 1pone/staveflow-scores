@@ -363,7 +363,7 @@ def check(path, bars, quiet=False):
             a = x
     pace = ', '.join(dict.fromkeys(f'{v:g}' for m in ms for _, v in m.tempos))
     print(f'{Path(path).name}：{title}')
-    print(f'  {len(ms)} 小节 {sum(len(m.notes) for m in ms)} 音；{ms[0].time[0]}/{ms[0].time[1]}，{ms[0].key:+d}；演奏顺序 {" ".join(seg)}；♩= {pace}；全曲 {sec // 60:.0f}:{sec % 60:02.0f}'
+    print(f'  {len(ms)} 小节 {sum(len(m.notes) for m in ms)} 音；{ms[0].time[0]}/{ms[0].time[1]}，{ms[0].key:+d}；演奏顺序 {" ".join(seg)}；♩= {pace}；全曲 {round(sec) // 60}:{round(sec) % 60:02d}'
           + ('' if count else '；没有 work/bin，未试导入'))
     for name, xs in (('错误', errs), ('留意', [] if quiet else notes)):
         for i, s in sorted(xs, key=lambda x: x[0]):
@@ -546,6 +546,8 @@ def compare(paths, loaded, staves=False, draft=False):
             print(f'  {Path(paths[w]).name} 里没有对应的小节：{" ".join(gone)}')
     for i, (num, ln, evs) in enumerate(vs[0]):
         cols = [v[m[i]] if m[i] is not None else None for v, m in zip(vs, maps)]
+        # 有的 MIDI 把 2/4 记成 4/4（时值翻倍），或者把 12/8 记成 4/4 的三连音，按小节长度折回来再比
+        cols = [(c[0], ln, [(e[0] * ln // c[1], e[1] * ln // c[1], *e[2:]) for e in c[2]]) if c and w in loose and c[1] in (2 * ln, ln // 2, ln * 2 // 3, ln * 3 // 2) else c for w, c in enumerate(cols)]
         evs = [c[2] if c else None for c in cols]
         if draft:
             suggest(num, evs, loose)

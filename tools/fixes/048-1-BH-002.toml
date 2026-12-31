@@ -1,0 +1,33 @@
+out = "nocturnes/op-48-no-2"
+title = "Nocturne in F-sharp minor, Op. 48 No. 2"
+title_zh = "升f小调夜曲 Op. 48 No. 2"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig 1842（初版）"
+status = "checked"
+tempo = { 1 = 92, 57 = 66, 101 = 92 }
+changes = ["速度：来源只有 Andantino、Molto più lento 和 Tempo primo，按常见演奏取 ♩=92、66、92"]
+fix = [
+  { bar = 1, hand = "RH", at = 3, note = "A3", to = "F#3", why = "法、英初版和两份现代版都是升 F，第 29 小节同样的和弦也是" },
+  { bar = 36, hand = "RH", at = 2, note = "G#5", tie = false, why = "录入时把连线当成了延音线：后面没有同音" },
+  { bar = 64, hand = "LH", at = 0, note = "Db2", tie = true, why = "第 80 小节相同段落写成一个二分音符，两份现代版也不重弹" },
+  { bar = 70, hand = "LH", at = 2.75, note = "C3", tie = true, why = "@tie" },
+  { bar = 71, hand = "RH", at = 1.75, note = "G4", tie = true, why = "@tie" },
+  { bar = 82, hand = "LH", at = 0.75, note = "Eb3", tie = false, why = "法、英初版和两份现代版都重弹" },
+  { bar = 87, hand = "RH", at = 1.75, note = "G4", tie = true, why = "第 71 小节相同段落、英国初版和现代版都连着" },
+  { bar = 96, hand = "RH", at = 2.375, note = "F4", tie = true, why = "另外两种初版和现代版都不重弹；本小节 @0.75 的 F4 也是这样连的" },
+  { bar = 98, hand = "RH", at = 1, add = "Ab4", dur = 1, why = "法、英初版和两份现代版都有这个音" },
+  { bar = 109, hand = "RH", at = 3.33333, note = "E#5", to = "E5", why = "漏还原号：英国初版和两份现代版都是还原 E（下行 F♯–E–D）" },
+  { line = 1836, find = "[<8qqcc#", replace = "<8qqcc#", note = "右手 @0 倚音 C#5 不连到主音", why = "@g" },
+  { line = 1841, find = "2cc#])", replace = "2cc#)", note = "右手 @0 主音 C#5 不和前面的倚音相连", why = "@g" },
+  { bar = 131, hand = "RH", at = 0, add = "F#3", dur = 1, why = "法、英初版和两份现代版都有这个音" },
+  { bar = 136, hand = "RH", at = 4, spread = 2, why = "Staveflow 最多认 12 个倚音，多出来的会挤在一起；现代版也是从第三拍起匀速弹" },
+]
+checks = [
+  "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的 LilyPond 版（依据布赖特科普夫 1878 年全集）逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "三种初版一致、只有现代版不同的地方照初版：第 24 小节左手 E3 和 C#3 的先后，第 41 小节右手倚音 D5（现代版为升 D），第 92 小节开头没有倚音 D#4",
+  "用 Staveflow 渲染看过第 1–2、63–64、110–111 小节",
+]
+[why]
+g = "倚音到主音的连线录成了延音线，主音要弹；另外两种初版和现代版都弹"
+tie = "漏录延音线：法国初版和两份现代版都连着，不重弹；第 86–87 小节相同段落也是"

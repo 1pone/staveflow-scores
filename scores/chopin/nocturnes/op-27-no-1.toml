@@ -1,0 +1,26 @@
+title = "Nocturne in C-sharp minor, Op. 27 No. 1"
+title_zh = "升c小调夜曲 Op. 27 No. 1"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/027-1-Sm-001.krn"
+edition = "M. Schlesinger, Paris 1836（初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum 的 LilyPond 版（依据波兰国家版）逐音比较，并和一份人工录入的 MIDI 比较音高；第 84 小节的八度华彩逐音核对过",
+    "用 Staveflow 渲染看过第 14–15、74–76、83–84、98 小节",
+]
+changes = [
+    "第 20 小节右手 @2 F#5 连到下一个同音：英国初版第 88 小节连着，三种初版第 92 小节相同的音也连着，两份现代版都不重弹",
+    "第 83 小节右手 @0 A4 时值改为 2 拍；右手 @0 A5 时值改为 2 拍：德国初版和两份现代版都是两拍，第三拍换成下面的升 G",
+    "第 84 小节左手 @0 B2 改为 B#2；左手 @0 B3 改为 B#3；左手 @5.2 B2 改为 B#2；左手 @5.2 B3 改为 B#3：德国初版的高八度是升 B，两份现代版两个八度都是升 B",
+    "第 84 小节左手 @6.8 F##2 改为 F#2；左手 @6.8 F##3 改为 F#3：重升已经还原：英国初版和两份现代版都是升 F",
+    "第 88 小节右手 @2 F#5 连到下一个同音：英国初版第 88 小节连着，三种初版第 92 小节相同的音也连着，两份现代版都不重弹",
+    "第 93 小节右手 @3 B#4 连到下一个同音：三种初版在这里都没有延音线，两份现代版都连着，取通行版的写法",
+    "第 97 小节右手 @3 B#4 连到下一个同音：德国初版和两份现代版都连着；同一和弦的 D#5 本来就连着",
+    "速度：开头照来源（二分音符 = 42）；第 29 小节照德国初版的 Più mosso（附点二分音符 = 54）；第 84 小节的八度华彩来源没有写速度，按开头的速度",
+]
+issues = []
