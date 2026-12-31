@@ -1,0 +1,28 @@
+title = "The Seasons, Op. 37a No. 6: June (Barcarolle)"
+title_zh = "四季 六月《船歌》Op. 37a No. 6"
+aliases = ["June", "Barcarolle", "The Seasons June", "Op. 37b No. 6", "六月", "船歌", "四季 六月"]
+level = 4
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://www.digitale-sammlungen.de/en/view/bsb11794603"
+edition = "Die Jahreszeiten, Op. 37，Rob. Forberg，莱比锡（19 世纪版，第 26–30 页，版号 2325；巴伐利亚州立图书馆藏本 bsb11794603）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是 Forberg 版的扫描件，把每小节裁成一张图抄写，共 99 小节，没有反复",
+    "两遍各自独立抄完再逐音比较：1518 个音一致，真正的差异只有第 43 小节 @1.5 的和弦（第二遍把升号看成在 F 上），回到底本图像定为 <F♮4 G♯4 B4 F♮5>",
+    "和 DCMLab tchaikovsky_seasons 的独立音符表（NC，只用来比较）逐音比较音高、位置、时值和延音线：音高除第 58、74 小节各一个低音外全部一致；不同的地方都回到底本看过，照底本",
+    "另外放大看过第 20、27、36、37、40、43–45、50、51、83–97 小节",
+    "用 check.py --twins 找出相近的小节互相核对；用 Staveflow 渲染看过第 5、32–35、39–42、46–49、90–92、96–99 小节",
+]
+changes = [
+    "速度底本没有数字，按常见演奏取：Andante cantabile 四分音符 = 80，第 32 小节 Poco più mosso 92，第 40 小节 Allegro giocoso 132，stringendo 到 148，第 50 小节 poco riten. 起放慢，第 52 小节回到 80；rall. 和延长记号用几处速度变化近似",
+    "第 12、63 小节的 poco più f 取 mf",
+    "琶音记号、连线、重音、渐强渐弱、指法没有录；踏板照底本，放开的位置按图上星号的大致位置",
+    "第 21、72 小节的两个小音符写成倚音",
+]
+issues = [
+    "底本和 DCMLab 的音符表不同，照底本保留：第 58 小节 @3 左手有低音 A2（那边没有，第 78 小节两边都有）；第 74 小节 @0 左手只有 G2（那边是 G2–G3，第 23 小节两边都是八度）；第 15 小节左手 C3 是二分音符（四分）；第 40 小节 @0 左手 F♯2 从前一小节延过来（重新弹）；第 86 小节 @0 右手 C5–D5 是四分音符（八分）",
+    "第 32 小节 @0 左手 D3、第 45 小节 @0 左手 D4：那边从前一小节延过来，底本没有延音线，这里重新弹",
+    "第 90 小节 @1 右手 G♯3 和左手 G1 同时响，是倚音性质的半音，底本如此",
+]
