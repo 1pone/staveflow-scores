@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV801/bwv801/bwv801.ly"
+out = "scores/bach/sinfonias/no-15-bwv-801.mxl"
+title = "Sinfonia No. 15 in B minor, BWV 801"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 44
+
+[[edit]]
+old = '''\cadenzaOn b2.'''
+new = '''b2.'''
+why = "末小节用 cadenzaOn 会被并进上一小节，去掉"
+
+[[edit]]
+old = '''b2.\fermata \bar "|."'''
+new = '''\time 3/4 b2.\fermata \bar "|."'''
+why = "末小节是附点二分音符（印刷谱），单独成小节"
