@@ -1,0 +1,22 @@
+title = "Fugue in G major, BWV 860 (The Well-Tempered Clavier, Book I)"
+title_zh = "G大调赋格 BWV 860（平均律钢琴曲集第一册）"
+aliases = ["Fugue in G major, BWV 860", "WTC I No. 15", "G大调赋格"]
+level = 5
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/10/03-605)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV860/BWV860_Fuga15/BWV860_Fuga15.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 25、26、55、67 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 67 小节来源有错已改，其余印刷谱和本谱一致；其余差别是颤音写开和时值",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–86，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 67 小节高声部一个升 C5 改为还原 C5",
+    "第 67 小节左手下声部一个升 C3 改为还原 C3",
+    "速度取四分音符 = 68（照来源的标记）",
+]
+issues = []

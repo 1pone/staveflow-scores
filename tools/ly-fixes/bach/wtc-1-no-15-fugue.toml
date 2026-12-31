@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV860/BWV860_Fuga15/BWV860_Fuga15.ly"
+out = "scores/bach/well-tempered-clavier-1/no-15-bwv-860-fugue.mxl"
+title = "Fugue in G major, BWV 860 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 68
+
+[[edit]]
+old = "d'' fis'' cis'' fis'' b' fis'' a' fis'' g' fis''"
+new = "d'' fis'' c'' fis'' b' fis'' a' fis'' g' fis''"
+why = "第 67 小节高声部第 5 个十六分音符是还原 C5（Bach-Gesellschaft 第 14 卷第 56 页有还原号，另一份录入一致），来源作升 C"
+
+[[edit]]
+old = 'cis b, a, g,8'
+new = 'c b, a, g,8'
+why = "第 67 小节左手下声部是还原 C3（印刷谱第 56 页有还原号，另一份录入一致），来源作升 C"

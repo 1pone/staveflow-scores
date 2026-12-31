@@ -1,0 +1,34 @@
+source = "ftp/BachJS/BWV860/BWV860_Praeludium15/BWV860_Praeludium15.ly"
+out = "scores/bach/well-tempered-clavier-1/no-15-bwv-860-prelude.mxl"
+title = "Prelude in G major, BWV 860 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+[[edit]]
+old = '''b[ g d]'''
+new = '''b[ g e]'''
+why = "第 2 小节高声部最后一个音是 E3（Bach-Gesellschaft 第 14 卷第 52 页，ASAP 的独立录入一致），来源作 D3"
+
+[[edit]]
+old = '''g'[ dis' e'] }'''
+new = '''g'[ cis' d'] }'''
+why = "第 4 小节高声部最后两个音是 C#4、D4（Bach-Gesellschaft 第 14 卷第 52 页，ASAP 的独立录入一致），来源作 D#4、E4"
+
+[[edit]]
+old = '''b'[ gis' f'] d'[ f' gis']'''
+new = '''b'[ gis' e'] d'[ f' gis']'''
+why = "第 6 小节高声部第 4 组最后一个音是 E4（Bach-Gesellschaft 第 14 卷第 52 页，ASAP 的独立录入一致），来源作 F4"
+
+[[edit]]
+old = '''fis''[ dis'' c''] a'[ c'' dis'']'''
+new = '''fis''[ dis'' b'] a'[ c'' dis'']'''
+why = "第 8 小节高声部第 4 组最后一个音是 B4（Bach-Gesellschaft 第 14 卷第 52 页，ASAP 的独立录入一致），来源作 C5"
+
+[[edit]]
+old = '''g'[ e' b] a[ e' g']'''
+new = '''g'[ e' c'] a[ c' e']'''
+why = "第 18 小节高声部第 6、7 组是 G4 E4 C4、A3 C4 E4（Bach-Gesellschaft 第 14 卷第 53 页，ASAP 的独立录入一致），来源作 G4 E4 B3、A3 E4 G4"

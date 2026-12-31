@@ -1,0 +1,26 @@
+title = "Prelude in G major, BWV 860 (The Well-Tempered Clavier, Book I)"
+title_zh = "G大调前奏曲 BWV 860（平均律钢琴曲集第一册）"
+aliases = ["Prelude in G major, BWV 860", "WTC I No. 15", "G大调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/10/02-604)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV860/BWV860_Praeludium15/BWV860_Praeludium15.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
+    "和 ASAP 数据集里的一份独立录入 MusicXML（只用于比较）逐小节比较音高（两边节奏记法不同，不比时值）：改后 610 个音全部一致",
+    "和上面不一致的第 2、4、6、8、18 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：来源都有错，已改",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–19，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 2 小节一个 D3 改为 E3",
+    "第 4 小节末两个音由 D#4、E4 改为 C#4、D4",
+    "第 6 小节一个 F4 改为 E4",
+    "第 8 小节一个 C5 改为 B4",
+    "第 18 小节第 6、7 组改为 G4 E4 C4、A3 C4 E4",
+    "速度取八分音符 = 132（照来源的标记）",
+]
+issues = []
