@@ -1,0 +1,26 @@
+source = "ftp/BachJS/BWV849/bwv849a/bwv849a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-04-bwv-849-prelude.mxl"
+title = "Prelude in C-sharp minor, BWV 849 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 108
+
+[[edit]]
+old = 'dod,8 red mi red dod s2 sid4'
+new = 'dod,8 red mi red dod si s2 sid4'
+why = "第 37 小节中声部第 6 个八分音符是还原 B4（Bach-Gesellschaft 第 14 卷第 15 页，另一份录入一致），来源漏了"
+
+[[edit]]
+old = 'lad!8 sold fadd mi fad red |'
+new = 'lad!8 sold fadd mid fad red |'
+why = "第 37 小节后半一个 E 是升 E4（印刷谱有升号），来源作还原"
+
+[[edit]]
+old = '''mid si' la sold fad la mi4. fad8 red4 |
+  dod2 red4 mid2.'''
+new = '''mi si' la sold fad la mi4. fad8 red4 |
+  dod2 red4 mid2.'''
+why = "第 38 小节第 1 个八分音符是还原 E4（印刷谱有还原号，另一份录入一致），来源作升 E"

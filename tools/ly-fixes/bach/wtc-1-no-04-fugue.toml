@@ -1,0 +1,23 @@
+source = "ftp/BachJS/BWV849/bwv849b/bwv849b.ly"
+out = "scores/bach/well-tempered-clavier-1/no-04-bwv-849-fugue.mxl"
+title = "Fugue in C-sharp minor, BWV 849 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 112
+
+[[edit]]
+old = 'la8 sold fad mi red dod si dod |'
+new = 'la8 sold fad mi red dod sid dod |'
+why = "第 59 小节左手第 7 个八分音符是升 B2（Bach-Gesellschaft 第 14 卷第 16 页有升号，另一份录入一致），来源漏了升号"
+
+[[edit]]
+old = '''lad r2 |
+  %70
+  sold r2 |'''
+new = '''lad red |
+  %70
+  sold, r2 |'''
+why = "第 70 小节后半左手还有一个二分音符 D#3（印刷谱第 17 页，另一份录入一致），来源漏了"

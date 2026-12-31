@@ -1,0 +1,22 @@
+title = "Fugue in C-sharp minor, BWV 849 (The Well-Tempered Clavier, Book I)"
+title_zh = "升c小调赋格 BWV 849（平均律钢琴曲集第一册）"
+aliases = ["Fugue in C-sharp minor, BWV 849", "WTC I No. 4", "升c小调赋格"]
+level = 5
+license = "CC0 1.0"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2006/07/02-596)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV849/bwv849b/bwv849b.ly"
+edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
+status = "checked"
+checks = [
+    "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 59、63–65、70、91、99、101、109 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 59、70 小节来源有错已改，其余印刷谱和本谱一致",
+    "没有逐小节通读印刷谱",
+    "演奏顺序：1–115，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 59 小节左手一个还原 B2 改为升 B2",
+    "第 70 小节后半左手补上漏掉的二分音符 D#3",
+    "速度取四分音符 = 112（照来源的标记）",
+]
+issues = []
