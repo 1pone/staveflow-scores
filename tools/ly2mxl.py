@@ -6,7 +6,7 @@ python3 -I tools/ly2mxl.py -o 目录 ftp/BeethovenLv/O27/.../moonlight1-a4.ly   
 
 语法全部交给真正的 lilypond 展开（ly-export.ily），这里只把导出的数据排成 MusicXML。
 """
-import bisect, collections, os, re, shutil, subprocess, sys, tempfile, tomllib, zipfile
+import bisect, collections, contextlib, ctypes, os, re, shutil, signal, subprocess, sys, tempfile, time, tomllib, zipfile
 from fractions import Fraction as F
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
@@ -28,6 +28,62 @@ DANGER = re.compile(r"\((?:system\*?|primitive-\w+|open-\w+|open|call-with-outpu
 
 class Fail(Exception):
     pass
+
+
+# ---------------------------------------------------------------- 内存和时间的上限
+
+LIMIT_GB = float(os.environ.get("LY2MXL_GB", 2))
+LIMIT_S = float(os.environ.get("LY2MXL_SECONDS", 180))
+
+
+def footprint(pid, lib):
+    """pid 和它所有子进程占的内存（字节，被压缩和换出的也算；ps 的 RSS 不算这些）。"""
+    buf = (ctypes.c_uint64 * 64)()
+    size = buf[9] if lib.proc_pid_rusage(pid, 0, buf) == 0 else 0
+    kids = (ctypes.c_int * 256)()
+    n = lib.proc_listchildpids(pid, kids, ctypes.sizeof(kids))
+    kids = [k for k in kids[:max(0, n)] if k and k != os.getpid()]
+    below = [footprint(k, lib) for k in kids]
+    return size + sum(b[0] for b in below), kids + [k for b in below for k in b[1]]
+
+
+@contextlib.contextmanager
+def guarded(tmp):
+    """转一首的时候旁边有个小进程看着，超过上限就把转换和 lilypond 一起结束掉（macOS 上 RLIMIT_AS 不起作用）。"""
+    lib = ctypes.CDLL("/usr/lib/libproc.dylib")
+    sys.stdout.flush()
+    sys.stderr.flush()
+    me = os.getpid()
+    dog = os.fork()
+    if dog:
+        try:
+            yield
+        finally:
+            os.kill(dog, signal.SIGKILL)
+            os.waitpid(dog, 0)
+        return
+    try:
+        for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(s, signal.SIG_IGN)
+        kids, end, why = [], time.monotonic() + LIMIT_S, ""
+        while os.getppid() == me and not why:
+            size, kids = footprint(me, lib)
+            if size > LIMIT_GB * 2**30:
+                why = f"内存超过 {LIMIT_GB:g} GB"
+            elif time.monotonic() > end:
+                why = f"超过 {LIMIT_S:g} 秒"
+            else:
+                time.sleep(0.1)
+        if why:
+            os.write(2, f"ly2mxl：{why}，强行结束（退出码 137）\n".encode())
+            with contextlib.suppress(OSError):
+                os.kill(me, signal.SIGKILL)
+        for k in kids:  # 转换进程自己被别人结束时也走到这里
+            with contextlib.suppress(OSError):
+                os.kill(k, signal.SIGKILL)
+        shutil.rmtree(tmp, ignore_errors=True)
+    finally:
+        os._exit(0)
 
 
 # ---------------------------------------------------------------- 运行 lilypond
@@ -66,7 +122,7 @@ def related(main):
     return seen
 
 
-def export(src, tmp, edits=(), version=None, timeout=300):
+def export(src, tmp, edits=(), version=None, timeout=120):
     """转换语法、改源文件、在沙箱里运行 lilypond。返回 ([tsv 路径], 日志)。"""
     src, tmp = Path(src).resolve(), Path(tmp).resolve()
     base = MUTOPIA.resolve() / "ftp" if src.is_relative_to(MUTOPIA.resolve()) else src.parent
@@ -85,7 +141,7 @@ def export(src, tmp, edits=(), version=None, timeout=300):
             raise Fail(f"{p.name} 没有 \\version，用 version 指定")
         if (u := re.sub(r"\(ly:make-moment\s+(\d+)\s+(\d+)\s+0\s+0\s*\)", r"(ly:make-moment \1 \2)", t)) != t:
             p.write_text(u, "utf-8")  # 倚音部分写成 0/0，新版会除零
-        r = subprocess.run([LILY / "bin/convert-ly", "-e", "-f", v, p], capture_output=True, text=True, cwd=tmp)
+        r = subprocess.run([LILY / "bin/convert-ly", "-e", "-f", v, p], capture_output=True, text=True, cwd=tmp, timeout=60)
         log += [f"convert-ly {p.name}: {l}" for l in r.stderr.splitlines() if "error" in l.lower()]
     # convert-ly 会漏的写法
     for p in files:
@@ -252,7 +308,7 @@ def measures(sc):
         if 0 < t < sc.end and t not in starts:
             starts[t] = "cut"
     ts = sorted(t for t in starts if t < sc.end)
-    while len(ts) > 1 and starts[ts[-1]] == "cut" and all(n.t < ts[-1] for n in sc.notes) and all(F(r[0]) < ts[-1] for r in sc.rec["rest"]):
+    while len(ts) > 1 and starts[ts[-1]] == "cut" and all(n.t < ts[-1] and n.t + n.dur <= ts[-1] for n in sc.notes) and all(F(r[0]) < ts[-1] for r in sc.rec["rest"]):
         sc.end = ts.pop()  # 最后的反复线后面只剩空白
     names, last, suffix = [], 0, 0
     for t in ts:
@@ -417,6 +473,8 @@ def build(sc, cfg):
         while d > 0:
             m = at_measure(t)
             part = min(d, ends[m] - t)
+            if part <= 0:
+                raise Fail(f"音超出了乐曲结尾（{pos(n.t)}）")
             whole = first and part == d
             out[m].append((t, F(0), part, n, whole or part == n.dur, a if part == d else True, b if first else True, beam.get(n.id) if whole else None))
             if not whole and first and n.dur > ends[m] - t:
@@ -760,7 +818,7 @@ def convert(src, dst, cfg=None, keep=None):
     """dst(序号) → 输出路径。返回每个 \\score 的 (序号, 摘要或错误)。"""
     cfg = cfg or {}
     res = []
-    with tempfile.TemporaryDirectory(prefix="ly2mxl-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ly2mxl-") as tmp, guarded(tmp):
         tsv, log = export(src, Path(tmp) / "w", cfg.get("edit", []), cfg.get("version"))
         for p in tsv:
             i = int(p.stem[2:])
