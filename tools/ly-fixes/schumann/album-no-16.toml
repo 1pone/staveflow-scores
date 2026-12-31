@@ -1,0 +1,26 @@
+source = "ftp/SchumannR/O68/schumann-op68-16-premier-chagrin/schumann-op68-16-premier-chagrin.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-16.mxl"
+title = "Album for the Young, Op. 68 No. 16: Erster Verlust"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 0
+quarter = 74
+
+[[tempo]]
+measure = 18
+at = 1.5
+quarter = 66
+
+[[tempo]]
+measure = 20
+at = 1.5
+quarter = 74
+
+[[edit]]
+old = """\\change Staff=lower
+        g2"""
+new = """g2"""
+why = "第 26 小节的二分音符 G4 印在右手谱表上（初版），来源把它换到了左手谱表"

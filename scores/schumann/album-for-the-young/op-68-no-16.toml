@@ -1,0 +1,19 @@
+title = "Album for the Young, Op. 68 No. 16: Erster Verlust"
+title_zh = "少年曲集第 16 首：最初的损失"
+aliases = ["Erster Verlust", "First Loss", "最初的损失", "初次的悲伤", "第一次失落", "少年曲集", "Album for the Young"]
+level = 3
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-676)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-16-premier-chagrin/schumann-op68-16-premier-chagrin.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：一致",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了两遍全曲的音、时值、延音线和反复（一遍整页，一遍分段放大）：除第 26 小节一个二分音符记在哪一行外一致",
+    "用 Staveflow 渲染看过第 26 小节附近",
+]
+changes = [
+    "第 26 小节的二分音符 G4 放回右手谱表（初版如此），音高时值不变",
+    "速度：取四分音符 = 74，Etwas langsamer 处 66（来源的数值只用于 MIDI）",
+]
+issues = []
