@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV933/bwv933/bwv933.ly"
+out = "scores/bach/little-preludes/bwv-933.mxl"
+title = "Little Prelude in C major, BWV 933"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''gis16 [ b e, g ] a'''
+new = '''gis16 [ b e, gis ] a'''
+why = "Bach-Gesellschaft 第 36 卷 p128：第 10 小节的升号在小节内仍有效，没有还原号"
+
+[[tempo]]
+measure = 1
+quarter = 72

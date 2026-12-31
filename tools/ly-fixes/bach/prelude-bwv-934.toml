@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV934/bwv-934/bwv-934.ly"
+out = "scores/bach/little-preludes/bwv-934.mxl"
+title = "Little Prelude in C minor, BWV 934"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''e,4 es' des'''
+new = '''es,4 es' des'''
+why = "Bach-Gesellschaft 第 36 卷 p129：第 21 小节左手第 1 音是 E♭3（没有还原号）"
+
+[[tempo]]
+measure = 1
+quarter = 112

@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV938/bwv-938/bwv-938.ly"
+out = "scores/bach/little-preludes/bwv-938.mxl"
+title = "Little Prelude in E minor, BWV 938"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 100

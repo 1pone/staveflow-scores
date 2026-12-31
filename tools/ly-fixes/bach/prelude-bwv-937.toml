@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV937/bwv-937/bwv-937.ly"
+out = "scores/bach/little-preludes/bwv-937.mxl"
+title = "Little Prelude in E major, BWV 937"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''gis [ a cis a ] b'''
+new = '''fis [ a cis a ] b'''
+why = "Bach-Gesellschaft 第 36 卷 p132：第 13 小节左手第 2 拍首音是 F#3"
+
+[[edit]]
+old = '''d [ fis eis fis ] b, [ fis' e fis ]'''
+new = '''d [ fis eis fis ] b, [ fis' eis fis ]'''
+why = "Bach-Gesellschaft 第 36 卷 p132：第 14 小节升号在小节内仍有效"
+
+[[edit]]
+old = '''fis [ gis b gis ] a [ fis e fis ]'''
+new = '''e [ gis b gis ] a [ fis e fis ]'''
+why = "Bach-Gesellschaft 第 36 卷 p132：第 18 小节第 2 拍首音是 E4"
+
+[[tempo]]
+measure = 1
+quarter = 72

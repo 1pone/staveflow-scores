@@ -1,0 +1,24 @@
+title = "Little Prelude in E major, BWV 937"
+title_zh = "E大调小前奏曲 BWV 937"
+aliases = ["小前奏曲 BWV 937", "六首小前奏曲 第5首"]
+level = 4
+license = "CC BY-SA 3.0"
+credit = "Hajo Dezelski, Mutopia Project (Mutopia-2008/11/05-1591)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV937/bwv-937/bwv-937.ly"
+edition = "Bach-Gesellschaft 第 36 卷（Naumann 编）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：修正下列三处后音高完全一致",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 132 页逐小节通读：音高、时值、延音线",
+    "反复记号和房子对照印刷谱核对过",
+    "颤音、波音的记号没有逐个核对",
+]
+changes = [
+    "第 13 小节左手第 2 拍首音 G#3 改为 F#3",
+    "第 14 小节左手 E3 改为 E#3（同小节升号仍有效）",
+    "第 18 小节右手第 2 拍首音 F#4 改为 E4",
+    "以上修正都以印刷谱为据",
+    "速度取四分音符 = 72（来源未给出，按常见演奏取近似值）",
+]
+issues = []

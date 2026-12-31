@@ -1,0 +1,21 @@
+title = "Little Prelude in C minor, BWV 934"
+title_zh = "c小调小前奏曲 BWV 934"
+aliases = ["小前奏曲 BWV 934", "六首小前奏曲 第2首"]
+level = 2
+license = "CC BY-SA 3.0"
+credit = "Hajo Dezelski, Mutopia Project (Mutopia-2008/10/28-1572)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV934/bwv-934/bwv-934.ly"
+edition = "Bach-Gesellschaft 第 36 卷（Naumann 编）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不同之处是颤音、波音、倚音的弹法；第 21 小节录入有错（见 changes）；第 25 小节 MIDI 左手是 C3，印刷谱是 B♭2，保留",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 128–129 页逐小节通读：音高、时值、延音线",
+    "反复记号和房子对照印刷谱核对过",
+    "颤音、波音的记号没有逐个核对",
+]
+changes = [
+    "第 21 小节左手第 1 音 E3 改为 E♭3（印刷谱没有还原号）",
+    "速度取四分音符 = 112（来源未给出，按常见演奏取近似值）",
+]
+issues = []

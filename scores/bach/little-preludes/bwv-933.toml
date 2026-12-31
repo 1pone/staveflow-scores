@@ -1,0 +1,21 @@
+title = "Little Prelude in C major, BWV 933"
+title_zh = "C大调小前奏曲 BWV 933"
+aliases = ["小前奏曲 BWV 933", "六首小前奏曲 第1首"]
+level = 3
+license = "CC BY-SA 3.0"
+credit = "Hajo Dezelski, Mutopia Project (Mutopia-2008/09/28-1537)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV933/bwv933/bwv933.ly"
+edition = "Bach-Gesellschaft 第 36 卷（Naumann 编）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不同之处是颤音、波音、倚音的弹法；另有第 10 小节一处升号，录入漏了（见 changes）",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 128 页逐小节通读：音高、时值、延音线",
+    "反复记号和房子对照印刷谱核对过",
+    "颤音、波音的记号没有逐个核对",
+]
+changes = [
+    "第 10 小节左手最后的 G3 改为 G#3（印刷谱同小节升号仍有效）",
+    "速度取四分音符 = 72（来源未给出，按常见演奏取近似值）",
+]
+issues = []
