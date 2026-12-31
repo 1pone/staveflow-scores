@@ -9,11 +9,13 @@ edition = "Paris : Rouart, Lerolle & Cie., 1913. Plates R.L. 9884-9886 & Cie. Po
 status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 8 小节一个低音不同（对方 D2，本谱 D3），保留本谱",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 8 小节一个低音不同，已照改",
     "演奏顺序 1–54，没有反复",
     "用 Staveflow 渲染看过一处",
+    "和 Éditions Outremontaises 2006 年的独立排版（来自网上的 PDF，只用来比较）全曲逐小节对过音高、时值和力度；没有找到 1913 年初版的扫描件：只有第 8 小节低音不同，已改",
 ]
 changes = [
     "速度取四分音符 = 66",
+    "第 8 小节低音 D3 改为 D2",
 ]
 issues = []

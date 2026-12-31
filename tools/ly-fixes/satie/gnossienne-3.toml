@@ -5,6 +5,13 @@ title = "Gnossienne No. 3"
 composer = "Erik Satie"
 rights = "Typeset by Frédéric Duperray for the Mutopia Project. CC BY-SA 4.0"
 
+[[edit]]
+old = '''  d'1  \break | % 08
+  e,1 | % 09'''
+new = '''  d1  \break | % 08
+  e1 | % 09'''
+why = "第 8 小节低音 D3 改为 D2（独立排版的乐谱、独立 MIDI，同第 10–13 小节）"
+
 [[tempo]]
 measure = 1
 quarter = 66

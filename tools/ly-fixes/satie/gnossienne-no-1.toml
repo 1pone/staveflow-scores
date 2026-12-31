@@ -5,6 +5,117 @@ title = "Gnossienne No. 1"
 composer = "Erik Satie"
 rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
 
+[[edit]]
+old = '''% --- Voices
+'''
+new = '''themeThreeHighA = \relative {
+  r8 c'' ( d e f g b g |
+  f4 \grace { g8 } f4 f2 |
+  \grace { g8 } f2 \grace { f8 } e2 |
+  \grace { df!8 } c2 \grace { c8 } b2 |
+  \grace { af8 } g4 \grace{ g8 } f4 ~ f2 ~ |
+  f1 ) |
+}
+
+themeTwoHighEnd = \relative {
+  \grace { af'8 } bf2 ( \grace { af8 } g2
+  \grace { af8 } bf2 \grace { af8 } g2
+  \grace { af8 } g4 \grace{ g8 } f2. ) |
+}
+
+themeTwoUpMidEnd = \relative {
+  \crossStaff {
+    s4 df'2 df4 |
+    s4 df2 df4 |
+    s4 <c f>2. |
+  }
+}
+
+themeTwoLowMidEnd = \relative {
+  \crossStaff {
+    af4\rest <f bf>2 q4 |
+    af4\rest <f bf>2 q4 |
+    af4\rest af2. |
+  }
+}
+
+themeTwoLowEnd = \relative {
+  bf,,1 |
+  bf1 |
+  f'1 |
+}
+
+% --- Voices
+'''
+why = "第一次出现的第三主题（第 28、34 小节）F5 要重弹，来源把后面带延音线的写法套用过来了；末段最后一小节（第 81 小节）是 F4 附点二分音符收束，没有第 82 小节；来源套用了同一个主题变量（独立排版的乐谱和独立 MIDI 都如此）"
+
+[[edit]]
+old = '''  \themeTwoHigh
+  \themeThreeHigh
+  \themeThreeHigh
+  \themeTwoHigh
+  \themeTwoHigh
+  \themeFourHigh'''
+new = '''  \themeTwoHigh
+  \themeThreeHighA
+  \themeThreeHighA
+  \themeTwoHigh
+  \themeTwoHigh
+  \themeFourHigh'''
+why = "第 28、34 小节 F5 重弹"
+
+[[edit]]
+old = '''  \themeTwoHigh
+}'''
+new = '''  \themeTwoHighEnd
+}'''
+why = "末段最后一小节（第 81 小节）是 F4 附点二分音符收束，没有第 82 小节；来源套用了同一个主题变量（独立排版的乐谱和独立 MIDI 都如此）"
+
+[[edit]]
+old = '''  \themeTwoUpMid
+}'''
+new = '''  \themeTwoUpMidEnd
+}'''
+why = "末段最后一小节（第 81 小节）是 F4 附点二分音符收束，没有第 82 小节；来源套用了同一个主题变量（独立排版的乐谱和独立 MIDI 都如此）"
+
+[[edit]]
+old = '''  \themeTwoLowMid
+}'''
+new = '''  \themeTwoLowMidEnd
+}'''
+why = "末段最后一小节（第 81 小节）是 F4 附点二分音符收束，没有第 82 小节；来源套用了同一个主题变量（独立排版的乐谱和独立 MIDI 都如此）"
+
+[[edit]]
+old = '''  \themeTwoLow
+}'''
+new = '''  \themeTwoLowEnd
+}'''
+why = "末段最后一小节（第 81 小节）是 F4 附点二分音符收束，没有第 82 小节；来源套用了同一个主题变量（独立排版的乐谱和独立 MIDI 都如此）"
+
+[[edit]]
+old = '''  s1 * 3 |
+}
+
+dynamics = {'''
+new = '''  s1 * 2 |
+}
+
+dynamics = {'''
+why = "同上，少一小节"
+
+[[edit]]
+old = '''  s1 * 3 |
+  s1 * 4 |
+}
+
+% ---'''
+new = '''  s1 * 3 |
+  s1 * 3 |
+}
+
+% ---'''
+why = "同上，少一小节"
+
 [[tempo]]
 measure = 1
 quarter = 66
@@ -12,3 +123,19 @@ quarter = 66
 [[dynamic]]
 measure = 1
 value = "p"
+
+[[dynamic]]
+measure = 47
+value = "p"      # du bout de la pensée
+
+[[dynamic]]
+measure = 55
+value = "f"
+
+[[dynamic]]
+measure = 59
+value = "p"
+
+[[dynamic]]
+measure = 79
+value = "p"      # sur la langue
