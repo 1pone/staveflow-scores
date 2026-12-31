@@ -1,0 +1,64 @@
+out = "waltzes/op-34-no-1"
+title = "Grande valse brillante in A-flat major, Op. 34 No. 1"
+title_zh = "降A大调华丽圆舞曲 Op. 34 No. 1"
+aliases = ["Grande Valse Brillante", "Waltz No. 2", "降A大调圆舞曲"]
+level = 4
+edition = "M. Schlesinger, Paris 1838（法国初版）"
+status = "checked"
+tempo = { 1 = 216 }
+changes = ["速度：来源只有 Vivace，按常见演奏取附点二分音符 72（♩=216）"]
+fix = [
+  { bar = 12, hand = "LH", at = 0, note = "Ab3", to = "F5", why = "@clef" },
+  { bar = 12, hand = "LH", at = 0.5, note = "G3", to = "Eb5", why = "@clef" },
+  { bar = 12, hand = "LH", at = 1, note = "F3", to = "Db5", why = "@clef" },
+  { bar = 12, hand = "LH", at = 1.5, note = "Db3", to = "Bb4", why = "@clef" },
+  { bar = 12, hand = "LH", at = 2, note = "G2", to = "Eb4", why = "@clef" },
+  { bar = 13, hand = "LH", at = 0, note = "Db3", to = "Bb4", why = "@clef" },
+  { bar = 13, hand = "LH", at = 0, note = "F3", to = "Db5", why = "@clef" },
+  { bar = 13, hand = "LH", at = 0, note = "Bb3", to = "G5", why = "@clef" },
+  { bar = 31, hand = "LH", at = 1, note = "Db4", to = "D4", why = "@d" },
+  { bar = 31, hand = "LH", at = 2, note = "Db4", to = "D4", why = "@d" },
+  { bar = 184, hand = "LH", at = 1, note = "Db4", to = "D4", why = "@d" },
+  { bar = 184, hand = "LH", at = 2, note = "Db4", to = "D4", why = "@d" },
+  { bar = 192, hand = "LH", at = 1, note = "Db4", to = "D4", why = "@d" },
+  { bar = 192, hand = "LH", at = 2, note = "Db4", to = "D4", why = "@d" },
+  { bar = 50, hand = "LH", at = 1, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 50, hand = "LH", at = 2, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 68, hand = "LH", at = 2, note = "G4", to = "Gb4", why = "@g" },
+  { bar = 137, hand = "RH", at = 1.5, note = "F4", tie = false, why = "@t" },
+  { bar = 144, hand = "RH", at = 1.5, note = "F5", tie = false, why = "@t" },
+  { bar = 157, hand = "RH", at = 1.5, note = "F6", tie = false, why = "@t" },
+  { bar = 157, hand = "RH", at = 2.75, note = "F6", tie = false, why = "@t" },
+  { bar = 158, hand = "RH", at = 1.5, note = "Eb6", tie = false, why = "@t" },
+  { bar = 158, hand = "RH", at = 2.75, note = "Db6", tie = false, why = "@t" },
+  { bar = 159, hand = "RH", at = 1.5, note = "C6", tie = false, why = "@t" },
+  { bar = 159, hand = "RH", at = 2.75, note = "Bb5", tie = false, why = "@t" },
+  { bar = 160, hand = "RH", at = 1.5, note = "Bb5", tie = false, why = "@t" },
+  { bar = 173, hand = "RH", at = 1.5, note = "F7", tie = false, why = "@t" },
+  { bar = 173, hand = "RH", at = 2.75, note = "F7", tie = false, why = "@t" },
+  { bar = 174, hand = "RH", at = 2.75, note = "Db7", tie = false, why = "@t" },
+  { bar = 175, hand = "RH", at = 1.5, note = "C7", tie = false, why = "@t" },
+  { bar = 175, hand = "RH", at = 2.75, note = "Bb6", tie = false, why = "@t" },
+  { bar = 176, hand = "RH", at = 1.5, note = "Bb6", tie = false, why = "@t" },
+  { bar = 224, hand = "RH", at = 1.5, note = "F6", tie = false, why = "@t" },
+  { bar = 242, hand = "RH", at = 1.5, note = "Bb6", tie = false, why = "@t" },
+  { bar = 243, hand = "RH", at = 1.5, note = "G6", tie = false, why = "@t" },
+  { bar = 282, hand = "RH", at = 1.75, note = "Db4", tie = false, why = "@t" },
+  { bar = 283, hand = "RH", at = 1.75, note = "C4", tie = false, why = "@t" },
+  { bar = 284, hand = "RH", at = 1.75, note = "Bb3", tie = false, why = "@t" },
+  { bar = 285, hand = "RH", at = 1.75, note = "Ab3", tie = false, why = "@t" },
+  { line = 185, find = "*ped", replace = "*", note = "去掉没有放开记号的踏板", why = "@p" },
+  { line = 1570, find = "*ped", replace = "*", note = "去掉没有放开记号的踏板", why = "@p" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "两种初版一致、现代版不同的地方（第 70、90、93、141、187、256 小节等）照初版",
+  "演奏顺序 1–48、17–47、49–306，和现代版一致",
+  "用 Staveflow 渲染看过第 19–23 小节",
+]
+[why]
+clef = "录入在这里左手用错了谱号（低两个八度左右）；德国初版和现代版都是和右手隔八度的高音区"
+d = "漏还原号：现代版三处同样的乐句都是还原 D，德国初版第 31、192 小节也是"
+g = "漏降号：德国初版和现代版都是降 G"
+t = "录入把两个相同音之间的弧线当成了延音线；德国初版和现代版都是重弹"
+p = "录入里踏板踩下后很多小节没有放开，照着播放会糊在一起"
