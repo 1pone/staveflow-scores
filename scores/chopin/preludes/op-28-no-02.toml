@@ -1,0 +1,20 @@
+title = "Prelude in A minor, Op. 28 No. 2"
+title_zh = "a小调前奏曲 Op. 28 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_1-12-1a-C-002.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "用 Staveflow 渲染看过开头、第 21–23 小节",
+]
+changes = [
+    "第 21 小节左手 @0 A3 移到上行谱表：这个音从上一小节右手的 A3 连过来，放在同一行谱表才能接上，不会重弹",
+    "速度：法国初版的录入没有数值，取 ♩=44（二分音符 22）",
+]
+issues = []

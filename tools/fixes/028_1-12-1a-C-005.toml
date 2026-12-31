@@ -1,0 +1,35 @@
+out = "preludes/op-28-no-05"
+title = "Prelude in D major, Op. 28 No. 5"
+title_zh = "D大调前奏曲 Op. 28 No. 5"
+level = 5
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { line = 29, find = "8aJ", replace = "[16a", note = "第 1 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 33, find = "16GLL\t16c#LL\t.\t.", replace = "16GLL\t16c#LL\t16a]\t.", note = "第 2 小节开头接上", why = "@e" },
+  { line = 43, find = "8bnL", replace = "[16bn", note = "第 2 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 45, find = "16GLL\t16eeLL\t.\t.", replace = "16GLL\t16eeLL\t16bn]\t.", note = "第 3 小节开头接上", why = "@e" },
+  { line = 53, find = "8aJ", replace = "[16a", note = "第 3 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 56, find = "16GLL\t16c#LL\t.\t.", replace = "16GLL\t16c#LL\t16a]\t.", note = "第 4 小节开头接上", why = "@e" },
+  { line = 200, find = "8aJ", replace = "[16a", note = "第 17 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 203, find = "16GLL\t16c#LL\t.\t.", replace = "16GLL\t16c#LL\t16a]\t.", note = "第 18 小节开头接上", why = "@e" },
+  { line = 213, find = "8bnL", replace = "[16bn", note = "第 18 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 216, find = "16GLL\t16eeLL\t.\t.", replace = "16GLL\t16eeLL\t16bn]\t.", note = "第 19 小节开头接上", why = "@e" },
+  { line = 224, find = "8aJ", replace = "[16a", note = "第 19 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 227, find = "16GLL\t16c#LL\t.\t.", replace = "16GLL\t16c#LL\t16a]\t.", note = "第 20 小节开头接上", why = "@e" },
+  { line = 353, find = "8aJ", replace = "[16a", note = "第 33 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 358, find = "16ALL\\\t16dLL\t.\t.", replace = "16ALL\\\t16dLL\t16a]\t.", note = "第 34 小节开头接上", why = "@e" },
+  { line = 365, find = "8b-XL", replace = "[16b-X", note = "第 34 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 367, find = "16DDLL\\\t16ddLL\t.\t.", replace = "16DDLL\\\t16ddLL\t16b-X]\t.", note = "第 35 小节开头接上", why = "@e" },
+  { line = 373, find = "8f#J", replace = "[16f#", note = "第 35 小节末尾跨小节的音按两个连起来的十六分音符写", why = "@e" },
+  { line = 375, find = "16ALL\\\t16dLL\t.\t.", replace = "16ALL\\\t16dLL\t16f#]\t.", note = "第 36 小节开头接上", why = "@e" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 36 小节右手两个现代版多出的内声部音两种初版和 MIDI 都没有，照初版",
+  "用 Staveflow 渲染看过开头",
+]
+[why]
+e = "跨小节线的八分音符转换器放不下，拆成用连线接起来的两个十六分音符，听起来一样"

@@ -1,0 +1,16 @@
+out = "preludes/op-28-no-02"
+title = "Prelude in A minor, Op. 28 No. 2"
+title_zh = "a小调前奏曲 Op. 28 No. 2"
+level = 3
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+tempo = { 1 = 44 }
+changes = ["速度：法国初版的录入没有数值，取 ♩=44（二分音符 22）"]
+fix = [
+  { bar = 21, hand = "LH", at = 0, note = "A3", staff = "RH", why = "这个音从上一小节右手的 A3 连过来，放在同一行谱表才能接上，不会重弹" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "用 Staveflow 渲染看过开头、第 21–23 小节",
+]
