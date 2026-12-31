@@ -26,10 +26,32 @@ fix = [
   { bar = 164, hand = "RH", at = 2, note = "A4", to = "Ab4", why = "@ab" },
   { bar = 165, hand = "RH", at = 3, note = "A2", to = "Ab2", why = "@ab" },
   { bar = 247, hand = "RH", at = 0.5, note = "F6", to = "F#6", why = "同小节 @1.75 的 F 印了还原号，说明这里的 F 应带升号；现代版是升 F" },
+  { bar = 4, hand = "RH", at = 3, note = "Ab5", to = "A5", why = "@a4" },
+  { bar = 4, hand = "LH", at = 3, note = "Ab4", to = "A4", why = "@a4" },
+  { line = 724, find = "8ryy", replace = "4CC/", note = "左手 @2.5 的 C2 移到 @2，改为四分音符", why = "@c55" },
+  { line = 728, find = "(<8CC/", replace = ".", note = "去掉原来 @2.5 的 C2", why = "@c55" },
+  { line = 734, find = "8ryy", replace = "4CC/", note = "左手 @5.5 的 C2 移到 @5，改为四分音符", why = "@c55" },
+  { line = 737, find = "(<8CC/", replace = ".", note = "去掉原来 @5.5 的 C2", why = "@c55" },
+  { bar = 69, hand = "RH", at = 0, note = "Eb4", dur = 3, why = "@dot" },
+  { bar = 69, hand = "RH", at = 0, note = "Eb4", tie = true, why = "漏延音线：第 77 小节相同段落两种初版都连着，现代版和 MIDI 也不重弹" },
+  { line = 1044, find = "[2e-", replace = "[2.e-", note = "右手 @0 Eb4 改为附点二分音符", why = "@dot" },
+  { line = 1046, find = "4e-]", replace = ".", note = "（接上条）连着的 Eb4 移到 @3", why = "@dot" },
+  { line = 1047, find = "(>4.ee-", replace = "4e-]", note = "（接上条）", why = "@dot" },
+  { line = 1048, find = "4B-\t.", replace = "4B-\t(>4.ee-", note = "（接上条）Eb5 从 @3 移到 @4", why = "@dot" },
+  { line = 1049, find = "4ryy", replace = ".", note = "（接上条）", why = "@dot" },
+  { bar = 82, hand = "RH", at = 4.5, note = "A4", to = "Ab4", why = "漏降号：同一主题在第 180 小节两种初版都是降 A；两份现代版和 MIDI 也是" },
+  { bar = 134, hand = "RH", at = 2, note = "B6", to = "Bb6", why = "@b134" },
+  { bar = 134, hand = "RH", at = 4, note = "B#6", to = "Bb6", why = "@b134" },
+  { line = 1927, find = "4.ryy", replace = "1aa-", note = "左手 @1.5 的 Ab5 移到 @0", why = "@a136" },
+  { line = 1930, find = "1aa-", replace = ".", note = "（接上条）", why = "@a136" },
+  { line = 1935, find = "4r\t.", replace = "4r\t2ryy", note = "（接上条）补看不见的休止", why = "@a136" },
+  { line = 1938, find = "8ryy", replace = ".", note = "（接上条）", why = "@a136" },
+  { bar = 170, hand = "RH", at = 5.5, note = "E5", to = "Eb5", why = "两种初版都漏降号：@1.2 的还原号按规则管到小节末，但后半小节和声已换成 F 小七和弦（左手 Ab、C、F），两份现代版和 MIDI 都是降 E" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
-  "现代版和两种初版不同的地方照初版，如第 4 小节的降 A、第 29 小节右手的还原 C（D7 和弦）、第 43 小节左手降 E、第 82 小节还原 A、第 102 小节升 F、第 226 小节 C5、第 245 小节末音升 C",
+  "现代版和两种初版不同的地方照初版，如第 29 小节右手的还原 C（D7 和弦）、第 43 小节左手降 E、第 102 小节升 F、第 103–104 小节末拍的左手和弦、第 226 小节 C5（MIDI 也是）、第 245 小节末音升 C",
+  "第二个人复查过：和两份现代版（Snortum、ASAP 数据集）及一份 MIDI 重新逐音比较，补改了第 4、55、69、77、82、134、136、170 小节",
   "用 Staveflow 渲染看过开头、第 33、138、208 小节",
 ]
 issues = []
@@ -37,3 +59,8 @@ issues = []
 e = "录入错误：同一和弦里两个音实为同一个键；德国初版和现代版是降 E、升 F"
 ab = "德国初版和现代版都是降 A"
 bass = "低音谱表上的音按高音谱号读错了位置；德国初版和现代版都是降 E3"
+a4 = "两种初版不同：法国版是降 A，德国版没有印降号；两份现代版和 MIDI 都是还原 A"
+c55 = "德国初版、两份现代版和 MIDI 都在第 3、6 拍正拍上弹 C2"
+dot = "两种初版这里都漏了附点（这一行加起来少一拍）：两份现代版和 MIDI 的降 E5 都在第 5 拍，和第 69 小节相同"
+b134 = "德国初版没有印还原号和升号，按谱面读是降 B；两份现代版和 MIDI 都是降 B"
+a136 = "录入时为了凑时值放到了 @1.5：两份现代版和 MIDI 都和低音一起在 @0 弹，时值四拍"
