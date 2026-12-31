@@ -1,0 +1,35 @@
+out = "etudes/op-25-no-12"
+title = "Etude in C minor, Op. 25 No. 12"
+title_zh = "c小调练习曲 Op. 25 No. 12"
+aliases = ["Ocean", "Ocean Etude", "大海", "海浪练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+fix = [
+  { line = 625, find = "16DF-JJ", replace = "16DD-JJ", note = "第 28 小节左手最后一个低音录入笔误 DF- 改为 D♭2", why = "同一音型和现代版都是 D♭2" },
+  { bar = 13, hand = "LH", at = 0, note = "G2", to = "F2", why = "这里是降 D 大调六和弦，低音应为 F；现代版和 MIDI 都是 F2" },
+  { bar = 13, hand = "LH", at = 1.75, note = "D5", to = "Db5", why = "@f" },
+  { bar = 13, hand = "LH", at = 2.25, note = "D5", to = "Db5", why = "@f" },
+  { bar = 18, hand = "RH", at = 1, add = "E4", dur = 1, why = "漏了保持音：法国初版和现代版都有，同类小节（第 72 小节）本版也有" },
+  { bar = 28, hand = "RH", at = 2.5, add = "Ab3", dur = 0.5, why = "漏了保持音：法国初版和现代版都有" },
+  { bar = 29, hand = "LH", at = 0.25, note = "Gb2", to = "Fb2", why = "和同小节末尾、同一位置的低音一致；现代版和 MIDI 都是还原 E / 降 F" },
+  { bar = 37, hand = "LH", at = 1, note = "F3", to = "F#3", why = "@s" },
+  { bar = 37, hand = "LH", at = 1.75, note = "F4", to = "F#4", why = "@s" },
+  { bar = 37, hand = "LH", at = 2.25, note = "F4", to = "F#4", why = "@s" },
+  { bar = 37, hand = "LH", at = 3, note = "F3", to = "F#3", why = "@s" },
+  { bar = 38, hand = "RH", at = 3.75, note = "Ab3", to = "G3", why = "法国初版、现代版和 MIDI 都是 G3" },
+  { bar = 64, hand = "LH", at = 3.25, note = "Eb3", to = "E3", why = "@c" },
+  { bar = 64, hand = "LH", at = 3.5, note = "Eb3", to = "E3", why = "@c" },
+  { bar = 72, hand = "RH", at = 1.25, note = "Ab3", to = "G3", why = "这里是 C 大三和弦分解，同一音型的第 18 小节是 G；现代版和 MIDI 都是 G3" },
+  { bar = 74, hand = "RH", at = 1, add = "E4", dur = 1, why = "漏了保持音：法国初版和现代版都有" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML（源自 MuseScore 社区谱）逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "两种初版一致而现代版不同的照初版：现代版在许多小节多记了加重的保持音（如第 16、24、26、72、73 小节），第 3、57、65、69–70、77、79 小节个别音不同",
+  "用 Staveflow 渲染看过第 13–14、37–38 小节附近",
+]
+[why]
+f = "漏降号：同时发声的右手是 D♭6，现代版和 MIDI 都是 D♭5"
+s = "漏升号：两手八度齐奏，右手是升 F，现代版和 MIDI 左手也是升 F"
+c = "这里是 C 大三和弦，同小节其余的 E 都是还原；录入者推测的降号有误，现代版和 MIDI 是还原 E"
