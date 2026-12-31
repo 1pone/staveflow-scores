@@ -208,6 +208,7 @@ def check(path, bars, quiet=False):
                 count = int(got[1]), int(got[2])
     # 时值
     part = 0
+    clash = defaultdict(list)
     for i, m in enumerate(ms):
         nominal = Q * 4 * m.time[0] // m.time[1]
         lanes = defaultdict(list)
@@ -265,7 +266,7 @@ def check(path, bars, quiet=False):
                 for b in low:
                     if a.name[0] == b.name[0] and (a.midi - b.midi) % 12 in (1, 11) and (b.name, a.name) not in seen:
                         seen.add((a.name, b.name))
-                        see(i, f'{at(t)} {hand(a.staff)} {a.name} 和 {hand(b.staff)} {b.name} 同时响（漏了升降号？）')
+                        clash[hand(a.staff), a.name, hand(b.staff), b.name].append((i, t))
         # 单独一个音离前后都很远
         lanes = defaultdict(list)
         for n in m.notes:
@@ -286,6 +287,8 @@ def check(path, bars, quiet=False):
                 err(i, f'{hand(n.staff)} {at(n.t)} 一串倚音超过 12 个，多出来的会挤在一起响')
         if i == 0 and any(n.grace and n.t == 0 for n in m.notes):
             see(i, '全曲第一拍前就有倚音，时间不够会挤在一起')
+    for (h1, n1, h2, n2), xs in clash.items():
+        see(xs[0][0], f'{h1} {n1} 和 {h2} {n2} 同时响（漏了升降号？）：' + ' '.join(f'{ms[i].number}{at(t)}' for i, t in xs))
     # 延音线：在演奏顺序里按（谱表，音高）接
     order = playback(ms)
     opened, heads, sec, bpm, t0 = {}, 0, 0.0, None, 0
@@ -553,12 +556,13 @@ def compare(paths, loaded, staves=False, draft=False):
         lines = [s for _, s in differences(evs, staves, loose)]
         if len(lines) > 16:  # 华彩或者节奏完全不同：只比音的先后
             for st in (1, 2):
-                seq = [[e[3] for e in sorted(c, key=lambda e: (e[0], not e[5], e[6], e[2])) if e[4] == st] if c is not None else None for c in evs]
+                seq = [[e for e in sorted(c, key=lambda e: (e[0], not e[5], e[6], e[2])) if e[4] == st] if c is not None else None for c in evs]
                 lines = lines[:6] if st == 1 else lines
                 for w in range(1, len(seq)):
                     if seq[w] is None:
                         continue
-                    ops = [f'{"+".join(seq[0][a:b]) or "—"} → {"+".join(seq[w][c:d]) or "—"}' for tag, a, b, c, d in difflib.SequenceMatcher(None, seq[0], seq[w], False).get_opcodes() if tag != 'equal']
+                    say = lambda es: '+'.join(e[3] for e in es) or '—'
+                    ops = [f'{say(seq[0][a:b])} → {say(seq[w][c:d])}' for tag, a, b, c, d in difflib.SequenceMatcher(None, [e[2] for e in seq[0]], [e[2] for e in seq[w]], False).get_opcodes() if tag != 'equal']
                     lines.append(f'{hand(st)} 只看音的先后，第 1 份 → 第 {w + 1} 份：' + ('；'.join(ops[:12]) + (f' ……共 {len(ops)} 处' if len(ops) > 12 else '') or '相同'))
         out += lines
         total += 1

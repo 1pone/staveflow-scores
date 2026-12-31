@@ -1,0 +1,32 @@
+out = "nocturnes/op-55-no-2"
+title = "Nocturne in E-flat major, Op. 55 No. 2"
+title_zh = "降E大调夜曲 Op. 55 No. 2"
+level = 5
+edition = "M. Schlesinger, Paris 1844（初版）"
+status = "checked"
+tempo = { 1 = 80 }
+fix = [
+  { line = 1105, find = "16bc-Jk", replace = "16bb-Jk", note = "右手 @5.75 补上 Bb5", why = "录入笔误（两个音名混在一起），两份现代版都是降 B5" },
+  { bar = 32, hand = "RH", at = 0, note = "Gb5", tie = true, why = "@tie" },
+  { bar = 33, hand = "RH", at = 0, note = "Fb5", tie = true, why = "@tie" },
+  { bar = 33, hand = "LH", at = 3.5, note = "Fb3", to = "F3", why = "两种初版都漏还原号；和声是 Bb7，两份现代版都是还原 F" },
+  { bar = 45, hand = "RH", at = 3, note = "C5", tie = true, why = "两份现代版都把 C5 延到第 46 小节，初版漏了延音线" },
+  { bar = 47, hand = "RH", at = 0, note = "G3", dur = 0.25, why = "德国初版和现代版都是十六分音符（装饰音型的第一个音），录入时错成长音" },
+  { bar = 52, hand = "RH", at = 4.5, note = "Ab5", tie = true, why = "@tie" },
+  { bar = 53, hand = "LH", at = 3.5, note = "Gb3", to = "G3", why = "@g" },
+  { bar = 53, hand = "LH", at = 4.5, note = "Gb3", to = "G3", why = "@g" },
+  { bar = 53, hand = "RH", at = 5.5, note = "Gb5", to = "G5", why = "@g" },
+  { bar = 54, hand = "LH", at = 1, note = "Eb3", to = "F3", why = "和声是 F 小三和弦，两份现代版都是 F" },
+  { bar = 56, hand = "LH", at = 3, note = "G4", to = "Gb4", why = "两种初版都漏降号；同小节其余的 G 都是降 G，两份现代版也是" },
+  { bar = 57, hand = "LH", at = 2, note = "D4", to = "Db4", why = "德国初版和两份现代版都是降 D" },
+  { bar = 57, hand = "LH", at = 3.5, note = "G4", to = "Gb4", why = "两种初版都漏降号，两份现代版都是降 G" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的 LilyPond 版（依据布赖特科普夫 1878 年全集）逐音比较，并和一份人工录入的 MIDI 比较音高；两种初版不同的地方都取与现代版一致的写法",
+  "第 5 小节右手 Ab4 在德国初版里重弹，这里照法国初版和 MIDI 保持",
+  "用 Staveflow 渲染看过第 21–23、34、65–67 小节",
+]
+[why]
+tie = "漏录延音线：德国初版和两份现代版都连着，不重弹"
+g = "漏还原号：德国初版和两份现代版都是还原 G"

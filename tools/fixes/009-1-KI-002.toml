@@ -1,0 +1,22 @@
+out = "nocturnes/op-09-no-2"
+title = "Nocturne in E-flat major, Op. 9 No. 2"
+title_zh = "降E大调夜曲 Op. 9 No. 2"
+aliases = []
+level = 4
+edition = "Kistner, Leipzig 1832（初版）"
+status = "checked"
+fix = [
+  { bar = 7, hand = "RH", at = 1.5, note = "Eb5", to = "E5", grace = true, why = "颤音的收尾音，三种初版都漏印还原号；两份现代版都是 E 还原" },
+  { bar = 11, hand = "LH", at = 4, note = "F4", to = "A4", why = "法、英初版和现代版 MIDI 都是 A，第 19 小节相同段落也是 A" },
+  { bar = 15, hand = "RH", at = 1.5, note = "Eb5", to = "E5", grace = true, why = "同第 7 小节" },
+  { bar = 23, hand = "RH", at = 1.5, note = "Eb5", to = "E5", grace = true, why = "同第 7 小节" },
+]
+checks = [
+  "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐音比较，差异逐条看过",
+  "和 Mutopia 的现代版（Schirmer 1881）及一份人工录入的现代版 MIDI 比较音高：德国初版印错的地方，来源录入者的更正和两份现代版吻合",
+  "第 32 小节华彩的音序和法国初版、两份现代版比较过，与现代版一致；初版没有写明时值，按来源的录入匀速",
+  "相同段落（第 3/11/19、第 2/6/14/22、第 4/8/16/24 小节）互相核对过",
+  "用 Staveflow 渲染看过第 1–2、11–13、32 小节",
+]
+[allow]
+731 = "第 32 小节的 senza tempo 华彩，用小音符写，本来就超出拍号"

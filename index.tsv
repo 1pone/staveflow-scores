@@ -1,2 +1,5 @@
 # Staveflow 官方曲库索引，由 tools/index.py 生成
 path	bytes	title	title_zh	composer	composer_zh	collection	collection_zh	level	aliases	license	credit	source
+scores/chopin/nocturnes/op-09-no-2.mxl	7469	Nocturne in E-flat major, Op. 9 No. 2	降E大调夜曲 Op. 9 No. 2	Frédéric Chopin	肖邦	Nocturnes	夜曲	4		CC BY 4.0	The Fryderyk Chopin Institute, chopinscores.org	https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/009-1-KI-002.krn
+scores/chopin/nocturnes/op-15-no-3.mxl	7202	Nocturne in G minor, Op. 15 No. 3	g小调夜曲 Op. 15 No. 3	Frédéric Chopin	肖邦	Nocturnes	夜曲	3		CC BY 4.0	The Fryderyk Chopin Institute, chopinscores.org	https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/015-1a-BH-003.krn
+scores/chopin/nocturnes/op-55-no-2.mxl	9608	Nocturne in E-flat major, Op. 55 No. 2	降E大调夜曲 Op. 55 No. 2	Frédéric Chopin	肖邦	Nocturnes	夜曲	5		CC BY 4.0	The Fryderyk Chopin Institute, chopinscores.org	https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/055-1a-Sm-002.krn

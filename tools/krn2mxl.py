@@ -65,9 +65,10 @@ def shape(base):
 
 
 def pitch(tok):
-    m = re.search(r'([a-gA-G])\1*', tok)
-    if not m:
+    runs = list(re.finditer(r'([a-gA-G])\1*', tok))
+    if len(runs) != 1:  # “16bc-”这样混着两个音名的是录入打错
         return None
+    m = runs[0]
     s = m[0]
     octave = 3 + len(s) if s[0].islower() else 4 - len(s)
     acc = re.match(r'(#+|-+)?', tok[m.end():])[0]
@@ -97,6 +98,8 @@ class Krn:
         for x in todo:
             if not x.get('why'):
                 sys.exit(f'修正缺少 why：{x}')
+            if x['why'].startswith('@'):  # 反复用到的依据写在 [why] 里
+                x['why'] = fix['why'][x['why'][1:]]
         self.apply([x for x in todo if 'line' in x])
         self.parse()
         self.number()
@@ -230,6 +233,9 @@ class Krn:
             return say(f'{x["note"]} 时值改为 {float(dur):g} 拍')
         if 'tie' in x:
             nxt = follow(n, k)
+            if not nxt and not x['tie'] and tie in ('[', '_'):
+                n.pitches[k] = (q, {'_': ']'}.get(tie), vis, own)
+                return say(f'{x["note"]} 去掉没有接上的延音线')
             if not nxt:
                 sys.exit(f'后面没有可以连的同音：{x}')
             m, i = nxt
@@ -811,6 +817,10 @@ def xml(k, fix, name):
     return '\n'.join(o)
 
 
+def height(q):
+    return q[2], 'CDEFGAB'.index(q[0]), q[1]
+
+
 def note_xml(n, st, voice, dur, stem, end):
     out = []
     pre = '<grace' + (' slash="yes"' if n.slash else '') + '/>' if n.grace else ''
@@ -819,7 +829,8 @@ def note_xml(n, st, voice, dur, stem, end):
         full = n.start is not None and dur == end and n.type == 1
         return [f'<note><rest{" measure=" + chr(34) + "yes" + chr(34) if full else ""}/>{length}<voice>{voice}</voice><type>{TYPES[n.type]}</type>'
                 + '<dot/>' * n.dots + time_mod(n) + f'<staff>{st}</staff></note>']
-    for i, ((step, alter, octave), tie, vis, own) in enumerate(n.pitches):
+    low = min((p[0] for p in n.pitches), key=height)  # Staveflow 看最低音上的符杠
+    for i, ((step, alter, octave), tie, vis, own) in enumerate(sorted(n.pitches, key=lambda p: (p[3] != n.dur, *height(p[0])))):  # 第一个音决定后面的位置，时值要是整个和弦的
         length = '' if n.grace else f'<duration>{dur if own == n.dur else round(own * DIV)}</duration>'
         ty, dots = vis or (n.type, n.dots)
         ties = {'[': ['start'], ']': ['stop'], '_': ['stop', 'start']}.get(tie, [])
@@ -834,7 +845,7 @@ def note_xml(n, st, voice, dur, stem, end):
                    + f'<pitch><step>{step}</step>' + (f'<alter>{alter}</alter>' if alter else '') + f'<octave>{octave}</octave></pitch>'
                    + length + ''.join(f'<tie type="{x}"/>' for x in ties) + f'<voice>{voice}</voice><type>{TYPES.get(ty, "256th")}</type>' + '<dot/>' * dots
                    + ('' if n.grace or vis else time_mod(n)) + (f'<stem>{stem}</stem>' if stem else '') + f'<staff>{st}</staff>'
-                   + (f'<beam number="1">{n.beam}</beam>' if n.beam and i == 0 else '')
+                   + (f'<beam number="1">{n.beam}</beam>' if n.beam and (step, alter, octave) == low else '')
                    + (f'<notations>{nota}</notations>' if nota else '') + '</note>')
     return out
 
@@ -883,7 +894,12 @@ def meta_toml(k, fix, name):
     many = lambda xs: '[]' if not xs else '[\n' + ''.join(f'    {q(x)},\n' for x in xs) + ']'
     changes = []
     for ln, old, new in k.sics:
-        changes.append((k.bar_of(ln), f'“{old}”改为“{new}”', '来源注明初版此处印错，照录入者的更正'))
+        a, b = ([show(q) for q in map(pitch, t.split(' ')) if q] for t in (old, new))
+        gone, come = [x for x in a if x not in b], [x for x in b if x not in a]
+        n = next((n for bar in k.bars for n in bar.notes if n.line == ln), None)
+        at = '' if n is None else f'@{float(n.start - next(x for x in reversed(k.bars) if x.line < ln).start):g} '
+        changes.append((k.bar_of(ln), at + (f'{"+".join(gone)} 改为 {"+".join(come)}' if gone and come else f'去掉 {"+".join(gone)}' if gone else f'补上 {"+".join(come)}' if come else f'“{old}”改为“{new}”'),
+                        '来源注明初版此处印错，照录入者的更正'))
     both = sorted(changes + k.changes, key=lambda c: int(re.match(r'\d+', c[0])[0]))
     lines = []
     for bar, what, why in both:  # 同一小节、同一依据的并成一条
@@ -956,6 +972,8 @@ def main():
     if a.v:
         for ln, old, new in k.sics:
             print(f'提示：第 {number(ln)} 小节（krn 第 {ln} 行）：来源注明印错，“{old}”改为“{new}”')
+        for x in [v for key, vs in k.meta.items() if key.startswith('SIC') for v in vs]:
+            print(f'提示：来源的总注 SIC：{x}')
         for ln, msg in sorted(set(k.info)):
             print(f'提示：第 {number(ln)} 小节（krn 第 {ln} 行）：{msg}')
     full = sum(not b.implicit for b in k.bars)

@@ -1,0 +1,35 @@
+out = "nocturnes/op-15-no-3"
+title = "Nocturne in G minor, Op. 15 No. 3"
+title_zh = "g小调夜曲 Op. 15 No. 3"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig 1834（初版）"
+status = "checked"
+fix = [
+  { bar = 75, hand = "LH", at = 1, add = "C#1", dur = 1, why = "@oct" },
+  { bar = 76, hand = "LH", at = 1, add = "C#1", dur = 1, why = "@oct" },
+  { bar = 97, hand = "LH", at = 1, note = "Eb2", to = "E2", why = "@e" },
+  { bar = 113, hand = "LH", at = 1, note = "Eb2", to = "E2", why = "@e" },
+  { bar = 130, hand = "RH", at = 2, note = "A4", to = "", why = "法国初版和现代版 MIDI 都没有这个音" },
+  { bar = 131, hand = "RH", at = 1, note = "F4", tie = true, why = "左手的 F3 连过小节线，右手的八度漏了；第 147 小节相同段落两个音都连着，MIDI 也不重弹" },
+  { bar = 132, hand = "LH", at = 2, note = "E3", tie = false, why = "@slur" },
+  { bar = 133, hand = "LH", at = 0, note = "D3", tie = true, why = "@d" },
+  { bar = 134, hand = "LH", at = 0, note = "D3", dur = 3, why = "@d" },
+  { bar = 134, hand = "LH", at = 0, note = "D3", tie = true, why = "@d" },
+  { bar = 137, hand = "RH", at = 0, note = "C5", tie = true, why = "法国初版和 MIDI 都连到下一小节，左手的 C4 也连着" },
+  { bar = 147, hand = "RH", at = 2, note = "G3", to = "Bb3", why = "法国初版、MIDI 和第 131 小节相同段落都是降 B" },
+  { bar = 148, hand = "LH", at = 2, note = "E3", tie = false, why = "@slur" },
+  { bar = 149, hand = "LH", at = 0, note = "D3", tie = true, why = "和右手的 D4 平行保持；第 133 小节相同，MIDI 也不重弹" },
+  { bar = 151, hand = "LH", at = 2, note = "D2", to = "", why = "法国初版的 D2 保持三拍，MIDI 也不重弹" },
+  { bar = 151, hand = "LH", at = 0, note = "D2", dur = 3, why = "法国初版的 D2 保持三拍，MIDI 也不重弹" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过：法国初版漏的升降号和 MIDI 比过，本版正确",
+  "和一份人工录入的现代版 MIDI 比较音高，差异逐条看过；第 56 小节 Bb3、第 57 小节 Eb5 在 MIDI 里是还原，两种初版都有降号且合乎和声，照初版",
+  "用 check.py --twins 找出曲中相近的小节互相核对，剩下的差别都是作曲家写的变化",
+  "用 Staveflow 渲染看过第 20–23、74–76、150–152 小节",
+]
+[why]
+oct = "法国初版写明低八度同奏，MIDI 也有低八度"
+e = "来源注明初版此处印错；和声是 E 大三和弦，MIDI 也是还原 E"
+slur = "录入时把连线当成了延音线：下一小节没有同音"
+d = "法国初版左右手的 D 都连续保持到第 135 小节，MIDI 也不重弹；本版左手漏了延音线"
