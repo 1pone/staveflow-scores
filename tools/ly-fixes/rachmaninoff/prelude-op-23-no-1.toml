@@ -18,7 +18,127 @@ new = '''\grace \relative c, { fis8[( cis'8] }'''
 why = "同上：倚音直接写在第 1 小节开头（Gutheil 版的位置）"
 
 [[edit]]
-old = '''\partial 16 s16 |'''
-new = ''''''
-count = 2
-why = "同上：力度、踏板等声部里对应的空白小节一并去掉"
+old = '''LHtwo = \relative c {
+  \partial 16 s16 |'''
+new = '''LHtwo = \relative c {'''
+why = '同上：力度、踏板等声部里对应的空白小节一并去掉'
+
+[[edit]]
+old = '''\tempo \markup \huge "Largo." 4 = 58
+  \partial 16 s16 |'''
+new = '''\tempo \markup \huge "Largo." 4 = 58'''
+why = '同上：力度、踏板等声部里对应的空白小节一并去掉'
+
+[[edit]]
+old = '''\temporary \omit DynamicText
+
+  \cadenzaOn #(skip-of-length LHgraceA) \cadenzaOff'''
+new = '''\temporary \omit DynamicText
+
+  #(skip-of-length LHgraceA)'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceB) \cadenzaOff
+  <c d fis d'>2.\p) <a a'>4( |'''
+new = '''  #(skip-of-length LHgraceB)
+  <c d fis d'>2.\p) <a a'>4( |'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceC) \cadenzaOff
+  <b cis b'>2--\mf( <a fis' a>\mp) |'''
+new = '''  #(skip-of-length LHgraceC)
+  <b cis b'>2--\mf( <a fis' a>\mp) |'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn \LHgraceA \cadenzaOff'''
+new = '''  \LHgraceA'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn \LHgraceB \cadenzaOff'''
+new = '''  \LHgraceB'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn \LHgraceC \cadenzaOff'''
+new = '''  \LHgraceC'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceA) \cadenzaOff
+
+  \barNumberCheck 24'''
+new = '''  #(skip-of-length LHgraceA)
+
+  \barNumberCheck 24'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceB) \cadenzaOff
+  d'\pp a e' c f a, fis' fis, a fis b d, c' fis, cis' a |'''
+new = '''  #(skip-of-length LHgraceB)
+  d'\pp a e' c f a, fis' fis, a fis b d, c' fis, cis' a |'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceC) \cadenzaOff
+  \oH gis16\pp <fis, cis'> fis' q eis q fis q'''
+new = '''  #(skip-of-length LHgraceC)
+  \oH gis16\pp <fis, cis'> fis' q eis q fis q'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceA) \cadenzaOff
+
+  s1*2 |'''
+new = '''  #(skip-of-length LHgraceA)
+
+  s1*2 |'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceB) \cadenzaOff
+  s1 |'''
+new = '''  #(skip-of-length LHgraceB)
+  s1 |'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceC) \cadenzaOff
+  s1 |'''
+new = '''  #(skip-of-length LHgraceC)
+  s1 |'''
+why = '同上：各声部里的自由节拍开关一并去掉，装饰音群照旧占时值'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceA) \cadenzaOff
+
+  % allow LilyPond decide potential line breaks within bars
+  % otherwise impossible to achieve ragged-* settings
+  s2\ff \bar "" s2 |'''
+new = '''  #(skip-of-length LHgraceA)
+  \set Timing.measurePosition = #(ly:make-moment 0)
+
+  % allow LilyPond decide potential line breaks within bars
+  % otherwise impossible to achieve ragged-* settings
+  s2\ff \bar "" s2 |'''
+why = '印刷谱第 23–24、25–26、27–28 小节之间有小节线；来源用 \cadenzaOn 塞装饰音群，小节线被关掉、两小节连成一个。去掉自由节拍，装饰音群走完后把小节内位置归零，小节线仍落在原处'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceB) \cadenzaOff
+  s1\p |'''
+new = '''  #(skip-of-length LHgraceB)
+  \set Timing.measurePosition = #(ly:make-moment 0)
+  s1\p |'''
+why = '印刷谱第 23–24、25–26、27–28 小节之间有小节线；来源用 \cadenzaOn 塞装饰音群，小节线被关掉、两小节连成一个。去掉自由节拍，装饰音群走完后把小节内位置归零，小节线仍落在原处'
+
+[[edit]]
+old = '''  \cadenzaOn #(skip-of-length LHgraceC) \cadenzaOff
+  s4.\> s8\! \bar "" s2 |'''
+new = '''  #(skip-of-length LHgraceC)
+  \set Timing.measurePosition = #(ly:make-moment 0)
+  s4.\> s8\! \bar "" s2 |'''
+why = '印刷谱第 23–24、25–26、27–28 小节之间有小节线；来源用 \cadenzaOn 塞装饰音群，小节线被关掉、两小节连成一个。去掉自由节拍，装饰音群走完后把小节内位置归零，小节线仍落在原处'
