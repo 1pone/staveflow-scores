@@ -1,0 +1,25 @@
+title = "Piano Sonata No. 11 in A major, K. 331 – II. Menuetto"
+title_zh = "第11号钢琴奏鸣曲 K. 331 第二乐章（小步舞曲）"
+aliases = ["K. 331 menuetto", "莫扎特A大调奏鸣曲小步舞曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/10/29-613)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV331/KV331_2_1_menuetto/KV331_2_1_menuetto.ly"
+edition = "Breitkopf & Härtel（旧全集版）"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI（按书写顺序）比较：一致",
+    "和 craigsapp/mozart-piano-sonatas（旧全集版，仅用于比较）逐音比较：只剩第 99 小节一处，扫描件上是 B3，这份录入写成 D4",
+    "和 DCMLab/mozart_piano_sonatas（新全集版，仅用于比较）比较：上面改的第 10、18、98、99 小节都和新全集版一致；剩下的不同是倚音记法、第 73–77 小节左手两个声部共用一个音头的记法、第 95 小节低声部（旧全集版 D4，新全集版 E4）、第 98 小节高音（旧全集版 F#5）和结尾房子的记法，照旧全集版",
+    "第 10、18、95、98、99 小节看过旧全集版第 20 系列扫描件（巴伐利亚州立图书馆 bsb11363278，第 134、135 页），没有整个乐章逐小节通读",
+    "演奏顺序：小步舞曲两段各反复，三声中部两段各反复，D.C. 后小步舞曲不反复，到第 48 小节结束",
+    "用 Staveflow 渲染看过开头、第 3–5 小节和第 94–96 小节",
+]
+changes = [
+    "第 10 小节左手第 1 拍低音 D3 改为 E3：旧全集版扫描件、两份独立录入都是 E3",
+    "第 18 小节左手第 1 拍补 E4（和 G#4 一起）：旧全集版扫描件和两份独立录入都有",
+    "第 98、99 小节右手低声部第 2 拍 D4 改为 B3：旧全集版扫描件两小节都是 B3，新全集版录入也是",
+    "D.C. 之后在第 48 小节结束（来源只写了 Menuetto D.C.）",
+    "速度取四分音符 = 120（来源没有数值）",
+]
+issues = []
