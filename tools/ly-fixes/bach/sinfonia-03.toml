@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV789/bwv789/bwv789.ly"
+out = "scores/bach/sinfonias/no-03-bwv-789.mxl"
+title = "Sinfonia No. 3 in D major, BWV 789"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72
+
+[[edit]]
+old = '''a2(   a16) g fis g a g a b |'''
+new = '''a2~   a16 g fis g a g a b |'''
+why = "第 17 小节：二分音符 A4 到下一拍首个 A4 源文件记成连线，Bach-Gesellschaft 版（第 3 卷第 22 页）是延音线，A4 不重弹"
