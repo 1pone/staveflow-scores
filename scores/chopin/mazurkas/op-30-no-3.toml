@@ -1,0 +1,25 @@
+title = "Mazurka in D-flat major, Op. 30 No. 3"
+title_zh = "降D大调玛祖卡 Op. 30 No. 3"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/030-1-BH-003.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "用 Staveflow 渲染看过第 39–40 小节",
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "反复记号和 Mikuli 版扫描页一致",
+]
+changes = [
+    "第 39 小节右手 @0 Gb5 改为 G5：两个初版漏了还原号；Mikuli 版印了还原 G，ksnortum 版同，这几处的和声是 G 大三和弦或属七",
+    "第 53 小节右手 @2.5 Gb4 改为 G4：两个初版漏了还原号；Mikuli 版印了还原 G，ksnortum 版同，这几处的和声是 G 大三和弦或属七",
+    "第 55 小节第 55 小节左手第 3 拍补和弦 G3、降 B3、E4：来源在这里录成休止符，小节时值对不上；法国初版和 Mikuli 版是同一和弦",
+    "第 55 小节右手 @0.75 Gb5 改为 G5：两个初版漏了还原号；Mikuli 版印了还原 G，ksnortum 版同，这几处的和声是 G 大三和弦或属七",
+    "第 62 小节右手 @2.5 Db5 不连到下一个同音：法国初版、Mikuli 版和 ksnortum 版一致，只有德国初版的录入不同",
+    "第 67 小节右手 @2.75 Eb5 连到下一个同音：法国初版、Mikuli 版和 ksnortum 版一致，只有德国初版的录入不同",
+    "速度：来源只有 Allegro non troppo，按常见演奏取 ♩=144",
+]
+issues = []
