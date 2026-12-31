@@ -17,6 +17,7 @@ fix = [
   { bar = 131, hand = "RH", at = 0, note = "E4", tie = true, why = "@t131" },
   { bar = 132, hand = "RH", at = 0, note = "E4", tie = true, why = "@t131" },
   { bar = 133, hand = "RH", at = 0, note = "E4", tie = true, why = "@t131" },
+  { bar = 133, hand = "RH", at = 0, note = "E5", tie = true, why = "@t131" },
 ]
 checks = [
   "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
