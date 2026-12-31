@@ -1,0 +1,26 @@
+source = "ftp/BachJS/BWV792/bwv792/bwv792.ly"
+out = "scores/bach/sinfonias/no-06-bwv-792.mxl"
+title = "Sinfonia No. 6 in E major, BWV 792"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 76
+
+[[edit]]
+old = '''gis2.\fermata \bar "|."'''
+new = '''gis2.~\fermata gis4. \bar "|."'''
+why = "末小节（第 41 小节）：源文件只记了附点二分音符，少了延音的附点四分音符（整小节 9/8），依 Bach-Gesellschaft 版（第 3 卷第 27 页）补上"
+
+[[edit]]
+old = '''gis4. r cis,8 dis4 |
+  e2. |'''
+new = '''gis4. r cis,8 dis4 |
+  e2.~ e4. |'''
+why = "末小节（第 41 小节）：源文件只记了附点二分音符，少了延音的附点四分音符（整小节 9/8），依 Bach-Gesellschaft 版（第 3 卷第 27 页）补上"
+
+[[edit]]
+old = '''e2.\fermata |'''
+new = '''e2.~\fermata e4. |'''
+why = "末小节（第 41 小节）：源文件只记了附点二分音符，少了延音的附点四分音符（整小节 9/8），依 Bach-Gesellschaft 版（第 3 卷第 27 页）补上"
