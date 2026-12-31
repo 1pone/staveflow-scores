@@ -1,0 +1,135 @@
+out = "polonaises/op-22"
+title = "Andante spianato and Grande Polonaise brillante in E-flat major, Op. 22"
+title_zh = "降E大调平稳的行板与华丽的大波兰舞曲 Op. 22"
+aliases = ["Andante spianato", "Grande Polonaise brillante", "平稳的行板", "华丽的大波兰舞曲", "大波兰舞曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版，钢琴声部，乐队全奏处为钢琴缩编；即独奏钢琴版本）"
+status = "checked"
+tempo = { 1 = 103.5, 67 = 104, 97 = 103.5, 111 = 104, 115 = 126, 131 = 96 }
+changes = ["速度：行板按原版附点四分音符 = 69，Semplice 段原版无数值取四分音符 = 104；波兰舞曲按原版 Allegro molto 四分音符 = 126、Meno mosso 四分音符 = 96", "乐谱是钢琴独奏版本：钢琴声部连同全奏段的钢琴缩编，可以不带乐队完整演奏"]
+checks = [
+  "钢琴独奏版本的判断：德国初版标题注明带乐队伴奏，但钢琴声部里含有全奏段（Tutti）的钢琴缩编，法国初版题为 pour le Piano，Kullak 版脚注也说可以不带乐队演奏；本曲取的就是这份钢琴声部",
+  "对照公版扫描（Kullak 注释版，G. Schirmer 1881，14 页谱面）从第 1 小节到第 393 小节逐小节通读；该版把第 357–374 小节记成反复，初版写开，演奏顺序一致",
+  "和 NIFC 录入的法国初版（Schlesinger）按小节比对过差异：两份不一致处以 Kullak 版核对，其中第 5、121、187、188、209 小节确认德国初版一侧正确",
+  "第 175、176、319、320 小节的自由跑句按左手拍点重排时值，第 246 小节华彩倚音写成占时值的音",
+  "渲染看过开头、跑句和结尾",
+]
+issues = [
+  "第 56、100 小节后半的二分音符两种初版都是 F#4，Kullak 版是 A4；保留初版",
+  "第 127 小节和弦两种初版是三个音（Ab5 D6 Ab6），Kullak 版多一个音头；保留初版",
+  "第 78 小节 B4、第 96 小节 D3 录入是四分音符，Kullak 版是二分音符；只差时值，保留初版",
+  "第 176、320 小节跑句后段的 E 按小节内沿用读作 Eb，F 读作还原 F；录入的德国初版没有标全",
+  "以上改音只以 Kullak 版（及本曲对应段落、法国初版）为依据，没有拿德国初版的扫描逐页核对",
+]
+
+fix = [
+  { line = 1083, find = "16ddfLL", replace = "16dddLL", note = "第 63 小节右手第一个音 D6（录入写坏，整个音丢了）", why = "@d63" },
+  { line = 3852, find = "24anaLL", replace = "24aanLL", note = "第 243 小节右手补回 A5（录入写坏，整个音丢了）", why = "@a243" },
+  { line = 3927, find = "8qqff#", replace = "8qqffn", note = "第 246 小节华彩里 A5、G5 之后的 F 是还原 F", why = "@f246" },
+  { line = 3934, find = "8qqff#", replace = "8qqffn", note = "第 246 小节华彩后半的 F 同样是还原 F", why = "@f246" },
+  { line = 6204, find = "8ccL (>12c", replace = "8ccL (>8c", note = "第 353 小节左手低八度 C4 补足八分音符", why = "@c353" },
+  { line = [2580, 2586], find = "248%6", replace = "48", note = "第 175 小节跑句按两个半拍排时值（6 个、4 个音），合起来正好占第三拍", why = "@run" },
+  { line = [2588, 2592], find = "248%6", replace = "32", note = "同上", why = "@run" },
+  { line = [2595, 2608], find = "248%6", replace = "48", note = "第 176 小节跑句按左手的八分、十六分位置分组排时值，占满前两拍", why = "@run" },
+  { line = [2610, 2611], find = "248%6", replace = "32", note = "同上", why = "@run" },
+  { line = [2613, 2623], find = "248%6", replace = "40", note = "同上", why = "@run" },
+  { line = [5436, 5442], find = "248%6", replace = "48", note = "第 319 小节跑句时值同第 175 小节", why = "@run" },
+  { line = [5444, 5448], find = "248%6", replace = "32", note = "同上", why = "@run" },
+  { line = [5452, 5464], find = "248%6", replace = "48", note = "第 320 小节跑句时值同第 176 小节", why = "@run" },
+  { line = [5466, 5467], find = "248%6", replace = "32", note = "同上", why = "@run" },
+  { line = [5469, 5479], find = "248%6", replace = "40", note = "同上", why = "@run" },
+  { line = 2588, find = ".\t.\t32", replace = "8rD\t.\t32", note = "同上", why = "@run" },
+  { line = 2587, find = "8rD\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 2595, find = ".\t.\t48", replace = "(8EE-'</L\t.\t48", note = "同上", why = "@run" },
+  { line = 2597, find = "(8EE-'</L\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 2604, find = ".\t.\t48", replace = "16e-\\L 16G\\\t.\t48", note = "同上", why = "@run" },
+  { line = 2603, find = "16e-\\L 16G\\\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 2610, find = ".\t.\t32", replace = "16e-\\JJ 16G\\\t.\t32", note = "同上", why = "@run" },
+  { line = 2609, find = "16e-\\JJ 16G\\\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 2613, find = ".\t.\t40", replace = "8gL 8B-\t.\t40", note = "同上", why = "@run" },
+  { line = 2612, find = "8gL 8B-\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 2619, find = ".\t.\t40", replace = "8e- 8G\t.\t40", note = "同上", why = "@run" },
+  { line = 2618, find = "8e- 8G\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 5444, find = ".\t.\t32", replace = "8rD\t.\t32", note = "同上", why = "@run" },
+  { line = 5443, find = "8rD\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 5452, find = ".\t.\t48", replace = "(>/8EE-'<L\t.\t48", note = "同上", why = "@run" },
+  { line = 5454, find = "(>/8EE-'<L\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 5461, find = ".\t.\t48", replace = "16e-\\L 16G\\\t.\t48", note = "同上", why = "@run" },
+  { line = 5460, find = "16e-\\L 16G\\\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 5466, find = ".\t.\t32", replace = "16e-\\JJ 16G\\\t.\t32", note = "同上", why = "@run" },
+  { line = 5465, find = "16e-\\JJ 16G\\\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 5469, find = ".\t.\t40", replace = "8gL 8B-\t.\t40", note = "同上", why = "@run" },
+  { line = 5468, find = "8gL 8B-\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { line = 5475, find = ".\t.\t40", replace = "8e- 8G\t.\t40", note = "同上", why = "@run" },
+  { line = 5474, find = "8e- 8G\t.\t.\t.\t.", replace = "", note = "同上", why = "@run" },
+  { bar = 33, hand = "LH", at = 2.25, note = "D4", to = "D#4", why = "@acc" },
+  { bar = 33, hand = "LH", at = 2.75, note = "D4", to = "D#4", why = "@acc" },
+  { bar = 34, hand = "LH", at = 2.25, note = "D6", to = "D#6", why = "@acc" },
+  { bar = 34, hand = "LH", at = 2.75, note = "D6", to = "D#6", why = "@acc" },
+  { bar = 35, hand = "RH", at = 2, note = "D5", to = "D#5", why = "@acc" },
+  { bar = 35, hand = "RH", at = 2.75, note = "D5", to = "D#5", why = "@acc" },
+  { bar = 35, hand = "LH", at = 2.75, note = "D3", to = "D#3", why = "@acc" },
+  { bar = 52, hand = "RH", at = 1.75, note = "E5", to = "Eb5", why = "@acc" },
+  { bar = 120, hand = "RH", at = 2, note = "Bb5", to = "B5", why = "@nat" },
+  { bar = 145, hand = "RH", at = 1.375, note = "D6", to = "Eb6", why = "@par" },
+  { bar = 159, hand = "RH", at = 2.167, note = "Gb5", to = "G5", why = "@nat" },
+  { bar = 303, hand = "RH", at = 2.167, note = "Gb5", to = "G5", why = "@nat" },
+  { bar = 171, hand = "RH", at = 2.231, note = "Eb5", to = "E5", why = "@nat" },
+  { bar = 315, hand = "RH", at = 2.231, note = "Eb5", to = "E5", why = "@nat" },
+  { bar = 175, hand = "RH", at = 2.417, note = "Db5", to = "D5", why = "@nat" },
+  { bar = 319, hand = "RH", at = 2.417, note = "Db5", to = "D5", why = "@nat" },
+  { bar = 176, hand = "RH", at = 1.3, note = "E6", to = "Eb6", why = "@acc" },
+  { bar = 176, hand = "RH", at = 1.8, note = "E6", to = "Eb6", why = "@acc" },
+  { bar = 320, hand = "RH", at = 1.3, note = "E6", to = "Eb6", why = "@acc" },
+  { bar = 176, hand = "RH", at = 1.7, note = "F#6", to = "F6", why = "@nat" },
+  { bar = 176, hand = "RH", at = 2, note = "B5", to = "Bb5", why = "@acc" },
+  { bar = 320, hand = "RH", at = 1.7, note = "F#6", to = "F6", why = "@nat" },
+  { bar = 180, hand = "RH", at = 2.667, note = "G5", to = "F5", why = "@par" },
+  { bar = 184, hand = "RH", at = 2.375, note = "Eb5", to = "E5", why = "@nat" },
+  { bar = 207, hand = "LH", at = 1.333, note = "Bb3", to = "B3", why = "@nat" },
+  { bar = 208, hand = "LH", at = 1.333, note = "Bb3", to = "B3", why = "@nat" },
+  { bar = 212, hand = "RH", at = 1, note = "F6", to = "F5", why = "@par" },
+  { bar = 215, hand = "RH", at = 2.833, note = "G6", to = "F6", why = "@par" },
+  { bar = 226, hand = "RH", at = 2.75, note = "D5", to = "Eb5", why = "@par" },
+  { bar = 238, hand = "RH", at = 2.217, note = "D6", to = "Db6", why = "@acc" },
+  { bar = 238, hand = "RH", at = 2.478, note = "G6", to = "Gb6", why = "@acc" },
+  { bar = 238, hand = "RH", at = 2.826, note = "D7", to = "Db7", why = "@acc" },
+  { bar = 258, hand = "RH", at = 1.5, note = "Ab4", to = "A4", why = "@nat" },
+  { bar = 266, hand = "RH", at = 0, note = "Db4", to = "D4", why = "@nat" },
+  { bar = 266, hand = "RH", at = 1, note = "Db5", to = "D5", why = "@nat" },
+  { bar = 266, hand = "RH", at = 2, note = "Db6", to = "D6", why = "@nat" },
+  { bar = 266, hand = "RH", at = 2.5, note = "Db6", to = "D6", why = "@nat" },
+  { bar = 269, hand = "RH", at = 0.5, note = "Ab4", to = "A4", why = "@nat" },
+  { bar = 269, hand = "RH", at = 0.75, note = "Ab4", to = "A4", why = "@nat" },
+  { bar = 269, hand = "RH", at = 1, note = "Ab4", to = "A4", why = "@nat" },
+  { bar = 334, hand = "RH", at = 1.5, note = "F4", to = "Eb4", why = "@par" },
+  { bar = 337, hand = "RH", at = 1, note = "Bb5", to = "B5", why = "@par" },
+  { bar = 366, hand = "RH", at = 2.5, note = "Bb5", to = "B5", why = "@par" },
+  { bar = 351, hand = "LH", at = 1.5, note = "C4", to = "Cb4", why = "@acc" },
+  { bar = 351, hand = "LH", at = 2, note = "C4", to = "Cb4", why = "@acc" },
+  { bar = 351, hand = "LH", at = 2.5, note = "C4", to = "Cb4", why = "@acc" },
+  { bar = 378, hand = "LH", at = 2, note = "B3", to = "Bb3", why = "@acc" },
+  { bar = 378, hand = "LH", at = 2.5, note = "B3", to = "Bb3", why = "@acc" },
+  { bar = 378, hand = "LH", at = 2.5, note = "B2", to = "Bb2", why = "@acc" },
+  { bar = 382, hand = "LH", at = 2, note = "B4", to = "Bb4", why = "@acc" },
+  { bar = 382, hand = "LH", at = 2.5, note = "B4", to = "Bb4", why = "@acc" },
+  { bar = 382, hand = "LH", at = 2.5, note = "B3", to = "Bb3", why = "@acc" },
+  { bar = 192, hand = "LH", at = 2.5, add = "Db1", dur = 0.5, why = "@oct" },
+  { bar = 193, hand = "LH", at = 0, add = "C1", dur = 0.5, why = "@oct" },
+  { bar = 196, hand = "LH", at = 2.5, add = "Eb1", dur = 0.5, why = "@oct" },
+  { bar = 197, hand = "LH", at = 0, add = "D1", dur = 0.5, why = "@oct" },
+  { bar = 328, hand = "LH", at = 2.5, add = "C4", dur = 0.5, why = "@par" },
+  { bar = 284, hand = "RH", at = 0.5, note = "C6", to = "C7", grace = true, why = "@par" },
+  { bar = 246, hand = "RH", at = 3, spread = 1.5, why = "trill 后的华彩有二十多个小音符，应用里倚音一处最多响 12 个，写成占时值的音" },
+]
+
+[why]
+run = "原版是小号音符的自由跑句，录入按固定比例记时值，和左手对不齐、超出小节；Kullak 版里跑句占前面的拍子，后面的音落在下一拍"
+d63 = "Kullak 版（Schirmer 1881）第 63 小节是高八度的 D，和第 107 小节同一处一致"
+a243 = "Kullak 版这里是还原 A，音型单音与八度交替"
+f246 = "Kullak 版印了还原号，之后同音沿用"
+c353 = "Kullak 版和法国初版这里是八度八分音符"
+acc = "Kullak 版印了这个升降号（或按小节内沿用），录入的两种初版里没有（初版漏印或录入漏掉）"
+nat = "Kullak 版印了还原号（或这里没有临时记号），录入或初版有误"
+par = "Kullak 版和本版对应的另一处都是这个音"
+oct = "法国初版和 Kullak 版这里是八度，德国初版只印一个音"
