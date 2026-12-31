@@ -7,3 +7,8 @@ rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
 [[tempo]]
 measure = 0
 quarter = 63
+
+[[edit]]
+old = "\\clef treble c'8 r16 <f' g'>[ <e' g'> <d' f' g'>] <c' e' g'>8 \\clef bass"
+new = "\\clef treble c'8 r16 <f' g'>[ <e' g'> <d' f' g'>] <c' e'>8 \\clef bass"
+why = "第 33 小节左手第一个和弦去掉 G4：来源所据的全集版只印 C4 E4（第 31 小节才有 G4）"
