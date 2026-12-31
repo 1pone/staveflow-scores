@@ -8,7 +8,7 @@ source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b
 edition = "Mozart Album: Zongorára, Zeneműkiadó, Budapest 1951（来源所注；结尾几小节是后人补完的通行版本）"
 status = "checked"
 checks = [
-    "和 LilyPond 由同一源文件生成的 MIDI 比较：改音之前音高和起点全部一致，改音之后只差下面两处",
+    "和 LilyPond 由同一源文件生成的 MIDI 比较：改音之前音高和起点全部一致，改音之后只差下面几处",
     "演奏顺序：第三段两次反复，第二个反复有两个房子",
     "用 Staveflow 渲染看过开头和靠后的一处",
     "全曲逐小节对照莫扎特全集旧版（Breitkopf & Härtel 1878，bsb11363278 第 220–223 页）：改过下面几处后音符、反复和房子都一致；第 33、42 小节早先改的两个降 B 全集也这样印",
