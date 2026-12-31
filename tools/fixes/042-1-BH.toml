@@ -1,0 +1,38 @@
+out = "waltzes/op-42"
+title = "Waltz in A-flat major, Op. 42"
+title_zh = "降A大调圆舞曲 Op. 42"
+aliases = ["Grande Valse", "Two-Four Waltz", "Waltz No. 5", "大圆舞曲", "二拍子圆舞曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 252 }
+changes = ["速度：来源只有 Vivace，按常见演奏取附点二分音符 84（♩=252）"]
+fix = [
+  { bar = 86, hand = "RH", at = 2, note = "Bb6", to = "C7", why = "@m" },
+  { bar = 87, hand = "RH", at = 2.5, note = "Fb5", to = "F5", why = "高八度的降 F 之后这里没有印降号，录入照着管了下来；法国版、现代版和第 171 小节的同一句都是还原 F" },
+  { bar = 117, hand = "RH", at = 1.5, note = "F5", to = "G5", why = "@m" },
+  { bar = 121, hand = "RH", at = 0, note = "Eb4", tie = true, why = "漏录延音线：法国版和现代版都延到下一小节" },
+  { bar = 124, hand = "LH", at = 1, note = "F4", to = "Eb4", why = "@m" },
+  { bar = 124, hand = "LH", at = 2, note = "F4", to = "Eb4", why = "@m" },
+  { bar = 141, hand = "LH", at = 2, note = "Ab3", nth = 1, tie = true, why = "漏录延音线：法国版和现代版都连着" },
+  { bar = 156, hand = "LH", at = 1, note = "Db3", to = "D3", why = "@d" },
+  { bar = 156, hand = "LH", at = 2, note = "Db3", to = "D3", why = "@d" },
+  { line = 1030, find = "[<16qqfnLL/", replace = ".", note = "第 160 小节与和弦相连的倚音 F4、B4 改成和弦的琶音记号", why = "@a" },
+  { line = 1031, find = "[<16qqbn", replace = ".", note = "同上", why = "@a" },
+  { line = 1034, find = "2b] 2f]", replace = "2b: 2f:", note = "同上", why = "@a" },
+  { bar = 165, hand = "LH", at = 0, note = "C4", to = "Eb2", why = "@m" },
+  { bar = 170, hand = "RH", at = 1.5, note = "G6", to = "Eb6", why = "@m" },
+  { bar = 260, hand = "RH", at = 1.5, add = "Ab5", dur = 0.5, why = "@ab" },
+  { bar = 260, hand = "RH", at = 2, add = "Ab5", dur = 1, why = "@ab" },
+]
+checks = [
+  "和法国版（Pacini）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "两种初版一致、现代版不同的音（第 90–92、153、182、203、218、231、247 小节等）照初版",
+  "来源把反复全部写开，共 289 小节",
+  "用 Staveflow 渲染看过第 159–162 小节",
+]
+[why]
+m = "法国版和现代版都是这样，同一段别处的写法也相同"
+d = "同一小节低八度的 D 是还原的，和声是 G 属七；现代版也是还原 D"
+a = "写开的琶音，照抄会弹两遍"
+ab = "漏音：法国版和现代版都有降 A（和低音降 F 构成增六和弦）"
