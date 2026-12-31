@@ -9,9 +9,10 @@ LilyPond（Mutopia）来源见 [ly-README.md](ly-README.md)。收录规则见 [C
 | `check.py` | 检查一份 .mxl，或逐音比较同一首的几个版本；.mxl 来自哪里都行 |
 | `mid2mxl.py` | MIDI → 只供比较用的 .mxl |
 | `index.py` | 生成 `index.tsv` |
+| `align.py` | 把演奏录音的 MIDI 和 .mxl 对齐，找两边不一样的音 |
 | `test_krn2mxl.py` | `krn2mxl.py` 的最小例子检查，改了它就跑一遍 |
 
-都只用标准库，Python 3.11+。下面的命令在仓库根目录运行。
+Python 3.11+；除 `align.py` 要 numpy 外都只用标准库。下面的命令在仓库根目录运行。
 
 ## 准备
 
@@ -73,6 +74,13 @@ python3 -I tools/mid2mxl.py $L/hfmidi/x.mid $W/x-midi.mxl
 
    ```sh
    python3 -I tools/krn2mxl.py $K/064-1a-BH-001.krn && python3 -I tools/check.py scores/chopin/waltzes/op-64-no-1.mxl
+   ```
+
+   有钢琴演奏录音的 MIDI（如 MAESTRO）时可以再对一遍。演奏只作旁证，它和谱不一样的地方回到扫描上下结论。演奏者不弹反复时加 `--no-repeats`。
+
+   ```sh
+   python3 -I tools/align.py x.mxl 演奏1.mid 演奏2.mid
+   python3 -I tools/align.py x.mxl 演奏1.mid 演奏2.mid --show 12 13
    ```
 
 6. **看演奏顺序**：检查输出里的"演奏顺序 1–36 21–35 37–125"要和谱面的反复、房子、D.C.、Fine 对得上。
