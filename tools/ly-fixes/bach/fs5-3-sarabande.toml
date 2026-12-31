@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-sarabande.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-3-sarabande.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 3. Sarabande"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 84

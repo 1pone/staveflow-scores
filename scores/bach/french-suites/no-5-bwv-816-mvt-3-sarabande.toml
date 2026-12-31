@@ -1,0 +1,18 @@
+title = "French Suite No. 5 in G major, BWV 816: 3. Sarabande"
+title_zh = "G大调第五法国组曲 3. 萨拉班德舞曲 BWV 816"
+aliases = ["French Suite 5 Sarabande", "法国组曲第5号 萨拉班德", "法国组曲"]
+level = 3
+license = "Public Domain"
+credit = "Joel Mayes, Mutopia Project (Mutopia-2008/06/17-99)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-sarabande.ly"
+edition = "来源未注明所据版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致",
+    "和 DCMLab 的法国组曲标注语料（非商用许可，只用于比较）逐音比较，有分歧的地方对照一份现代印刷版扫描页（出版社未注明，只用于比较）",
+    "第 3 小节倚音后的节奏：印刷版是附点八分加十六分，和这里一致；第 29 小节只是时值记法不同",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = []
+issues = []

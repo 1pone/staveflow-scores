@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-courante.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-2-courante.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 2. Courante"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 132
+
+[[edit]]
+old = "cis d e cis g b a b"
+new = "cis d e cis g b a g"
+why = "第 15 小节右手第 2 拍末音应为 G4：另一印刷版、DCML、公开 MIDI 三处一致"
+
+[[edit]]
+old = "d b' e, cis'"
+new = "fis d' e, cis'"
+why = "第 25 小节第 3 拍左手应为 F#3、D4：另一印刷版、DCML、公开 MIDI 三处一致"
+
+[[edit]]
+old = "b,8 a b d g d"
+new = "b,8 a b d g b,"
+why = "第 29 小节末音左手应为 B2：另一印刷版、DCML、公开 MIDI 三处一致"

@@ -1,0 +1,21 @@
+title = "French Suite No. 5 in G major, BWV 816: 5. Bourrée"
+title_zh = "G大调第五法国组曲 5. 布列舞曲 BWV 816"
+aliases = ["French Suite 5 Bourree", "法国组曲第5号 布列", "法国组曲"]
+level = 3
+license = "Public Domain"
+credit = "Joel Mayes, Mutopia Project (Mutopia-2008/06/17-99)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-bourree.ly"
+edition = "来源未注明所据版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除改过的地方外一致",
+    "和 DCMLab 的法国组曲标注语料（非商用许可，只用于比较）逐音比较，有分歧的地方对照一份现代印刷版扫描页（出版社未注明，只用于比较）",
+    "改过的第 23 小节之外：第 14、15 小节左手末尾几个音和第 30 小节终止音（DCML 分解成和弦），印刷版都和这里一致，保留",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 23 小节末两音左手应为 E3、G3：另一印刷版和 DCML 一致，也和第 24 小节 A-C-F#-A 的音型对应",
+    "速度取四分音符 = 160（来源没有给出速度，按常见演奏取近似值）",
+]
+issues = []

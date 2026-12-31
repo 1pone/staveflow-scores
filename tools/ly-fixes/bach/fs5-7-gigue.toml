@@ -1,0 +1,84 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-7-gigue.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 7. Gigue"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 100
+
+[[edit]]
+old = "fis8 a16 a8 a16 a8 a16 a8 a16"
+new = "a8 a16 a8 a16 a8 a16 a8 a16"
+why = "第 4 小节开头高声部应为 A5：另一印刷版和 DCML 一致，后三拍都是持续的 A"
+
+[[edit]]
+old = "c16 b8 a16 g8 g16"
+new = "c16 b8 a16 g8.~"
+why = "第 7 小节末的 G5 应连到第 8 小节：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "a8.[ a] g r"
+new = "a8.~[ a] g r"
+why = "第 9 小节下声部两个 A4 应连成一个附点四分：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "s4. r8. r16 r a"
+new = "s4. r16 r a a8 a16"
+why = "第 14 小节后两拍中声部少了一拍：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "d8 d16 d4.~"
+new = "d8 d16~ d4.~"
+why = "第 15 小节 D5 应有延音线：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "d fis a a fis a e8."
+new = "d fis a a fis d e8."
+why = "第 16 小节第 2 拍末音应为 D4：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "fis8 g16 fis8 e16 fis8 g16 fis8 d16"
+new = "fis8 g16 fis8 e16 fis8 g16 fis8 e16"
+why = "第 20 小节末音左手应为 E3：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "e8.[ cis8.] d8"
+new = "d8.[ cis8.] d8"
+why = "第 22 小节开头左手下声部应为 D3：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "b g e g d b"
+new = "b g d g d b"
+why = "第 27 小节第 3 拍左手应为 D3：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "fis, d c b d g d \\voiceOne g b\n    e g"
+new = "fis, d' c b d g d \\voiceOne g b\n    e, g"
+why = "第 35 小节后三拍右手低了一个八度：另一印刷版和 DCML 一致，公开 MIDI 也是如此"
+
+[[edit]]
+old = "a c e d,8 d'16"
+new = "a c e fis,8 d'16"
+why = "第 45 小节第 4 拍应为 F#4：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "e8. f16 cis e cis a d"
+new = "e8.~ e16 cis e cis a d"
+why = "第 47 小节第 3 拍开头应是延续的 E4，不是 F4：另一印刷版和 DCML 一致"
+
+[[edit]]
+old = "e fis a b,8 g'16 c, e g"
+new = "d, fis a b,8 g'16 c, e g"
+why = "第 51 小节首音应为 D5：另一印刷版和 DCML 一致，音型和前后小节一致"
+
+[[edit]]
+old = "<<{d8.~}{s16 a8~}>> <d a>"
+new = "d16~ <d a>8~ <d a>8"
+why = "第一段结尾和弦的延音线在来源里接不上（LilyPond 也报 unterminated tie），改写成同样时值的两个声部，不改音高"
+
+[[edit]]
+old = "<<{g8.~}{s16 d8~}>> <g d>8"
+new = "g16~ <g d>8~ <g d>8"
+why = "全曲结尾和弦同上"

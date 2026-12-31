@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-loure.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-6-loure.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 6. Loure"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 80
+
+[[edit]]
+old = "c4. e8 a4\n"
+new = "cis4. e8 a4\n"
+why = "第 5 小节右手第 3 拍应为 C#5：另一印刷版印有升号，DCML 相同，下方是 A 大三和弦"
+
+[[edit]]
+old = "b4. d8 d4~ d4. c8 d4~"
+new = "b4. d8 b4~ b4. c8 d4~"
+why = "第 10 小节左手上声部第 3 拍起应为 B3：另一印刷版和 DCML 一致，是和弦里延续的 B"

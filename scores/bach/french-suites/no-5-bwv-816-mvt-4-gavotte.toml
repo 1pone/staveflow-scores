@@ -1,0 +1,22 @@
+title = "French Suite No. 5 in G major, BWV 816: 4. Gavotte"
+title_zh = "G大调第五法国组曲 4. 加沃特舞曲 BWV 816"
+aliases = ["French Suite 5 Gavotte", "法国组曲第5号 加沃特", "法国组曲"]
+level = 3
+license = "Public Domain"
+credit = "Joel Mayes, Mutopia Project (Mutopia-2008/06/17-99)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-gavotte.ly"
+edition = "来源未注明所据版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除改过的地方外一致",
+    "和 DCMLab 的法国组曲标注语料（非商用许可，只用于比较）逐音比较，有分歧的地方对照一份现代印刷版扫描页（出版社未注明，只用于比较）",
+    "改过的第 14 小节之外：第 9 小节第 4 拍左手 C4（DCML 为 D4）、第 10 小节第 3 拍（DCML 多一个 G5），印刷版都和这里一致，保留",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "来源里只用来摆琶音记号的隐形声部第二段少写 5 小节，转换时会多出一个反复终点；补足长度，不改任何音",
+    "第 14 小节左手应为 D#4：另一印刷版印有升号，DCML 相同，该处是 B 大三和弦上的进行",
+    "速度取四分音符 = 132（来源没有给出速度，按常见演奏取近似值）",
+]
+issues = []

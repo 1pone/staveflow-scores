@@ -1,0 +1,24 @@
+title = "French Suite No. 5 in G major, BWV 816: 1. Allemande"
+title_zh = "G大调第五法国组曲 1. 阿勒曼德舞曲 BWV 816"
+aliases = ["French Suite 5 Allemande", "法国组曲第5号 阿勒曼德", "法国组曲"]
+level = 4
+license = "Public Domain"
+credit = "Joel Mayes, Mutopia Project (Mutopia-2008/06/17-99)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly"
+edition = "来源未注明所据版本"
+status = "draft"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除改过的地方外一致",
+    "和 DCMLab 的法国组曲标注语料（非商用许可，只用于比较）逐音比较，有分歧的地方对照一份现代印刷版扫描页（出版社未注明，只用于比较）",
+    "第 9 小节第 4 拍右手倒数第二个音：这里是还原 C5，印刷版和 DCML 是 C#5。来源特意印了提醒用的还原号，像是依据另一种读法，但没有找到第二份资料证实（见 issues）。另外第 17、23、24 小节只是时值记法不同，起音和音高一致",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 22 小节第 3 拍后半左手应为还原 F：另一印刷版印有还原号，DCML 相同，低音 G-F-降E-D 级进下行，和第 10 小节 D-还原C-降B-A 对应",
+    "第 1 小节第 4 拍补上女高音声部下方的 B4（四分音符）：另一印刷版印有该音，DCML 相同",
+    "速度取四分音符 = 66（来源没有给出速度，按常见演奏取近似值）",
+]
+issues = [
+    "第 9 小节第 4 拍右手倒数第二个十六分音符：来源是还原 C5，另一印刷版和 DCML 是 C#5，暂按来源保留",
+]

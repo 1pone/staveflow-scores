@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-gavotte.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-4-gavotte.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 4. Gavotte"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 132
+
+[[edit]]
+old = "s1*8"
+new = "s1*13"
+why = "来源里只用来摆琶音记号的隐形声部第二段少写 5 小节，转换时会多出一个反复终点；补足长度，不改任何音"
+
+[[edit]]
+old = "b b8 cis d4 b"
+new = "b b8 cis dis4 b"
+why = "第 14 小节左手应为 D#4：另一印刷版印有升号，DCML 相同，该处是 B 大三和弦上的进行"

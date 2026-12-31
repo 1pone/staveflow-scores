@@ -1,0 +1,22 @@
+title = "French Suite No. 5 in G major, BWV 816: 6. Loure"
+title_zh = "G大调第五法国组曲 6. 卢尔舞曲 BWV 816"
+aliases = ["French Suite 5 Loure", "法国组曲第5号 卢尔", "法国组曲"]
+level = 3
+license = "Public Domain"
+credit = "Joel Mayes, Mutopia Project (Mutopia-2008/06/17-99)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-loure.ly"
+edition = "来源未注明所据版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除改过的地方外一致",
+    "和 DCMLab 的法国组曲标注语料（非商用许可，只用于比较）逐音比较，有分歧的地方对照一份现代印刷版扫描页（出版社未注明，只用于比较）",
+    "改过的第 5、10 小节之外只有时值记法不同（DCML 把部分延音记成重弹；印刷版画的是延音线）",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 5 小节右手第 3 拍应为 C#5：另一印刷版印有升号，DCML 相同，下方是 A 大三和弦",
+    "第 10 小节左手上声部第 3 拍起应为 B3：另一印刷版和 DCML 一致，是和弦里延续的 B",
+    "速度取四分音符 = 80（来源没有给出速度，按常见演奏取近似值）",
+]
+issues = []

@@ -1,0 +1,36 @@
+title = "French Suite No. 5 in G major, BWV 816: 7. Gigue"
+title_zh = "G大调第五法国组曲 7. 吉格舞曲 BWV 816"
+aliases = ["French Suite 5 Gigue", "法国组曲第5号 吉格", "法国组曲"]
+level = 4
+license = "Public Domain"
+credit = "Joel Mayes, Mutopia Project (Mutopia-2008/06/17-99)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly"
+edition = "来源未注明所据版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除改过的地方外一致",
+    "和 DCMLab 的法国组曲标注语料（非商用许可，只用于比较）逐音比较，有分歧的地方对照一份现代印刷版扫描页（出版社未注明，只用于比较）",
+    "改过的各处之外：第 15、16 小节的延音和第 54 小节左手 C3（DCML 为 E3），印刷版都和这里一致，保留；其余是时值记法不同",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）比较过",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 4 小节开头高声部应为 A5：另一印刷版和 DCML 一致，后三拍都是持续的 A",
+    "第 7 小节末的 G5 应连到第 8 小节：另一印刷版和 DCML 一致",
+    "第 9 小节下声部两个 A4 应连成一个附点四分：另一印刷版和 DCML 一致",
+    "第 14 小节后两拍中声部少了一拍：另一印刷版和 DCML 一致",
+    "第 15 小节 D5 应有延音线：另一印刷版和 DCML 一致",
+    "第 16 小节第 2 拍末音应为 D4：另一印刷版和 DCML 一致",
+    "第 20 小节末音左手应为 E3：另一印刷版和 DCML 一致",
+    "第 22 小节开头左手下声部应为 D3：另一印刷版和 DCML 一致",
+    "第 27 小节第 3 拍左手应为 D3：另一印刷版和 DCML 一致",
+    "第 35 小节后三拍右手低了一个八度：另一印刷版和 DCML 一致，公开 MIDI 也是如此",
+    "第 45 小节第 4 拍应为 F#4：另一印刷版和 DCML 一致",
+    "第 47 小节第 3 拍开头应是延续的 E4，不是 F4：另一印刷版和 DCML 一致",
+    "第 51 小节首音应为 D5：另一印刷版和 DCML 一致，音型和前后小节一致",
+    "第一段结尾和弦的延音线在来源里接不上（LilyPond 也报 unterminated tie），改写成同样时值的两个声部，不改音高",
+    "全曲结尾和弦同上",
+    "速度取四分音符 = 100（来源没有给出速度，按常见演奏取近似值）",
+]
+issues = []

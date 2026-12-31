@@ -1,0 +1,14 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-bourree.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-5-bourree.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 5. Bourrée"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 160
+
+[[edit]]
+old = "g d b d g, b d e"
+new = "g d b d g, b e g"
+why = "第 23 小节末两音左手应为 E3、G3：另一印刷版和 DCML 一致，也和第 24 小节 A-C-F#-A 的音型对应"

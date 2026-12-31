@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV816/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly"
+out = "scores/bach/french-suites/no-5-bwv-816-mvt-1-allemande.mxl"
+title = "French Suite No. 5 in G major, BWV 816: 1. Allemande"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Joel Mayes for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+[[edit]]
+old = "g8 fis ees d"
+new = "g8 f ees d"
+why = "第 22 小节第 3 拍后半左手应为还原 F：另一印刷版印有还原号，DCML 相同，低音 G-F-降E-D 级进下行，和第 10 小节 D-还原C-降B-A 对应"
+
+[[edit]]
+old = "s1*11"
+new = "s2 s4 b4 s1*10"
+why = "第 1 小节第 4 拍补上女高音声部下方的 B4（四分音符）：另一印刷版印有该音，DCML 相同"
