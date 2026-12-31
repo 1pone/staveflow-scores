@@ -1,0 +1,52 @@
+out = "impromptus/op-36"
+title = "Impromptu in F-sharp major, Op. 36"
+title_zh = "升F大调即兴曲 Op. 36"
+aliases = ["Impromptu No. 2", "第二即兴曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "draft"
+checks = [
+  "只和法国初版（Troupenas）的录入逐音比较过（没有可用的现代版和 MIDI），两版不同处对照曲中重复的段落和和声看过",
+  "转换前音数核对过；渲染看过改动较多的段落",
+]
+issues = [
+  "还没有和任何现代版对照，两版初版共同的错误可能没发现",
+  "第 17 小节左手第四拍 G#3（法国初版 G##3）、第 39 小节倚音 C#1（法国初版 D1）：两版不同，没有旁证，照德国初版",
+  "第 58 小节开头右手没有 B4（法国初版有）",
+  "第 74、80 小节右手两版节奏或音不同，照德国初版",
+  "第 82 小节末 B4、第 83 和 89 小节末段的 C#5–C##5、第 95 和 97 小节的 E4：两版或重复段落记法不一，照德国初版的多数写法",
+]
+tempo = { 1 = 84 }
+changes = [
+  "速度：来源只有 Allegretto、in Tempo 等文字，数值按常见演奏取近似值",
+]
+fix = [
+  { line = 1670, find = "2C# 2FF#", replace = "2C#] 2FF#]", note = "左手低音接上前一小节的连音线", why = "来源录入漏了连音线终点" },
+  { bar = 17, hand = "RH", at = 3.4, note = "D5", to = "D#5", why = "法国初版是升 Re，是下方升 Si、升 Do 回音的上方音，和弦为升 Sol–升 Re" },
+  { bar = 32, hand = "LH", at = 0, note = "A#4", to = "B4", why = "法国初版和相同的第 103 小节两版都是 B4" },
+  { bar = 36, hand = "LH", at = 0, note = "A#3", to = "B3", why = "法国初版和相同的第 107 小节两版都是 B3" },
+  { bar = 36, hand = "LH", at = 3.5, add = "F#3", dur = 0.5, why = "法国初版和第 107 小节两版的末和弦都有 F#3" },
+  { bar = 82, hand = "RH", at = 2.25, note = "B5", to = "B#5", why = "@s" },
+  { bar = 83, hand = "RH", at = 2.375, note = "B5", to = "B#5", why = "@s" },
+  { bar = 88, hand = "RH", at = 2.25, note = "B5", to = "B#5", why = "@s" },
+  { bar = 82, hand = "RH", at = 3.625, note = "C#5", to = "C##5", why = "法国初版和相同的第 88 小节两版都是重升 Do" },
+  { bar = 84, hand = "LH", at = 3, note = "G#3", dur = 0.5, why = "@r" },
+  { bar = 84, hand = "LH", at = 3.75, note = "F#3", to = "", hide = true, why = "@r" },
+  { bar = 84, hand = "LH", at = 3.5, add = "F#3", dur = 0.5, why = "@r" },
+  { bar = 85, hand = "RH", at = 3, note = "G5", to = "G#5", why = "法国初版和相同的第 91 小节两版都是升 Sol" },
+  { bar = 87, hand = "RH", at = 2.625, note = "B#4", to = "B4", why = "这里是 C5–B4 的半音下行（B# 和 C 同音）；相同的第 93 小节是还原 Si" },
+  { bar = 87, hand = "LH", at = 1.5, note = "D4", to = "", hide = true, why = "法国初版和相同的第 93 小节两版都没有这个音" },
+  { bar = 91, hand = "LH", at = 3.75, note = "G#3", to = "", hide = true, why = "@r" },
+  { bar = 91, hand = "LH", at = 3.5, add = "G#3", dur = 0.5, why = "@r" },
+  { bar = 94, hand = "RH", at = 3.5, note = "B#5", to = "B5", why = "法国初版和相同的第 96 小节两版都是还原 Si" },
+  { bar = 95, hand = "LH", at = 1, note = "F#3", to = "", hide = true, why = "@r" },
+  { bar = 95, hand = "LH", at = 0.5, add = "F#3", dur = 0.5, why = "@r" },
+  { bar = 96, hand = "LH", at = 2.5, note = "D#4", to = "", hide = true, why = "法国初版和相同的第 94 小节两版都没有这个音" },
+  { bar = 97, hand = "LH", at = 0, note = "A#5", to = "", hide = true, why = "法国初版和相同的第 95 小节两版左手都没有这个音" },
+  { bar = 97, hand = "RH", at = 3.25, note = "G#4", to = "B4", why = "法国初版和相同的第 95 小节两版都是 B4" },
+  { bar = 102, hand = "LH", at = 1, note = "E#4", tie = true, why = "法国初版和相同的第 31 小节都是连音" },
+]
+
+[why]
+r = "节奏位置和法国初版及曲中相同的段落一致"
+s = "法国初版和重复段落多数是升 Si，音阶在升 Do 大调上，下行经过音应是导音"
