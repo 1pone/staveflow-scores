@@ -1,0 +1,66 @@
+source = "ftp/SchubertF/D935/SchubertF-D935-4-Impromptu/SchubertF-D935-4-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-935-no-4.mxl"
+title = "Impromptu in F minor, D. 935 No. 4"
+composer = "Franz Schubert"
+rights = "Typeset by Simon Otten for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''<ges des' fes>8 <ges des' fes> <ges bes fes'>'''
+new = '''<ges des' fes>8 <ges des' fes> <ges bes ges'>'''
+why = "第 144 小节左手末和弦上音应为降G4（同第 142 小节），来源作降F4"
+
+[[edit]]
+old = '''<bes g bes'>'''
+new = '''<bes g' bes>'''
+why = "第 158 小节右手末和弦应为 B♭4、G5、B♭5（同第 156 小节），来源作 G4、B♭4、B♭5"
+
+[[edit]]
+old = '''  <es bes' des es>
+  <es as c es>8 <es as c es> <es as c es>8~
+  <es as c es>4.(
+  <es bes' des es>~)
+  <es bes' des es>
+  <es as c es>8 <es as c es> <es as c es>8~
+  <es as c es>4.(
+  <es bes' des es>~)
+  <es bes' des es>8 r r'''
+new = '''  <es bes' des es>
+  <es as c es>8 <es as c es> <es as c es>8~
+  <es as c es>4.(
+  <es g des' es>~)
+  <es g des' es>
+  <es as c es>8 <es as c es> <es as c es>8~
+  <es as c es>4.(
+  <es g des' es>~)
+  <es g des' es>8 r r'''
+why = "第 191–192、195–196 小节左手和弦第二个音应为 G3，来源作 B♭3"
+
+[[tempo]]
+measure = 1
+quarter = 95
+
+[[tempo]]
+measure = 44
+quarter = 80
+why = "谱上 ritard."
+
+[[tempo]]
+measure = 45
+quarter = 95
+why = "a tempo"
+
+[[tempo]]
+measure = 379
+quarter = 80
+why = "谱上 ritard."
+
+[[tempo]]
+measure = 380
+quarter = 95
+why = "a tempo"
+
+[[tempo]]
+measure = 490
+quarter = 175
+why = "Più presto"

@@ -1,0 +1,25 @@
+title = "Impromptu in F minor, D. 935 No. 4"
+title_zh = "即兴曲 f小调 Op. 142 No. 4"
+aliases = ["Impromptu Op. 142 No. 4", "即兴曲"]
+level = 5
+license = "Public Domain"
+credit = "Simon Otten, Mutopia Project (Mutopia-2009/07/16-1689)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D935/SchubertF-D935-4-Impromptu/SchubertF-D935-4-Impromptu.ly"
+edition = "Breitkopf & Härtel, 1888"
+status = "checked"
+checks = [
+    "和 lilypond 由改后的同一源文件生成的 MIDI 逐音比较（lycheck）：一致",
+    "和独立录入的 MIDI（piano-midi.de）逐音比较（改音前对上 98.9%，改后 99.0%），不同处对过印刷谱：查出第 144、158、191、195 小节的来源错音；其余保留（多是延音和重复和弦的处理、震音附近的弹法和八度不同）",
+    "全曲逐小节对过 Breitkopf 全集版第 11 辑（1888，F.S.110，巴伐利亚州立图书馆扫描 bsb00044978，第 79–87 页）",
+    "用 Staveflow 渲染看过第 143–146 小节",
+]
+changes = [
+    "第 144 小节左手末和弦上音降F4 改为降G4",
+    "第 158 小节右手末和弦 G4、B♭4、B♭5 改为 B♭4、G5、B♭5",
+    "第 191–192、195–196 小节左手和弦的 B♭3 改为 G3",
+    "以上都依据全集版印刷谱",
+    "速度：四分音符 = 95（来源的八分音符 = 190），第 490 小节 Più presto 取 175；第 44、379 小节按谱上的 ritard. 放慢到 80",
+]
+issues = [
+    "颤音不展开弹",
+]
