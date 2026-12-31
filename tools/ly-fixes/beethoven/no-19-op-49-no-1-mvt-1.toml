@@ -20,9 +20,9 @@ new = '''<bes~ ees'>4( <bes d'>8)'''
 why = "第 33 小节左手补上降 B 的延音线（两份独立资料一致）"
 
 [[edit]]
-old = '''( bes'16 d'' c'' bes' a')'''
-new = '''( c''16 d'' c'' bes' a')'''
-why = "第 88 小节右手回音的首音改为 C（两份独立资料一致）"
+old = "cis''']) bes'8\\p([ g' fis' g'])"
+new = "cis''']) d''8\\p([ g' fis' g'])"
+why = "第 64 小节右手第一个音 Bb4 改为 D5（1805 年初版和全集版都是 D5）"
 
 [[tempo]]
 measure = 1
