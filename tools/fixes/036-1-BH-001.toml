@@ -4,18 +4,14 @@ title_zh = "升F大调即兴曲 Op. 36"
 aliases = ["Impromptu No. 2", "第二即兴曲"]
 level = 5
 edition = "Breitkopf & Härtel, Leipzig（德国初版）"
-status = "draft"
+status = "checked"
 checks = [
-  "只和法国初版（Troupenas）的录入逐音比较过（没有可用的现代版和 MIDI），两版不同处对照曲中重复的段落和和声看过",
-  "转换前音数核对过；渲染看过第 84 小节",
+  "和法国初版（Troupenas）的录入逐音比较；再对照 Breitkopf & Härtel 全集版（Chopin's Werke 第 10 卷，1879，公版扫描）把全曲各段看过一遍，第 17、39、58、74、80、82–99 小节放大逐音核对",
+  "只有全集版不同、两种初版一致的地方照初版：第 32、36、103、107 小节第一个左手和弦全集版最高音是 A#（初版 B）；第 97 小节开头两音全集版是 A#5 E6（初版和相同的第 95 小节是 E6 F#6）",
+  "没有找到这首的可用现代版数字乐谱和演奏录音 MIDI",
+  "转换前音数核对过；相近小节（--twins）逐条看过；渲染看过改过的段落",
 ]
-issues = [
-  "还没有和任何现代版对照，两版初版共同的错误可能没发现",
-  "第 17 小节左手第四拍 G#3（法国初版 G##3）、第 39 小节倚音 C#1（法国初版 D1）：两版不同，没有旁证，照德国初版",
-  "第 58 小节开头右手没有 B4（法国初版有）",
-  "第 74、80 小节右手两版节奏或音不同，照德国初版",
-  "第 82 小节末 B4、第 83 和 89 小节末段的 C#5–C##5、第 95 和 97 小节的 E4：两版或重复段落记法不一，照德国初版的多数写法",
-]
+issues = []
 tempo = { 1 = 84 }
 changes = [
   "速度：来源只有 Allegretto、in Tempo 等文字，数值按常见演奏取近似值",
@@ -26,9 +22,6 @@ fix = [
   { bar = 32, hand = "LH", at = 0, note = "A#4", to = "B4", why = "法国初版和相同的第 103 小节两版都是 B4" },
   { bar = 36, hand = "LH", at = 0, note = "A#3", to = "B3", why = "法国初版和相同的第 107 小节两版都是 B3" },
   { bar = 36, hand = "LH", at = 3.5, add = "F#3", dur = 0.5, why = "法国初版和第 107 小节两版的末和弦都有 F#3" },
-  { bar = 82, hand = "RH", at = 2.25, note = "B5", to = "B#5", why = "@s" },
-  { bar = 83, hand = "RH", at = 2.375, note = "B5", to = "B#5", why = "@s" },
-  { bar = 88, hand = "RH", at = 2.25, note = "B5", to = "B#5", why = "@s" },
   { bar = 82, hand = "RH", at = 3.625, note = "C#5", to = "C##5", why = "法国初版和相同的第 88 小节两版都是重升 Do" },
   { bar = 84, hand = "LH", at = 3, note = "G#3", dur = 0.5, why = "@r" },
   { bar = 84, hand = "LH", at = 3.75, note = "F#3", to = "", hide = true, why = "@r" },
@@ -45,8 +38,32 @@ fix = [
   { bar = 97, hand = "LH", at = 0, note = "A#5", to = "", hide = true, why = "法国初版和相同的第 95 小节两版左手都没有这个音" },
   { bar = 97, hand = "RH", at = 3.25, note = "G#4", to = "B4", why = "法国初版和相同的第 95 小节两版都是 B4" },
   { bar = 102, hand = "LH", at = 1, note = "E#4", tie = true, why = "法国初版和相同的第 31 小节都是连音" },
+  { bar = 17, hand = "LH", at = 3, note = "G#3", to = "G##3", why = "法国初版、Breitkopf 全集版都是重升 Sol，和第 16 小节同一和弦一致" },
+  { bar = 39, hand = "LH", at = 0, note = "C#1", to = "D1", grace = true, why = "法国初版和全集版都是 D1" },
+  { line = 792, find = "12BL\t12ee#X\t.", replace = ".\t8qee#/\t.\n12BL\t8dd#\t.", note = "第 74 小节第四拍：E#5 改为 D#5 前的倚音，D#5、B4 各占半拍（原录入为三连音 E#5 D#5 B4）", why = "全集版如此，时值和法国初版一致" },
+  { line = 793, find = "12E#\t12dd#\t.", replace = "12E#\t.\t.\n.\t8bnJ\t.", note = "同上", why = "全集版如此，时值和法国初版一致" },
+  { line = 794, find = "12BJ\t12bnJ\t.", replace = "12BJ\t.\t.", note = "同上", why = "全集版如此，时值和法国初版一致" },
+  { line = 880, find = "12c#\t12dd#\t.", replace = "12c#\t12bn\t.", note = "第 80 小节第二拍第二个三连音 D#5 改为 B4", why = "法国初版和全集版都是 A#4 B4 D#5，相同的第 78 小节也走 B4" },
+  { line = 882, find = "12F#J\t12ff#J\t.", replace = "12F#J\t12dd#J\t.", note = "第 80 小节第二拍第三个三连音 F#5 改为 D#5", why = "法国初版和全集版都是 D#5" },
+  { bar = 84, hand = "RH", at = 0.625, note = "E#5", to = "E5", why = "@e" },
+  { bar = 85, hand = "RH", at = 0.125, note = "E#5", to = "E5", why = "@e" },
+  { bar = 85, hand = "RH", at = 0.625, note = "E#5", to = "E5", why = "@e" },
+  { bar = 90, hand = "RH", at = 0.625, note = "E#5", to = "E5", why = "@e" },
+  { bar = 91, hand = "RH", at = 0.125, note = "E#5", to = "E5", why = "@e" },
+  { bar = 91, hand = "RH", at = 0.625, note = "E#5", to = "E5", why = "@e" },
+  { bar = 89, hand = "RH", at = 2.375, note = "B#5", to = "B5", why = "@b" },
+  { bar = 92, hand = "RH", at = 3.375, note = "B#5", to = "B5", why = "两种初版这里多录了一个 B、末尾少一个 E#；全集版和相同的第 86 小节是 C#6 B5 A#5 G#5 F#5 E#5" },
+  { bar = 92, hand = "RH", at = 3.5, note = "B5", to = "A#5", why = "两种初版这里多录了一个 B、末尾少一个 E#；全集版和相同的第 86 小节是 C#6 B5 A#5 G#5 F#5 E#5" },
+  { bar = 92, hand = "RH", at = 3.625, note = "A#5", to = "G#5", why = "两种初版这里多录了一个 B、末尾少一个 E#；全集版和相同的第 86 小节是 C#6 B5 A#5 G#5 F#5 E#5" },
+  { bar = 92, hand = "RH", at = 3.75, note = "G#5", to = "F#5", why = "两种初版这里多录了一个 B、末尾少一个 E#；全集版和相同的第 86 小节是 C#6 B5 A#5 G#5 F#5 E#5" },
+  { bar = 92, hand = "RH", at = 3.875, note = "F#5", to = "E#5", why = "两种初版这里多录了一个 B、末尾少一个 E#；全集版和相同的第 86 小节是 C#6 B5 A#5 G#5 F#5 E#5" },
+  { bar = 93, hand = "RH", at = 0, note = "E#5", to = "D#5", why = "全集版和相同的第 87 小节都是 D#5 C#5 B#4 C#5（两种初版这里高了一级）" },
+  { bar = 93, hand = "RH", at = 0.125, note = "D#5", to = "C#5", why = "同上" },
+  { bar = 99, hand = "LH", at = 3, note = "D5", to = "D#5", why = "和本小节前半同一和弦（B#–D#–A），各版都没有为这个 D 再印升号，上一个和弦的还原号不应带过来" },
 ]
 
 [why]
 r = "节奏位置和法国初版及曲中相同的段落一致"
 s = "法国初版和重复段落多数是升 Si，音阶在升 Do 大调上，下行经过音应是导音"
+b = "全集版在下行处印还原 Si，相同的第 83 小节两种初版也是还原"
+e = "法国初版和全集版都是还原 Mi"
