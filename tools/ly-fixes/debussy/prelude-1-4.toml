@@ -1,0 +1,96 @@
+source = "ftp/DebussyC/L117/L117-prel-4/L117-prel-4-lys/debussy-L117-prel-4.ly"
+score = 1
+out = "scores/debussy/preludes-book-1/no-04-les-sons-et-les-parfums.mxl"
+title = "Préludes, Book 1: IV. Les sons et les parfums tournent dans l'air du soir"
+composer = "Claude Debussy"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''<bf bf'> <f' f'> ]'''
+new = '''<bf bf'> <fs' fs'> ]'''
+why = "bar 25: F sharp by the key signature, as in bar 2 (Durand 1910)"
+
+[[edit]]
+old = '''e''8 _( a bf f' cs4^.'''
+new = '''e''8 _( a bf fs' cs4^.'''
+why = "bar 25, lower staff: same"
+
+[[edit]]
+old = '''<cs, cs'>4 <as as'> <e' e'> ) |
+  \clef bass <cs,, cs'>4 ('''
+new = '''<cs,,, cs'>4 <as as'> <e' e'> ) |
+  \clef bass <cs cs'>4 ('''
+why = "bar 42: the bass octaves were two octaves too high (first edition: C#1, A#0, E1)"
+
+[[edit]]
+old = '''r8 gs-. r gs-. r gs-. |
+  \clef bass
+  <<
+    \new Voice {
+      \voiceThree \crossStaff { cs,,4 }'''
+new = '''r8 gs,,-. r gs-. r gs-. |
+  \clef bass
+  <<
+    \new Voice {
+      \voiceThree \crossStaff { cs4 }'''
+why = "bar 42: the off-beat G sharps are G#2 in the first edition"
+
+[[edit]]
+old = '''<e g bf df e>2.'''
+new = '''<e g bf df g>2.'''
+why = "bar 46: top note of the lower chord is G4"
+
+[[edit]]
+old = '''_( <e g bf c g'>_-'''
+new = '''_( <e g b c g'>_-'''
+why = "bar 48, second chord: the first edition prints a natural before the B"
+
+[[edit]]
+old = '''\acciaccatura { <fs, b>8 }
+  <<
+    {
+      s8 \staffUp \once \hide Staff.Flag \stemDown
+      \crossStaff <cs'' e>8^.'''
+new = '''\acciaccatura { <fs b>8 }
+  <<
+    {
+      s8 \staffUp \once \hide Staff.Flag \stemDown
+      \crossStaff <cs' e>8^.'''
+why = "bar 52: the grace notes are F#3 B3 as in bar 50, not an octave lower"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[tempo]]
+measure = 27
+quarter = 66
+
+[[tempo]]
+measure = 28
+quarter = 84
+
+[[tempo]]
+measure = 41
+quarter = 72
+
+[[tempo]]
+measure = 44
+quarter = 84
+
+[[tempo]]
+measure = 46
+quarter = 72
+
+[[tempo]]
+measure = 48
+quarter = 63
+
+[[tempo]]
+measure = 50
+quarter = 63
+
+[[tempo]]
+measure = 52
+quarter = 54
+

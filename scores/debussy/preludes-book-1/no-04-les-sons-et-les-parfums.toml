@@ -1,0 +1,26 @@
+title = "Préludes, Book 1: IV. Les sons et les parfums tournent dans l'air du soir"
+title_zh = "前奏曲第一册 第 4 首 黄昏空气中飘荡的声音与芳香"
+aliases = ["Les sons et les parfums", "Sounds and Perfumes Swirl in the Evening Air", "声音与芳香", "黄昏的声音与芳香"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2015/03/25-2002)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L117/L117-prel-4/L117-prel-4-lys/debussy-L117-prel-4.ly"
+edition = "Durand, 1910"
+status = "checked"
+checks = [
+    "和 DCMLab debussy_preludes 的独立音符表（NC，只用来比较）逐小节比较起音和音高，差异看初版谱图像定",
+    "对照初版谱图像（Durand 1910，波兰国家图书馆扫描件）逐小节通读了全部 53 小节的音",
+    "修正后的版本和原转换逐音比较：只有下面列出的改动",
+]
+changes = [
+    "第 25 小节的还原 F 改为升 F（调号；三个八度和左手）",
+    "第 42 小节左手低音和后半拍的 G♯ 高了两个八度，按初版降下来（C♯1、A♯0、E1、G♯2）",
+    "第 46 小节左手和弦最上面的 E4 改为 G4",
+    "第 48 小节第二个和弦的 B♭3 改为还原 B3（初版印有还原号）",
+    "第 52 小节左手倚音由 F♯2 B2 改为 F♯3 B3（和第 50 小节一样）",
+    "速度按谱面四分音符 = 84；Plus lent、Tranquille et flottant、En retenant、Plus retenu 和结尾两处取近似值 54–72，Cédez、Serrez 等渐变没有做",
+]
+issues = [
+    "第 28 小节第四拍的 B：按临时记号延续可以读成重降 B，DCMLab 右手录作 A5；这里照来源保留 B♭",
+    "第 48 小节第三个和弦的 B：初版没有重新印降号，这里按和第一个和弦一致保留 B♭",
+]
