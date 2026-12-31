@@ -1,0 +1,64 @@
+out = "etudes/op-25-no-10"
+title = "Etude in B minor, Op. 25 No. 10"
+title_zh = "b小调练习曲 Op. 25 No. 10"
+aliases = ["Octave Etude", "八度练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+tempo = { 1 = 144, 29 = 84, 105 = 144 }
+changes = ["速度：来源只给了开头的 ♩=144；中段 Lento 按原谱记的二分音符 42（♩=84），第 105 小节 Tempo primo 回到 ♩=144"]
+fix = [
+  { bar = 6, hand = "LH", at = 2, note = "F2", to = "F#2", why = "@f" },
+  { bar = 6, hand = "RH", at = 2, note = "F4", to = "F#4", why = "@f" },
+  { bar = 6, hand = "LH", at = 3, note = "F2", to = "F#2", why = "@f" },
+  { bar = 6, hand = "RH", at = 3, note = "F4", to = "F#4", why = "@f" },
+  { bar = 10, hand = "LH", at = 3.6667, note = "F2", to = "E2", why = "@e" },
+  { bar = 10, hand = "LH", at = 3.6667, note = "F3", to = "E3", why = "@e" },
+  { bar = 10, hand = "RH", at = 3.6667, note = "D4", to = "E4", why = "@e" },
+  { bar = 10, hand = "RH", at = 3.6667, note = "D5", to = "E5", why = "@e" },
+  { bar = 21, hand = "RH", at = 3.6667, note = "Bb4", to = "B4", why = "@b" },
+  { bar = 21, hand = "RH", at = 3.6667, note = "Bb5", to = "B5", why = "@b" },
+  { bar = 25, hand = "RH", at = 0.3333, note = "G3", to = "F#3", why = "@g" },
+  { bar = 25, hand = "RH", at = 0.3333, note = "G4", to = "F#4", why = "@g" },
+  { bar = 26, hand = "LH", at = 2.6667, note = "E#3", to = "E3", why = "@n" },
+  { bar = 26, hand = "LH", at = 2.6667, note = "E#4", to = "E4", why = "@n" },
+  { bar = 26, hand = "RH", at = 2.6667, note = "E#5", to = "E5", why = "@n" },
+  { bar = 26, hand = "RH", at = 2.6667, note = "E#6", to = "E6", why = "@n" },
+  { bar = 28, hand = "RH", at = 0.6667, note = "C#4", tie = true, why = "法国初版这里是一个延续的 C#4，现代版也连着，不重弹" },
+  { bar = 55, hand = "RH", at = 0, note = "A#4", to = "G#4", why = "@o" },
+  { bar = 75, hand = "RH", at = 0, note = "A#4", to = "G#4", why = "@o" },
+  { bar = 108, hand = "LH", at = 2, add = "F#2", dur = 1, why = "@f" },
+  { bar = 108, hand = "RH", at = 2, note = "F4", to = "F#4", why = "@f" },
+  { bar = 108, hand = "LH", at = 3, note = "F2", to = "F#2", why = "@f" },
+  { bar = 108, hand = "RH", at = 3, note = "F4", to = "F#4", why = "@f" },
+  { line = 591, find = "(>[4En", replace = "(>4En", note = "左手 E3 不再往后连", why = "下一小节是 E#3，音名不同，连线录错" },
+  { line = 594, find = "[2.E#X])", replace = "[2.E#X)", note = "左手 E#3 在这里重新起音", why = "前一小节最后是还原 E，只往后连" },
+  { line = 613, find = "[8qdd#X/", replace = ".", note = "去掉连到主音上的倚音 D#5", why = "@r" },
+  { line = 614, find = "8dd#L>]", replace = "8dd#L>", note = "右手 D#5 正常弹", why = "@r" },
+  { line = 776, find = "[>8qdd#X/", replace = ".", note = "去掉连到主音上的倚音 D#5", why = "@r" },
+  { line = 777, find = "8dd#L>]", replace = "8dd#L>", note = "右手 D#5 正常弹", why = "@r" },
+  { line = 937, find = "8dd#L>]", replace = "8dd#L>", note = "右手 D#5 正常弹", why = "来源里没有和它相连的前一个音；和第 47、67 小节一致" },
+  { line = 872, find = "2F# 2BB)", replace = "2F#] 2BB)", note = "左手 F#3 接住上一小节的延音线", why = "录入漏了延音线终点；现代版也是一个长音" },
+  { line = 984, find = "[2b", replace = "2b", note = "右手 B4 不带延音线", why = "后面是 C#5，没有可连的音" },
+  { line = 1008, find = "[8qA#X/", replace = ".", note = "去掉连到和弦里的倚音 A#3", why = "@r" },
+  { line = 1009, find = "2.A#:]", replace = "2.A#:", note = "和弦里的 A#3 正常弹", why = "@r" },
+  { line = 1027, find = "[8qc#/", replace = ".", note = "去掉连到和弦里的倚音 C#4", why = "@r" },
+  { line = 1028, find = "2.c#]", replace = "2.c#", note = "和弦里的 C#4 正常弹", why = "@r" },
+  { line = 1288, find = "12dnd", replace = "12ddn", note = "右手 D5 写错位置的记号", why = "录入笔误（应为还原 D5）；法国以外的现代版和 MIDI 都有 D5" },
+]
+checks = [
+  "和法国初版（Lemoine）、ASAP 的现代版录入、一份人工录入的 MIDI 逐小节比较，差异逐条看过",
+  "和来源 krn 核对过音数，多出少掉的都对应本文件的修正",
+  "用 Staveflow 渲染看过开头、第 29–33、104–106 小节和结尾",
+]
+issues = []
+[allow]
+459 = "原谱这一小节（Lento 之前）只写了 3 拍，末尾是带延长记号的休止"
+[why]
+f = "同一小节前面的还原 F 一直管到这里，初版漏印升号；和弦是 B7（B–D#–F#–A），ASAP 现代版和 MIDI 都是 F#"
+e = "两手应是同一条八度半音阶；ASAP 现代版和 MIDI 都是 E"
+b = "左手同时是还原 B，两手应同音；ASAP 现代版和 MIDI 都是还原 B"
+g = "法国初版、ASAP 现代版和 MIDI 都是 F#"
+n = "同一小节开头的 E# 管到这里，初版漏印还原号；和第 25 小节同一位置一致，ASAP 现代版和 MIDI 都是还原 E"
+o = "八度旋律应是 G#4–G#5；ASAP 现代版和 MIDI 都是 G#，法国初版第 75 小节也是"
+r = "倚音用延音线连进主音，实际只响一次；应用里会重弹，所以只保留主音"
