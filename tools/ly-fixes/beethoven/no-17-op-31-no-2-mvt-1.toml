@@ -5,16 +5,125 @@ composer = "Ludwig van Beethoven"
 rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
 
 [[edit]]
-old = '''<< { a,4 <d f>2.\sf } \\ { a,1 } >> <a, d f>4 <a, d f> <a, e g> <a, e g>'''
-new = '''<< { a,4 <d f>2.\sf~ <d f>4 <d f> <e g> <e g> } \\ { a,1 a,4 a, a, a, } >>'''
-why = "第 19–20 小节左手 D、F 补上跨小节延音线（两份独立资料一致）"
-
-[[edit]]
 old = "bes' a' <d' f'> a' a a' <d' f'> a' a a' <d' f'> a' a a' <d' f'> a' a a' <d' f'> a'"
 new = "bes' a' <d' f'> a' a a' <d' f'> a' bes' a' <d' f'> a' a a' <d' f'> a' bes' a' <d' f'> a'"
-why = "第 177、178 小节左手第三拍的 A 改为降 B（两份独立资料一致，且与呈示部对应处一致）"
+why = "第 180、181 小节左手第三拍的 A 改为降 B（两份独立资料一致，且与呈示部对应处一致）"
 
 [[edit]]
 old = '''d,8 a,, f,, f, d, a,, a, f, d,8 a,, f,, f, d, a,, a, f,\sustainOff d,1'''
 new = '''d,8 a,, a, f, d, a,, a, f, d,8 a,, a, f, d, a,, a, f,\sustainOff d,1'''
-why = "第 224、225 小节左手第二拍的低音 F 改为 A（两份独立资料一致）"
+why = "第 227、228 小节左手第二拍的低音 F 改为 A（两份独立资料一致）"
+
+[[edit]]
+old = '''\cadenzaOn s2^\markup'''
+new = '''\time 6/4 s2^\markup'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''fis'4\staccato a'\staccato \cadenzaOff \bar "|" d''2.^\fermata r4'''
+new = '''fis'4\staccato a'\staccato \time 4/4 d''2.^\fermata r4'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''\cadenzaOn s2 s8 fis'2'''
+new = '''\time 13/8 s2 s8 fis'2'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''a'4\staccato dis''\staccato \cadenzaOff \bar "|" fis''2.^\fermata r4'''
+new = '''a'4\staccato dis''\staccato \time 4/4 fis''2.^\fermata r4'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''\cadenzaOn s2 ais'2'''
+new = '''\time 6/4 s2 ais'2'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''cis''4\staccato fis''\staccato \cadenzaOff \bar "|" ais''1'''
+new = '''cis''4\staccato fis''\staccato \time 4/4 ais''1'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''\cadenzaOn \override NoteHead'''
+new = '''\override NoteHead'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''d fis a] s1
+      \cadenzaOff \bar "|"'''
+new = '''d fis a] s1
+     '''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''\cadenzaOn bis,,16'''
+new = '''bis,,16'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''fis a bis dis'] s1
+      \cadenzaOff \bar "|"'''
+new = '''fis a bis dis'] s1
+     '''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''\cadenzaOn cis,16'''
+new = '''cis,16'''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = '''ais cis' fis'] s1
+      \cadenzaOff \bar "|"'''
+new = '''ais cis' fis'] s1
+     '''
+why = "第 97–102 小节的 Largo 华彩琶音按印刷谱划分小节（底本用 cadenza 记谱，小节线会丢失）"
+
+[[edit]]
+old = "<a'' d'''>4( <bes'' d'''>)"
+new = "<a'' d'''~>4( <bes'' d'''>)"
+why = "第 195 到 196 小节右手的高音 D 补上延音线（全集版、kern 谱、DCML 谱一致）"
+
+[[tempo]]
+measure = 1
+quarter = 40
+
+[[tempo]]
+measure = 2
+at = 3
+quarter = 200
+
+[[tempo]]
+measure = 6
+quarter = 40
+
+[[tempo]]
+measure = 8
+at = 3
+quarter = 200
+
+[[tempo]]
+measure = 97
+quarter = 40
+
+[[tempo]]
+measure = 103
+quarter = 200
+
+[[tempo]]
+measure = 147
+quarter = 40
+
+[[tempo]]
+measure = 152
+at = 3
+quarter = 200
+
+[[tempo]]
+measure = 156
+quarter = 40
+
+[[tempo]]
+measure = 163
+quarter = 200
