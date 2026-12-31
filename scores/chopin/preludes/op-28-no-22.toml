@@ -1,0 +1,32 @@
+title = "Prelude in G minor, Op. 28 No. 22"
+title_zh = "G小调前奏曲 Op. 28 No. 22"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_13-24-1a-C-022.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "曲内相近小节互查过",
+    "用 Staveflow 渲染看过开头、第 13–15 小节和结尾",
+]
+changes = [
+    "第 1 小节左手 @0 G1 连到下一个同音；左手 @0 G2 连到下一个同音：长音延到后半小节不重弹（第 35 小节同样的音型法国初版有延音线）；德国初版和两份 LilyPond 版一致",
+    "第 3 小节右手 @1.5 F4 改为 F#4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 13 小节左手前两个 G 改为八分音符；降 E 从原位置删去；降 E 补到第二个半拍；右手降 B 与左手第三个八分 D 对齐；四分音符 D 从原位置删去；四分音符 D 补到第四个半拍；升 C 从原位置删去；升 C 补到最后半拍：法国初版把这一拍记成三连音，左手节奏和后面全部错位；德国初版、两份 LilyPond 版都是八分音符",
+    "第 14 小节左手 @0.5 D3 改为 Db3；右手 @1 A4 改为 Ab4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 17 小节左手 @0.5 D4 改为 Db4；左手 @1 D4 改为 Db4；左手 @1.5 D4 改为 Db4；左手 @2 D4 改为 Db4；左手 @2.5 D4 改为 Db4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 19 小节左手 @0.5 D4 改为 Db4；左手 @1 D4 改为 Db4；左手 @1.5 D4 改为 Db4；左手 @2 D4 改为 Db4；左手 @2.5 D4 改为 Db4；右手 @0.5 A4 改为 Ab4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 25 小节左手 @0.5 D4 改为 Db4；左手 @1 D4 改为 Db4；左手 @1.5 D4 改为 Db4；左手 @2 D4 改为 Db4；左手 @2.5 D4 改为 Db4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 27 小节左手 @0.5 D4 改为 Db4；左手 @1 D4 改为 Db4；左手 @1.5 D4 改为 Db4；左手 @2 D4 改为 Db4；左手 @2.5 D4 改为 Db4；右手 @0.5 A4 改为 Ab4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 29 小节右手 @2.5 F4 改为 F#4：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 35 小节右手 C4 去掉延音线起点；右手 C4 去掉延音线终点；右手 @0.5 C4 时值改为 2 拍；右手 @1.5 去掉 C4：这个音应持续到下一拍（第 1 小节同样的音型是一个长音）；录入的延音线两头接不上",
+    "第 37 小节右手延音的 E4 实为降 E：录入时延音线记号写在了降号前面，转换时会读成还原 E",
+    "第 40 小节右手 @1.5 F3 改为 F#3：法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致",
+    "第 41 小节结尾和弦的倚音 E♭1 改为 G1：德国初版、两份 LilyPond 版都是 G1；降 E 与这个 G 小调终止和弦不合",
+]
+issues = []
