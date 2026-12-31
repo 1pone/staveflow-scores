@@ -1,0 +1,16 @@
+source = "ftp/RameauJP/plaintes/plaintes.ly"
+score = 1
+out = "scores/rameau/pieces-de-clavecin/les-tendres-plaintes.mxl"
+title = "Les Tendres Plaintes"
+composer = "Jean-Philippe Rameau"
+rights = "Typeset by Ludovic Sardain for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+at = 0
+quarter = 76
+
+[[edit]]
+old = "\\clef bass << la,2. \\\\ {r4 mi~ <la, mi'>} >> |"
+new = "\\clef bass << {la,2 s4} \\\\ {r4 mi~ <la, mi'>} >> |"
+why = "Durand 版第 20 小节左手上声部 A 是二分音符（不带附点），来源写成附点二分"

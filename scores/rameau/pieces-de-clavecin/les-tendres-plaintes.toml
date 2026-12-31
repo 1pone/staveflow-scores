@@ -1,0 +1,20 @@
+title = "Les Tendres Plaintes (Pièces de clavecin, 1724)"
+title_zh = "温柔的怨诉（羽管键琴曲集）"
+aliases = ["Les Tendres Plaintes", "Tender Complaints", "温柔的怨诉", "温柔的抱怨", "柔情的倾诉"]
+level = 3
+license = "Public Domain"
+credit = "Ludovic Sardain, Mutopia Project (Mutopia-2013/03/22-414)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RameauJP/plaintes/plaintes.ly"
+edition = "Durand, Paris 1895（圣-桑主编全集第 1 卷）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较（反复展开）：一致",
+    "没有找到独立录入；改为和 Durand 版（巴伐利亚州立图书馆扫描件 bsb11463048，第 36–37 页）逐小节通读了两遍全曲（两遍是同一人做的）：除第 20 小节左手一个时值（已改）外，音和时值一致",
+    "演奏顺序：印刷谱把回旋曲全部写出，没有反复记号，共 80 小节",
+    "用 Staveflow 渲染看过第 28–31 小节",
+]
+changes = [
+    "第 20 小节左手上声部的 A3 由附点二分音符改为二分音符，按印刷谱",
+    "速度：印刷谱没有速度标记，取 ♩=76",
+]
+issues = []
