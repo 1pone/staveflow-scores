@@ -1,0 +1,54 @@
+source = "ftp/BachJS/BWV943/bwv-943/bwv-943.ly"
+out = "scores/bach/little-preludes/bwv-943.mxl"
+title = "Little Prelude in C major, BWV 943"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 92
+
+[[edit]]
+old = '''  c4 c' fis, | % 5'''
+new = '''  e4 c' fis, | % 5'''
+why = "Bach-Gesellschaft 第 36 卷 p134：第 5 小节左手第一个音是 E3，来源误为 C3"
+
+[[edit]]
+old = '''  g4. f8 [ g a ] | % 45'''
+new = '''  \change Staff = "lower" \voiceOne g4. f8 [ g a ] | % 45'''
+why = "印刷谱这些音写在低音谱表（左手），来源放在高音谱表；只改谱表，音不变"
+
+[[edit]]
+old = '''  e8 [ g a b c d ] | % 47'''
+new = '''  e8 [ g a b \change Staff = "upper" \voiceTwo c d ] | % 47'''
+why = "印刷谱这些音写在低音谱表（左手），来源放在高音谱表；只改谱表，音不变"
+
+[[edit]]
+old = '''  r4 f,4 a | % 53'''
+new = '''  \change Staff = "lower" \voiceOne r4 f,4 a | % 53'''
+why = "印刷谱这些音写在低音谱表（左手），来源放在高音谱表；只改谱表，音不变"
+
+[[edit]]
+old = '''  d8 [ e <d f> <e g> <f a> b ] | % 56'''
+new = '''  d8 [ e f g a b ] | % 56'''
+why = "印刷谱上声部单独记谱，下声部的延续音移到第二声部"
+
+[[edit]]
+old = '''  f8 [ g a e d as' ]  | % 56'''
+new = '''  \change Staff = "upper" \voiceTwo << { d'4~ d8 e8 f4~ } \new Voice \relative c { \change Staff = "lower" \voiceOne f8 [ g a e d as' ] } >> | % 56'''
+why = "印刷谱第 56 小节下声部 D4、F4 是延续音（F4 连到第 57 小节），来源记成重弹且少了时值"
+
+[[edit]]
+old = '''  f'8 [ f e d ] e4] | % 57'''
+new = '''  \change Staff = "upper" \voiceTwo f8 [ f e d ] e4 | % 57'''
+why = "接上一小节的连线"
+
+[[edit]]
+old = '''  r8 e8 g8 b8 <e, g c>4 \fermata \bar "|." | % 58'''
+new = '''  r4 r8 b8 c4 \fermata \bar "|." | % 58'''
+why = "末小节的琶音和弦音按印刷谱延续，E4、G4 移到单独声部"
+
+[[edit]]
+old = '''  c2 ~ c4 \bar "|." | % 58'''
+new = '''  << { c2 ~ c4 } \new Voice \relative c' { \voiceTwo s8 e4.~ e4 } \new Voice \relative c' { \voiceOne s4 g'4~ g4 } >> \bar "|." | % 58'''
+why = "印刷谱末小节 E4 从第 1 拍后半、G4 从第 2 拍起用连线保持到第 3 拍"

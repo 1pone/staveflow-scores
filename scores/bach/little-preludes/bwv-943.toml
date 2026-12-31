@@ -1,0 +1,22 @@
+title = "Little Prelude in C major, BWV 943"
+title_zh = "C大调小前奏曲 BWV 943"
+aliases = ["小前奏曲 BWV 943", "Praeludium C-Dur BWV 943"]
+level = 3
+license = "CC BY-SA 3.0"
+credit = "Hajo Dezelski, Mutopia Project (Mutopia-2008/09/28-1533)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV943/bwv-943/bwv-943.ly"
+edition = "Bach-Gesellschaft 第 36 卷（Naumann 编）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值不同 1 处是两个声部共用同一个键",
+    "没有找到可用的独立录入，音符核对靠印刷谱通读",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 134–135 页逐小节通读：音高、时值、延音线",
+    "演奏顺序核对过（无反复）",
+]
+changes = [
+    "第 5 小节左手第一个音由 C3 改为 E3（印刷谱）",
+    "第 56–57、58 小节补上印刷谱的延续音和连线（来源记成重弹或时值偏短）",
+    "第 45–47、53–56 小节的左手声部按印刷谱移到低音谱表",
+    "速度取四分音符 = 92（来源未给出，按常见演奏取近似值）",
+]
+issues = []
