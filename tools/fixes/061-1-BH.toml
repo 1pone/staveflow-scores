@@ -4,7 +4,7 @@ title_zh = "降A大调幻想波兰舞曲 Op. 61"
 aliases = ["Polonaise-Fantaisie", "幻想波兰舞曲", "幻想波罗乃兹"]
 level = 5
 edition = "Breitkopf & Härtel, Leipzig（德国初版）"
-status = "draft"
+status = "checked"
 tempo = { 1 = 66, 24 = 80, 148 = 66, 216 = 80, 254 = 100 }
 changes = []
 cross = [[1, 288, "@x"]]
@@ -174,19 +174,30 @@ fix = [
   { bar = 125, hand = "LH", at = 1, note = "A3", to = "Bb3", why = "两种初版不同：法国初版和 4 份演奏是 Bb3+Eb4+Gb4" },
   { bar = 120, hand = "LH", at = 1.5, add = "Bb3", dur = 0.5, why = "法国初版这个和弦有 Bb3，演奏同" },
   { bar = 188, hand = "LH", at = 1.5, add = "C#4", dur = 0.5, why = "法国初版这个和弦有 C#4，演奏同" },
+  { bar = 67, hand = "RH", at = 2, note = "Db4", longest = true, tie = true, why = "@v2" },
+  { bar = 68, hand = "RH", at = 2, note = "Db4", longest = true, tie = true, why = "@v2" },
+  { bar = 73, hand = "RH", at = 2, note = "Ab3", longest = true, staff = "LH", why = "@m" },
+  { bar = 73, hand = "LH", at = 2, note = "Ab3", longest = true, tie = true, why = "@v1" },
+  { bar = 79, hand = "RH", at = 2.75, note = "E4", tie = true, why = "扫描上有延音线，法国初版也连" },
+  { bar = 81, hand = "RH", at = 2, note = "A3", longest = true, staff = "LH", why = "@m" },
+  { bar = 81, hand = "LH", at = 2, note = "A3", longest = true, tie = true, why = "@v1" },
+  { bar = 86, hand = "RH", at = 2, note = "C#4", longest = true, staff = "LH", why = "@m" },
+  { bar = 86, hand = "LH", at = 2, note = "C#4", longest = true, tie = true, why = "@v1" },
+  { bar = 99, hand = "RH", at = 2, note = "Db4", longest = true, tie = true, why = "@v1" },
+  { bar = 247, hand = "RH", at = 0, note = "C6", tie = true, why = "漏延音线：法国初版连，4 份演奏都不重弹，第 243 小节同一写法也连" },
+  { bar = 174, hand = "LH", at = 2.5, note = "C4", to = "C#4", why = "录入把还原号认给了 C：扫描上还原号在 A3 前面（调号是升 A），C 照调号是升 C；4 份演奏都弹升 C" },
 ]
 checks = [
   "和法国初版（Brandus）的录入逐音比较，音高和延音线的差异逐处看过",
   "对照公版的 Breitkopf & Härtel 肖邦全集扫描从头到尾逐小节通读；有争议处另看 Universal Edition 版（Raoul Pugno 校订）",
   "和 MAESTRO 的 4 份演奏录音对齐比较（只作旁证）",
   "两种初版不同处取和现代版或演奏一致的那个，例如第 182–185 小节左手和弦照法国初版补成四个音",
-  "两种初版一致、只和别的版本或演奏不同的照初版：第 57 小节末左手是 G 而不是降 G，第 174 小节是 C 而不是升 C，第 254 小节右手第二、三个和弦没有 C5，第 274、276 小节左手和右手十六分音符同时的那个和弦没有（全集扫描有）",
+  "两种初版一致、只和别的版本或演奏不同的照初版：第 57 小节末左手是 G 而不是降 G，第 254 小节右手第二、三个和弦没有 C5，第 274、276 小节左手和右手十六分音符同时的那个和弦没有（全集扫描有）",
   "第 127 小节左手照德国初版弹五个和弦（全集扫描同），法国初版和多数演奏第一个是四分音符",
+  "第二个人复查过：把谱上紧接同音而重弹的地方逐处和 4 份演奏比较，并对着扫描从头到尾核对延音线，补了第 67、68、73、79、81、86、99、247 小节的延音线，改了第 174 小节末的升 C",
   "用 Staveflow 渲染看过开头和第 36、154、205、250、267、282–285 小节",
 ]
-issues = [
-  "延音线：收尾复查时还查出过十来处录入漏掉的延音线（扫描上有）；之后只按法国初版的差异和演奏录音复查过，没有对着扫描逐条再核一遍，内声部可能还有漏的",
-]
+issues = []
 [allow]
 363 = "和弦里各音时值本来就不同"
 2998 = "和弦里各音时值本来就不同"
@@ -198,6 +209,8 @@ issues = [
 3050 = "华彩是不计拍的长小节"
 3082 = "华彩是不计拍的长小节"
 [why]
+v2 = "漏延音线：4 份演奏都不重弹，同一乐句的第 73–74、74–75、81–82、86–87 小节扫描上都有延音线"
+v1 = "扫描上有延音线（从上方谱表画到下方谱表），4 份演奏里至少 3 份不重弹；两份录入都漏了"
 v = "法国初版和普尼奥版是延续的 Db3（属七和弦），德国初版印成 Eb3；演奏这里都不重弹低音"
 w = "扫描上有延音线，法国初版或演奏一致，录入漏了"
 w2 = "扫描上有延音线，演奏不重弹"
