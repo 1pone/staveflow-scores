@@ -12,7 +12,7 @@ checks = [
   "和 4 份演奏 MIDI（网上的 1 份、MAESTRO 3 份，只作旁证）对齐比较",
   "中段的延音线和有分歧的音对照公版 Breitkopf & Härtel 全集版扫描抽查（不是逐小节通读）",
 ]
-issues = []
+issues = ["第 32、188 小节 @1 左手 Ab3：底本没有波音记号，Snortum 版有，9 份演奏录制也都弹波音，照底本"]
 fix = [
   { line = 530, find = "2.e-]", replace = "2.e-_", note = "中声部 E♭4 连到第 61 小节的 D♯4（同音异名延音线）", why = "@tie" },
   { line = 539, find = "(>2.d#)", replace = "(>2.d#])", note = "同上，延音线的终点", why = "@tie" },
