@@ -20,9 +20,9 @@ new = '''ges, aes ges f ges[ des' c des]'''
 why = "第 66 小节右手一个降 D 改为降 A（两份独立资料一致）"
 
 [[edit]]
-old = '''<aes'' f'>16'''
-new = '''<aes'' f f'>16'''
-why = "第 97 小节右手和弦补上 F4（两份独立资料一致）"
+old = '''<ges bes ees>4 <aes c> |'''
+new = '''<ges bes ees>4 <aes~ c> |'''
+why = "第 51 到 52 小节左手的降 A 补上延音线（全集版、kern 谱一致）"
 
 [[edit]]
 old = '''<f aes>8. des''16^( ees8 des) |
