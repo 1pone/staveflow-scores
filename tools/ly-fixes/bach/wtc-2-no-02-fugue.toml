@@ -7,3 +7,8 @@ rights = "Typeset by Felix Braun for the Mutopia Project. CC0 1.0"
 [[tempo]]
 measure = 1
 quarter = 58
+
+[[edit]]
+old = '''<g c c, es>1 |'''
+new = '''<g c c, e>1 |'''
+why = "印刷谱 p99 第 28 小节（末小节）的和弦是 E♮4（音符前印着还原记号，大三和弦收尾），来源作 E♭4"
