@@ -201,7 +201,7 @@ class Krn:
                 n.type, n.tm = shape(span / m)[0], F(len(run), m)
                 n.beam = 'begin' if not i else 'end' if i == len(run) - 1 else 'continue'
                 n.pitches = [(p[0], p[1], None, n.dur) for p in n.pitches]
-            return say(f'前的 {len(run)} 个小音符写成匀速的 {round(float(span), 2):g} 拍')
+            return say(f'{"起" if x.get("before", 0) < 0 else "前"}的 {len(run)} 个小音符写成匀速的 {round(float(span), 2):g} 拍')
         if 'add' in x:
             q = pitch_name(x['add'])
             if x.get('grace'):

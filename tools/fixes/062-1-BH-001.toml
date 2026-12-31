@@ -1,0 +1,30 @@
+out = "nocturnes/op-62-no-1"
+title = "Nocturne in B major, Op. 62 No. 1"
+title_zh = "B大调夜曲 Op. 62 No. 1"
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1846（德国初版）"
+status = "checked"
+tempo = { 1 = 74, "26+2" = 40, 27 = 74, 68 = 66, "71+2" = 44, 72 = 66, 76 = 74 }
+changes = ["速度：来源只有 Andante，按常见演奏取 ♩=74，第 68 小节 poco più lento 起 66，第 76 小节 Tempo primo 起回到 74；第 26、71 小节后两拍的华彩放慢到 40、44，不然每秒二十多个音"]
+fix = [
+  { line = 29, find = "4qqee/", replace = "[4qqee/", note = "开头右手琶音最上面的 E5 连进和弦", why = "@a" },
+  { line = 33, find = "1ee 1g#]", replace = "1ee] 1g#]", note = "同上，延音线的终点", why = "@a" },
+  { bar = 26, hand = "RH", at = 2, spread = 2, before = -2, keep = true, why = "@s" },
+  { bar = 42, hand = "LH", at = 0, note = "C3", to = "Ab2", why = "法国初版和现代版都是 Ab2，是这个降A大调和弦的根音" },
+  { bar = 42, hand = "LH", at = 1.5, note = "F3", to = "Eb3", why = "法国初版和现代版都是 Eb3" },
+  { bar = 54, hand = "LH", at = 2.5, note = "Eb3", to = "E3", why = "漏还原号：法国初版和现代版都是 E；前一小节同一处也是大三度" },
+  { bar = 71, hand = "RH", at = 4, spread = 2, keep = true, why = "@s" },
+  { bar = 75, hand = "LH", at = 1, add = "C4", dur = 1, why = "法国初版和现代版都有，前后两拍的同一个和弦也有" },
+  { bar = 80, hand = "RH", at = 2.5, note = "F##4", to = "F#4", why = "漏记号：法国初版、现代版和 MIDI 都是 F#，和左手的 G#、右手的 B# 合成升G七和弦" },
+  { bar = 83, hand = "RH", at = 3.25, note = "F##6", to = "F#6", why = "初版没有印临时记号，重升是录入者按低八度推的；现代版是 F#" },
+]
+checks = [
+  "和法国初版（Brandus）的录入逐音比较，差异逐条看过；法国初版在第 6、10、12、14、15、21、31、54、55、67 小节等处节奏不同，是作曲者的另一种写法，这里照德国初版，和现代版一致",
+  "和 Knute Snortum 的现代版逐音比较；有疑点的几处再查了人工弹奏的 MIDI",
+  "两种初版一致、只有现代版不同的地方照初版：第 26 小节 @2 左手 D#3（现代版 B2），第 91 小节 @3 左手 E2（现代版和 MIDI 是 F#2）",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 1–3、26、42–43、72–73、78 小节",
+]
+[why]
+a = "漏了延音线，另外两个音都有；法国初版整串都连进和弦"
+s = "这串小音符写成倚音时会挤在一起响；法国初版和现代版都写成占后两拍的匀速短音"
