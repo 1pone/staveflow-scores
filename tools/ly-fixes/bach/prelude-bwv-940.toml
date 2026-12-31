@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV940/bwv-940/bwv-940.ly"
+out = "scores/bach/little-preludes/bwv-940.mxl"
+title = "Little Prelude in D minor, BWV 940"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[edit]]
+old = '''bes'2 a | % 6'''
+new = '''b'2 a | % 6'''
+why = "Bach-Gesellschaft 第 36 卷 p123：第 6 小节左手上声部是还原 B3"
+
+[[edit]]
+old = '''cis [ a b c ] d [ e f d ]'''
+new = '''cis [ a b cis ] d [ e f d ]'''
+why = "印刷谱第 6 小节 C#3 的升号管到小节末，没有还原号"
+
+[[edit]]
+old = '''f1 | % 10'''
+new = '''fis1 | % 10'''
+why = "印刷谱末和弦 F4 下面有 (#)"
+
+[[tempo]]
+measure = 1
+quarter = 60
