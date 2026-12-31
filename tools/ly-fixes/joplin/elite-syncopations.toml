@@ -1,0 +1,10 @@
+source = "ftp/JoplinS/EliteSyncopations/EliteSyncopations.ly"
+score = 1
+out = "scores/joplin/rags/elite-syncopations.mxl"
+title = "Elite Syncopations"
+composer = "Scott Joplin"
+rights = "Typeset by Benjamin Bloomfield for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 80

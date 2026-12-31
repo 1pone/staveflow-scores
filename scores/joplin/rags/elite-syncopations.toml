@@ -1,0 +1,20 @@
+title = "Elite Syncopations"
+title_zh = "精英切分"
+aliases = ["Elite Syncopations", "精英切分", "精英切分音"]
+level = 4
+license = "Public Domain"
+credit = "Benjamin Bloomfield, Mutopia Project (Mutopia-2008/09/19-1540)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/EliteSyncopations/EliteSyncopations.ly"
+edition = "John Stark & Son, St. Louis 1902（初版）"
+status = "checked"
+checks = [
+    "88 小节全部对照初版扫描件（John Stark & Son 1902，只用来阅读；craigsapp/joplin 仓库的 reference-edition）按每次一行谱逐小节看过音高、时值、延音线（力度、连线没有逐个核对）：没有发现要改的地方",
+    "和独立录入的 humdrum（craigsapp/joplin，CC BY-NC-SA，只用来比较）逐音比较：只有第 30、51、69、75 小节不同，逐处查初版。第 30、69、75 小节初版和本谱相同；第 51 小节第二个音初版没有印升号，但同一小节后面的 G 印了还原号、平行处（第 9、17、43 小节）都印了升号，按 G♯ 取",
+    "演奏顺序 1–20、5–19、21–37、22–36、38–70、55–69、71–87、72–86、88：和初版的反复、房子一致。第 21 小节处原版注 repeat 8va（反复时右手高八度），没有做进去",
+    "用 Staveflow 渲染看过第 5–6 小节附近",
+]
+changes = [
+    "音符没有改动",
+    "速度：初版只写 Not fast，按常见演奏取四分音符 = 80",
+]
+issues = []
