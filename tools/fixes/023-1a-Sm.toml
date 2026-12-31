@@ -1,0 +1,39 @@
+out = "ballades/op-23"
+title = "Ballade No. 1 in G minor, Op. 23"
+title_zh = "g小调第一叙事曲 Op. 23"
+aliases = ["Ballade No. 1", "第一叙事曲", "一叙"]
+level = 5
+edition = "M. Schlesinger, Paris 1836（法国初版）"
+status = "checked"
+tempo = { 1 = 60, 8 = 144, 68 = 126, 94 = 138, 126 = 168, 194 = 126, 206 = 144, 208 = 216 }
+changes = ["速度：来源只有文字（Largo、Moderato、Meno mosso、Più animato、Presto con fuoco 等），数值按常见演奏取近似值"]
+fix = [
+  { bar = 33, hand = "RH", at = 2.75, note = "Eb6", to = "E6", why = "德国初版和现代版都是还原 E" },
+  { bar = 34, hand = "RH", at = 4, note = "C#5", to = "C5", why = "这个升号不是印出来的（录入按小节内沿用推的），漏了还原号：左手同时是 C4，和声是 C 小调和弦，现代版是还原 C" },
+  { bar = 36, hand = "RH", at = 5.5, note = "D5", tie = true, why = "漏延音线：德国初版和现代版都不在下一小节重弹" },
+  { bar = 50, hand = "LH", at = 3, note = "E#3", to = "Eb3", why = "@e" },
+  { bar = 50, hand = "LH", at = 3, note = "F3", to = "F#3", why = "@e" },
+  { bar = 51, hand = "LH", at = 3, note = "E#3", to = "Eb3", why = "@e" },
+  { bar = 51, hand = "LH", at = 3, note = "F3", to = "F#3", why = "@e" },
+  { bar = 57, hand = "RH", at = 5, note = "G3", to = "Bb3", why = "德国初版和现代版都是降 B（G 小三和弦分解的顺序）" },
+  { bar = 63, hand = "RH", at = 5.5, note = "C3", to = "D3", why = "德国初版和现代版都是 D（降 B 大三和弦分解）" },
+  { bar = 89, hand = "RH", at = 3, note = "A4", to = "Ab4", why = "@ab" },
+  { bar = 89, hand = "LH", at = 4, note = "A3", to = "Ab3", why = "@ab" },
+  { bar = 138, hand = "LH", at = 0, note = "C5", to = "Eb3", why = "@bass" },
+  { bar = 139, hand = "LH", at = 0, note = "C5", to = "Eb3", why = "@bass" },
+  { bar = 140, hand = "LH", at = 0, note = "C5", to = "Eb3", why = "@bass" },
+  { bar = 140, hand = "LH", at = 3, note = "A2", to = "Ab2", why = "两种初版都漏降号：下一拍的和弦是降 A 大七和弦，低音应是根音降 A（对照第 138 小节的降 B），现代版是降 A" },
+  { bar = 164, hand = "RH", at = 2, note = "A4", to = "Ab4", why = "@ab" },
+  { bar = 165, hand = "RH", at = 3, note = "A2", to = "Ab2", why = "@ab" },
+  { bar = 247, hand = "RH", at = 0.5, note = "F6", to = "F#6", why = "同小节 @1.75 的 F 印了还原号，说明这里的 F 应带升号；现代版是升 F" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
+  "现代版和两种初版不同的地方照初版，如第 4 小节的降 A、第 29 小节右手的还原 C（D7 和弦）、第 43 小节左手降 E、第 82 小节还原 A、第 102 小节升 F、第 226 小节 C5、第 245 小节末音升 C",
+  "用 Staveflow 渲染看过开头、第 33、138、208 小节",
+]
+issues = []
+[why]
+e = "录入错误：同一和弦里两个音实为同一个键；德国初版和现代版是降 E、升 F"
+ab = "德国初版和现代版都是降 A"
+bass = "低音谱表上的音按高音谱号读错了位置；德国初版和现代版都是降 E3"
