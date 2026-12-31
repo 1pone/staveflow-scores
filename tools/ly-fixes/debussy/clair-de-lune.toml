@@ -23,6 +23,11 @@ new = '''<bf df>8 <af c> <bf df> <af c>2.\) |
   s8 s1 |'''
 why = "第 54 小节开头的 B♭5 是上声部延过来的同一个音，去掉下声部重复写的一个"
 
+[[edit]]
+old = '''r4\ppp^\markup\italic"morendo'''
+new = '''r4\pp^\markup\italic"morendo'''
+why = "第 66 小节初版是 pp morendo jusqu'à la fin"
+
 [[tempo]]
 measure = 1
 quarter = 60
@@ -41,3 +46,7 @@ quarter = 72
 [[tempo]]
 measure = 51
 quarter = 60
+
+[[dynamic]]
+measure = 59
+value = "pp"      # 初版（Fromont 1905）有，来源漏写
