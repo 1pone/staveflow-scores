@@ -332,7 +332,8 @@ def check(path, bars, quiet=False):
                 opened[k] = (T + n.dur, i, n)
         for k, (end, j, n) in list(opened.items()):
             if end < length + m.len - Q // 16:
-                once(j, f'{hand(n.staff)} {at(n.t)} {n.name} 的延音线没有接到后面的音', err)
+                if not (jump and abs(end - length) < Q // 16):   # 连向第一房子的延音线，跳到别处时不算错
+                    once(j, f'{hand(n.staff)} {at(n.t)} {n.name} 的延音线没有接到后面的音', err)
                 del opened[k]
         length += m.len
         # 时长
