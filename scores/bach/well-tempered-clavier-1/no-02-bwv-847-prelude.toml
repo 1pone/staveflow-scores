@@ -9,7 +9,8 @@ edition = "Breitkopf & Härtel, 1866"
 status = "checked"
 checks = [
     "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：改第 30 小节之前 1091 个音的起点、音高全部一致，改后重做仍一致；只有第 34 小节 @0.625 的 C4 时值不同（两个声部同音）",
-    "和另一人的 LilyPond 录入（madrisan/open-scores，只用于比较）及一份公开 MIDI 逐音比较。第 30 小节两份都和来源不同，已改；第 18 小节 @2 左手这里是 Bb2（MIDI 同；madrisan 为 C3，源文件注明依 Urtext 版取 Bb）；第 31 小节 @3.5 只有 MIDI 是 Bb4，未改；第 34、37、38 小节其余差异是装饰音和延长音的奏法",
+    "和另一人的 LilyPond 录入（madrisan/open-scores，只用于比较）及一份公开 MIDI 逐音比较。第 30 小节两份都和来源不同，已改；第 18 小节 @2 左手这里是 Bb2（MIDI 同；madrisan 和 Bach-Gesellschaft 第 14 卷为 C3）：源文件注明依 Urtext 版取 Bb，是有意的版本异文而不是录入错误，保留；第 31 小节 @3.5 只有 MIDI 是 Bb4：Bach-Gesellschaft 第 14 卷同小节前面的还原号有效，应为 B4，保留；第 34、37、38 小节其余差异是装饰音和延长音的奏法",
+    "第 18、30、31 小节看过 Bach-Gesellschaft 第 14 卷扫描页（公版），第 30 小节的改动和印刷谱一致",
     "演奏顺序：1–38，没有反复",
     "用 Staveflow 渲染看过开头和第 34 小节",
 ]
