@@ -1,0 +1,14 @@
+out = "mazurkas/op-17-no-2"
+title = "Mazurka in E minor, Op. 17 No. 2"
+title_zh = "e小调玛祖卡 Op. 17 No. 2"
+level = 3
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+checks = [
+  "和德国初版（Breitkopf & Härtel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+  "和现代版比，倚音以外的差别只有个别长音的记法；第 57 小节第 1 拍右手两个初版多一个 B4，初版一致，照初版",
+]
+fix = [
+  { line = 441, find = "[<8qg/", replace = "<8qg/", note = "第 56 小节右手倚音 G4 去掉延音线", why = "德国初版这里是连线不是延音线，倚音后和弦里的 G4 要重弹" },
+  { line = 442, find = "2g\\]", replace = "2g\\", note = "第 56 小节右手和弦 G4 去掉延音线终点", why = "同上" },
+]

@@ -1,0 +1,20 @@
+title = "Mazurka in E minor, Op. 17 No. 2"
+title_zh = "e小调玛祖卡 Op. 17 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/017-1a-Sm-002.krn"
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "和现代版比，倚音以外的差别只有个别长音的记法；第 57 小节第 1 拍右手两个初版多一个 B4，初版一致，照初版",
+]
+changes = [
+    "第 12 小节@0 D5 改为 D#5：来源注明初版此处印错，照录入者的更正",
+    "第 56 小节第 56 小节右手倚音 G4 去掉延音线：德国初版这里是连线不是延音线，倚音后和弦里的 G4 要重弹",
+    "第 56 小节第 56 小节右手和弦 G4 去掉延音线终点：同上",
+]
+issues = []

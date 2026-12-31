@@ -1,0 +1,10 @@
+out = "mazurkas/op-17-no-1"
+title = "Mazurka in B-flat major, Op. 17 No. 1"
+title_zh = "降B大调玛祖卡 Op. 17 No. 1"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+  "音高上和现代版的实质差异只有第 59 小节第 1 拍右手：两个初版都是 D6，现代版是 C6。初版一致，照初版",
+]

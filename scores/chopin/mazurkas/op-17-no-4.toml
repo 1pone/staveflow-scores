@@ -1,0 +1,16 @@
+title = "Mazurka in A minor, Op. 17 No. 4"
+title_zh = "a小调玛祖卡 Op. 17 No. 4"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/017-1-BH-004.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "音高上和现代版的实质差异只有第 55 小节第 1 拍左手：两个初版都是降 A3，现代版是 G3（第 7、15、23 等相似小节也是 G3）。初版一致，照初版",
+]
+changes = []
+issues = []
