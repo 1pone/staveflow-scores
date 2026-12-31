@@ -1,0 +1,23 @@
+title = "Sinfonia No. 5 in E-flat major, BWV 791"
+title_zh = "降E大调三部创意曲 第5首 BWV 791"
+aliases = ["Sinfonia 5", "三部创意曲5", "创意曲"]
+level = 4
+license = "Public Domain"
+credit = "Olivier Vermersch, Mutopia Project (Mutopia-2008/06/15-204)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV791/bwv791/bwv791.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：主音起点和音高一致，不一致处都是倚音占时处理不同造成的错位",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外的不一致逐处看印刷谱定夺",
+    "Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 24–25 页逐小节通读：音高、时值、延音线",
+]
+changes = [
+    "按 Bach-Gesellschaft 版补上源文件漏掉的倚音、波音、回音、颤音记号，以及第 9、10、22、25、26、35、36 小节写出来的小音符（源文件只留第一个音），第 12、16 小节颤音前的小音符组",
+    "速度取四分音符 = 46（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "第 21 小节第三拍的琶音记号没有录入",
+    "倚音按小八分音符记，实际演奏时值由弹奏者决定",
+    "颤音、波音、回音只显示记号，应用不展开",
+]
