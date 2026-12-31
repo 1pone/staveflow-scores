@@ -1,0 +1,16 @@
+out = "other-works/ecossaise-op-72-3-no-3"
+title = "Écossaise in D-flat major, Op. 72 No. 3 No. 3"
+title_zh = "降D大调埃科塞兹舞曲 Op. 72 No. 3 之3"
+aliases = ["Ecossaise", "苏格兰舞曲", "埃柯赛斯舞曲"]
+level = 3
+edition = "A. M. Schlesinger, Berlin（德国初版，遗作）"
+status = "checked"
+tempo = { 0 = 108 }
+changes = ["速度：原版没有标记，和第 1 首一样取 ♩=108", "颤音和回音没有展开，按本音演奏"]
+checks = [
+  "对照公版扫描（Breitkopf 全集版，1880）逐小节通读",
+  "和法国初版（J. Meissonnier fils）逐音比较",
+  "第 17 小节（二房子）左手第一个音德国初版和扫描是 Db3，法国初版是 Ab2（扫描里作为另一种写法注在下面），照德国初版",
+  "没有用演奏录音对照",
+]
+issues = []

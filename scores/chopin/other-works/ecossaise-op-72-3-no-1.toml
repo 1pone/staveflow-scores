@@ -1,0 +1,21 @@
+title = "Écossaise in D major, Op. 72 No. 3 No. 1"
+title_zh = "D大调埃科塞兹舞曲 Op. 72 No. 3 之1"
+aliases = ["Ecossaise", "苏格兰舞曲", "埃柯赛斯舞曲"]
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/072sep-1e-Sam-001-ecossaise.krn"
+edition = "A. M. Schlesinger, Berlin（德国初版，遗作）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "对照公版扫描（Breitkopf 全集版，1880）逐小节通读",
+    "和法国初版（J. Meissonnier fils）逐音比较",
+    "第 12 小节左手和弦法国初版漏了 B3，德国初版和扫描有，照德国初版",
+    "没有用演奏录音对照",
+]
+changes = [
+    "速度：按原版标记 ♩=108",
+    "颤音和回音没有展开，按本音演奏",
+]
+issues = []
