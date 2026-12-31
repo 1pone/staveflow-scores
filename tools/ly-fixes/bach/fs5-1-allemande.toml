@@ -17,3 +17,8 @@ why = "第 22 小节第 3 拍后半左手应为还原 F：另一印刷版印有�
 old = "s1*11"
 new = "s2 s4 b4 s1*10"
 why = "第 1 小节第 4 拍补上女高音声部下方的 B4（四分音符）：另一印刷版印有该音，DCML 相同"
+
+[[edit]]
+old = "g8. fis16 e d c? b"
+new = "g8. fis16 e d cis b"
+why = "第 9 小节第 4 拍右手倒数第二个十六分音符应为 C#5：Bach-Gesellschaft 第 13 卷第 2 分册印有升号，另一现代印刷版和 DCML 相同"
