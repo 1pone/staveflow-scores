@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://www.digitale-sammlungen.de/en/view/bsb00051595"
 edition = "Liebesträume. 3 Notturnos，Fr. Kistner，莱比锡（第 17–22 页，版号 1751；巴伐利亚州立图书馆编目为 [1850]，但这一册另有版号 6847，封面还有纽约 G. Schirmer 的名字，应是 19 世纪后期的重印本）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是上面那册的扫描件，把每小节裁成一张图抄写；第 1 小节是开头的一拍弱起，所以这里的第 n 小节是通常编号的第 n−1 小节",
@@ -14,6 +14,7 @@ checks = [
     "和两份公开的 MIDI（只用来比较）逐音对齐，约 1% 不同；不同的地方都回到底本图像看过，除 changes 所列三处外照底本",
     "另外放大看过第 10、11、20、21–23、41、43–45、59–61、75、79、80、82 小节",
     "用 check.py --twins 找出相近的小节互相核对；用 Staveflow 渲染看过第 15、26、28–30、67–71 小节前后",
+    "转写之后另对着底本裁图复查了没把握的第 22、50、59–61、68 小节",
 ]
 changes = [
     "第 60 小节最后一个右手音 D♮5 改为 D♭5：底本漏印降号；前面高八度的同一音型印了降号，这一串右手全是大三度，其中一份 MIDI 也是 D♭",

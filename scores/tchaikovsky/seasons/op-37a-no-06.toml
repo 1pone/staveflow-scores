@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://www.digitale-sammlungen.de/en/view/bsb11794603"
 edition = "Die Jahreszeiten, Op. 37，Rob. Forberg，莱比锡（19 世纪版，第 26–30 页，版号 2325；巴伐利亚州立图书馆藏本 bsb11794603）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是 Forberg 版的扫描件，把每小节裁成一张图抄写，共 99 小节，没有反复",
@@ -14,6 +14,7 @@ checks = [
     "和 DCMLab tchaikovsky_seasons 的独立音符表（NC，只用来比较）逐音比较音高、位置、时值和延音线：音高除第 58、74 小节各一个低音外全部一致；不同的地方都回到底本看过，照底本",
     "另外放大看过第 20、27、36、37、40、43–45、50、51、83–97 小节",
     "用 check.py --twins 找出相近的小节互相核对；用 Staveflow 渲染看过第 5、32–35、39–42、46–49、90–92、96–99 小节",
+    "转写之后另对着底本裁图复查了没把握的第 15、43、58、74、86、90 小节",
 ]
 changes = [
     "速度底本没有数字，按常见演奏取：Andante cantabile 四分音符 = 80，第 32 小节 Poco più mosso 92，第 40 小节 Allegro giocoso 132，stringendo 到 148，第 50 小节 poco riten. 起放慢，第 52 小节回到 80；rall. 和延长记号用几处速度变化近似",
