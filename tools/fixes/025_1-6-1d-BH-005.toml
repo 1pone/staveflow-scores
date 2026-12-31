@@ -1,0 +1,26 @@
+out = "etudes/op-25-no-05"
+title = "Etude in E minor, Op. 25 No. 5"
+title_zh = "e小调练习曲 Op. 25 No. 5"
+aliases = ["Wrong Note Etude", "错音练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+fix = [
+  { bar = 28, hand = "RH", at = 1, note = "C5", to = "C#5", why = "漏了升号：上一小节高八度的同一音型是 C#6；现代版和 MIDI 都是 C#5" },
+  { bar = 110, hand = "LH", at = 0.5, note = "F#4", to = "F4", why = "漏了还原号：同一小节下一拍低八度印了还原 F；法国初版、现代版和 MIDI 都是还原 F" },
+  { bar = 122, hand = "LH", at = 2, note = "D3", to = "D#3", why = "漏了升号：现代版和 MIDI 都是 D#（降 E）" },
+  { bar = 138, hand = "LH", at = 3, spread = 0.625, before = 1.375, keep = true, why = "@a" },
+  { bar = 138, hand = "RH", at = 3, spread = 1.375, keep = true, why = "@a" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "两种初版一致而现代版不同的照初版：第 14 小节右手第 3 拍是 C#5 与 C6（现代版为 B5），第 46、50、54 小节个别高音、第 87–88、116、120 小节个别音与现代版不同",
+  "初版之间不同的地方：第 8 小节左手照本版和 MIDI 为 A3（法国初版 F#3，ASAP G3）",
+  "用 Staveflow 渲染看过第 1、28、110 小节附近",
+]
+[allow]
+1245 = "左手十六分和右手八分和弦本来时值不同"
+
+[why]
+a = "末小节和弦后面的上行大琶音原来记成倚音，后面没有主音，Staveflow 会把它显示、弹到曲首；改成接在和弦上的三十二分音符"
