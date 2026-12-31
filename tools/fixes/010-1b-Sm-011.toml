@@ -1,0 +1,51 @@
+out = "etudes/op-10-no-11"
+title = "Etude in E-flat major, Op. 10 No. 11"
+title_zh = "降E大调练习曲 Op. 10 No. 11"
+level = 5
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+fix = [
+  { bar = 3, hand = "RH", at = 0.5, add = "Bb4", dur = 0.5, why = "@c" },
+  { bar = 11, hand = "RH", at = 0.5, add = "Bb4", dur = 0.5, why = "@c" },
+  { bar = 35, hand = "RH", at = 0.5, add = "Bb4", dur = 0.5, why = "@c" },
+  { bar = 4, hand = "LH", at = 0, add = "Eb3", dur = 0.5, why = "@e" },
+  { bar = 12, hand = "LH", at = 0, add = "Eb3", dur = 0.5, why = "@e" },
+  { bar = 4, hand = "LH", at = 2, note = "A3", to = "Ab3", why = "漏了降号（同小节前面的还原 A 一直管到这里）：德国初版、MIDI 和第 12、36 小节的同一处都是 A♭3" },
+  { bar = 14, hand = "RH", at = 1, note = "Bb4", to = "B4", why = "漏了还原号：德国初版、MIDI 和第 6 小节的同一处都是 B4" },
+  { bar = 18, hand = "LH", at = 0, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 18, hand = "LH", at = 0.5, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 18, hand = "LH", at = 1, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 18, hand = "LH", at = 1.5, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 21, hand = "RH", at = 2.5, note = "D6", to = "Db6", why = "漏了降号：左手同时是 D♭3；MIDI 是 D♭6" },
+  { bar = 24, hand = "LH", at = 2.5, note = "E3", to = "Eb3", why = "漏了降号（同小节前面的还原 E 一直管到这里）：右手同时印明了 E♭4、E♭5；MIDI 是 E♭3" },
+  { bar = 37, hand = "RH", at = 2, note = "D5", to = "Db5", why = "@d" },
+  { bar = 38, hand = "RH", at = 2, note = "D5", to = "Db5", why = "@d" },
+  { bar = 38, hand = "RH", at = 2, note = "D6", to = "Db6", why = "@d" },
+  { bar = 41, hand = "LH", at = 0, note = "G4", to = "Gb4", why = "漏了降号：右手同时是 G♭6，前一拍同一和弦也是 G♭4；德国初版和 MIDI 都是 G♭4" },
+  { bar = 50, hand = "LH", at = 0, note = "G4", to = "Bb4", why = "德国初版和 MIDI 都是 B♭4" },
+  { bar = 52, hand = "LH", at = 2.5, note = "Eb4", to = "Eb5", why = "@v" },
+  { bar = 52, hand = "LH", at = 2.5, note = "G3", to = "G4", why = "@v" },
+  { bar = 52, hand = "LH", at = 2.5, note = "Bb2", to = "Bb3", why = "@v" },
+  { bar = 52, hand = "RH", at = 2.5, note = "Bb5", to = "Bb6", why = "@v" },
+  { bar = 52, hand = "RH", at = 2.5, note = "Eb5", to = "Eb6", why = "@v" },
+  { bar = 52, hand = "RH", at = 2.5, note = "G4", to = "G5", why = "@v" },
+  { bar = 53, hand = "LH", at = 0, note = "G4", to = "G5", why = "@v" },
+  { bar = 53, hand = "LH", at = 0, note = "Bb3", to = "Bb4", why = "@v" },
+  { bar = 53, hand = "LH", at = 0, note = "Eb3", to = "Eb4", why = "@v" },
+  { bar = 53, hand = "RH", at = 0, note = "Eb6", to = "Eb7", why = "@v" },
+  { bar = 53, hand = "RH", at = 0, note = "G5", to = "G6", why = "@v" },
+  { bar = 53, hand = "RH", at = 0, note = "Bb4", to = "Bb5", why = "@v" },
+  { line = 452, find = "8B-] ", replace = "", note = "第 46 小节最后一个和弦里多录的左手 B♭3 删去", why = "延音线在上一个八分处已经结束，第 44 小节的同一处没有这个音" },
+]
+checks = [
+  "和德国初版（Kistner）的录入逐音比较，并和一份人工录入的 MIDI 比较音高（MIDI 把琶音写开了，按起音分组对齐后比较）；差异逐条看过",
+  "没有找到可用的现代版数字乐谱（ASAP、Mutopia、Snortum 都没有这首）；MIDI 一家不同、两种初版一致的地方照初版，如第 20、24、27、29、32 小节个别音",
+  "曲内相同段落互查过（第 1–16 小节和第 33–39 小节的再现）",
+  "用 Staveflow 渲染看过开头、第 18 小节和结尾",
+]
+[why]
+c = "德国初版第 3 小节和 MIDI 都有这个 B♭4，同样的和弦别处右手都是四个音"
+e = "德国初版第 4 小节和 MIDI 都有低音和弦里的这个 E♭3，同样的和弦左手都是四个音"
+g = "漏了降号：德国初版和 MIDI 都是 G♭3"
+d = "漏了降号：同时响着的高八度是 D♭，德国初版和 MIDI 都是 D♭"
+v = "高八度记号早收了：琶音应接着往上走，德国初版和 MIDI 末两个和弦都比本版高八度"
