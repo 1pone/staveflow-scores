@@ -1,0 +1,41 @@
+out = "etudes/op-10-no-10"
+title = "Etude in A-flat major, Op. 10 No. 10"
+title_zh = "降A大调练习曲 Op. 10 No. 10"
+aliases = []
+level = 5
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+fix = [
+  { line = 644, find = "8cca-X", replace = "8ccc-X", note = "右手第 4 拍末和弦的录入笔误改为 C♭6", why = "这里是六度；现代版和 MIDI 都是 C♭6" },
+  { bar = 6, hand = "RH", at = 2.5, note = "F5", to = "G5", why = "@b" },
+  { bar = 8, hand = "RH", at = 5, note = "E5", to = "Eb5", why = "漏了降号：和同小节前后的 E♭ 一致；德国初版、现代版和 MIDI 都是 E♭5" },
+  { bar = 13, hand = "RH", at = 2.5, note = "Db5", to = "D5", why = "漏了还原号：下声部是半音上行 C–D♭–D–E♭；现代版和 MIDI 都是 D5" },
+  { bar = 23, hand = "RH", at = 4, note = "A4", to = "Ab4", why = "漏了降号：应和高八度的 A♭5 一致；现代版和 MIDI 都是 A♭4" },
+  { bar = 37, hand = "RH", at = 4, note = "G5", to = "Gb5", why = "漏了降号：德国初版、现代版和 MIDI 都是 G♭5" },
+  { bar = 40, hand = "RH", at = 2, note = "Db5", to = "D5", why = "@b" },
+  { bar = 38, hand = "LH", at = 2.5, note = "C4", to = "Bb3", why = "两种初版是 C4，ASAP 和 MIDI 是 B♭3：此处是降 G 大和弦，左手每组的弱位音都是和弦音" },
+  { bar = 52, hand = "LH", at = 0, note = "Abb4", to = "G4", why = "@h" },
+  { bar = 51, hand = "LH", at = 4.5, note = "G4", tie = true, why = "@h" },
+  { bar = 52, hand = "LH", at = 4.5, note = "F4", tie = true, why = "@h" },
+  { bar = 53, hand = "LH", at = 0, note = "Cbb5", to = "Cb5", why = "德国初版和现代版都是 C♭5、E𝄫5" },
+  { bar = 53, hand = "LH", at = 0, note = "Eb5", to = "Ebb5", why = "德国初版和现代版都是 C♭5、E𝄫5" },
+  { bar = 54, hand = "RH", at = 1, note = "Gb4", to = "Gb5", why = "8va 早收了一个音：每拍的单音比后面的和弦低一个八度（这里应是 G♭5 接 G♭6）；现代版和 MIDI 都是 G♭5" },
+  { bar = 55, hand = "RH", at = 2.5, note = "Db5", to = "D5", why = "@b" },
+  { bar = 64, hand = "RH", at = 4.5, note = "Ab5", to = "Ab6", why = "@v" },
+  { bar = 64, hand = "RH", at = 4.5, note = "Cb5", to = "Cb6", why = "@v" },
+  { bar = 66, hand = "LH", at = 0.5, note = "Bb4", to = "G4", why = "@b" },
+  { bar = 69, hand = "RH", at = 2.5, note = "Db6", to = "D6", why = "漏了还原号：下声部是半音上行 C–D♭–D–E♭–E–F；现代版和 MIDI 都是 D6" },
+  { bar = 76, hand = "RH", at = 3.5, note = "Ab4", dur = 2.5, why = "延音线和末小节接上（原记法中间隔着一个隐藏的八分音符）" },
+  { bar = 77, hand = "RH", at = 0, note = "Ab3", to = "", hide = true, why = "德国初版和现代版的末和弦都没有这个音" },
+]
+checks = [
+  "和德国初版（Kistner）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份人工录入的 MIDI 比较音高；差异逐条看过",
+  "ASAP 和本版不同、但 MIDI 和两种初版一致的照初版：第 2、6、7、14、29、36、40–42、51、60、67 小节个别音（第 40–42 小节按和声和八度重复核过）",
+  "初版之间不同的地方照和现代版一致的那种，如第 8、35、43 小节",
+  "用 Staveflow 渲染看过第 36、38、51–54、64 小节附近",
+]
+[why]
+h = "中声部的长音：德国初版、ASAP 和 MIDI 都是保持不重弹，法国初版在小节线处另写了一个同音高的音符"
+b = "只有本版这样，德国初版、现代版和 MIDI 都是改后的音"
+v = "8va 早收了一个音；德国初版、现代版和 MIDI 都高八度"
