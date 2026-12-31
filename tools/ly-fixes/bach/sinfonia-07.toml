@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV793/bwv793/bwv793.ly"
+out = "scores/bach/sinfonias/no-07-bwv-793.mxl"
+title = "Sinfonia No. 7 in E minor, BWV 793"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72

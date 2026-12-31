@@ -1,0 +1,18 @@
+title = "Sinfonia No. 7 in E minor, BWV 793"
+title_zh = "e小调三部创意曲 第7首 BWV 793"
+aliases = ["Sinfonia 7", "三部创意曲7", "创意曲"]
+level = 4
+license = "Public Domain"
+credit = "Olivier Vermersch, Mutopia Project (Mutopia-2008/06/15-175)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV793/bwv793/bwv793.ly"
+edition = "来源未注明版本"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值不同的 1 处是两个声部共用同一个键",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外的不一致逐处看印刷谱定夺",
+    "Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 28–29 页逐小节通读：音高、时值、延音线",
+]
+changes = [
+    "速度取四分音符 = 72（来源未给出，按常见演奏取近似值）",
+]
+issues = []
