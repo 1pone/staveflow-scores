@@ -1,0 +1,18 @@
+source = "ftp/GriegE/O46/02-lamortdase/02-lamortdase.ly"
+score = 1
+out = "scores/grieg/peer-gynt/aases-death.mxl"
+title = "The Death of Åse, Op. 46 No. 2"
+composer = "Edvard Grieg"
+rights = "Typeset by Deborah Lowrey for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''\context RhythmicStaff <<
+      \stemUp
+      \pedals
+    >>'''
+new = ''''''
+why = "第三行是用节奏记号画的踏板提示，不是音符"
+
+[[tempo]]
+measure = 1
+quarter = 50

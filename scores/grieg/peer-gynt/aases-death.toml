@@ -1,0 +1,24 @@
+title = "The Death of Åse, Op. 46 No. 2"
+title_zh = "奥塞之死"
+aliases = ["The Death of Ase", "Åses Tod", "Peer Gynt", "培尔·金特", "奥瑟之死"]
+level = 3
+license = "Public Domain"
+credit = "Deborah Lowrey, Mutopia Project (Mutopia-2013/03/22-246)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O46/02-lamortdase/02-lamortdase.ly"
+edition = "Kunkel Brothers, 1891（Kunkel's Musical Review 1893 年 5 月重印）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：一致（604 音）",
+    "第 1–45 小节逐小节对照 Peters 版（格里格自己改编的钢琴独奏本，Edition Peters 2420，版号 7190，波兰国家图书馆扫描件）音高、临时记号、节奏和延音：没有不同",
+    "和独立 MIDI（bitmidi.com）逐音比较（99.2%），不同处查了上述印刷谱：第 9 小节左手第二拍上方音是 F#3（MIDI 作 A3）；第 43–44 小节个别音 MIDI 没有重弹，印刷谱重弹",
+    "来源所据的 Kunkel 版本身没有看",
+    "用 Staveflow 渲染看过第 7–9 小节",
+]
+changes = [
+    "去掉来源第三行用节奏记号画的踏板提示（不是音符）",
+    "速度：四分音符 = 50（Peters 版印的，和来源 MIDI 设置相同）",
+]
+issues = [
+    "没有踏板记号（Peters 版只在开头写 col Ped.，弹的时候要全程用踏板）",
+    "力度照来源（Kunkel 版），第 45 小节的 ppp 是 Peters 版没有的",
+]
