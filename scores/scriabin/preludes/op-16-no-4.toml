@@ -10,8 +10,10 @@ status = "checked"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
     "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：起点、音高、时值全部一致",
-    "和 Peters 版（Günter Philipp 编，E.P. 12422，Mysterium 仓库附的参考谱；不是 1897 年 Belaieff 初版）逐小节通读全曲：一致",
+    "和 M.P. Belaieff 1897 年初版（Gallica btv1b10074628w，Wikimedia Commons 公版扫描）逐小节通读全曲：只有第 3 小节一处不同（见 issues）",
     "用 Staveflow 渲染看过第 7–8 小节",
 ]
 changes = []
-issues = []
+issues = [
+    "第 3 小节左手第 3 个和弦：初版只有 E♭2–E♭3，来源和 kern 还有 B♭2（和末小节一致），可能是初版漏印，保留来源",
+]

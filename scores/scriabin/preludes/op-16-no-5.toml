@@ -10,7 +10,7 @@ status = "checked"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
     "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：起点、音高、时值全部一致",
-    "和 Peters 版（Günter Philipp 编，E.P. 12422，Mysterium 仓库附的参考谱；不是 1897 年 Belaieff 初版）逐小节通读全曲：一致",
+    "和 M.P. Belaieff 1897 年初版（Gallica btv1b10074628w，Wikimedia Commons 公版扫描）逐小节通读全曲：音和时值一致",
     "用 Staveflow 渲染看过第 3–5 小节",
 ]
 changes = []
