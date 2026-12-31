@@ -1,0 +1,22 @@
+title = "Waltz in D-flat major, Op. 70 No. 3"
+title_zh = "降D大调圆舞曲 Op. 70 No. 3"
+aliases = ["Waltz No. 13", "降D大调圆舞曲"]
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/070-1-MEIf-003.krn"
+edition = "J. Meissonnier fils, Paris 1855（遗作初版，方塔纳整理）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（A. M. Schlesinger）的录入逐音比较，只有第 17 小节一处同音记法不同",
+    "和 Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过：左手和弦的音和右手长音的写法不同，两种初版一致，照初版",
+    "这首没有找到可用的 MIDI",
+    "反复展开后的顺序和时长与现代版一致",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 0 小节演奏顺序末尾加上从头反复的一段：谱末的 Fine o da Capo；现代版写开了这一遍",
+    "演奏顺序：谱末印有“Fine o da Capo”（可以到此结束，也可以从头再来）。这里照现代版和通常弹法从头反复一次，在开头一段末尾结束",
+]
+issues = []
