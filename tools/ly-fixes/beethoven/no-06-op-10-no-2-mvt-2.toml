@@ -1,0 +1,60 @@
+source = "ftp/BeethovenLv/O10/lvb_sonate_10no2_2/lvb_sonate_10no2_2.ly"
+out = "scores/beethoven/piano-sonatas/no-06-op-10-no-2-mvt-2.mxl"
+title = "Piano Sonata No. 6, Op. 10 No. 2 – II. Allegretto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 照旧全集版扫描件（bsb00042367 第 7–8 页）
+[[edit]]
+old = '''<aes ees' ges'>2.( <aes des' f'>4)'''
+new = '''<aes~ ees' ges'>2.( <aes des' f'>4)'''
+why = "第 45–46 小节右手 Ab3 有延音线"
+
+[[edit]]
+old = '''<des, des>2.( <des, des>4)'''
+new = '''<des, des>2.~( <des, des>4)'''
+why = "第 45–46 小节左手两个降 D 有延音线"
+
+[[edit]]
+old = '''<des aes>2\staccato~ <des aes>4\staccato <c aes>2\staccato~ <c aes>4\staccato'''
+new = '''<des aes>2\staccato <des aes>4\staccato <c aes>2\staccato <c aes>4\staccato'''
+why = "第 47–48 小节是带点的连线（分别弹），不是延音线"
+
+[[edit]]
+old = '''<des' ees' aes' des''>2( <c' ees' aes' c''>4)'''
+new = '''<des' ees' g' des''>2( <c' ees' aes' c''>4)'''
+why = "第 50 小节右手是还原 G4（扫描件印有还原号）"
+
+[[edit]]
+old = '''<c' g' bes'>2.( <c' f' aes'>4)'''
+new = '''<c'~ g' bes'>2.( <c' f' aes'>4)'''
+why = "第 65–66 小节 C4 有延音线"
+
+[[edit]]
+old = '''<des' bes'>2.( <des' beses'>2.)'''
+new = '''<des'~ bes'>2.( <des' beses'>2.)'''
+why = "第 113–114 小节 Db4 有延音线"
+
+[[edit]]
+old = '''<aes, e>2.( <aes, f>4)'''
+new = '''<aes,~ e>2.( <aes, f>4)'''
+why = "第 89–90 小节左手 Ab2 有延音线"
+
+[[edit]]
+old = '''<aes, e>2.( <aes, f>2.)'''
+new = '''<aes,~ e>2.( <aes, f>2.)'''
+why = "第 113–114 小节左手 Ab2 有延音线"
+
+[[edit]]
+old = '''bes'8 f' bes'8 ees'~'''
+new = '''bes'8 f' s8 ees'~'''
+why = "第 138–139 小节内声部降 B4 有延音线，第 139 小节不重弹"
+
+[[edit]]
+old = '''<bes, ees aes>2.( <bes, ees g>2)'''
+new = '''<bes,~ ees~ aes>2.( <bes, ees g>2)'''
+why = "第 49–50 小节左手 Bb2、Eb3 有延音线"
+
+[[tempo]]
+measure = 0
+quarter = 168

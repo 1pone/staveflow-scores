@@ -1,0 +1,22 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O10/lvb_sonate_10no2_3/lvb_sonate_10no2_3.ly"
+out = "scores/beethoven/piano-sonatas/no-06-op-10-no-2-mvt-3.mxl"
+title = "Piano Sonata No. 6, Op. 10 No. 2 – III. Presto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 照旧全集版扫描件（bsb00042367 第 9–12 页）
+[[edit]]
+old = '''{ aes''8\staccato aes''\staccato aes'' bes'' '''
+new = '''{ a''!8\staccato a''\staccato a'' bes'' '''
+why = "第 45 小节右手上声部是本位 A5（扫描件只在下声部的 E 前有降号）"
+
+[[edit]]
+old = '''a'8\p\staccato[ a'\staccato a'\staccato a'\staccato] a'\staccato[ a'\staccato a'\staccato a'\staccato]'''
+new = '''a'8\p\staccato[ a'\staccato a'\staccato d''\staccato] a'\staccato[ a'\staccato a'\staccato d''\staccato]'''
+why = "第 69–70 小节右手下声部第四个八分音符是 D5"
+
+[[edit]]
+old = '''{ f,2 f,2 f,2~ f,2 f,2 f,2 f,2~ f,2 f,2 f,2 f,2~ f,2 f,2 f,2 f,2~ f,2 }'''
+new = '''{ f,2 f,2 f,2~ f,2 f,2 f,2 f,2~ f,2 f2 f2 f2~ f2 f2 f2 f2~ f2 }'''
+why = "第 133–140 小节左手二分音符高一个八度（F3）"

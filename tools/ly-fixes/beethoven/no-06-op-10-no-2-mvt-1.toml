@@ -1,0 +1,50 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O10/lvb_sonate_10no2_1/lvb_sonate_10no2_1.ly"
+out = "scores/beethoven/piano-sonatas/no-06-op-10-no-2-mvt-1.mxl"
+title = "Piano Sonata No. 6, Op. 10 No. 2 – I. Allegro"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 照旧全集版扫描件（bsb00042367）
+[[edit]]
+old = '''{ <c' c''>4 r8 s8 }'''
+new = '''{ \partial 4. <c' c''>4 r8 }'''
+why = "呈示部第一房子只有一拍半（下面接弱起的八分音符）"
+
+[[edit]]
+old = '''{ <c, c>4 r8 s8 }'''
+new = '''{ \partial 4. <c, c>4 r8 }'''
+why = "同上，左手"
+
+[[edit]]
+old = '''g'32.( g''16.\staccato) e'32.( e''16\staccato)'''
+new = '''g'32( g''16.\staccato) e'32( e''16.\staccato)'''
+why = "第 59–60 小节：和前后同型一样是三十二分接附点十六分（扫描件）"
+
+[[edit]]
+old = '''\acciaccatura f''8'''
+new = '''\acciaccatura fis''8'''
+why = "第 64 小节颤音前的小音符是升 F5"
+
+[[edit]]
+old = '''e\staccato <e g a>[ <e g a> <e g a>] f\staccato <f a>'''
+new = '''e,\staccato <e g a>[ <e g a> <e g a>] f,\staccato <f a>'''
+why = "第 79–80 小节左手第一个音是 E2、F2"
+
+[[edit]]
+old = '''fis, g, bes, c, g,
+        g, bes, c, fis,'''
+new = '''fis, g, bes, c, fis,
+        g, bes, c, fis,'''
+why = "第 151 小节左手最后一个音是升 F2（本小节前面已有升号）"
+
+[[edit]]
+old = '\\afterGrace '
+new = '\\afterGrace 15/16 '
+regex = true
+count = 7
+why = "颤音的结束音放到靠近小节末尾"
+
+[[tempo]]
+measure = 0
+quarter = 108

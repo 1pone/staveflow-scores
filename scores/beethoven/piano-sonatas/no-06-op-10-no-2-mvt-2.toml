@@ -1,0 +1,21 @@
+title = "Piano Sonata No. 6, Op. 10 No. 2 – II. Allegretto"
+title_zh = "第6号钢琴奏鸣曲 Op. 10 No. 2 第二乐章"
+aliases = []
+level = 5
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/06/24-993)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O10/lvb_sonate_10no2_2/lvb_sonate_10no2_2.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI（书写顺序和展开反复）比较：一致",
+    "和 craigsapp/beethoven-piano-sonatas（杜兰版录入，仅用于比较）全曲逐音比较：171 个对齐的小节中 159 小节一致，不同处逐一看过全集版扫描件（bsb00042367 第 7–8 页）；第 49–50 小节扫描件右手是本位 G，与来源改后一致，与比较版不同",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "按扫描件补右手、左手多处延音线（第 45–46、65–66、89–90、113–114、138–139 小节等）和第 49–50 小节左手的延音线",
+    "第 47–48 小节断连奏处去掉多余的延音线",
+    "第 50 小节右手和弦里的音改为本位 G",
+    "速度取四分音符 = 168",
+]
+issues = []
