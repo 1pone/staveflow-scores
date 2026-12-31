@@ -1,0 +1,9 @@
+source = "ftp/ScarlattiD/K455/scarlatti-k455/scarlatti-k455.ly"
+out = "scores/scarlatti/sonatas/k-455.mxl"
+title = "Keyboard Sonata in G major, K. 455"
+composer = "Domenico Scarlatti"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 200
