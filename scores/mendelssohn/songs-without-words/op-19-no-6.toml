@@ -6,16 +6,16 @@ license = "CC BY 3.0"
 credit = "Ryan Prince, Mutopia Project (Mutopia-2009/06/12-1679)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly"
 edition = "Breitkopf & Härtel, 1874-77"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
-    "用 Staveflow 渲染看过一处",
+    "46 小节全部对照初版谱图像（Bonn: Simrock 1834，版号 3041，巴伐利亚州立图书馆藏本）逐小节看过：除改动的两处外都一致",
+    "第 34 小节起踏板一直踩到第 40 小节，是原谱写的（sempre Ped.）",
+    "用 Staveflow 渲染看过改动的第 14、26 小节",
 ]
 changes = [
-    "第 14 小节左手和弦去掉和 C4 同音的 B#3（来源写法有误，原谱应是什么未核实）",
+    "第 14 小节左手第 5 个八分音符改为 B♭3 C#4：来源写成 B#3 C4，初版是 B♭ C#",
+    "第 26 小节右手第 3 个八分音符补上漏录的 C5（初版如此，和第 27 小节相同）",
     "速度取四分音符 = 60",
 ]
-issues = [
-    "未经独立资料校对",
-]
+issues = []

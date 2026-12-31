@@ -4,11 +4,16 @@ title = "Venetian Gondola Song, Op. 19 No. 6"
 composer = "Felix Mendelssohn"
 rights = "Typeset by Ryan Prince for the Mutopia Project. CC BY 3.0"
 
+[[edit]]
+old = '''        g,[ <bes' d>^( g)] g,[ <bis' c>^( g)]							| % 14'''
+new = '''        g,[ <bes' d>^( g)] g,[ <bes' cis>^( g)]							| % 14'''
+why = "bar 14: the chord is Bb3 C#4 (first edition Simrock 1834); the source had B#3 C4"
+
+[[edit]]
+old = '''e8\rest <d g>_.[ fis_.]'''
+new = '''e8\rest <d g>_.[ <fis c'>_.]'''
+why = "bar 26: the C5 under the Eb5 was missing (first edition Simrock 1834; same as bar 27)"
+
 [[tempo]]
 measure = 1
 quarter = 60
-
-[[edit]]
-old = '''        g,[ <bes' d>^( g)] g,[ <bis' c>^( g)]							| % 14'''
-new = '''        g,[ <bes' d>^( g)] g,[ <c'>^( g)]							| % 14'''
-why = "第 14 小节左手和弦去掉和 C4 同音的 B#3（来源写法有误，原谱应是什么未核实）"

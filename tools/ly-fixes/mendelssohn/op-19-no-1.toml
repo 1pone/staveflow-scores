@@ -4,6 +4,23 @@ title = "Song without Words in E major, Op. 19 No. 1"
 composer = "Felix Mendelssohn"
 rights = "Typeset by Nora Widdecke for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''a8(^\f cis h a gis ) gis( h a)'''
+new = '''a8(^\f cis h fis gis ) gis( h a)'''
+why = "bar 32: 4th eighth is F#4, not A4 (first edition Simrock 1834, Peters 6420; same as bar 5)"
+
+[[edit]]
+old = '''    fis h, e a, |
+    h2. a4 |'''
+new = '''    fis h, e cis |
+    h2. a4 |'''
+why = "bar 32: bass of the 4th beat is C#3, not A2 (first edition Simrock 1834, Peters 6420)"
+
+[[edit]]
+old = '''gis4*1/2 s4*1/2\turn h8 a)'''
+new = '''gis4 \grace { a32 gis fis gis } h8 a)'''
+why = "bar 5: the turn between G#4 and B4 (first edition Simrock 1834), written out as in Peters 6420"
+
 [[tempo]]
 measure = 1
 quarter = 80

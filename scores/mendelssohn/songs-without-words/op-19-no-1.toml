@@ -6,15 +6,17 @@ license = "CC0 1.0"
 credit = "Nora Widdecke, Mutopia Project (None)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Op19-No1/Lieder-ohne-Worte-Op19-No1.ly"
 edition = "Felix Mendelssohn Bartholdy's Werke, Serie 11, Band 4, ed. Julius Rietz, Leipzig: Breitkopf & Härtel, 1874-82 (Plate M.B. 75)"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
-    "用 Staveflow 渲染看过一处",
+    "50 小节全部对照初版谱图像（Bonn: Simrock 1834，版号 3041，巴伐利亚州立图书馆藏本）逐小节看过；第 5、25、32 小节另对照 Peters 6420（波兰国家图书馆藏本）",
+    "和一份独立录入的 MIDI 逐音比较，差异逐处对照印刷谱判断",
+    "第 25 小节左手第 2 拍初版作 F#3 A3，Peters 和独立 MIDI 与来源一样作 D#3 F#3，保持不动",
+    "用 Staveflow 渲染看过改动的第 5、32 小节",
 ]
 changes = [
+    "第 32 小节旋律第 4 个八分音符 A4 改为 F#4，第 4 拍低音 A2 改为 C#3：初版和 Peters 都这样写，来源录入有误",
+    "第 5 小节的回音来源里没有导出，照 Peters 写成倚音 A G# F# G#",
     "速度取四分音符 = 80",
 ]
-issues = [
-    "未经独立资料校对",
-]
+issues = []
