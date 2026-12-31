@@ -1,0 +1,26 @@
+title = "Mazurka in A-flat major, Op. 17 No. 3"
+title_zh = "降A大调玛祖卡 Op. 17 No. 3"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/017-1-BH-003.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "用 Staveflow 渲染看过第 36–37 小节",
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "反复、房子和 D.S. al Fine 的顺序和 Mikuli 版扫描页、来源的段落顺序一致",
+    "第 41–42 小节转调处的降 A 到升 G 两个初版是连线，现代版重弹，照初版",
+]
+changes = [
+    "第 0 小节段落顺序表配合下面三条：原谱 Fine 写在第一段反复的一房子上，Staveflow 在 D.S. 之后会跳过一房子",
+    "第 24 小节左手 @2 Db4 连到下一个同音：法国初版、Mikuli 版和现代版这个降 D 都连到下一小节",
+    "第 35 小节右手 @2.833 Cb5 改为 C5：两个初版漏了还原号；Mikuli 版印了还原 C，ksnortum 版同，第 11、27 小节同一位置也是还原 C",
+    "第 38 小节右手 @0 C5 连到下一个同音：法国初版这里也重弹，但 Mikuli 版、ksnortum 版连着，第 13–14 小节同一音型两个初版也连着",
+    "第 41 小节二房子不标房子括号，使 D.S. 之后能走到一房子上的 Fine：原谱 Fine 写在第一段反复的一房子上，Staveflow 在 D.S. 之后会跳过一房子",
+    "第 81 小节第二段反复的二房子补上标记：扫描页上这里是二房子",
+    "第 82 小节配合上一条：扫描页上二房子之后是转回原调的过渡小节",
+]
+issues = []
