@@ -1,0 +1,29 @@
+out = "preludes/op-28-no-16"
+title = "Prelude in B-flat minor, Op. 28 No. 16"
+title_zh = "降b小调前奏曲 Op. 28 No. 16"
+level = 5
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+tempo = { 1 = 188 }
+changes = ["速度：法国初版的录入没有数值，取德国初版录入的 188（四分音符）"]
+fix = [
+  { bar = 7, hand = "RH", at = 3.5, note = "A6", to = "Ab6", why = "@a" },
+  { bar = 12, hand = "RH", at = 2.75, note = "F#5", to = "F5", why = "@a" },
+  { bar = 13, hand = "RH", at = 2.75, note = "F#5", to = "F5", why = "@a" },
+  { bar = 29, hand = "RH", at = 3.25, note = "C#5", to = "C5", why = "@a" },
+  { bar = 38, hand = "RH", at = 3.25, note = "D4", to = "Db4", why = "@a" },
+  { bar = 39, hand = "RH", at = 3.25, note = "D4", to = "Db4", why = "@a" },
+  { bar = 27, hand = "RH", at = 2.5, note = "E5", to = "Eb5", why = "@b" },
+  { bar = 37, hand = "RH", at = 3, note = "E4", to = "Eb4", why = "@b" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 2 小节开头几个音的顺序两派版本不同（C–降E 或 降E–C），照法国初版（和第 18 小节、Mutopia 一致）",
+  "第 23 小节 @2 右手是 F6（两种初版和 Mutopia），Snortum 版为降 F、MIDI 为还原 E，按半音经过句的音型取 F",
+  "用 tools/check.py --twins 看过曲内相近小节",
+  "用 Staveflow 渲染看过第 1–2 小节",
+]
+[why]
+a = "德国初版和三份现代版都一致"
+b = "两种初版都漏降号（本小节前面的还原 E 不该管到这里）；三份现代版都是降 E"

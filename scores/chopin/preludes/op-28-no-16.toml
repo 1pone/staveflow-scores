@@ -1,0 +1,30 @@
+title = "Prelude in B-flat minor, Op. 28 No. 16"
+title_zh = "降b小调前奏曲 Op. 28 No. 16"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_13-24-1a-C-016.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "第 2 小节开头几个音的顺序两派版本不同（C–降E 或 降E–C），照法国初版（和第 18 小节、Mutopia 一致）",
+    "第 23 小节 @2 右手是 F6（两种初版和 Mutopia），Snortum 版为降 F、MIDI 为还原 E，按半音经过句的音型取 F",
+    "用 tools/check.py --twins 看过曲内相近小节",
+    "用 Staveflow 渲染看过第 1–2 小节",
+]
+changes = [
+    "第 7 小节右手 @3.5 A6 改为 Ab6：德国初版和三份现代版都一致",
+    "第 12 小节右手 @2.75 F#5 改为 F5：德国初版和三份现代版都一致",
+    "第 13 小节右手 @2.75 F#5 改为 F5：德国初版和三份现代版都一致",
+    "第 27 小节右手 @2.5 E5 改为 Eb5：两种初版都漏降号（本小节前面的还原 E 不该管到这里）；三份现代版都是降 E",
+    "第 29 小节右手 @3.25 C#5 改为 C5：德国初版和三份现代版都一致",
+    "第 37 小节右手 @3 E4 改为 Eb4：两种初版都漏降号（本小节前面的还原 E 不该管到这里）；三份现代版都是降 E",
+    "第 38 小节右手 @3.25 D4 改为 Db4：德国初版和三份现代版都一致",
+    "第 39 小节右手 @3.25 D4 改为 Db4：德国初版和三份现代版都一致",
+    "速度：法国初版的录入没有数值，取德国初版录入的 188（四分音符）",
+]
+issues = []

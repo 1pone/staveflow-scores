@@ -1,0 +1,28 @@
+out = "preludes/op-28-no-24"
+title = "Prelude in D minor, Op. 28 No. 24"
+title_zh = "d小调前奏曲 Op. 28 No. 24"
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1839（德国初版）"
+status = "checked"
+tempo = { 1 = 108 }
+changes = ["速度：德国初版的录入没有数值，取法国初版录入的 108（四分音符）"]
+fix = [
+  { bar = 5, hand = "RH", at = 2.75, note = "A4", to = "Bb4", why = "@c" },
+  { bar = 12, hand = "LH", at = 2.5, note = "A3", to = "G3", why = "@c" },
+  { bar = 26, hand = "LH", at = 2.5, note = "C3", to = "E3", why = "@c" },
+  { bar = 44, hand = "RH", at = 2, note = "D5", to = "Db5", why = "@c" },
+  { bar = 36, hand = "RH", at = 2.921, note = "C#7", to = "D#7", why = "两种初版互不相同（C#7、D7）；三份现代版都是 D#7，也是这串减七和弦琶音的下一个音" },
+  { bar = 56, hand = "RH", at = 1.667, note = "C5", to = "C#5", why = "两种初版都漏升号：前后是半音下行的小三度，三份现代版都有升 C（或降 D）" },
+  { bar = 72, hand = "LH", at = 1, note = "G3", to = "G#3", why = "@g" },
+  { bar = 72, hand = "LH", at = 2.5, note = "G3", to = "G#3", why = "@g" },
+]
+checks = [
+  "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 31 小节左手第 2、8 个十六分音符两种初版都是 F2，三份现代版是 D2，照初版",
+  "用 tools/check.py --twins 看过曲内相近小节",
+  "用 Staveflow 渲染看过第 43–44 小节",
+]
+[why]
+c = "法国初版和三份现代版都一致"
+g = "两种初版都漏升号（同小节低八度的 G 印了升号）；三份现代版都是升 G（或降 A）"
