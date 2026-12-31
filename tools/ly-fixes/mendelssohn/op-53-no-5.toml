@@ -1,0 +1,10 @@
+source = "ftp/Mendelssohn-BartholdyF/O53/SongWW_opus53no5/SongWW_opus53no5.ly"
+score = 1
+out = "scores/mendelssohn/songs-without-words/op-53-no-5.mxl"
+title = "Folk Song in A minor, Op. 53 No. 5"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 0
+quarter = 112

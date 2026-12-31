@@ -1,0 +1,17 @@
+title = "Folk Song in A minor, Op. 53 No. 5"
+title_zh = "无词歌 民歌 Op. 53 No. 5"
+aliases = ["Volkslied", "Songs Without Words Op. 53 No. 5", "无词歌"]
+level = 4
+license = "Public Domain"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/08/18-592)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O53/SongWW_opus53no5/SongWW_opus53no5.ly"
+edition = "Breitkopf & Härtel, Leipzig"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较一致",
+    "和独立 MIDI（piano-midi.de，只用来比较）比较了音高和起点（那份是演奏化的时值，时值没有拿它比）：4 处不同（第 31、35、38、51 小节）都对过 Peters 版（6420）印刷谱，本文件和印刷谱一致，没有改音",
+    "演奏顺序 0–83，没有反复",
+    "用 Staveflow 渲染看过开头、第 23–25、50–52、75–76 小节",
+]
+changes = ["速度取四分音符 = 112"]
+issues = []
