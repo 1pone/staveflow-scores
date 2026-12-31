@@ -9,7 +9,7 @@
 
 ## 目录和文件名
 
-`scores/<作曲家>/<作品集>/<曲目>.mxl`，只用小写字母、数字和连字符。作品号补足两位，排序才对：
+`scores/<作曲家>/<作品集>/<曲目>.mxl`，只用小写字母、数字和连字符。作品号补足两位；一套超过 9 首的，曲号也补足两位（`op-10-no-03`），排序才对：
 `scores/chopin/nocturnes/op-09-no-2.mxl`、`scores/beethoven/piano-sonatas/no-14-op-27-no-2-mvt-1.mxl`。
 多乐章的作品每个乐章一个文件。
 

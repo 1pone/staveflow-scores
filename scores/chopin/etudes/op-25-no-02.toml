@@ -1,0 +1,20 @@
+title = "Etude in F minor, Op. 25 No. 2"
+title_zh = "f小调练习曲 Op. 25 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/025_1-6-1d-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+    "和 ASAP 数据集里的 MusicXML（源自 MuseScore 社区谱）逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+    "第 45 小节开头右手两种初版和 MIDI 都是 G4（ASAP 是 C5），照初版",
+    "用 Staveflow 渲染看过开头、第 56–57 小节和结尾",
+]
+changes = [
+    "第 56 小节右手 @1 Bb4 改为 B4：漏还原号：第 56 小节是第 6 小节的再现，那里两种初版都是还原 B；现代版和 MIDI 这里也是还原 B",
+]
+issues = []
