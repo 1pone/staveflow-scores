@@ -1,0 +1,14 @@
+source = "ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07.ly"
+out = "scores/schumann/kinderszenen/no-7.mxl"
+title = "Kinderszenen, Op. 15 No. 7: Tr\u00e4umerei"
+composer = "Robert Schumann"
+rights = "Typeset by Ying-Chun Liu for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = '''<c a' c>4 c2'''
+new = '''<c a' c>4 <c c'>2'''
+why = "第 23 小节第 2 拍补 C4：DCMLab 录入和独立 MIDI 都有"

@@ -1,0 +1,9 @@
+source = "ftp/SchumannR/O15/SchumannOp15No03/SchumannOp15No03.ly"
+out = "scores/schumann/kinderszenen/no-3.mxl"
+title = "Kinderszenen, Op. 15 No. 3: Hasche-Mann"
+composer = "Robert Schumann"
+rights = "Typeset by Ying-Chun Liu for the Mutopia Project. CC BY 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 116

@@ -1,0 +1,20 @@
+title = "Kinderszenen, Op. 15 No. 6: Wichtige Begebenheit"
+title_zh = "童年情景第 6 首：重要事件"
+aliases = ["Wichtige Begebenheit", "重大事件", "Kinderszenen", "童年情景"]
+level = 3
+license = "CC BY 3.0"
+credit = "Ying-Chun Liu, Mutopia Project (Mutopia-2013/01/05-374)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O15/SchumannOp15No06/SchumannOp15No06.ly"
+edition = "Leichte Stücke, 1900（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab schumann_kinderszenen 的独立录入逐小节比较起音：完全一致",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：音高和起点完全一致",
+    "演奏顺序按反复记号展开",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 120（来源的数值只在 MIDI 部分，仅供参考）",
+]
+issues = []

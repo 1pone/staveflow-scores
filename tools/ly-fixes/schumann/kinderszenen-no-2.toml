@@ -1,0 +1,39 @@
+source = "ftp/SchumannR/O15/SchumannOp15No02/SchumannOp15No02.ly"
+score = 1
+out = "scores/schumann/kinderszenen/no-2.mxl"
+title = "Kinderszenen, Op. 15 No. 2: Kuriose Geschichte"
+composer = "Robert Schumann"
+rights = "Typeset by Ying-Chun Liu for the Mutopia Project. CC BY 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 112
+
+[[edit]]
+old = '''d2 dis4 c2 a4'''
+new = '''b2 dis4 c2 a4'''
+why = "第 17 小节内声部是 B4 不是 D5：DCMLab 录入和独立 MIDI 都是 B4，第 29 小节相同段落来源自己也写 b"
+
+[[edit]]
+old = '''<d a'>2\) d8 ( dis
+      <e a>8) [r16 <d a'>16 ]'''
+new = '''<d a'>2\) d8 ( dis
+      <e a>8) [r16 <dis a'>16 ]'''
+why = "第 33 小节低音应为 D#3：DCMLab、独立 MIDI 和曲中所有相同乐句都是"
+
+[[edit]]
+old = '''d4 ( d4 ) cis s4'''
+new = '''d4~ d4 cis s4'''
+why = "第 7–8 小节的 D5 是延音线（来源写成了连线）：DCMLab 和独立 MIDI 都不重弹"
+
+[[edit]]
+old = '''d4 (d4) cis c'''
+new = '''d4~ d4 cis c'''
+why = "第 15–16 小节的 D5 是延音线，同上"
+
+[[edit]]
+old = '''e4 (
+      e) d \)'''
+new = '''e4~
+      e4 d \)'''
+why = "第 39–40 小节的 E5 是延音线：DCMLab、独立 MIDI 都不重弹，第 27–28 小节相同句尾有延音"

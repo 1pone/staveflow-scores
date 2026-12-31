@@ -1,0 +1,20 @@
+title = "Kinderszenen, Op. 15 No. 3: Hasche-Mann"
+title_zh = "童年情景第 3 首：捉迷藏"
+aliases = ["Hasche-Mann", "捉迷藏", "Kinderszenen", "童年情景"]
+level = 3
+license = "CC BY 3.0"
+credit = "Ying-Chun Liu, Mutopia Project (Mutopia-2013/01/05-365)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O15/SchumannOp15No03/SchumannOp15No03.ly"
+edition = "Leichte Stücke, 1900（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：音高和起点完全一致（它的时值一律短一半）",
+    "和 DCMLab schumann_kinderszenen 的独立录入逐小节比较起音：它按写开的顺序记，第 13–15 小节多出 D4、F4、B♭4 三个音（独立 MIDI 同本谱）",
+    "演奏顺序 1–20、9–19、21",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 116（来源的数值只在 MIDI 部分，仅供参考）",
+]
+issues = []

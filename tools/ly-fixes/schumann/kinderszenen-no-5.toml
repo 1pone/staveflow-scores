@@ -1,0 +1,9 @@
+source = "ftp/SchumannR/O15/SchumannOp15No05/SchumannOp15No05.ly"
+out = "scores/schumann/kinderszenen/no-5.mxl"
+title = "Kinderszenen, Op. 15 No. 5: Gl\u00fcckes genug"
+composer = "Robert Schumann"
+rights = "Typeset by Ying-Chun Liu for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 84

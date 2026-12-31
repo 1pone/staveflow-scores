@@ -1,0 +1,20 @@
+title = "Kinderszenen, Op. 15 No. 5: Glückes genug"
+title_zh = "童年情景第 5 首：心满意足"
+aliases = ["Glückes genug", "心满意足", "Kinderszenen", "童年情景"]
+level = 3
+license = "Public Domain"
+credit = "Ying-Chun Liu, Mutopia Project (Mutopia-2006/02/01-372)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O15/SchumannOp15No05/SchumannOp15No05.ly"
+edition = "Leichte Stücke, 1900（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab schumann_kinderszenen 的独立录入逐小节比较起音：只是它第 10–15 小节用反复记号表示，其余一致",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：它第 19 小节一个音是 C3（本谱和 DCMLab 是 E3），并且多弹了一遍",
+    "演奏顺序 0–24（来源按写开的形式）",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 84（来源的数值只在 MIDI 部分，仅供参考）",
+]
+issues = []

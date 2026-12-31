@@ -1,0 +1,23 @@
+title = "Kinderszenen, Op. 15 No. 4: Bittendes Kind"
+title_zh = "童年情景第 4 首：请求中的孩子"
+aliases = ["Bittendes Kind", "请求的孩子", "Kinderszenen", "童年情景"]
+level = 2
+license = "CC BY 3.0"
+credit = "Ying-Chun Liu, Mutopia Project (Mutopia-2013/01/05-366)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O15/SchumannOp15No04/SchumannOp15No04.ly"
+edition = "Leichte Stücke, 1900（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：只有第 17 小节它不重弹 C#4、E4",
+    "和 DCMLab schumann_kinderszenen 的独立录入逐小节比较起音：只有第 17 小节同上",
+    "末尾对照过 Edition Peters 印刷谱（Wikimedia Commons 公版扫描）",
+    "演奏顺序 1–17，没有反复",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 69（来源的数值只在 MIDI 部分，仅供参考）",
+]
+issues = [
+    "第 17 小节的 C#4、E4 在印刷谱上是从第 16 小节连过来的（中间隔着别的音），应用只能接相邻的音，这里会重弹",
+]

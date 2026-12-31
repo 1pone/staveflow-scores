@@ -1,0 +1,9 @@
+source = "ftp/SchumannR/O15/SchumannOp15No06/SchumannOp15No06.ly"
+out = "scores/schumann/kinderszenen/no-6.mxl"
+title = "Kinderszenen, Op. 15 No. 6: Wichtige Begebenheit"
+composer = "Robert Schumann"
+rights = "Typeset by Ying-Chun Liu for the Mutopia Project. CC BY 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 120

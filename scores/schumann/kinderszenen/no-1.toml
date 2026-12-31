@@ -1,0 +1,20 @@
+title = "Kinderszenen, Op. 15 No. 1: Von fremden Ländern und Menschen"
+title_zh = "童年情景第 1 首：异国和异国人民"
+aliases = ["异国他乡", "Von fremden Ländern", "Kinderszenen", "童年情景"]
+level = 2
+license = "Public Domain"
+credit = "Ying-Chun Liu, Mutopia Project (Mutopia-2006/01/01-354)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O15/SchumannOp15No01/SchumannOp15No01.ly"
+edition = "Leichte Stücke, 1900（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 DCMLab schumann_kinderszenen 的独立录入逐小节比较起音：完全一致",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：它第 6、20 小节少一个 G3，第 7、21 小节三连音末音是 A4（本谱 F#4，Peters 印刷谱和 DCMLab 同本谱）",
+    "演奏顺序 1–8、1–22、9–22",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 76（来源的数值只在 MIDI 部分，仅供参考）",
+]
+issues = []

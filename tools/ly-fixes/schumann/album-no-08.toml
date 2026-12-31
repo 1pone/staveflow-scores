@@ -1,0 +1,10 @@
+source = "ftp/SchumannR/O68/schumann-op68-08-cavalier-sauvage/schumann-op68-08-cavalier-sauvage.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-08.mxl"
+title = "Album for the Young, Op. 68 No. 8: Wilder Reiter"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 1
+quarter = 152
