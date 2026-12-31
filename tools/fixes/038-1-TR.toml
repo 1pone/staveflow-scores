@@ -46,14 +46,25 @@ fix = [
   { bar = 203, hand = "RH", at = 0, note = "A3", to = "E4", why = "@end" },
   { bar = 203, hand = "RH", at = 0, note = "E3", to = "", hide = true, why = "@end" },
   { bar = 203, hand = "LH", at = 0, add = "A1", dur = 1, why = "@end" },
+  { bar = 65, hand = "RH", at = 1.5, note = "Fb4", to = "F4", why = "@a65" },
+  { bar = 65, hand = "RH", at = 1.5, note = "A4", to = "Ab4", why = "@a65" },
+  { bar = 115, hand = "RH", at = 0, note = "F#4", tie = true, why = "@tie" },
+  { bar = 115, hand = "RH", at = 0, note = "B4", tie = true, why = "@tie" },
+  { bar = 132, hand = "RH", at = 2.25, note = "Gb4", to = "G4", why = "@a132" },
+  { bar = 138, hand = "RH", at = 1.5, add = "Bb4", dur = 1, why = "@one" },
+  { bar = 184, hand = "RH", at = 2.75, note = "D#4", to = "D4", why = "@a184" },
+  { bar = 184, hand = "RH", at = 2.75, note = "D#5", to = "D5", why = "@a184" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
-  "现代版和两种初版不同的地方除第 107 小节外照初版，如第 65、127、141、145、184、195 小节",
+  "现代版和两种初版不同的地方除第 65、107、132、184 小节外照初版，如第 127、141、145、147、195 小节",
   "用 Staveflow 渲染看过开头、第 46、202 小节",
 ]
-issues = []
+issues = ["第 195 小节右手 @1.75、@2.25、@2.75 和左手 @2 的降 B：两种初版都是降 B，现代版是还原 B，照初版"]
 [why]
+a184 = "两种初版都漏还原号：前面写的是降 E，再写 D 就是还原 D；下一小节是高一个全音的模进，同处也是降半音（F→E），现代版也是 D"
+a132 = "两种初版都漏还原号：这里是八度 升F→G，上面是还原 G5，现代版也是 G4"
+a65 = "两种初版都把降号印错了位置（印在 F 上，应在 A 上）：前一小节同样的和弦是 F4+降A4，低音是 F，现代版也是"
 arp = "倚音用延音线连进后面的和弦，是写开的琶音，照抄会弹两遍"
 b52 = "底本这一小节开头的几个音错位；德国初版和现代版一致"
 one = "只有底本不同，德国初版和现代版一致"
