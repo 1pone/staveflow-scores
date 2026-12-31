@@ -1,0 +1,62 @@
+out = "ballades/op-38"
+title = "Ballade No. 2 in F major, Op. 38"
+title_zh = "F大调第二叙事曲 Op. 38"
+aliases = ["Ballade No. 2", "第二叙事曲", "二叙"]
+level = 5
+edition = "E. Troupenas, Paris 1840（法国初版）"
+status = "checked"
+tempo = { 1 = 90, 46 = 210, 82 = 90, 140 = 210, 168 = 228, 196 = 90 }
+changes = ["速度：来源只有 Andantino、Presto con fuoco 等文字，数值按常见演奏取近似值"]
+fix = [
+  { line = 306, find = "8qqFFF/L)", replace = "8qqFFF/)", note = "倚音不再连杠", why = "@arp" },
+  { line = 307, find = "[<8qqFF/", replace = ".", note = "倚音串里去掉 F2", why = "@arp" },
+  { line = 308, find = "[<8qqC/", replace = ".", note = "倚音串里去掉 C3", why = "@arp" },
+  { line = 309, find = "[<8qqF/J", replace = ".", note = "倚音串里去掉 F3", why = "@arp" },
+  { line = 311, find = "4.F\\]) 4.C\\] 4.FF\\]", replace = "4.F:\\) 4.C:\\ 4.FF:\\", note = "和弦改记琶音记号", why = "@arp" },
+  { line = 1020, find = "8.C#X]", replace = "8.C#X", note = "去掉多余的延音线", why = "前面没有可连的同音" },
+  { line = 2180, find = "16qqaa", replace = "16qqaaJJ", note = "倚音串在 A5 处收尾", why = "@arp" },
+  { line = 2181, find = "[<16qqddd#/JJ)", replace = ".", note = "倚音串里去掉末尾的 D#6", why = "@arp" },
+  { line = 2184, find = "8ddd#y)]", replace = "8ddd#y)", note = "和弦里的 D#6 不再接倚音", why = "@arp" },
+  { bar = 52, hand = "RH", at = 0, note = "Eb5", to = "F#5", why = "@b52" },
+  { bar = 52, hand = "RH", at = 0, note = "A4", to = "C5", why = "@b52" },
+  { bar = 52, hand = "RH", at = 0.25, note = "C5", to = "Eb5", why = "@b52" },
+  { bar = 52, hand = "RH", at = 0.5, note = "A4", to = "C5", why = "@b52" },
+  { bar = 63, hand = "LH", at = 0, add = "A2", dur = 0.5, why = "@one" },
+  { bar = 67, hand = "RH", at = 0, note = "E5", to = "Eb5", why = "还原 E 是录入者推的；德国初版和现代版都是降 E，和声是降 E 属七" },
+  { bar = 68, hand = "RH", at = 0, add = "Ab5", dur = 1, why = "@one" },
+  { bar = 97, hand = "RH", at = 0, note = "Gb4", tie = true, why = "@tie" },
+  { bar = 106, hand = "LH", at = 1, note = "D4", to = "Db4", why = "@one" },
+  { bar = 107, hand = "RH", at = 1.5, note = "B#4", to = "Bb4", why = "@c" },
+  { bar = 107, hand = "RH", at = 1.5, note = "C5", to = "C#5", why = "@c" },
+  { bar = 107, hand = "RH", at = 2.25, note = "C5", to = "C#5", why = "@c" },
+  { bar = 107, hand = "RH", at = 2.5, note = "C5", to = "C#5", why = "@c" },
+  { bar = 108, hand = "LH", at = 1.5, note = "G4", tie = false, why = "德国初版和现代版这里都重弹" },
+  { bar = 110, hand = "LH", at = 2.5, note = "Bb1", tie = true, why = "@tie" },
+  { bar = 110, hand = "LH", at = 2.5, note = "Bb2", tie = true, why = "@tie" },
+  { bar = 123, hand = "LH", at = 0, note = "G2", tie = true, why = "@tie" },
+  { bar = 131, hand = "RH", at = 1.5, note = "Eb4", to = "E4", why = "@one" },
+  { bar = 147, hand = "LH", at = 0, note = "G#1", tie = true, why = "@tie" },
+  { bar = 147, hand = "LH", at = 0, note = "G#2", tie = true, why = "@tie" },
+  { bar = 175, hand = "RH", at = 0, note = "B5", to = "Bb5", why = "@one" },
+  { bar = 190, hand = "RH", at = 0.5, note = "B4", to = "B5", why = "@one" },
+  { bar = 193, hand = "RH", at = 2.75, note = "D5", to = "B4", why = "@one" },
+  { bar = 202, hand = "LH", at = 0, note = "E3", to = "E1", why = "@end" },
+  { bar = 202, hand = "RH", at = 0, add = "G#4", dur = 3, why = "@end" },
+  { bar = 202, hand = "RH", at = 0, add = "G#3", grace = true, why = "@end" },
+  { bar = 203, hand = "RH", at = 0, note = "A3", to = "E4", why = "@end" },
+  { bar = 203, hand = "RH", at = 0, note = "E3", to = "", hide = true, why = "@end" },
+  { bar = 203, hand = "LH", at = 0, add = "A1", dur = 1, why = "@end" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
+  "现代版和两种初版不同的地方除第 107 小节外照初版，如第 65、127、141、145、184、195 小节",
+  "用 Staveflow 渲染看过开头、第 46、202 小节",
+]
+issues = []
+[why]
+arp = "倚音用延音线连进后面的和弦，是写开的琶音，照抄会弹两遍"
+b52 = "底本这一小节开头的几个音错位；德国初版和现代版一致"
+one = "只有底本不同，德国初版和现代版一致"
+tie = "漏延音线：德国初版和现代版都不重弹"
+c = "两种初版都印成 升B+还原C（同一个键弹两次）；上下文是 E 低音上的减七和弦、旋律 G–升G–A 配升 C，现代版是降 B 和升 C"
+end = "结尾两个和弦录错了音和八度，照德国初版和现代版"
