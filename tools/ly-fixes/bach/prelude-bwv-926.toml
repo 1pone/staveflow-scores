@@ -1,0 +1,29 @@
+source = "ftp/BachJS/BWV926/bach-praeludium-02/bach-praeludium-02.ly"
+out = "scores/bach/little-preludes/bwv-926.mxl"
+title = "Little Prelude in D minor, BWV 926"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''d'8-1[ a'-4 f d a' f] |'''
+new = '''d8-1[ a'-4 f d a' f] |'''
+why = "Bach-Gesellschaft 第 36 卷 p122：上声部从 D4 开始，来源整个上声部高了一个八度"
+
+[[tempo]]
+measure = 1
+quarter = 100
+
+[[edit]]
+old = '''d' a'16  g-1[ f e]  f[ a d, f] |'''
+new = '''d a''16  g-1[ f e]  f[ a d, f] |'''
+why = "印刷谱第 39 小节第 1 拍低音是 D2（来源记成 D3）"
+
+[[edit]]
+old = '''a8[ g']  a-2[ g a-1 g,] |'''
+new = '''g8[ g']  a-2[ g a-1 a,] |'''
+why = "印刷谱第 44 小节低音是 G2 G3 A3 G3 A3 A2（来源首尾两音颠倒）"
+
+[[edit]]
+old = '''d'4-3 d' d,-5 |'''
+new = '''d4-3 d' d,-5 |'''
+why = "随上一条调整相对音高，第 45 小节低音仍是 D3 D4 D3"

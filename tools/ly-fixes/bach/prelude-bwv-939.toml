@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV939/bwv-939/bwv-939.ly"
+out = "scores/bach/little-preludes/bwv-939.mxl"
+title = "Little Prelude in C major, BWV 939"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 72

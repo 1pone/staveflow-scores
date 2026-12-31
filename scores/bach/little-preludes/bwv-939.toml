@@ -1,0 +1,19 @@
+title = "Little Prelude in C major, BWV 939"
+title_zh = "C大调小前奏曲 BWV 939"
+aliases = ["小前奏曲 BWV 939", "十二首小前奏曲 第2首", "五首小前奏曲 第1首"]
+level = 2
+license = "CC BY-SA 3.0"
+credit = "Hajo Dezelski, Mutopia Project (Mutopia-2008/11/06-1593)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV939/bwv-939/bwv-939.ly"
+edition = "Bach-Gesellschaft 第 36 卷（Naumann 编）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致",
+    "没有找到可用的独立录入，音符核对靠印刷谱通读",
+    "Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 119 页逐小节通读：音高、时值、延音线",
+    "演奏顺序核对过（无反复）",
+]
+changes = [
+    "速度取四分音符 = 72（来源未给出，按常见演奏取近似值）",
+]
+issues = []

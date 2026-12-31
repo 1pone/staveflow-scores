@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV924/bwv924_prelude_c_major_mutopia/bwv924_prelude_c_major_mutopia.ly"
+out = "scores/bach/little-preludes/bwv-924.mxl"
+title = "Little Prelude in C major, BWV 924"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by JD Erickson for the Mutopia Project. CC BY-SA 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 66
