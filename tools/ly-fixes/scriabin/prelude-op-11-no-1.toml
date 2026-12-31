@@ -1,0 +1,10 @@
+source = "ftp/ScriabinA/O11/Scriabin_prelude_op11no1/Scriabin_prelude_op11no1.ly"
+score = 1
+out = "scores/scriabin/preludes/op-11-no-1.mxl"
+title = "Prelude in C major, Op. 11 No. 1"
+composer = "Alexander Scriabin"
+rights = "Typeset by Keith OHara for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 100
