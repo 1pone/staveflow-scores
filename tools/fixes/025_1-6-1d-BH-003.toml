@@ -1,0 +1,21 @@
+out = "etudes/op-25-no-03"
+title = "Etude in F major, Op. 25 No. 3"
+title_zh = "F大调练习曲 Op. 25 No. 3"
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+fix = [
+  { bar = 22, hand = "LH", at = 0.5, note = "F2", to = "G2", why = "法国初版和 MIDI 都是 G2；同小节后两组的低音也是 G2" },
+  { bar = 43, hand = "RH", at = 1, note = "D#6", to = "D6", why = "@d" },
+  { bar = 43, hand = "RH", at = 1.5, note = "A#6", to = "A6", why = "漏了还原号：这一组第三个音是第一个音 A5 的高八度（前一组是 A4、A5）；MIDI 是 A6" },
+  { bar = 43, hand = "RH", at = 2, note = "D#6", to = "D6", why = "@d" },
+  { bar = 51, hand = "LH", at = 1, note = "C3", to = "D3", why = "法国初版、MIDI 和第 3 小节的同一处都是 D3" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，并和一份人工录入的 MIDI 比较音高；差异逐条看过（法国初版漏了大量升降号，这些地方本版和 MIDI 一致）",
+  "没有找到可用的现代版数字乐谱（ASAP、Mutopia、Snortum 都没有这首）；第 56–61 小节个别音只有 MIDI 不同，照两种初版",
+  "曲内相近小节互查过",
+  "用 Staveflow 渲染看过开头、第 43 小节和结尾",
+]
+[why]
+d = "漏了还原号：同样音型的第 41、42、44 小节都是还原 D，法国初版和 MIDI 也是 D6"
