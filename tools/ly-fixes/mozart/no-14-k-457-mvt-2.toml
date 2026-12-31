@@ -1,0 +1,116 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/MozartWA/KV457/sonata2/sonata2.ly"
+out = "scores/mozart/piano-sonatas/no-14-k-457-mvt-2.mxl"
+title = "Piano Sonata No. 14 in C minor, K. 457 – II. Adagio"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Will Oram for the Mutopia Project. CC0 1.0"
+
+# 以下均照旧全集版扫描件（bsb11363278）
+
+[[edit]]
+regex = true
+old = '''(\\stemDown bflat16-\) r16\s+\} \\\\\s+%\s+\{ r16 )bflat,-\[ g bflat-\] d-\['''
+new = '''\1g,-[ bflat g-] d'-['''
+why = "第 5 小节下声部是休止后 G3–B♭3–G3"
+
+[[edit]]
+regex = true
+old = '''(bflat16-\) r16 \} \\\\\s+\{ )r16 bflat,-\[ g bflat-\] d-\[(?=[^\n]*\n\s+>>\s+eflat'32-\[-\(-\\> g d)'''
+new = '''\1g,16-[ bflat g bflat-] d-['''
+why = "第 42 小节下声部是 G3–B♭3–G3–B♭3"
+
+[[edit]]
+old = '''{ s4 eflat4-( d8-) }'''
+new = '''{ s2 eflat4-( d8-) }'''
+why = "第 17 小节下声部的 E♭4 在第 3 拍、D4 在第 4 拍"
+
+[[edit]]
+regex = true
+old = '''g8\.-\[-\((\^\\markup \{ \\translate #\(cons 6 1\) \{ \\musicglyph #"scripts.turn" \} \}\s+)aflat!16-\] f8-\)'''
+new = '''g8..-[-(\1aflat!32-] f8-)'''
+why = "第 20 小节是双附点 G 接三十二分 A♭"
+
+[[edit]]
+old = '''{ aflat,4 g_\markup { \italic cresc. } }'''
+new = '''{ aflat,4 g32 s32 s16 s8 }'''
+why = "第 24 小节下声部的 G3 是三十二分音符"
+
+[[edit]]
+old = '''{ aflat,4 g }'''
+new = '''{ aflat,4 g32 s32 s16 s8 }'''
+why = "第 25 小节同第 24 小节"
+
+[[edit]]
+old = '''{ s2 gflat,4 f4_\markup { \italic cresc. } }'''
+new = '''{ s2 gflat,4 f32 s32 s16 s8 }'''
+why = "第 32 小节下声部的 F4 是三十二分音符"
+
+[[edit]]
+old = '''{ s2 gflat,4_\markup { \italic cresc. } f4 }'''
+new = '''{ s2 gflat,4 f32 s32 s16 s8 }'''
+why = "第 33 小节同第 32 小节"
+
+[[edit]]
+old = '''r16 < g' eflat' > r8 r16 < g eflat' > r8 < g eflat' >4-( < aflat eflat' >16-) r r8'''
+new = '''r16 < g' eflat' > r8 r16 < g eflat' > r8 < g eflat'~ >4-( < aflat eflat' >16-) r r8'''
+why = "第 6 小节左手 E♭4 有延音线"
+
+[[edit]]
+old = '''< g dflat' eflat >4-('''
+new = '''< g dflat' eflat~ >4-('''
+why = "第 22 小节左手 E♭4 有延音线"
+
+[[edit]]
+old = '''< g b >16 r < g eflat' >4-( < aflat eflat' >16-) r r8'''
+new = '''< g b >16 r < g eflat'~ >4-( < aflat eflat' >16-) r r8'''
+why = "第 46 小节左手 E♭4 有延音线"
+
+[[edit]]
+old = '''bflat32-[-(-\< c bflat c-] bflat-[ c dflat! c-]-)-\!'''
+new = '''b32-[-(-\< c b c-] b-[ c dflat! c-]-)-\!'''
+why = "第 28 小节第 4 拍的 B 沿用本小节前面的还原号"
+
+[[edit]]
+old = '''eflat,,,,16-\sustainOn-[-( g bflat f-]'''
+new = '''eflat,,,,16-\sustainOn-[-( g bflat g-]'''
+why = "第 29 小节左手是 E♭2–G2–B♭2–G2"
+
+[[edit]]
+old = '''bflat-[-(_\markup { \italic cresc. } a bflat-] aflat-[ bflat-\> cflat! bflat-]-)-\!'''
+new = '''bflat-[-(_\markup { \italic cresc. } a bflat-] a-[ bflat-\> cflat! bflat-]-)-\!'''
+why = "第 31 小节第 4 拍的 A 沿用本小节前面的还原号"
+
+[[edit]]
+old = '''aflat32-( c16.-[ bflat32 dflat16. c32-]'''
+new = '''a32-( c16.-[ bflat32 dflat16. c32-]'''
+why = "第 35 小节第 4 拍的 A 沿用本小节前面的还原号"
+
+[[edit]]
+old = '''< eflat g >8-.-( r < f aflat d >-.-) r'''
+new = '''< eflat g bflat >8-.-( r < f aflat bflat d >-.-) r'''
+why = "第 50 小节左手两个和弦都有 B♭3"
+
+[[edit]]
+count = 1
+old = '''r aflat,-[-( c f-]-) r a,-[-( c f-])'''
+new = '''r aflat,-[-( c aflat'-]-) r a,-[-( c f-])'''
+why = "第 51 小节左手第二组是 A♭1–C2–A♭2"
+
+# 来源里这两处各多写了一个 s1，转出来是一个多余的空小节；扫描件华彩之后直接接下一小节
+[[edit]]
+regex = true
+old = '''(\\revert Beam\.positions\s+s1)\s+s1(\s+r32-\\p)'''
+new = '''\1\2'''
+why = "去掉华彩后多出的空小节"
+
+[[edit]]
+regex = true
+old = '''(< bflat d >2-\\fermata)\s+s1(\s+\})'''
+new = '''\1\2'''
+why = "去掉华彩后多出的空小节"
+
+[[edit]]
+regex = true
+old = '''b8-\\f-\[-\(-\\>(\^\\markup \{[^\n]*\s+)d16\. c32-\]'''
+new = '''b8.-\\f-[-(-\\>\1d32. c64-]'''
+why = "第 46 小节第 3 拍是附点八分 B 接附点三十二分 D 和六十四分 C"
