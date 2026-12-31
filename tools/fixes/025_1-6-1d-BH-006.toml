@@ -1,0 +1,57 @@
+out = "etudes/op-25-no-06"
+title = "Etude in G-sharp minor, Op. 25 No. 6"
+title_zh = "升G小调练习曲 Op. 25 No. 6"
+aliases = ["Thirds Etude", "三度练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+tempo = { 1 = 138 }
+changes = ["速度：原谱记二分音符 69，即四分音符 138（来源文件里记成了四分音符 69）"]
+fix = [
+  { bar = 4, hand = "RH", at = 2.25, note = "C#5", to = "C##5", why = "@c" },
+  { bar = 4, hand = "RH", at = 3.25, note = "C#5", to = "C##5", why = "@c" },
+  { bar = 5, hand = "RH", at = 3.5, note = "F#6", to = "C##6", why = "@l" },
+  { bar = 5, hand = "RH", at = 3.5, note = "A6", to = "E#6", why = "@l" },
+  { bar = 5, hand = "RH", at = 3.75, note = "F##6", to = "D#6", why = "@l" },
+  { bar = 5, hand = "RH", at = 3.75, note = "A#6", to = "F#6", why = "@l" },
+  { bar = 9, hand = "RH", at = 3.25, note = "A#6", to = "A6", why = "@n" },
+  { bar = 9, hand = "RH", at = 3.75, note = "B#6", to = "B6", why = "@n" },
+  { bar = 12, hand = "LH", at = 2, note = "F#2", to = "F##2", why = "漏了重升号：导音，法国初版和 MIDI 都是还原 G 的音高" },
+  { bar = 17, hand = "RH", at = 3.25, note = "D##5", to = "D#5", why = "前面的重升号管到了这里：下行半音阶应是 E–D♯–D–C𝄪；MIDI 是 D♯（E♭）" },
+  { bar = 21, hand = "RH", at = 3.5, note = "C#6", to = "C##6", why = "漏了重升号：上行半音阶 B♯–C♯–C𝄪–D♯；MIDI 一致" },
+  { bar = 23, hand = "LH", at = 0.5, note = "D#3", to = "D3", why = "法国初版和 MIDI 都是 D3" },
+  { bar = 23, hand = "LH", at = 2.5, note = "D#3", to = "D3", why = "法国初版和 MIDI 都是 D3" },
+  { bar = 25, hand = "RH", at = 3.75, note = "F#6", to = "F6", why = "@s" },
+  { bar = 26, hand = "LH", at = 1, note = "G3", to = "Ab3", why = "@a" },
+  { bar = 26, hand = "RH", at = 1.25, note = "D#7", to = "D7", why = "@s" },
+  { bar = 26, hand = "LH", at = 1.5, note = "G3", to = "Ab3", why = "@a" },
+  { bar = 27, hand = "LH", at = 3.5, note = "G4", to = "A4", why = "法国初版和 MIDI 都是 A4，也和低一级模进的第 29 小节（F3、G4）一致" },
+  { bar = 34, hand = "LH", at = 2.25, note = "C4", to = "C#4", why = "@v" },
+  { bar = 34, hand = "LH", at = 2.75, note = "C4", to = "C#4", why = "@v" },
+  { bar = 34, hand = "LH", at = 3.25, note = "C4", to = "C#4", why = "@v" },
+  { bar = 34, hand = "LH", at = 3.75, note = "C4", to = "C#4", why = "@v" },
+  { bar = 34, hand = "LH", at = 2.75, note = "D4", to = "D#4", why = "@v" },
+  { bar = 34, hand = "LH", at = 3.25, note = "D4", to = "D#4", why = "@v" },
+  { bar = 34, hand = "LH", at = 3.75, note = "D4", to = "D#4", why = "@v" },
+  { bar = 40, hand = "RH", at = 2.25, note = "E#5", to = "E5", why = "法国初版和 MIDI 都是 E5" },
+  { bar = 40, hand = "RH", at = 3.25, note = "E#5", to = "E5", why = "法国初版和 MIDI 都是 E5" },
+  { bar = 42, hand = "RH", at = 0, note = "G#6", to = "F#6", why = "法国初版和 MIDI 都是 F♯6" },
+  { bar = 55, hand = "RH", at = 2.75, note = "C##6", to = "C#6", why = "前面的重升号管到了这里：半音阶这一步应是 C♯，否则和相邻的 D 同音；MIDI 是 C♯6" },
+  { bar = 55, hand = "RH", at = 3.75, note = "C##6", to = "C#6", why = "前面的重升号管到了这里：半音阶这一步应是 C♯，否则和相邻的 D 同音；MIDI 是 C♯6" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，并和一份人工录入的 MIDI 逐小节比较音高（这份 MIDI 把重升音普遍记成了单升）；差异逐条看过",
+  "没有找到可用的现代版数字乐谱（ASAP、Mutopia、Snortum 都没有这首）；右手半音三度按“两个声部同为半音进行”逐处查过",
+  "第 7–8、51 小节的 A♯ 只有 MIDI 记成还原 A，照两种初版（和声是 F𝄪 减七和弦）",
+  "用 Staveflow 渲染看过开头、第 5、34 小节和结尾",
+]
+[why]
+l = "德国初版这半拍不在半音阶上；法国初版和 MIDI 是连续的半音三度"
+n = "漏了还原号：右手半音三度应是 F♯–A、F𝄪–A♯、G♯–B；MIDI 一致"
+s = "漏了还原号：半音三度上行，法国初版和 MIDI 一致"
+a = "法国初版记 G♯（即 A♭），MIDI 一致；这一串下行和弦里 A♭ 保持不动"
+v = "漏了升号：这半小节是 F𝄪–A♯–C♯–D♯（通向 G♯ 小调的属和弦）；MIDI 是 C♯、D♯"
+c = "本小节前面印了重升号，应管到小节末；相同段落第 20、36 小节两种初版都是 C𝄪"
+[allow]
+334 = "两个音的时值本来就不同"
+1313 = "两个音的时值本来就不同"
