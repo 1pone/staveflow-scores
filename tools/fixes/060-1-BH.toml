@@ -7,9 +7,12 @@ edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 checks = [
   "和法国初版（Brandus）的录入、Knute Snortum 的 LilyPond 版、ASAP 数据集的 MusicXML 逐音比较，三者一致而德国初版不同的地方按三者改",
+  "第二个人复查过：和 MAESTRO 数据集里的 6 份钢琴家演奏录制对齐比较，补改了第 73、95、108、110 小节；第 85 小节左手 @1 恢复两种初版的 E#（6 份演奏录制全部如此，两份现代版是 G#）；第 81 小节右手 @2.25 照初版的 C#6（两份现代版是 B#5，录制 4 份 C#、2 份 B#）",
   "转换前音数与来源逐音一致；渲染看过改动较多的段落",
 ]
-issues = []
+issues = [
+  "第 74 小节右手后半的 F4（与 G#3、D4 同响）：两种初版和两份现代版都有，6 份演奏录制都没弹，暂照各版保留",
+]
 tempo = { 1 = 90, 35 = 96, 72 = 90, 93 = 99 }
 changes = [
   "速度：来源只有 Allegretto、poco più mosso 等文字，数值按常见演奏取近似值；ritenuto 不另外表示",
@@ -73,11 +76,15 @@ fix = [
   { bar = 105, hand = "RH", at = 5, note = "A#3", to = "A3", why = "@m" },
   { bar = 109, hand = "LH", at = 1.5, note = "A#3", to = "B3", why = "@m" },
   { bar = 110, hand = "RH", at = 2.25, note = "E5", to = "E#5", why = "@m" },
-  { bar = 85, hand = "LH", at = 1, note = "E#2", to = "G#2", why = "两份现代版都是 G#，和本小节第 4 拍起的同一音型一致" },
-  { bar = 85, hand = "LH", at = 1, note = "E#3", to = "G#3", why = "两份现代版都是 G#，和本小节第 4 拍起的同一音型一致" },
+  { bar = 108, hand = "RH", at = 4.5, note = "Bb4", to = "B4", why = "漏还原号（同小节前面的降号管到这里）：同时响的左手是还原 B3；两份现代版和 6 份演奏录制里的 5 份都是还原 B" },
+  { bar = 110, hand = "RH", at = 0.25, note = "C#4", to = "C4", why = "漏还原号：同一串高八度、高两个八度的地方都是 A#–C–B–C#；Snortum 版和 6 份演奏录制里的 5 份都是还原 C" },
+  { bar = 73, hand = "RH", at = 4, note = "F4", tie = true, why = "漏延音线：两份现代版都连，6 份演奏录制里 5 份不重弹" },
+  { bar = 94, hand = "RH", at = 4.5, note = "C#5", tie = true, why = "@t95" },
+  { bar = 94, hand = "RH", at = 4.5, note = "C#6", tie = true, why = "@t95" },
 ]
 
 [why]
+t95 = "漏延音线：两份现代版都连，6 份演奏录制里 5 份不重弹"
 g = "德国初版把倚音和主音用弧线连着，应用里倚音不能延续"
 t = "其他三个版本都连，德国初版漏了延音线"
 r = "其他三个版本都在第三拍重弹 D#5"
