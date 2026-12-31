@@ -1,0 +1,52 @@
+source = "ftp/BeethovenLv/O31/LVB_Sonate_31no2_2/LVB_Sonate_31no2_2.ly"
+out = "scores/beethoven/piano-sonatas/no-17-op-31-no-2-mvt-2.mxl"
+title = "Piano Sonata No. 17 in D minor, Op. 31 No. 2 – II. Adagio"
+composer = "Ludwig van Beethoven"
+
+[[tempo]]
+measure = 1
+quarter = 40
+
+# 以下均照旧全集版扫描件（bsb00042378 第 7–10 页）
+
+[[edit]]
+old = '''<bes, d>8.( <c ees>32 <d f>4) <d f>4 } >>
+      \clef treble d''8(~'''
+new = '''<bes, d>8..( <c ees>32 <d f>4) <d f>4 } >>
+      \clef treble d''8(~'''
+why = "第 9 小节复附点"
+
+[[edit]]
+old = '''<c ees>8.( <d f>32 <ees ges>4)'''
+new = '''<c ees>8..( <d f>32 <ees ges>4)'''
+why = "第 11 小节复附点"
+
+[[edit]]
+old = '''<d' f' aes' bes'>8\f <d' f' aes' bes'>'''
+new = '''<d' f' aes' b'>8\f <d' f' aes' b'>'''
+why = "第 26 小节还原 B"
+
+[[edit]]
+old = '''{ s4 <a c' ees'>2 s4 <c' ees' ges'>2 }'''
+new = '''{ s4 <a c' ees'>2 ges'4~ <c' ees' ges'>2 }'''
+why = "第 40 小节 Gb4 延音进和弦"
+
+[[edit]]
+old = '''{ s4 <ees' ges' a'>2 } >> c''8('''
+new = '''{ a'4~ <ees' ges' a'>2 } >> c''8('''
+why = "第 41 小节 A4 延音进和弦"
+
+[[edit]]
+old = '''\\ { s4 ces'2 } >>'''
+new = '''\\ { ces'4~ ces'2 } >>'''
+why = "第 82 小节 Cb4 延音进和弦"
+
+[[edit]]
+old = '''ees''4.*2/3\sf \tweak Stem.transparent ##t a'8~ <a' c''>8[ a']) }'''
+new = '''ees''4.\sf c''8[ a']) }'''
+why = "第 88 小节 Eb5 是附点四分"
+
+[[edit]]
+old = '''<ges'~ a'!>\sf <ees' ges'> <c' ees' ges'>'''
+new = '''<ges'~ a'!~>\sf <ees' ges' a'> <c' ees' ges'>'''
+why = "第 88 小节 A4 移到下声部"

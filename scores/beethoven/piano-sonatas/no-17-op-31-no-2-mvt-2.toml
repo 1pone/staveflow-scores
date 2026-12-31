@@ -1,0 +1,25 @@
+title = "Piano Sonata No. 17, Op. 31 No. 2 “Tempest” – II. Adagio"
+title_zh = "第十七钢琴奏鸣曲《暴风雨》第二乐章"
+aliases = ["暴风雨第二乐章", "Tempest Adagio"]
+level = 4
+license = "CC0 1.0"
+credit = "Typeset by Stelios Samelis for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O31/LVB_Sonate_31no2_2/LVB_Sonate_31no2_2.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI 比较：一致",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较）逐音比较：103 小节中 91 小节一致，其余 12 小节逐处看过全集版扫描件（巴伐利亚州立图书馆 bsb00042378，第 7–10 页）；没有整个乐章逐音通读",
+    "第 19、34、50、66、76 小节两份的差异：扫描件是两个分开写的音（或附点时值），保留来源",
+    "第 5、94 小节的小音符经过句按实际时值弹（小节因此变长），kern 谱记作倚音",
+    "用 Staveflow 渲染看过第 5、40、88 小节",
+]
+changes = [
+    "第 9、11 小节的附点八分改为复附点（来源少一个附点，小节少三十二分音符）",
+    "第 26 小节第 3 拍的降 B 改为还原 B",
+    "第 40、41、82 小节：第 1 拍的 Gb4、A4、Cb4 延音进和弦（扫描件有延音线，来源重弹）",
+    "第 88 小节右手 Eb5 为附点四分（来源用写法技巧截短成四分）",
+]
+issues = [
+    "第 43 小节右手的二分音符 Bb3、D3 在扫描件上没有附点，按印刷谱弹两拍（第 1、9 小节的对应处是三拍）",
+]
