@@ -4,10 +4,6 @@ title = "Moment musical in F minor, D. 780 No. 3"
 composer = "Franz Schubert"
 rights = "Typeset by Claude Chaudron for the Mutopia Project. Public Domain"
 
-[[tempo]]
-measure = 1
-quarter = 92
-
 [[edit]]
 old = '''bes, <bes' des f> f, <c' f> | c, <c' f> c, <c' e> | f, <c' f> f, <c' f>
 
@@ -32,7 +28,10 @@ new = '''bes, <bes' des f> f <c' f> | c, <c' f> c, <c' e> | f, <c' f> f, <c' f>
   as'''
 why = "第 16 小节起左手多写了一个低八度记号，第 16–18 小节整体低了八度：独立录入和独立 MIDI 都高八度，曲末相同乐句来源自己也写 f 不带记号"
 
-[[edit]]
-old = '''bes, <bes' des f> f <as c f> |'''
-new = '''bes, <bes' des f> f <c' f> |'''
-why = "第 56 小节第 2 拍后半的和弦多了一个 A♭3：独立录入和独立 MIDI 都没有"
+[[tempo]]
+measure = 1
+quarter = 92
+
+[[dynamic]]
+measure = 1
+value = "p"      # Breitkopf 全集版第 1 小节印有 p
