@@ -1,0 +1,23 @@
+out = "mazurkas/op-7-no-2"
+title = "Mazurka in A minor, Op. 7 No. 2"
+title_zh = "a小调玛祖卡 Op. 7 No. 2"
+level = 3
+edition = "Kistner, Leipzig（德国初版）"
+status = "checked"
+fix = [
+  { bar = 20, hand = "LH", at = 1, note = "Fb4", to = "F4", why = "@f" },
+  { bar = 20, hand = "LH", at = 2, note = "Fb4", to = "F4", why = "@f" },
+]
+checks = [
+  "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、Mutopia 的现代版 LilyPond、一份 MIDI 核对，它们只用来核对",
+  "第 8 小节左手照德国初版的还原 G（印了还原号，Mikuli 版和 MIDI 同；法国、英国初版和 Mutopia 版是升 G）",
+  "第 23 小节左手照德国初版的降 E（英国初版、Mikuli 版同；法国初版和 Mutopia 版是还原 E）",
+  "反复、房子和 D.C. al Fine 的顺序和 Mikuli 版扫描页一致",
+  "用 Staveflow 渲染看过第 20 小节附近",
+]
+
+[why]
+f = "法国、英国初版、Mikuli 版和现代版都是 F（前面的降号只到上一小节）"
+
+[allow]
+204 = "一房子本来只有 2 拍，第 3 拍是反复段的弱起"
