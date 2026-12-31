@@ -1,0 +1,20 @@
+title = "Album Leaf, Op. 12 No. 7"
+title_zh = "抒情小品 纪念册的一页 Op. 12 No. 7"
+aliases = ["Albumblatt", "Albumblad", "Lyric Pieces Op. 12 No. 7", "纪念册页"]
+level = 3
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2017/10/15-2194)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O12/No03_Albumblatt/No03_Albumblatt.ly"
+edition = "G. Schirmer, 1902"
+status = "checked"
+checks = [
+    "没有找到独立的电子录入（piano-midi.de 的 grieg_album 不是这首）；对照 Peters 版（8800）印刷谱逐小节通读了全部音和时值",
+    "和 lilypond 由改动后的同一源文件生成的 MIDI 逐音比较一致",
+    "演奏顺序 0–32、9–32，和 Peters 版写出来的 A B A B A 一致",
+    "用 Staveflow 渲染看过开头、第 8–12、24–27 小节",
+]
+changes = [
+    "第一段不再反复，按 Peters 版（格里格的原出版社）的 A B A B A；来源是第一段也反复一次",
+    "第 24 小节右手和弦改为八分音符加八分休止，左手下声部 B 改为附点四分（Peters 版）",
+]
+issues = []

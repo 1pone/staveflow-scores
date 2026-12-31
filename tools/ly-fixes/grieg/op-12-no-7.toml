@@ -1,0 +1,76 @@
+source = "ftp/GriegE/O12/No03_Albumblatt/No03_Albumblatt.ly"
+score = 1
+out = "scores/grieg/lyric-pieces/op-12-no-7.mxl"
+title = "Album Leaf, Op. 12 No. 7"
+composer = "Edvard Grieg"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''\repeat volta 2 {
+    | e8. [ fs16 g8 fs ]'''
+new = '''{
+    | e8. [ fs16 g8 fs ]'''
+why = "Peters 版第一段不反复（全曲写成 A B A B A），这里去掉第一段的反复记号（右手）"
+
+[[edit]]
+old = '''\alternative {
+    { | e,4 ( \autoBeamOff e'8 ) b, \autoBeamOn }
+    { | e4 ( e'8 ) r }
+  }'''
+new = '''| e,4 ( e'8 ) r'''
+why = "第一段只走第二结尾（右手）"
+
+[[edit]]
+old = '''\repeat volta 2 {
+    | e8 ( <b' g'> ) e, ( <c' ds a'> )'''
+new = '''{
+    | e8 ( <b' g'> ) e, ( <c' ds a'> )'''
+why = "同上（左手）"
+
+[[edit]]
+old = '''\alternative {
+    { | e,8 ( [ <b' g'> ] ) e,, r }
+    { | e'8 ( [ <b' g'> ] ) e,, r }
+  }'''
+new = '''| e,8 ( [ <b' g'> ] ) e,, r'''
+why = "同上（左手结尾）"
+
+[[edit]]
+old = '''\repeat volta 2 {
+    | s8. \sd \so'''
+new = '''{
+    | s8. \sd \so'''
+why = "同上（踏板）"
+
+[[edit]]
+old = '''\alternative {
+    { | s4. \sd s8 \su }
+    { | s4 \sd s \su }
+  }'''
+new = '''| s4 \sd s \su'''
+why = "同上（踏板结尾）"
+
+[[edit]]
+old = '''\partial 8 { s8 \p }
+  \repeat volta 2 {'''
+new = '''\partial 8 { s8 \p }
+  {'''
+why = "同上（力度）"
+
+[[edit]]
+old = '''\alternative {
+    { s2 }
+    { s2 }
+  }'''
+new = '''s2'''
+why = "同上（力度结尾）"
+
+[[edit]]
+old = '''r8 <fs b>4 \tempo 4 = 112'''
+new = '''r8 <fs b>8 r \tempo 4 = 112'''
+why = "第 24 小节右手和弦是八分音符加八分休止（Peters 版），来源写成四分音符"
+
+[[edit]]
+old = '''<< { e4-> ( ds8 ) r } \\ { b2 } >>'''
+new = '''<< { e4-> ( ds8 ) r } \\ { b4~ b8 r } >>'''
+why = "第 24 小节左手下声部的 B 到第 3 个八分音符为止（Peters 版），来源写成二分音符"
