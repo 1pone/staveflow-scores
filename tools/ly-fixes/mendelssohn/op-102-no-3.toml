@@ -1,0 +1,30 @@
+source = "ftp/Mendelssohn-BartholdyF/O102/SongWW_opus102no3/SongWW_opus102no3.ly"
+score = 1
+out = "scores/mendelssohn/songs-without-words/op-102-no-3.mxl"
+title = "Song Without Words in C major, Op. 102 No. 3"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''<bis, c e ais>4.'''
+new = '''<b, cis e ais>4.'''
+count = 2
+why = "第 23 小节左手第二个和弦：Peters 版是 B2 C#3 E3 A#3，来源把升号记到了 B 上（B#2 和 C3 成了同一个键）"
+
+[[edit]]
+old = '''\clef bass <e c'>8 r r r4 c'8'''
+new = '''<g c' e'>8 r r d' r r
+      \clef bass <e c'>8 r r r4 c'8'''
+count = 2
+why = "来源漏了尾声前的一小节（Peters 版有）：右手 G3 C4 E4、D4"
+
+[[edit]]
+old = '''c,8 d, c, c, d, c, c, d, c, c, d, c, c, d, c, c, d, c, c, d, c, c, d, c,'''
+new = '''<< { g8 a g g a g } \\ { r8 r r <f b> r r } >>
+      c,8 d, c, c, d, c, c, d, c, c, d, c, c, d, c, c, d, c, c, d, c, c, d, c,'''
+count = 2
+why = "漏掉的那一小节的左手：G3 A3 G3 G3 A3 G3，后半小节开头加 F3 B3"
+
+[[tempo]]
+measure = 1
+quarter = 180

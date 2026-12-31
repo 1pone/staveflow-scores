@@ -1,0 +1,21 @@
+title = "Song Without Words in C major, Op. 102 No. 3"
+title_zh = "无词歌 C 大调 Op. 102 No. 3"
+aliases = ["Songs Without Words", "Tarantella", "无词歌", "塔兰泰拉"]
+level = 3
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2005/08/14-589)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O102/SongWW_opus102no3/SongWW_opus102no3.ly"
+edition = "Breitkopf & Härtel, Leipzig"
+status = "draft"
+checks = [
+    "对照 Peters 版印刷谱（6420，波兰国家图书馆扫描件，第 45 首）逐小节通读全曲音高和时值",
+    "没有用独立的电子录入比较过；没有用 Staveflow 渲染看过",
+]
+changes = [
+    "补上来源漏掉的第 54 小节（Peters 版）",
+    "第 23 小节左手第二个和弦改为 B2 C#3 E3 A#3（来源写成 B#2 C3 E3 A#3）",
+    "速度取四分音符 = 180（附点四分 = 120，谱上标 Presto）",
+]
+issues = [
+    "两处改动只以 Peters 版为据，没有查来源所依据的 Breitkopf 版",
+]
