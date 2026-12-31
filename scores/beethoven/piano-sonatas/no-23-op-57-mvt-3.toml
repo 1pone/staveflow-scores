@@ -1,0 +1,22 @@
+title = "Piano Sonata No. 23, Op. 57 “Appassionata” – III. Allegro ma non troppo – Presto"
+title_zh = "第二十三钢琴奏鸣曲《热情》第三乐章"
+aliases = ["热情", "热情奏鸣曲", "Appassionata"]
+level = 5
+license = "CC0-1.0"
+credit = "Typeset by Stelios Samelis for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O57/LVB_Sonate_57_3/LVB_Sonate_57_3-lys/LVB_Sonate_57_3.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与独立的 kern 数字乐谱（仅比较）及一份独立 MIDI 逐音比对",
+    "两份资料互不一致或只有一份不同的个别音（第 72–73、79–80、84、93、109、111、150、167、211、261–265、272、286–290、368 小节附近）保留底本",
+]
+changes = [
+    "第 105、107 小节下行音阶的 A 改为降 A（两份独立资料一致）",
+    "第 264 小节一个 C 改为降 D（两份独立资料一致）",
+    "第 322 小节左手的 F 改为 G（两份独立资料一致）",
+    "第 290 小节和弦补上低音 C（两份独立资料一致）",
+    "速度沿用底本（开头每分钟 134 个四分音符，尾声渐快到 166）",
+]
+issues = []
