@@ -1,0 +1,29 @@
+source = "ftp/SchubertF/D935/SchubertF-D935-2-Impromptu/SchubertF-D935-2-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-935-no-2.mxl"
+title = "Impromptu in A-flat major, D. 935 No. 2"
+composer = "Franz Schubert"
+rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''\voiceOne mib4( mib' sol)
+  lab,4( lab'2)~'''
+new = '''\voiceOne mib4( mib' solb)
+  lab,4( lab'2)~'''
+why = "第 88 小节左手上声部第 3 拍应为降G：Peters 版没有还原号，独立 MIDI 同，和第 56 小节一致"
+
+[[edit]]
+old = '''<fa reb'>4( <mib mib'>) <mib reb' mib>-.'''
+new = '''<fab reb'>4( <mib mib'>) <mib reb' mib>-.'''
+why = "第 145 小节左手第 1 拍应为降F：Peters 版印有降号，独立 MIDI 同，和第 37、45、143 小节一致"
+
+[[edit]]
+old = '''  <sol mib' sol>2.
+  %96-100'''
+new = '''  <sol mib' sol>2.~
+  %96-100'''
+why = "第 95、96 小节的低音和弦应连住（Peters 版三个音都有延音线），来源漏了"
+
+[[tempo]]
+measure = 0
+quarter = 96
