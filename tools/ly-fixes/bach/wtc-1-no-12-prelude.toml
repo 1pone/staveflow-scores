@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV857/BWV857_Praeludium12/BWV857_Praeludium12.ly"
+out = "scores/bach/well-tempered-clavier-1/no-12-bwv-857-prelude.mxl"
+title = "Prelude in F minor, BWV 857 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Sven Reichard for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 72
+
+[[edit]]
+old = '''g, f' e f|'''
+new = '''g, f' e g|'''
+why = "Bach-Gesellschaft 第 14 卷 p44：第 2 小节左手最后一个音是 G4"
+
+[[edit]]
+old = '''g, f' es bes c2'''
+new = '''g, f' es des c2'''
+why = "Bach-Gesellschaft 第 14 卷 p44：第 8 小节左手第 4 个 16 分音符是降 D4"

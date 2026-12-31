@@ -1,0 +1,29 @@
+source = "ftp/BachJS/BWV857/BWV857_Fuga12/BWV857_Fuga12.ly"
+out = "scores/bach/well-tempered-clavier-1/no-12-bwv-857-fugue.mxl"
+title = "Fugue in F minor, BWV 857 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Sven Reichard for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 68
+
+[[edit]]
+old = '''f8 es16 f g4 ~ g8 f4 es8'''
+new = '''f8 e16 f g4 ~ g8 f4 es8'''
+why = "Bach-Gesellschaft 第 14 卷 p46：第 13 小节这个 E4 前有还原号"
+
+[[edit]]
+old = '''c4 r8 c d c16 bes c4 ~'''
+new = '''c4 r8 c des c16 bes c4 ~'''
+why = "Bach-Gesellschaft 第 14 卷 p46：第 15 小节第 3 拍是降 D4（没有还原号）"
+
+[[edit]]
+old = '''es8 es16 des ges4 ~'''
+new = '''es8 es16 f ges4 ~'''
+why = "Bach-Gesellschaft 第 14 卷 p47：第 31 小节是 E4 F4 降 G4"
+
+[[edit]]
+old = '''g16 as bes f es d |'''
+new = '''g16 as bes f es des |'''
+why = "Bach-Gesellschaft 第 14 卷 p47：第 54 小节最后一个音是降 D3（没有还原号）"

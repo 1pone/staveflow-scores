@@ -1,0 +1,18 @@
+title = "Prelude in F minor, BWV 857 (The Well-Tempered Clavier, Book I)"
+title_zh = "f小调前奏曲 BWV 857（平均律钢琴曲集第一册）"
+aliases = ["Prelude in F minor", "WTC I No. 12", "f小调前奏曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Sven Reichard, Mutopia Project (Mutopia-2018/06/04-2226)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV857/BWV857_Praeludium12/BWV857_Praeludium12.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值不同 1 处是两个声部共用同一个键",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：装饰音以外音高不一致的地方逐处看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 44–45 页；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "第 2 小节左手最后一音改为 G4、第 8 小节左手第 4 音改为降 D4（印刷谱 p44）",
+    "速度取四分音符 = 72（照来源的标记）",
+]
+issues = []
