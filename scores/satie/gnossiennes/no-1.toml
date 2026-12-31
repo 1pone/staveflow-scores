@@ -1,0 +1,21 @@
+title = "Gnossienne No. 1"
+title_zh = "玄秘曲第 1 首"
+aliases = ["Gnossienne 1", "玄秘曲", "格诺西安"]
+level = 3
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2015/07/23-2035)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SatieE/Gnossienne/no_1/no_1.ly"
+edition = "Éditions Salabert, Paris 1913"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致，时值不同只在两声部同弹 F4 处",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较：第 28、34 小节它重弹了连着的 F5（同样的乐句第 64、70 小节它不重弹，保留来源）；它在第 81 小节处提前结束；其余一致",
+    "演奏顺序 1–82（来源按写开的形式，没有反复记号）",
+    "用 Staveflow 渲染看过若干小节",
+]
+changes = [
+    "速度取四分音符 = 66（来源只有文字）",
+    "开头补力度记号 p（来源在开头没有能播放的力度）",
+    "两个声部同弹 F4、其中一个连到下一拍时，不连的那个时值减短（转换器自动处理）",
+]
+issues = []

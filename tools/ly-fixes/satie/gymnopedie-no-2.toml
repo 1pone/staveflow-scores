@@ -1,0 +1,13 @@
+source = "ftp/SatieE/gymnopedie_2/gymnopedie_2.ly"
+out = "scores/satie/gymnopedies/no-2.mxl"
+title = "Gymnop\u00e9die No. 2"
+composer = "Erik Satie"
+rights = "Typeset by Evin Robertson for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72
+
+[[dynamic]]
+measure = 1
+value = "p"

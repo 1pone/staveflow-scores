@@ -1,0 +1,18 @@
+source = "ftp/SatieE/gymnopedie_3/gymnopedie_3.ly"
+out = "scores/satie/gymnopedies/no-3.mxl"
+title = "Gymnop\u00e9die No. 3"
+composer = "Erik Satie"
+rights = "Typeset by Evin Robertson for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 70
+
+[[edit]]
+old = '''d2.\! }'''
+new = '''d2.\!~ }'''
+why = "第 12–13 小节的 D5 漏了延音线：源文件的连句线收在第 13 小节的 D 上，独立 MIDI 这里不重弹"
+
+[[dynamic]]
+measure = 1
+value = "p"

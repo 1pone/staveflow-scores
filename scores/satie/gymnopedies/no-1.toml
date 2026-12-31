@@ -1,0 +1,20 @@
+title = "Gymnopédie No. 1"
+title_zh = "裸体歌舞第 1 首"
+aliases = ["Gymnopedie 1", "裸体歌舞", "吉姆诺佩蒂"]
+level = 2
+license = "Public Domain"
+credit = "Evin Robertson, Mutopia Project (Mutopia-2014/12/14-37)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SatieE/gymnopedie_1/gymnopedie_1.ly"
+edition = "Dover（来源只写 Dover Edition）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致",
+    "和两份独立 MIDI（drengskapur/midi-classical-music 的 satie-gymnopedie_no1 和 unknown_artist gymnopedie_2）逐音比较：前者第 1–36、40–44 小节完全一致，第 45、47 小节它是 F#4（本谱和后者是 F4），第二房子前几小节它少 8 个低音和和弦；后者第 18、22、34 小节低音高一个八度（本谱和前者一致），第 39 小节少一个 D3",
+    "演奏顺序 1–39、1–31、40–47",
+    "用 Staveflow 渲染看过若干小节",
+]
+changes = [
+    "速度取四分音符 = 72（来源只有文字）",
+    "开头补力度记号 p（来源在开头没有能播放的力度）",
+]
+issues = []

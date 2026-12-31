@@ -1,0 +1,21 @@
+title = "Gymnopédie No. 2"
+title_zh = "裸体歌舞第 2 首"
+aliases = ["Gymnopedie 2", "裸体歌舞"]
+level = 2
+license = "Public Domain"
+credit = "Evin Robertson, Mutopia Project (Mutopia-2012/12/23-38)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SatieE/gymnopedie_2/gymnopedie_2.ly"
+edition = "Dover（来源只写 Dover Edition）"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：完全一致",
+    "演奏顺序 1–65，没有反复",
+    "用 Staveflow 渲染看过若干小节",
+]
+changes = [
+    "速度取四分音符 = 72（来源只有文字）",
+    "开头补力度记号 p（来源在开头没有能播放的力度）",
+]
+issues = [
+    "没有找到能下载的独立资料或公版印刷谱图像，音符只核对过转换，没有核对录入",
+]

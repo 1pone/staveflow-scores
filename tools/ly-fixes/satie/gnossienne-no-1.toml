@@ -1,0 +1,14 @@
+source = "ftp/SatieE/Gnossienne/no_1/no_1.ly"
+score = 1
+out = "scores/satie/gnossiennes/no-1.mxl"
+title = "Gnossienne No. 1"
+composer = "Erik Satie"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 66
+
+[[dynamic]]
+measure = 1
+value = "p"
