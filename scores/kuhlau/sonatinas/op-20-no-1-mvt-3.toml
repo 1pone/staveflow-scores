@@ -6,15 +6,17 @@ license = "CC0 1.0"
 credit = "Typeset by Bas Wassink for the Mutopia Project (CC0 1.0)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/KuhlauF/O20/sonatine-1-rondo/sonatine-1-rondo.ly"
 edition = "B. Schott's Söhne (19 世纪)"
-status = "draft"
+status = "checked"
 checks = [
     "lilypond 自己生成的 MIDI 逐音比对",
     "与一份独立 MIDI 逐音比对",
-    "其余差异属个别和弦音，保留底本",
+    "全曲 157 小节逐音对过海牙 Correspondance Musicale 约 1850 年版的扫描件（慕尼黑巴伐利亚州立图书馆 bsb11138757），除改过的第 134 小节外音高全部一致；第 134 小节和结尾又看了柏林 Paez 约 1846 年版（bsb11141673）",
+    "和独立 MIDI 不同的地方都由印刷谱定了，照来源：第 56 小节右手后半是 C6、B5，第 60–61 小节左手是 B3、D4（E7，和第 64–65 小节同），第 75 小节左手是 A3–G#3–A3–A2，第 156–157 小节右手和弦的最高音是 C6（8va 到第 156 小节第一拍为止）；第 26、57、83、115 小节的个别音也是印刷谱和来源一样",
+    "第 102 小节右手第一个音海牙版多一个 B4，相同的第 19 小节海牙版没有，照来源",
+    "用 Staveflow 渲染看过第 134–136 小节",
 ]
 changes = [
     "速度沿用底本 MIDI 速度",
+    "第 134 小节左手去掉 G3：两种印刷谱和独立 MIDI 都只有 C3、E3",
 ]
-issues = [
-    "第 56、60 小节与独立 MIDI 不一致，没有第二份资料可判断，保留底本",
-]
+issues = []
