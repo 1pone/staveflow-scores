@@ -691,7 +691,7 @@ def against_krn(path, src):
             for tok in (y for x, k in zip(t, kinds) if k and x != '.' for y in x.split()):
                 if re.search(r'\d[a-gA-Gr][^.]*\.', tok):
                     dots.append(f'{ln} 行（第 {bar} 小节）{tok}')
-                m = re.search(r'([a-g]+|[A-G]+)(#+|-+)?', tok)
+                m = re.search(r'([a-g]+|[A-G]+)[^#-]*(#+|-+)?', tok)  # 升降号和音名之间可以夹着别的记号，如 4ee^-
                 if m and 'r' not in tok:
                     o = 4 + len(m[1]) if m[1].islower() else 5 - len(m[1])
                     alter = (m[2] or '').count('#') - (m[2] or '').count('-')

@@ -88,8 +88,6 @@ fix = [
   { bar = 291, hand = "LH", at = 0, note = "B2", tie = false, why = "@b56" },
   { bar = 555, hand = "LH", at = 0, note = "B1", tie = false, why = "@b56" },
   { bar = 555, hand = "LH", at = 0, note = "B2", tie = false, why = "@b56" },
-  { line = 29, find = "[2.cc#_", replace = "2.cc#_", note = "第 3 小节 C#5 不重弹", why = "录入多写了一个延音线起点，会多弹一次" },
-  { line = 2771, find = "[2.cc#_", replace = "2.cc#_", note = "第 370 小节 C#5 不重弹", why = "录入多写了一个延音线起点，会多弹一次；3 份演奏录制都不重弹" },
   { bar = 69, hand = "RH", at = 0, note = "C#5", tie = true, why = "@t2" },
   { bar = 186, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t2" },
   { bar = 450, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t2" },

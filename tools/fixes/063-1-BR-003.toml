@@ -7,7 +7,6 @@ status = "checked"
 tempo = { 1 = 132 }
 changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=132"]
 fix = [
-  { line = 220, find = "(>8CL##X", replace = "(>8C##XL", note = "第 24 小节第 2 拍左手是重升 C3", why = "重升号写在符杠记号后面，会读成还原；德国初版和 Mikuli 版是重升 C" },
   { line = 529, find = "4f# 4c#", replace = "4f## 4c#", note = "第 62 小节第 1 拍左手是重升 F4", why = "和右手同一拍的重升 F 一致，德国初版和 Mikuli 版也是" },
   { line = 324, find = "2G-<", replace = "4G-<", note = "第 36 小节的降 G3 只有一拍", why = "@g" },
   { line = 352, find = "2G-<", replace = "4G-<", note = "第 40 小节同上", why = "@g" },

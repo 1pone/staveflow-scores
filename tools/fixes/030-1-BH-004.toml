@@ -7,8 +7,6 @@ status = "checked"
 tempo = { 1 = 126 }
 changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=126"]
 fix = [
-  { line = 45, find = "4CC:#", replace = "4CC#:", note = "第 5 小节第 1 拍左手低音是升 C2", why = "升号写在琶音记号后面，会读成还原；法国初版和现代版是升 C" },
-  { line = 1195, find = "2.CC;<#", replace = "2.CC#;<", note = "末小节低音是升 C2", why = "同上" },
   { bar = 3, hand = "RH", at = 0, note = "D#4", tie = true, why = "@t" },
   { bar = 3, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t" },
   { bar = 5, hand = "RH", at = 1, add = "E4", dur = 0.5, why = "法国初版和现代版第 2 拍是升 G、E 两个音（德国初版录入把 E 标成了不印出）" },

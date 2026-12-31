@@ -143,7 +143,6 @@ fix = [
   { bar = 653, hand = "RH", at = 0, note = "F5", to = "F#5", why = "@m653" },
   { bar = 653, hand = "LH", at = 0, note = "D#5", to = "D5", why = "@m653" },
   { bar = 653, hand = "LH", at = 1, note = "D#5", to = "D5", why = "@m653" },
-  { line = 744, find = "[<2.d#_<", replace = "2.d#_<", note = "第 159 小节右手 D#4 不重弹", why = "@dbl" },
   { line = 775, find = "[>2.B-", replace = "2.B-_", note = "第 166 小节左手 Bb3 不重弹", why = "@dbl" },
   { line = 853, find = "[>2.cc", replace = "2.cc_", note = "第 191 小节右手 C5 不重弹", why = "@dbl" },
   { bar = 234, hand = "RH", at = 0, note = "F##4", tie = true, why = "@t2" },

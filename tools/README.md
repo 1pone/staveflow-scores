@@ -9,6 +9,7 @@ LilyPond（Mutopia）来源见 [ly-README.md](ly-README.md)。收录规则见 [C
 | `check.py` | 检查一份 .mxl，或逐音比较同一首的几个版本；.mxl 来自哪里都行 |
 | `mid2mxl.py` | MIDI → 只供比较用的 .mxl |
 | `index.py` | 生成 `index.tsv` |
+| `test_krn2mxl.py` | `krn2mxl.py` 的最小例子检查，改了它就跑一遍 |
 
 都只用标准库，Python 3.11+。下面的命令在仓库根目录运行。
 
@@ -184,7 +185,7 @@ git commit -m "Chopin waltzes: Op. 64 No. 1" -- 上面这些路径
 
 1. 先确认不是来源的问题。能用修正文件解决的，不改工具。
 2. 改之前看 `git status`：文件有别人没提交的改动就等一下再改。只改必要的几行，不整理、不改名、不改默认行为；改完马上验证、马上提交，不要留在工作区。
-3. 提交前把已收录的全部重转，成品必须没有变化：
+3. 提交前跑 `python3 -I tools/test_krn2mxl.py`，再把已收录的全部重转，成品必须没有变化：
 
    ```sh
    for t in tools/fixes/*.toml; do python3 -I tools/krn2mxl.py $K/$(basename $t .toml).krn | tail -1; done

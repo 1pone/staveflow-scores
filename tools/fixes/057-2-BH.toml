@@ -8,7 +8,6 @@ status = "checked"
 tempo = { 1 = 46 }
 changes = ["速度：来源只有 Andante，按常见演奏取 ♩=46"]
 fix = [
-  { bar = 2, hand = "LH", at = 1, note = "D4", to = "Db4", why = "法国初版和现代版都是降 D" },
 ]
 checks = [
   "和法国初版（Meissonnier）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",

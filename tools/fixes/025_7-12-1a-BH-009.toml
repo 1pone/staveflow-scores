@@ -7,7 +7,6 @@ edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
 status = "checked"
 fix = [
   { line = 264, find = "16edee-'JJ 16dee-", replace = "16eeee-'JJ 16eee-", note = "第 21 小节右手第 1 拍末的八度录入笔误改为 E♭6–E♭7", why = "这个位置一律是八度；法国初版和 MIDI 都是 E♭" },
-  { line = 481, find = "(>16cc^<-LL", replace = "(>16cc-^<LL", note = "第 36 小节右手第一个音补回降号", why = "降号写在表情记号后面，转换器读不到；原文有降号" },
   { bar = 8, hand = "LH", at = 0.5, add = "Ab3", dur = 0.5, why = "和弦漏了一个音：法国初版和 MIDI 都有，再现处（第 28 小节）本版也有" },
   { bar = 10, hand = "LH", at = 0.5, note = "Cb4", to = "C4", why = "漏了还原号：这里是降 A 上的属七和弦；法国初版和 MIDI 都是还原 C" },
   { bar = 18, hand = "RH", at = 1.25, note = "Eb6", to = "Cb6", why = "法国初版和 MIDI 都是 C♭6，和同小节第 1 拍一致" },

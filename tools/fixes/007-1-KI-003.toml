@@ -5,7 +5,6 @@ level = 4
 edition = "Kistner, Leipzig（德国初版）"
 status = "checked"
 fix = [
-  { line = 251, find = "4A/-", replace = "4A-/", note = "第 32 小节左手第 2 拍为降 A3", why = "来源把降号写在符干记号后面，会读成还原；法国、英国初版写法相同，Mikuli 版是降 A" },
   { bar = 43, hand = "LH", at = 0.75, note = "Db4", tie = true, why = "@t" },
   { bar = 44, hand = "LH", at = 0.75, note = "Db4", tie = true, why = "@t" },
   { bar = 51, hand = "LH", at = 0.75, note = "Db4", tie = true, why = "@t" },

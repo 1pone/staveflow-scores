@@ -16,7 +16,6 @@ fix = [
   { line = 479, find = "(8ff#L]", replace = "(8ff#L", why = "来源多了一个没有起点的延音线收尾记号" },
   { line = 672, find = "4r\t8ryy", replace = "4r\t[4c#", note = "第 94 小节第 3 拍右手是四分音符升 C4", why = "法国初版的录入写成第 3 拍后半拍才进来，德国初版和 Mikuli 版都在第 3 拍" },
   { line = 673, find = ".\t[8c#\tf", replace = ".\t.\tf", why = "配合上一条" },
-  { line = 834, find = "4ee^-", replace = "4ee-^", note = "第 117 小节第 3 拍是降 E5", why = "降号写在重音记号后面，会读成还原" },
   { line = 838, find = "(>8gg/)", replace = "(>8gg-/)", note = "第 118 小节第 1 拍是降 G5", why = "德国初版和 Mikuli 版有降号，同一和声里左手和下一拍都是降号音" },
   { line = 997, find = "4f##)", replace = "4f#)", note = "第 136 小节第 3 拍右手是单升的 F4", why = "德国初版明确写了还原重升，左手同一拍也是升 F" },
   { bar = 165, hand = "RH", at = 0, add = "C#6", dur = 0.5, why = "德国初版和 Mikuli 版这一拍是两个音" },

@@ -78,7 +78,7 @@ def pitch(tok):
     s = m[0]
     octave = 3 + len(s) if s[0].islower() else 4 - len(s)
     # “n#”是先还原再升（重升改回单升），实际就是升；“#n”看不出是哪个，当录入错误报出来
-    acc, wrong = re.match(r'[<>]*\.?n?(#+|-+|)(n?)', tok[m.end():]).groups()  # “D<-”：连线方向记号夹在音名和降号之间
+    acc, wrong = re.match(r'n?(#+|-+|)(n?)', ''.join(re.findall('[#n-]', tok[m.end():]))).groups()  # “D<-”“4ee^-”“8dL#”：升降号和音名之间可以夹着别的记号
     if acc and wrong:
         return None
     return s[0].upper(), (len(acc) if '#' in acc else -len(acc)), octave
@@ -615,7 +615,7 @@ class Krn:
                 _, b, d = recip(v)
                 ty = (shape(b)[0], d)
             m = re.search(r'[\[\]_]', p)
-            tie = '_' if '[' in p and ']' in p else m[0] if m else None  # “[2.g]”：前后都连，等于 _
+            tie = '_' if '[' in p and re.search(r'[\]_]', p) else m[0] if m else None  # “[2.g]”“[2.g_”：前后都连，等于 _
             own = recip(p)
             if own and own[0] != n.dur and not n.grace:
                 ty = ty or (shape(own[1])[0], own[2])

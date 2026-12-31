@@ -14,7 +14,6 @@ checks = [
     "用 Staveflow 渲染看过开头、第 44 小节",
 ]
 changes = [
-    "第 2 小节左手 @1 D4 改为 Db4：法国初版和现代版都是降 D",
     "速度：来源只有 Andante，按常见演奏取 ♩=46",
 ]
 issues = []

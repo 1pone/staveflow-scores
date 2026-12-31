@@ -10,14 +10,11 @@ changes = ["速度：来源只有 Vivo，按常见演奏取附点二分音符 72
 fix = [
   { line = 2177, find = "r\tr\t.", replace = "2.r\t2.r\t.", note = "结尾前的一小节休止补上时值", why = "法国初版这里标着“1”（休止一小节），现代版和 MIDI 也空一小节" },
   { bar = 52, hand = "LH", at = 2, note = "Bb3", tie = true, why = "漏录延音线：德国、英国初版和现代版都连着" },
-  { bar = 73, hand = "RH", at = 0, note = "A5", to = "Ab5", why = "@ab" },
-  { bar = 82, hand = "RH", at = 0, note = "A5", to = "Ab5", why = "@ab" },
   { bar = 82, hand = "RH", at = 2, note = "Eb5", tie = true, why = "@t" },
   { bar = 82, hand = "RH", at = 2, note = "Gb5", tie = true, why = "@t" },
   { bar = 83, hand = "RH", at = 2, note = "F5", tie = true, why = "@t" },
   { bar = 83, hand = "RH", at = 2, note = "Db5", tie = true, why = "@t" },
   { line = 902, find = "*ped\t*\t*", replace = "*\t*\t*", note = "去掉第 127 小节的踏板记号", why = "录入里这个踏板 8 个小节没有放开（中间换了几次和声），照着播放会糊在一起" },
-  { bar = 161, hand = "RH", at = 1.5, note = "G5", to = "Gb5", why = "漏降号：德国初版、现代版和 MIDI 都是降 G" },
   { bar = 282, hand = "LH", at = 1, add = "Eb3", dur = 1, why = "@e282" },
   { bar = 282, hand = "LH", at = 2, add = "Eb3", dur = 1, why = "@e282" },
 ]
@@ -32,7 +29,6 @@ checks = [
 ]
 [why]
 e282 = "初版这里只有 Bb2+G3；前后同样的伴奏（第 274、276、278、280 小节）都有 Eb3，两份现代版和 MIDI 这里也有"
-ab = "漏降号：德国初版、现代版和 MIDI 都是降 A"
 t = "漏录延音线：德国、英国初版和现代版都是长音，不重弹"
 [allow]
 316 = "右手第二声部在这一拍本来没有音符"

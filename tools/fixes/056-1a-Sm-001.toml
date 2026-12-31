@@ -10,7 +10,6 @@ fix = [
   { line = 83, find = "2.DnX]", replace = "2.DnX_", note = "第 9–10 小节低音 D3 一直连着", why = "@d" },
   { line = 335, find = "4g# 4d#", replace = "4g# 4e", note = "第 40 小节第 2 拍右手是 E4", why = "@d" },
   { line = 369, find = "2a#", replace = "2an", note = "第 44 小节第 2 拍是还原 A4", why = "@d" },
-  { line = 722, find = "4f)#", replace = "4f#)", note = "第 82 小节第 3 拍是升 F4（Mikuli 版同）", why = "升号写在连线记号后面，会读成还原" },
   { line = 817, find = "4F#", replace = "[4F#", note = "第 95 小节第 1 拍左手升 F3 是连过来的", why = "@d" },
   { line = 819, find = "2F#", replace = "2F#]", why = "@d" },
   { line = 880, find = "[4cn", replace = "4cn", note = "第 103 小节开头的 C4 重新弹", why = "@t" },

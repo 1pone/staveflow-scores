@@ -44,7 +44,6 @@ fix = [
   { line = 359, find = "4c]", replace = "4c", note = "右手 C4 去掉延音线终点", why = "@c35" },
   { bar = 35, hand = "RH", at = 0.5, note = "C4", dur = 2, why = "@c35" },
   { bar = 35, hand = "RH", at = 1.5, note = "C4", to = "", why = "@c35" },
-  { line = 381, find = "4e]-", replace = "4e-]", note = "右手延音的 E4 实为降 E", why = "录入时延音线记号写在了降号前面，转换时会读成还原 E" },
   { line = 408, find = "4qqEEE-/", replace = "4qqGGG/", note = "结尾和弦的倚音 E♭1 改为 G1", why = "德国初版、两份 LilyPond 版都是 G1；降 E 与这个 G 小调终止和弦不合" },
   { bar = 1, hand = "LH", at = 0, note = "G1", tie = true, why = "@tie1" },
   { bar = 1, hand = "LH", at = 0, note = "G2", tie = true, why = "@tie1" },
