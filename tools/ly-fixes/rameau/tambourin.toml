@@ -1,0 +1,16 @@
+source = "ftp/RameauJP/tambourin/tambourin.ly"
+score = 1
+out = "scores/rameau/pieces-de-clavecin/tambourin.mxl"
+title = "Tambourin"
+composer = "Jean-Philippe Rameau"
+rights = "Typeset by Ludovic Sardain for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 0
+at = 0
+quarter = 200
+
+[[edit]]
+old = "  mi fad sol fad mi fad sol la |\n  si4 mi red-\\prall mi |\n  fad2-\\prall mi,8 fad sol fad |\n  mi4 si' si la |\n  sol-\\prall fad mi8 fad sol la |"
+new = "  mi fad sol fad mi fad sol la |\n  si4 mi red-\\prall mi |\n  fad2-\\prall mi,8 fad sol fad |\n  mi8 fad sol la si do la si |\n  sol la fad sol mi fad sol la |"
+why = "Durand 版第 59–60 小节是八分音符跑句，来源误抄成回旋主题开头的两小节"

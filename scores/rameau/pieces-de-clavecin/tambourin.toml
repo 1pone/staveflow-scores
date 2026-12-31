@@ -1,0 +1,20 @@
+title = "Tambourin (Pièces de clavecin, 1724)"
+title_zh = "铃鼓舞曲（羽管键琴曲集）"
+aliases = ["Tambourin", "铃鼓舞曲", "长鼓舞曲", "Rameau Tambourin"]
+level = 3
+license = "Public Domain"
+credit = "Ludovic Sardain, Mutopia Project (Mutopia-2015/01/17-487)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RameauJP/tambourin/tambourin.ly"
+edition = "Durand, Paris 1895（圣-桑主编全集第 1 卷）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较（按书写顺序、反复展开各一遍）：一致",
+    "没有找到独立录入；改为和 Durand 版（巴伐利亚州立图书馆扫描件 bsb11463048，第 32–33 页）逐小节通读了两遍全曲（两遍是同一人做的）：除第 59–60 小节（已改）外，音和时值一致",
+    "演奏顺序：印刷谱把回旋曲全部写出，没有反复记号",
+    "用 Staveflow 渲染看过第 55–57 小节",
+]
+changes = [
+    "第 59–60 小节右手：来源写成回旋主题开头的两小节，印刷谱是八分音符跑句（E F♯ G A B C A B | G A F♯ G E F♯ G A），按印刷谱改",
+    "速度：印刷谱只写 Vif，取二分音符 = 100",
+]
+issues = []
