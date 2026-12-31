@@ -1,0 +1,64 @@
+out = "nocturnes/op-48-no-1"
+title = "Nocturne in C minor, Op. 48 No. 1"
+title_zh = "c小调夜曲 Op. 48 No. 1"
+level = 5
+edition = "M. Schlesinger, Paris 1841（初版）"
+status = "checked"
+tempo = { 1 = 52, 25 = 46, 49 = 88 }
+changes = ["速度：来源只有 Lento、Poco più lento（第 25 小节）、doppio movimento（第 49 小节），按常见演奏取 ♩=52、46、88"]
+fix = [
+  { line = 149, find = "[4.aa-", replace = "4.aa-", note = "右手 @0 Ab5 的延音线", why = "几种初版都录了延音线的起点，后面的 Ab5 在倚音里重弹，没有终点" },
+  { bar = 24, hand = "LH", at = 0, note = "C2", tie = true, why = "@v2" },
+  { bar = 24, hand = "RH", at = 0, note = "C4", tie = true, why = "英国初版、现代版和 MIDI 都连到下一小节" },
+  { bar = 27, hand = "LH", at = 2, note = "C3", to = "", why = "德国初版、现代版和 MIDI 都没有；右手已经有同样的和弦音" },
+  { bar = 30, hand = "RH", at = 2, add = "A4", dur = 1, why = "德国初版、现代版和 MIDI 都有" },
+  { bar = 39, hand = "LH", at = 1.167, note = "A1", to = "Ab1", why = "漏降号：高八度的 A2 和右手都印了降号；现代版和 MIDI 都是 Ab" },
+  { bar = 39, hand = "LH", at = 1.333, note = "A1", to = "Ab1", why = "漏降号：高八度的 A2 和右手都印了降号；现代版和 MIDI 都是 Ab" },
+  { bar = 39, hand = "LH", at = 1.5, note = "A1", to = "Ab1", why = "漏降号：高八度的 A2 和右手都印了降号；现代版和 MIDI 都是 Ab" },
+  { bar = 39, hand = "RH", at = 3.5, note = "F#4", to = "F4", why = "漏还原号：属七和弦；德国初版、现代版和 MIDI 都是 F" },
+  { line = [569, 590], regex = true, find = '(?<![\d.])16(?!\d)', replace = "24", note = "十六分音符改成三连音", why = "@3" },
+  { bar = 41, hand = "RH", at = 2.5, note = "C#4", to = "C4", why = "漏还原号：左手同时印了还原 C；现代版和 MIDI 都是 C" },
+  { bar = 41, hand = "LH", at = 2.0, note = "E4", to = "Eb4", why = "@v" },
+  { bar = 41, hand = "LH", at = 3.8333, note = "E4", to = "Eb4", why = "@v" },
+  { bar = 42, hand = "RH", at = 2.1667, note = "F#4", to = "F4", why = "@f" },
+  { bar = 42, hand = "RH", at = 2.1667, note = "F#5", to = "F5", why = "@f" },
+  { bar = 42, hand = "RH", at = 2.3333, note = "F#4", to = "F4", why = "@f" },
+  { bar = 42, hand = "RH", at = 2.3333, note = "F#5", to = "F5", why = "@f" },
+  { bar = 42, hand = "RH", at = 2.5, note = "F#4", to = "F4", why = "@f" },
+  { bar = 42, hand = "RH", at = 2.5, note = "F#5", to = "F5", why = "@f" },
+  { bar = 43, hand = "RH", at = 3.8333, note = "D#5", to = "D5", why = "漏还原号：左手同时是还原 D，和第 41 小节末是同一个和弦高一个音；现代版是 D" },
+  { line = [653, 675], regex = true, find = '(?<![\d.])16(?!\d)', replace = "24", note = "十六分音符改成三连音", why = "@3" },
+  { bar = 47, hand = "RH", at = 2, note = "Eb5", to = "E5", why = "@e" },
+  { bar = 47, hand = "RH", at = 2, note = "Eb6", to = "E6", why = "@e" },
+  { bar = 47, hand = "LH", at = 2, note = "Eb3", to = "E3", why = "@e" },
+  { bar = 47, hand = "LH", at = 2.8333, note = "Bb2", to = "B2", why = "漏还原号：左手是半音下行的八度，低八度录的是还原 B；英国初版、现代版和 MIDI 都是 B" },
+  { bar = 47, hand = "RH", at = 3.5, note = "G#5", to = "G5", why = "漏还原号：属七和弦；德国初版、现代版和 MIDI 都是 G" },
+  { bar = 58, hand = "LH", at = 2.6667, note = "D4", to = "Db4", why = "漏降号：右手同时是 Db5；英国初版、现代版和 MIDI 都是 Db" },
+  { bar = 58, hand = "LH", at = 3.3333, note = "D4", to = "Db4", why = "漏降号：右手同时是 Db5；英国初版、现代版和 MIDI 都是 Db" },
+  { bar = 60, hand = "RH", at = 2, note = "C#5", to = "C5", why = "@v" },
+  { bar = 60, hand = "RH", at = 2.3333, note = "C#5", to = "C5", why = "@v" },
+  { bar = 60, hand = "RH", at = 2.6667, note = "C#5", to = "C5", why = "@v" },
+  { bar = 60, hand = "RH", at = 3, note = "C#5", to = "C5", why = "@v" },
+  { bar = 60, hand = "RH", at = 3.3333, note = "C#5", to = "C5", why = "@v" },
+  { bar = 60, hand = "RH", at = 3.6667, note = "C#5", to = "C5", why = "@v" },
+  { bar = 70, hand = "LH", at = 0.3333, note = "Bb3", to = "", why = "德国初版、现代版和 MIDI 都没有，右手同时有这个音" },
+  { bar = 70, hand = "LH", at = 0.6667, note = "Bb3", to = "", why = "德国初版、现代版和 MIDI 都没有，右手同时有这个音" },
+  { bar = 70, hand = "LH", at = 1, note = "Bb3", to = "", why = "德国初版、现代版和 MIDI 都没有，右手同时有这个音" },
+  { bar = 70, hand = "LH", at = 1.3333, note = "Bb3", to = "", why = "德国初版、现代版和 MIDI 都没有，右手同时有这个音" },
+  { bar = 72, hand = "RH", at = 3, note = "D5", to = "Db5", why = "@v" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的现代版、人工录入的 MIDI 逐音比较",
+  "德国初版独有的几处没有采用：第 11 小节 @3、第 20 小节 @3 左手多一个音，第 26 小节 @2 左手 G2，第 65 小节右手 E4，第 71、72 小节最后的低音不低八度",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 1、27–29、39、42、45–46、49–50 小节",
+]
+[why]
+v = "德国、英国初版、现代版和 MIDI 都是这样"
+v2 = "德国、英国初版、现代版和 MIDI 都连到下一小节"
+f = "漏还原号：左手同时是还原 F；德国、英国初版和现代版都是 F"
+e = "漏还原号：左手是半音下行的八度，低八度录的是还原 E；现代版和 MIDI 都是 E"
+3 = "漏标三连音：照原来的时值这小节多出一拍半以上；前后小节的同一音型标了三连音，现代版也是"
+[allow]
+887 = "两个声部写在一条符干上，时值本来就不同"

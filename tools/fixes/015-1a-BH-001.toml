@@ -1,0 +1,19 @@
+out = "nocturnes/op-15-no-1"
+title = "Nocturne in F major, Op. 15 No. 1"
+title_zh = "F大调夜曲 Op. 15 No. 1"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig 1834（初版）"
+status = "checked"
+tempo = { 0 = 69, 25 = 84, 49 = 69 }
+changes = ["速度：都照来源的节拍器数值，开头 ♩=69，第 25 小节 con fuoco ♩=84，第 49 小节 a tempo 1 ♩=69"]
+fix = [
+  { line = 154, find = "2F.", replace = "2.F", note = "左手 @0 F3 写成附点二分音符", why = "附点写错了位置，第 2、11、58 小节都是附点二分" },
+  { line = 636, find = "2r.", replace = "2.r", note = "左手的休止写成附点二分", why = "附点写错了位置" },
+  { bar = 62, hand = "RH", at = 2, note = "F#5", to = "F5", why = "初版没有印临时记号，升号是录入者推的；法国初版是 F，第 14 小节同一处也是 F" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入逐音比较，差异逐条看过，75 小节里 57 小节完全一致，其余几乎都是中间声部的符干和时值写法不同",
+  "没有找到许可证清楚的现代版或 MIDI，所以第二份资料只有法国初版",
+  "再现部第 49–71 小节和第 1–23 小节逐音比较，只有装饰、倚音和个别低音不同；第 37–40 小节和第 25–28 小节相同；第 25–48 小节的临时记号逐小节看过",
+  "用 Staveflow 渲染看过第 1、25、35–36、41、49、73–74 小节",
+]
