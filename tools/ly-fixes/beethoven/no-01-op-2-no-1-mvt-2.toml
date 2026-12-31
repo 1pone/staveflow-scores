@@ -1,0 +1,44 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly"
+out = "scores/beethoven/piano-sonatas/no-01-op-2-no-1-mvt-2.mxl"
+title = "Piano Sonata No. 1 in F minor, Op. 2 No. 1 – II. Adagio"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Javier Ruiz-Alma for the Mutopia Project. CC BY-SA 4.0"
+
+# 源文件没有速度，按常见演奏取 ♩=42
+[[tempo]]
+measure = 0
+quarter = 42
+
+[[edit]]
+old = '\include "shapeII.ily"'
+new = ""
+why = "删掉只影响连线形状的 shapeII.ily（新版 LilyPond 读不了）"
+[[edit]]
+old = '(?m)^(\w+)\s*=\s*\\shapeII .*$'
+new = '\1 = {}'
+regex = true
+count = 5
+why = "同上：几个连线形状的定义改为空"
+[[edit]]
+old = """-?\\\\shapeII\\s+#'\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)"""
+new = ""
+regex = true
+count = 32
+why = "同上：删掉正文里的连线形状指令"
+
+# 以下照旧全集版扫描件（bsb00042362）
+[[edit]]
+old = 'f,16( a c d e ees)'
+new = 'f,16( a c f e ees)'
+why = "第 36 小节左手第 4 个音应为 F4（F-E-降E 半音下行），源文件误作 D4"
+
+[[edit]]
+old = '\tuplet 3/2 { f16 bes-3 c e c bes f a-4 c d c bes'
+new = '\tuplet 3/2 { f16 bes-3 c e c bes f a-4 c f c bes'
+why = "第 39 小节左手第 10 个音应为 F4，源文件误作 D4"
+
+[[edit]]
+old = '\oneVoice a4\) \undo\hideTupletNumber'
+new = '\oneVoice f4\) \undo\hideTupletNumber'
+why = "第 54 小节左手第 1 拍应为 F2（前面的经过句解决到主音），源文件误作 A2"

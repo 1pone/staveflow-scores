@@ -1,0 +1,26 @@
+title = "Piano Sonata No. 1, Op. 2 No. 1 – II. Adagio"
+title_zh = "第1号钢琴奏鸣曲 Op. 2 No. 1 第二乐章"
+aliases = []
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Javier Ruiz-Alma, Mutopia Project (Mutopia-2015/11/15-2070)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly"
+edition = "Peters (1910)"
+status = "checked"
+checks = [
+    "许可证在 Mutopia 网页核实为 CC BY-SA 4.0",
+    "和 LilyPond 由同一源文件（改过的）生成的 MIDI 比较：一致",
+    "对照另一版本的全集版扫描件（Breitkopf & Härtel，巴伐利亚州立图书馆 bsb00042362）全曲逐小节通读；没有看到源文件所据的 Peters 版",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较）全曲逐音比较，不同处逐一看扫描件：第 36、39、54 小节见 changes；第 3、52 小节见 issues；第 6、56、59 小节扫描件和本文件一致",
+    "演奏顺序 0–61，没有反复",
+]
+changes = [
+    "删掉只影响连线形状的指令（新版 LilyPond 读不了）",
+    "第 36 小节左手第 4 个音由 D4 改为 F4，第 39 小节左手第 10 个音由 D4 改为 F4，第 54 小节左手第 1 拍由 A2 改为 F2（均照全集版扫描件）",
+    "源文件没有速度，加 ♩=42",
+]
+issues = [
+    "第 52 小节第 3 拍左手保留源文件节奏（F2 四分音符同降 B2、A2 两个八分音符）；全集版是降 B2 八分音符后接 F2、A2 两个十六分音符",
+    "第 3、34 小节第 1 拍右手 F4 按源文件保持一拍，第 36 小节左手第 1 拍的 F3 只弹十六分三连音的时值；全集版的符干写法不同",
+    "回音记号（∾）没有发声",
+]
