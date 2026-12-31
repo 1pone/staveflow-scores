@@ -17,3 +17,13 @@ why = "第 67 小节高声部第 5 个十六分音符是还原 C5（Bach-Gesells
 old = 'cis b, a, g,8'
 new = 'c b, a, g,8'
 why = "第 67 小节左手下声部是还原 C3（印刷谱第 56 页有还原号，另一份录入一致），来源作升 C"
+
+[[edit]]
+old = "g'8 fis'4. ~ fis'4 fis'8 e'4. ~ e'4 e'8 d'4."
+new = "g'8 fis'4. ~ fis'4 fis'8 e'4. ~ e'4 e'8 d'4. ~"
+why = "第 19 小节中声部的 D4 用延音线连到第 20 小节（Bach-Gesellschaft 第 14 卷第 54 页），来源漏了延音线，会重弹"
+
+[[edit]]
+old = "g,16[ g32 fis e16 g d g] cis g b, g a, g d c!"
+new = "g,16[ g32 fis e16 g d g] cis a b, a a, a d c!"
+why = "第 80 小节左手后半小节的上方音是 A3（Bach-Gesellschaft 第 14 卷第 56 页，三次都在最上面一线），来源照前半小节录成 G3"
