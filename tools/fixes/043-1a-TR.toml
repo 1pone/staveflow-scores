@@ -1,0 +1,44 @@
+out = "other-works/tarantella-op-43"
+title = "Tarantella in A-flat major, Op. 43"
+title_zh = "降A大调塔兰泰拉 Op. 43"
+aliases = ["Tarantella", "Tarantelle", "塔兰泰拉舞曲", "塔兰台拉"]
+level = 4
+edition = "Troupenas, Paris（法国初版，1841）"
+status = "checked"
+tempo = { 1 = 240, 180 = 264 }
+changes = ["速度：原版只标 Presto，这里取 ♩.=160，第 180 小节 più animato 起取 ♩.=176"]
+checks = [
+  "对照公版扫描（Universal Edition，Pugno 订，1909，波兰国家图书馆藏）从头到尾逐小节通读",
+  "和另一种初版（Schuberth，汉堡）逐音比较，每处差异看过扫描",
+  "第 64 小节左手第二音两种初版是 Db，Pugno 版是 Eb；第 92 小节两种初版重弹 Db4，这两处照初版；第 259 小节第二拍前的 G5 法国初版连到下一个和弦，Schuberth 版重弹，照法国初版",
+  "第 25、41、201、217 小节第二拍的 G 两种初版和演奏录音都是还原 G（降 a 小调的属和弦），Pugno 版印降 G，照初版",
+  "第 183、191 小节左手第一个 C 是还原 C（右手的 C4 从前一小节延过来），第二个是降 C，两种初版和 Pugno 版一致",
+  "用一份演奏 MIDI 做过对齐（对上 98%），没有发现漏掉的延音线；第 8、16 小节的延音线据扫描补上",
+  "用 Staveflow 渲染看过几处",
+]
+issues = []
+fix = [
+  { bar = 8, hand = "RH", at = 0, note = "F4", tie = true, why = "@f-tie" },
+  { bar = 16, hand = "RH", at = 0, note = "F4", tie = true, why = "@f-tie" },
+  { bar = 203, hand = "RH", at = 0.5, note = "G3", to = "Gb3", why = "Pugno 版和 Schuberth 版是降 G" },
+  { bar = 51, hand = "LH", at = 1.5, note = "Ab3", to = "", why = "Pugno 版和 Schuberth 版这里左手只有低音 Ab2" },
+  { bar = 134, hand = "LH", at = 0, note = "Ab2", to = "Bb2", why = "Pugno 版、Schuberth 版是 Bb，第 86、94、102、142 小节同一音型也是 Bb" },
+  { bar = 165, hand = "LH", at = 0, note = "C4", to = "Cb4", why = "@flats" },
+  { bar = 165, hand = "LH", at = 0, note = "F4", to = "Fb4", why = "@flats" },
+  { bar = 165, hand = "LH", at = 1.5, note = "C4", to = "Cb4", why = "@flats" },
+  { bar = 165, hand = "LH", at = 1.5, note = "F4", to = "Fb4", why = "@flats" },
+  { bar = 167, hand = "LH", at = 0, note = "C4", to = "Cb4", why = "@flats" },
+  { bar = 167, hand = "LH", at = 0, note = "F4", to = "Fb4", why = "@flats" },
+  { bar = 176, hand = "LH", at = 1.5, note = "C4", to = "Cb4", why = "@flats" },
+  { bar = 176, hand = "LH", at = 1.5, note = "Ab4", to = "Fb4", why = "Pugno 版和 Schuberth 版这个和弦上面是 Fb4" },
+  { bar = 201, hand = "LH", at = 0.5, note = "C3", to = "Cb3", why = "@flats" },
+  { bar = 206, hand = "LH", at = 0, note = "C5", to = "Cb5", why = "@flats" },
+  { bar = 245, hand = "RH", at = 2, note = "Bbb4", to = "Bb4", why = "@bb" },
+  { bar = 247, hand = "RH", at = 2, note = "Bbb4", to = "Bb4", why = "@bb" },
+  { bar = 256, hand = "RH", at = 0, add = "Bb4", dur = 0.5, why = "Pugno 版和 Schuberth 版第一个和弦有三个音" },
+]
+
+[why]
+f-tie = "Pugno 版这里有延音线，本版第 184、192 小节的同一处也有（第 8 小节 Schuberth 版也连）"
+flats = "初版漏印降号：Pugno 版、Schuberth 版是降音，和本曲对应段落一致"
+bb = "Pugno 版这里只印一个降号，第 249、251 小节同一处本版也是 Bb"
