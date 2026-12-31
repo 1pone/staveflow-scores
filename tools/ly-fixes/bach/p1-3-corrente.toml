@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV825/1-Partita/1-Partita-lys/13title-hub.ly"
+out = "scores/bach/partitas/no-1-bwv-825-mvt-3-corrente.mxl"
+title = "Partita No. 1 in B-flat major, BWV 825: 3. Corrente"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 107
+
+[[edit]]
+old = "es, g c e g f e d c"
+new = "e, g c e g f e d c"
+why = "第 22 小节左手首音应为还原 E2：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"
+
+[[edit]]
+old = "f a e g c g a c e,"
+new = "f a e f c f a c e,"
+why = "第 24 小节右手第 2 拍应为 F4、C4、F4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"
+
+[[edit]]
+old = "d,4~ d8*2/3 bes d f bes, a |"
+new = "d,4~ d8*2/3 bes d f bes, aes |"
+why = "第 37 小节右手末音应为降 A：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"

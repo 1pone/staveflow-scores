@@ -1,0 +1,22 @@
+source = "ftp/BachJS/BWV825/1-Partita/1-Partita-lys/15title-hub.ly"
+out = "scores/bach/partitas/no-1-bwv-825-mvt-5-menuets.mxl"
+title = "Partita No. 1 in B-flat major, BWV 825: 5. Menuet I & II"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 132
+
+[[edit]]
+old = "bes2^\\markup"
+new = "\\bar \".|:\" \\set Score.repeatCommands = #'((volta \"x\")) bes2^\\markup"
+why = "第二小步舞曲开头补反复起点（源文件只在第 48、56 小节画了反复终点）。无编号的括线只是给转换器定界，不出现在结果里：否则第一小步舞曲的第 2 房子会一直延伸到曲末"
+
+[[jump]]
+measure = 40
+kind = "fine"
+
+[[jump]]
+measure = 56
+kind = "dacapo"

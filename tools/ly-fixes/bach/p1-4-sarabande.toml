@@ -1,0 +1,39 @@
+source = "ftp/BachJS/BWV825/1-Partita/1-Partita-lys/14title-hub.ly"
+out = "scores/bach/partitas/no-1-bwv-825-mvt-4-sarabande.mxl"
+title = "Partita No. 1 in B-flat major, BWV 825: 4. Sarabande"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 50
+
+[[edit]]
+old = "{ \\stemDown e,8 }"
+new = "{ \\stemDown e,8. }"
+why = "第 5 小节分解和弦里的 E4 应为附点八分音符：Bach-Gesellschaft 第 3 卷印有附点"
+
+[[edit]]
+old = "{ \\stemDown fis,8 s16 <fis c'>8 }"
+new = "{ \\stemDown fis,8. <fis c'>8 }"
+why = "第 6 小节分解和弦里的 F#4 应为附点八分音符：Bach-Gesellschaft 第 3 卷印有附点"
+
+[[edit]]
+old = "bes16 \\tuplet 3/2 {a32 g fis}"
+new = "bes16. \\tuplet 3/2 {a64 g fis}"
+why = "第 7 小节第 1 拍应为附点十六分音符接六十四分音符三连音：Bach-Gesellschaft 第 3 卷印有附点"
+
+[[edit]]
+old = "{ s16 f,8 \\stemDown }"
+new = "{ s16 f,8. \\stemDown }"
+why = "第 15 小节分解和弦里的 F4 应为附点八分音符：Bach-Gesellschaft 第 3 卷印有附点"
+
+[[edit]]
+old = "c''4 f, r |\n      a es r |"
+new = "<c'' a>4 f, r |\n      a es r |"
+why = "第 13 小节第 1 拍左手漏了 A3：Bach-Gesellschaft 第 3 卷是 F3、A3、C4 三个音，madrisan 录入相同"
+
+[[edit]]
+old = "g f \\tuplet 3/2 { g32 f e }"
+new = "g f16. \\tuplet 3/2 { g64 f e }"
+why = "第 11 小节第 2 拍应为附点十六分音符接六十四分音符三连音：Bach-Gesellschaft 第 3 卷印有附点"

@@ -1,0 +1,21 @@
+title = "Partita No. 1 in B-flat major, BWV 825: 5. Menuet I & II"
+title_zh = "降B大调第一帕蒂塔 5. 小步舞曲 I、II BWV 825"
+aliases = ["Partita 1 Menuet I & II", "帕蒂塔第1号 小步舞曲 I、II", "第一帕蒂塔"]
+level = 2
+license = "Public Domain"
+credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-474)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV825/1-Partita/1-Partita-lys/15title-hub.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐音比较，有分歧的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）：第一小步舞曲和 madrisan 录入完全一致。第二小步舞曲只有第 12 小节（总第 52 小节）左手的 D3、G2 在对方缺记，印刷谱有，保留",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第二小步舞曲开头补反复起点（源文件只在第 48、56 小节画了反复终点）。无编号的括线只是给转换器定界，不出现在结果里：否则第一小步舞曲的第 2 房子会一直延伸到曲末",
+    "按惯例在第二小步舞曲后返回第一小步舞曲（D.C. al Fine），印刷谱和来源没有写出",
+    "速度取四分音符 = 132（按常见演奏取近似值）",
+]
+issues = []

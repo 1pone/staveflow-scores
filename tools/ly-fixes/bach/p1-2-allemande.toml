@@ -1,0 +1,34 @@
+source = "ftp/BachJS/BWV825/1-Partita/1-Partita-lys/12title-hub.ly"
+out = "scores/bach/partitas/no-1-bwv-825-mvt-2-allemande.mxl"
+title = "Partita No. 1 in B-flat major, BWV 825: 2. Allemande"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = "r a, c e d c c' d,"
+new = "r a, c es d c c' d,"
+why = "第 5 小节第 3 拍右手末音应为降 E4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"
+
+[[edit]]
+old = "r c bes a bes d es f g c,"
+new = "r c bes a bes d e f g c,"
+why = "第 7 小节第 2 拍右手应为还原 E5：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"
+
+[[edit]]
+old = "g bes d, fis es2"
+new = "g bes d, f es2"
+why = "第 21 小节第 2 拍末音应为还原 F4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"
+
+[[edit]]
+old = "<bes f d>4.. s16 \\bar \"|.\""
+new = "<bes f d>4.. \\bar \":|.\""
+why = "第二段末尾补上反复记号：Bach-Gesellschaft 第 3 卷印有反复，来源只写了终止线"
+
+[[edit]]
+old = "<bes, bes'>4..\n  s16"
+new = "<bes, bes'>4.."
+why = "末小节少十六分音符（和反复起点的弱起合成一小节），去掉来源里占位的隐形休止符"

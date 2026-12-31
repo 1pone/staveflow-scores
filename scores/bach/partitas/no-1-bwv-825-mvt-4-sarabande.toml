@@ -1,0 +1,25 @@
+title = "Partita No. 1 in B-flat major, BWV 825: 4. Sarabande"
+title_zh = "降B大调第一帕蒂塔 4. 萨拉班德舞曲 BWV 825"
+aliases = ["Partita 1 Sarabande", "帕蒂塔第1号 萨拉班德舞曲", "第一帕蒂塔"]
+level = 4
+license = "Public Domain"
+credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-474)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV825/1-Partita/1-Partita-lys/14title-hub.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐音比较，有分歧的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）：第 13 小节第 2 拍右手 D5、C5（madrisan 为 Bb4、A4）：印刷谱延音的 C 之后是 D、C、Bb，保留。第 5、6、15 小节分解和弦里保持音的时值以印刷谱的附点为准；第 7、11 小节附点和六十四分音符三连音照印刷谱写，madrisan 的分法略有不同",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 5 小节分解和弦里的 E4 应为附点八分音符：Bach-Gesellschaft 第 3 卷印有附点",
+    "第 6 小节分解和弦里的 F#4 应为附点八分音符：Bach-Gesellschaft 第 3 卷印有附点",
+    "第 7 小节第 1 拍应为附点十六分音符接六十四分音符三连音：Bach-Gesellschaft 第 3 卷印有附点",
+    "第 15 小节分解和弦里的 F4 应为附点八分音符：Bach-Gesellschaft 第 3 卷印有附点",
+    "第 13 小节第 1 拍左手漏了 A3：Bach-Gesellschaft 第 3 卷是 F3、A3、C4 三个音，madrisan 录入相同",
+    "第 11 小节第 2 拍应为附点十六分音符接六十四分音符三连音：Bach-Gesellschaft 第 3 卷印有附点",
+    "速度取四分音符 = 50（按常见演奏取近似值）",
+]
+issues = []

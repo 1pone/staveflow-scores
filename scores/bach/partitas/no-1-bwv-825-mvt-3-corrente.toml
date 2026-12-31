@@ -1,0 +1,22 @@
+title = "Partita No. 1 in B-flat major, BWV 825: 3. Corrente"
+title_zh = "降B大调第一帕蒂塔 3. 库朗特舞曲 BWV 825"
+aliases = ["Partita 1 Corrente", "帕蒂塔第1号 库朗特舞曲", "第一帕蒂塔"]
+level = 4
+license = "Public Domain"
+credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-474)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV825/1-Partita/1-Partita-lys/13title-hub.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐音比较，有分歧的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）：第 22、24、37 小节按印刷谱改过。第 28b 小节弱起的 F4 是三连音位置的记法不同。第 54 小节 @2.33 右手这里是 D5，madrisan 为 Db5：印刷谱只在前面的 E 上有降号，D 没有临时记号，保留",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 22 小节左手首音应为还原 E2：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "第 24 小节右手第 2 拍应为 F4、C4、F4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "第 37 小节右手末音应为降 A：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "速度取四分音符 = 107（按常见演奏取近似值）",
+]
+issues = []

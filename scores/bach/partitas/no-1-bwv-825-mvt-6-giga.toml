@@ -1,0 +1,20 @@
+title = "Partita No. 1 in B-flat major, BWV 825: 6. Giga"
+title_zh = "降B大调第一帕蒂塔 6. 吉格舞曲 BWV 825"
+aliases = ["Partita 1 Giga", "帕蒂塔第1号 吉格舞曲", "第一帕蒂塔"]
+level = 4
+license = "Public Domain"
+credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-474)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV825/1-Partita/1-Partita-lys/16title-hub.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐音比较，有分歧的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）：写开三连音后和 madrisan 录入逐小节一致；第 26、40 小节两处改动看过印刷谱",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "源文件右手内声部从第 2 小节起用和弦长音代替三连音（标 simile），照原样播放会少掉大部分音；按 Bach-Gesellschaft 第 3 卷逐小节写开为“休止、低音、高音”的三连音，整段改用绝对音高重写；第 42–47 小节的三连音按该版记在下谱表。其中第 26 小节第 3 拍高音改为 A5、第 40 小节改为还原 E4（该版如此，madrisan 录入相同）",
+    "速度取四分音符 = 160（按常见演奏取近似值）",
+]
+issues = []

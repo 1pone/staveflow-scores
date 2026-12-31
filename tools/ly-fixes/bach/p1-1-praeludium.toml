@@ -1,0 +1,19 @@
+source = "ftp/BachJS/BWV825/1-Partita/1-Partita-lys/11title-hub.ly"
+out = "scores/bach/partitas/no-1-bwv-825-mvt-1-praeludium.mxl"
+title = "Partita No. 1 in B-flat major, BWV 825: 1. Praeludium"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = "d' f, e' f, f'8"
+new = "d' f, es' f, f'8"
+why = "第 18 小节左手第 2 拍应为降 E3：Bach-Gesellschaft 第 3 卷印有降号，madrisan 录入相同"
+
+[[edit]]
+old = "c4~ c8 bes |"
+new = "c4~ c8. bes16 |"
+why = "第 8 小节中声部应为 C5 附点八分接十六分的降 B4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同"

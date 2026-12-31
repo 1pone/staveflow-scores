@@ -1,0 +1,21 @@
+title = "Partita No. 1 in B-flat major, BWV 825: 1. Praeludium"
+title_zh = "降B大调第一帕蒂塔 1. 前奏曲 BWV 825"
+aliases = ["Partita 1 Praeludium", "帕蒂塔第1号 前奏曲", "第一帕蒂塔"]
+level = 3
+license = "Public Domain"
+credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-474)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV825/1-Partita/1-Partita-lys/11title-hub.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐音比较，有分歧的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）：第 4 小节 @1 的 E4、第 7 小节 @1.5 的 Bb4 只是时值记法不同；第 20 小节第 3 拍左手的 Bb3 只有这里有，印刷谱画的是 F、Bb 两个音，保留",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 18 小节左手第 2 拍应为降 E3：Bach-Gesellschaft 第 3 卷印有降号，madrisan 录入相同",
+    "第 8 小节中声部应为 C5 附点八分接十六分的降 B4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "速度取四分音符 = 60（按常见演奏取近似值）",
+]
+issues = []

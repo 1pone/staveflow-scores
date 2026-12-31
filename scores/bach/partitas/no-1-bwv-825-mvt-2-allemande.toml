@@ -1,0 +1,24 @@
+title = "Partita No. 1 in B-flat major, BWV 825: 2. Allemande"
+title_zh = "降B大调第一帕蒂塔 2. 阿勒曼德舞曲 BWV 825"
+aliases = ["Partita 1 Allemande", "帕蒂塔第1号 阿勒曼德舞曲", "第一帕蒂塔"]
+level = 4
+license = "Public Domain"
+credit = "Carl Bolstad, Mutopia Project (Mutopia-2006/08/21-474)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV825/1-Partita/1-Partita-lys/12title-hub.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较，差别只在改过的地方",
+    "和 madrisan/open-scores 的 LilyPond 录入（只用于比较）逐音比较，有分歧的地方对照 Bach-Gesellschaft 第 3 卷扫描页（公版）：第 5、7、21 小节改过的地方以印刷谱为准；剩下只有第 21 小节一个 Bb4 的时值记法不同",
+    "演奏顺序和反复核对过",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 5 小节第 3 拍右手末音应为降 E4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "第 7 小节第 2 拍右手应为还原 E5：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "第 21 小节第 2 拍末音应为还原 F4：Bach-Gesellschaft 第 3 卷如此，madrisan 录入相同",
+    "第二段末尾补上反复记号：Bach-Gesellschaft 第 3 卷印有反复，来源只写了终止线",
+    "末小节少十六分音符（和反复起点的弱起合成一小节），去掉来源里占位的隐形休止符",
+    "速度取四分音符 = 60（按常见演奏取近似值）",
+]
+issues = []
