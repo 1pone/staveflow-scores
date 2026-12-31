@@ -197,11 +197,6 @@ new = '''as2. << { b1*3/4 } \new Voice { s1*1/8 a1*1/8 } \new Voice { s1*1/4 ds,
 why = "底本用缩放时值摆版面，上声部的旋律长音在声音里被截成一个三连音八分；按印出来的时值（二分音符等）让它持续，全集版扫描和两种首版录入一致"
 
 [[edit]]
-old = '''a[ fs es cs b gs'] |'''
-new = '''a[ fs es cs b fs'] |'''
-why = "第 61 小节最后一个三连音：两种首版录入都是 F♯4（与第 59 小节一样），只有后来的版本是 G♯4，按首版"
-
-[[edit]]
 old = '''b8[ as gs ds b gs']  b[ as gs ds b gs'] |
     b8[ gs fs cs b fs']'''
 new = '''b8[ as gs ds b gs']  b[ as gs ds b fs'] |
@@ -227,6 +222,16 @@ why = "第 106 小节左手是 G♯2/E3（与第 20 小节相同位置一致）�
 old = '''\voiceTwo c( b4)\arpeggio s |'''
 new = '''\voiceTwo c( b4.)\arpeggio s8 |'''
 why = "第 77 小节低音 B1 是附点四分音符：全集版扫描、两种首版录入"
+
+[[edit]]
+old = '''<ds, a' ds>2) \voiceOne ds'8[(\arpeggio'''
+new = '''<ds, a' ds~>2) \voiceOne ds'8[(\arpeggio'''
+why = "第 18 小节右手 D♯5 连到第 3 拍：法国初版录入有延音线，8 份演奏里 7 份不重弹"
+
+[[edit]]
+old = '''<a fs'>4) r fs'8[( e ds8. ds'16] |'''
+new = '''<a fs'>4) r fs'8[( es ds8. ds'16] |'''
+why = "第 90 小节右手第 3 拍后半是 E♯4：法国初版录入印有升号，8 份演奏里 7 份弹 E♯；德国初版和底本没有升号"
 
 [[tempo]]
 measure = 0

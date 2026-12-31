@@ -55,14 +55,60 @@ new = '''d16-\slurShapeBB ( cs as d  fs e cs fs  a! g e b''''
 why = "第 148 小节右手第 8 个十六分音符是 F♯5：全集版扫描、两种初版录入、演奏"
 
 [[edit]]
-old = '''as4 gss8 as  b css ds es |'''
-new = '''as4 gss8 as  bs css ds es |'''
-why = "第 163 小节第 3 拍是 B♯4：全集版扫描和两种初版录入都印有升号，音型和呈示部第 53 小节的移调一致；ksnortum 版和演奏弹本位 B"
-
-[[edit]]
 old = '''<es ds'>( cs' c b'''
 new = '''<es d'!>( cs' c b'''
 why = "第 182 小节第 3 拍右手是本位 D5：法国初版印有还原号（德国初版录入作推定的还原号），呈示部相同位置（第 72 小节）是 F♮，5 份演奏都弹 D♮；全集版扫描漏印"
+
+[[edit]]
+old = '''fs4 b \clef treble \tuplet 3/2 { <gs es' b'>8'''
+new = '''fs4 <b fs'> \clef treble \tuplet 3/2 { <gs es' b'>8'''
+why = "第 73 小节左手第 2 拍补 F♯4：法国初版录入有，11 份演奏里 10 份弹，再现部第 183 小节相同和弦三种版本都有五度音 D♯4"
+
+[[edit]]
+old = '''<b es>-. <a ds>-. \ottava 0'''
+new = '''<b es>-. <as ds>-. \ottava 0'''
+why = "第 140 小节右手第 2 拍最后一个下方音是 A♯5：左手同一拍刚弹 A♯5，后面同一音阶也是 A♯；两种初版录入都补了升号，11 份演奏里 9 份弹 A♯"
+
+[[edit]]
+old = '''<fs, cs'>16 c' b as  <gs ds' gs>4'''
+new = '''<ds, cs'>16 c' b as  <gs ds' gs>4'''
+why = "第 183 小节左手开头低音 F♯3 改为 D♯3：法国初版录入、11 份演奏；呈示部第 73 小节相同和弦（F♯3–E4 配右手 A♯4、G5）移下来就是 D♯3–C♯4，F♯3 会和右手 F𝄪4 相撞"
+
+[[edit]]
+old = '''\slurShapeBQ _( cs' fs gs
+    << 
+      { s8. \tag layout { \staffUp \hideNoteHead ds'16)'''
+new = '''\slurShapeBQ _( cs' fs b
+    << 
+      { s8. \tag layout { \staffUp \hideNoteHead ds16)'''
+why = "第 188 小节左手第 3 拍第 4 个十六分音符 G♯3 改为 B3：两种初版录入、11 份演奏；呈示部第 82 小节相同位置是 D4"
+
+[[edit]]
+old = '''  fs2 es |
+  gs8 cs, r4'''
+new = '''  fs2\repeatTie es |
+  gs8 cs, r4'''
+why = "第 94 小节左手 F♯2 从上一小节连过来：法国初版录入有延音线，11 份演奏都不重弹"
+
+[[edit]]
+old = '''<e, fs~ as~>4 <fs as>4'''
+new = '''<e,\repeatTie fs~\repeatTie as~>4 <fs as>4'''
+why = "第 188 小节右手第 3 拍 E4、F♯4 从前面连过来：呈示部第 82 小节相同位置有延音线，11 份演奏里 9 份不重弹"
+
+[[edit]]
+old = '''<b, es as>4~ <es as>8[ as16'''
+new = '''<b,\repeatTie es as>4~ <es as>8[ as16'''
+why = "第 191 小节右手第 3 拍 B3 从前一拍连过来：法国初版录入有延音线，呈示部第 81 小节相同位置也有"
+
+[[edit]]
+old = '''<e gs>8 fs <e fs as>4~ <fs as>8 b'''
+new = '''<e gs>8 fs <e\repeatTie fs\repeatTie as>4~ <fs as>8 b'''
+why = "第 192 小节右手第 3 拍 E4、F♯4 从前面连过来：同第 188 小节"
+
+[[edit]]
+old = '''<as e'>\arpeggio |'''
+new = '''<as\repeatTie e'>\arpeggio |'''
+why = "第 197 小节右手第 4 拍 A♯3 从前一拍连过来：呈示部第 87 小节相同位置是二分音符 B♭3，11 份演奏里 10 份不重弹"
 
 [[tempo]]
 measure = 0

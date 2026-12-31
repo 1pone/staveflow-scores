@@ -16,11 +16,6 @@ new = '''<bf df f>8^. <ef, bf' df ef>^.)'''
 why = "第 174 小节 B♭3 不连音，两个和弦各弹一次（扫描、两个初版）"
 
 [[edit]]
-old = '''af8 gf' c,  \clef treble'''
-new = '''af8 af' c,  \clef treble'''
-why = "第 179 小节左手第二个音是 A♭4（扫描、两个初版）"
-
-[[edit]]
 old = '''
 r4 r8 cs,4.-> |
   <fs, fs'>4-. r8 \voiceTwo <gs'' b>4.'''
@@ -42,6 +37,11 @@ why = "第 260 小节同第 256 小节，G♮3（扫描、相同段落、和声�
 old = '''\clef bass cs as gs b fs b |'''
 new = '''\clef bass c! a! gs b fs b |'''
 why = "第 280 小节第二拍开头是 C♮4、A♮3（扫描、两个初版、4 份演奏、半音下行的音型）"
+
+[[edit]]
+old = '''\voiceTwo b4.~ b8 \oneVoice r <gs cs> |'''
+new = '''\voiceTwo b4.~ b8 \oneVoice r <g! cs> |'''
+why = "第 53 小节左手最后的低音是还原 G2：第 144 小节同一句移调后低音是 C♭（移下来就是还原 G），接下一小节的 F♯；9 份演奏里 7 份弹还原 G。德国初版录入的升号是录入者推定的"
 
 [[tempo]]
 measure = 1
