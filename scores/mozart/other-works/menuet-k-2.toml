@@ -1,0 +1,16 @@
+title = "Menuet in F major, K. 2"
+title_zh = "F大调小步舞曲 K. 2"
+aliases = ["K. 2", "K2", "莫扎特小步舞曲 K. 2"]
+level = 1
+license = "CC0 1.0"
+credit = "Nicolas Morant, Mutopia Project (Mutopia-2016/11/30-1770)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV2/menuet_k2/menuet_k2.ly"
+edition = "Breitkopf & Härtel（旧全集第 22 系列第 2 号）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（展开反复）比较：一致",
+    "没有独立录入；对旧全集版扫描件（巴伐利亚州立图书馆 bsb11363280，第 5 页）把 24 小节逐音通读，一致",
+    "用 Staveflow 渲染看过开头、第 7–8、20–22 小节",
+]
+changes = ["速度取四分音符 = 112（印刷谱没有速度）"]
+issues = []

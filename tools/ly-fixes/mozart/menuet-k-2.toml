@@ -1,0 +1,9 @@
+source = "ftp/MozartWA/KV2/menuet_k2/menuet_k2.ly"
+out = "scores/mozart/other-works/menuet-k-2.mxl"
+title = "Menuet in F major, K. 2"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Nicolas Morant for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 112
