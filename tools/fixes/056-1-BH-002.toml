@@ -1,0 +1,21 @@
+out = "mazurkas/op-56-no-2"
+title = "Mazurka in C major, Op. 56 No. 2"
+title_zh = "C大调玛祖卡 Op. 56 No. 2"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 168 }
+changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=168"]
+fix = [
+  { line = 180, find = "4C/C", replace = "4CC/", note = "第 26 小节第 1 拍左手有 C2", why = "来源笔误" },
+  { line = 230, find = "4f 4b", replace = "4f# 4b", note = "第 32 小节第 2 拍是升 F4", why = "@d" },
+  { line = 296, find = "4ryy", replace = "4f", note = "第 41 小节第 3 拍有 F4", why = "@d" },
+  { line = 345, find = "4f#", replace = "[4f#", note = "第 48–49 小节的升 F4 是连音线", why = "@d" },
+  { line = 348, find = "4f#X", replace = "4f#X]", why = "@d" },
+  { line = 368, find = "8CL", replace = "8.CL", note = "第 52 小节左手是附点节奏", why = "@d" },
+  { line = 369, find = "8BBJk", replace = "16BBJk", why = "@d" },
+]
+checks = ["和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "演奏顺序：第 29–36 小节反复一次，和法国初版一致"]
+
+[why]
+d = "法国初版和 Mikuli 版一致"

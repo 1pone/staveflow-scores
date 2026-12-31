@@ -1,0 +1,24 @@
+title = "Mazurka in C major, Op. 56 No. 2"
+title_zh = "C大调玛祖卡 Op. 56 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/056-1-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "演奏顺序：第 29–36 小节反复一次，和法国初版一致",
+]
+changes = [
+    "第 26 小节第 26 小节第 1 拍左手有 C2：来源笔误",
+    "第 32 小节第 32 小节第 2 拍是升 F4：法国初版和 Mikuli 版一致",
+    "第 41 小节第 41 小节第 3 拍有 F4：法国初版和 Mikuli 版一致",
+    "第 48 小节第 48–49 小节的升 F4 是连音线：法国初版和 Mikuli 版一致",
+    "第 49 小节原文“4f#X”改为“4f#X]”：法国初版和 Mikuli 版一致",
+    "第 52 小节第 52 小节左手是附点节奏；原文“8BBJk”改为“16BBJk”：法国初版和 Mikuli 版一致",
+    "速度：来源只有 Vivace，按常见演奏取 ♩=168",
+]
+issues = []
