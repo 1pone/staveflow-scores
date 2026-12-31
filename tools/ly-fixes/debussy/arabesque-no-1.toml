@@ -31,6 +31,40 @@ new = '''e,8( b, e gs b gs e b,) |
   e,8( b, e gs b gs e b,) |'''
 why = "第 99、101 小节左手末音应为 B2（来源漏了低八度记号）：独立录入、MIDI 都是这样，和第 6 小节同一音型"
 
+[[edit]]
+old = '''fs a\!~ |
+  \stemNeutral\tieNeutral
+  a4 a2~a8*2/3 gs fs\) |
+  \barNumberCheck#76'''
+new = '''fs a\! |
+  \stemNeutral\tieNeutral
+  r4 a2~a8*2/3 gs fs\) |
+  \barNumberCheck#76'''
+why = "第 75 小节右手第 1 拍印刷谱是休止符，第 74 小节末的 A5 没有延音线（和第 5 小节不同）"
+
+[[edit]]
+old = '''%% same as measures 2 and following
+  \stemUp \clef bass
+  fs8*2/3_\( a cs'~cs'4*2/3\cu\ohn\lu a'8*2/3\) \cl
+  %{%} e8*2/3_\( a cs'~cs'4*2/3 \cu\ohn\lu a'8*2/3\) \cl |
+  ds8*2/3_\( a cs'~cs'4*2/3 \cu\ohn\lu a'8*2/3\) \cl
+  %{%} cs8*2/3_\( a e'~e'4*2/3 \cu\ohn\lu cs''8*2/3\) \cl |
+  \stemNeutral
+  \set crescendoSpanner=#'hairpin
+  b,8*2/3\(\< fs a \clef treble cs' ds' fs' a'cs'' ds''\! cs'' b' a'\)|
+  \clef bass e,8(\pp'''
+new = '''%% same as measures 2 and following
+  \stemUp \clef bass
+  fs8*2/3_\( a cs'~cs'4*2/3\cu\ohn\lu a'8*2/3\) \cl
+  %{%} e8*2/3_\( a cs'~cs'4*2/3 \cu\ohn\lu a'8*2/3\) \cl |
+  ds8*2/3_\( a cs'~cs'4*2/3 \cu\ohn\lu a'8*2/3\) \cl
+  %{%} cs8*2/3_\( a e'~e'4*2/3 \cu\ohn\lu cs''8*2/3\) \cl |
+  \stemNeutral
+  \set crescendoSpanner=#'hairpin
+  b,8*2/3\(\< fs a \clef treble cs' ds' fs' a'cs'' ds''\! cs'' b' a'\)|
+  \clef bass e,8(\p'''
+why = "第 76 小节印刷谱是 p，不是 pp（第 6 小节才是 pp）"
+
 [[tempo]]
 measure = 1
 quarter = 100
