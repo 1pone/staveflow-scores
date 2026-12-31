@@ -1,0 +1,36 @@
+source = "ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly"
+out = "scores/beethoven/piano-sonatas/no-14-op-27-no-2-mvt-2.mxl"
+title = "Piano Sonata No. 14, Op. 27 No. 2 “Moonlight” – II. Allegretto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Chris Sawer and Stewart Holmes for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''des,^3-. r s'''
+new = '''des,^3-. r'''
+why = "三声中部最后一小节只有 2 拍（下一遍从弱起接上），源文件多了一拍空白"
+
+[[edit]]
+old = '''        des |
+        s2. |
+        s2.'''
+new = '''        des |
+        s2. |
+        s2'''
+why = "同上"
+
+[[edit]]
+old = '''<des des,>-5-. r s'''
+new = '''<des des,>-5-. r'''
+why = "同上"
+
+[[tempo]]
+measure = 0
+quarter = 184
+
+[[jump]]
+measure = 36
+kind = "fine"
+
+[[jump]]
+measure = 60
+kind = "dacapo"

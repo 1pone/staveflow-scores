@@ -1,0 +1,23 @@
+title = "Piano Sonata No. 14, Op. 27 No. 2 “Moonlight” – I. Adagio sostenuto"
+title_zh = "第14号钢琴奏鸣曲《月光》Op. 27 No. 2 第一乐章"
+aliases = ["Moonlight", "Moonlight Sonata", "月光", "月光奏鸣曲"]
+level = 3
+license = "CC BY-SA 2.5"
+credit = "Chris Sawer and Stewart Holmes, Mutopia Project (Mutopia-2007/02/11-276)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly"
+edition = "Berners, 1908（A. Winterberger 编订）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：1144 个音的起点、音高、时值全部一致",
+    "和 Mutopia 网站上的 MIDI 逐音比较：1142 个音一致；第 9、46 小节 @0.667 的 E4 只有这里有，MIDI 把它和同时响着的旋律 E4 并成了一个音",
+    "和依据 Durand 1915 年版的独立录入逐音比较，不同的地方查了 1802 年初版（Cappi）和 Schenker 版的扫描件：第 12 小节 @1.333 是 B3，第 63、65 小节 A3 有延音线，两版都和这里相同；其余只是同音双符头的写法不同，声音一样",
+    "演奏顺序：1–69，没有反复",
+    "用 Staveflow 渲染看过开头、第 33–36 小节和结尾",
+]
+changes = [
+    "第 67 小节左手 C#2 时值由全音符改为二分音符，和同时的 G#2 一起放开：初版和 Schenker 版都是这样",
+    "补上力度：第 1 小节 pp（谱上写的是文字 sempre pianissimo）；第 49 小节 p、第 60 小节 pp（初版和 Schenker 版都有）",
+    "速度取四分音符 = 54（来源没有印出速度，源文件的注释里是这个数）",
+]
+issues = []

@@ -1,0 +1,112 @@
+# LilyPond 源文件 → .mxl
+
+给 Mutopia 上的 `.ly` 用。语法全部交给真正的 lilypond 展开，再把导出的音写成 MusicXML。
+
+| 文件 | 用途 |
+|---|---|
+| `ly2mxl.py` | 转换 |
+| `ly-export.ily` | 由 ly2mxl.py 载入 lilypond，导出音、谱号、反复、力度等 |
+| `ly-fixes/<作曲家>/<曲目>.toml` | 每首的转换配置和修正 |
+| `lycheck.py` | 和 MIDI 或另一份 .mxl 逐音比较 |
+| `ly-play/` | lycheck.py 用的小程序：用 Staveflow 自己的代码读 .mxl，列出实际发声的音 |
+
+## 准备（只做一次）
+
+工作目录默认是本仓库旁边的 `score-library-work`，可用环境变量 `SCORE_LIBRARY_WORK` 改。里面要有：
+
+- `lilypond/lilypond-2.26.0/`：官方独立压缩包，解开就能用
+- `src/mutopia/`：`git clone --depth 1 https://github.com/MutopiaProject/MutopiaProject`
+
+`lyplay` 的编译（Staveflow 的源码放在本仓库旁边）：
+
+    cargo build --release --manifest-path tools/ly-play/Cargo.toml --target-dir /tmp/lyplay
+    cp /tmp/lyplay/release/lyplay work/bin/ && rm -r /tmp/lyplay
+
+## 转一首
+
+1. 试转，看有几个 `\score`、有什么警告：
+
+       python3 -I tools/ly2mxl.py -o work/ly-try ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
+
+   每个 `\score` 得到 `名-N.mxl`、`名-N.mid`（按书写顺序）、`名-N.unfold.mid`（反复展开）。两份 MIDI 由 lilypond 自己生成，不经过导出器。
+2. 写配置 `tools/ly-fixes/<作曲家>/<曲目>.toml`，再转：
+
+       python3 -I tools/ly2mxl.py tools/ly-fixes/beethoven/no-14-op-27-no-2-mvt-1.toml
+
+   .mxl 写到 `out`；MIDI 放在 `work/ly/<作品集>/`；有 `[[edit]]` 时那里还有一份没修正的 `…-原样.mxl`。
+
+## 配置
+
+```toml
+source = "ftp/…/x.ly"            # 相对 src/mutopia
+score = 1                        # 第几个 \score，只有一个时可省
+out = "scores/…/x.mxl"
+title = "…"
+composer = "…"
+rights = "Typeset by … for the Mutopia Project. CC BY-SA 2.5"
+
+# 以下都可省
+version = "2.10.0"               # 源文件没写 \version 时
+staves = { up = 1, down = 2 }    # 谱表名 → 第几行，自动判断不对时
+hidden = "keep"                  # 保留隐藏的音头（默认去掉，只画延音线的除外）
+cadenza = { limit = 8, scale = "1/2" }   # 多于 limit 个的一串倚音写成占时值的音，长度乘 scale；false 关掉
+
+[[edit]]                         # 改源文件的文字；old 是 convert-ly 之后的样子，必须正好出现一次
+old = '''cis |'''
+new = '''cis2 s2 |'''
+why = "依据……"
+
+[[tempo]]                        # 有这一项就不用源文件的速度
+measure = 1
+at = 0                           # 从小节开头数的四分音符数
+quarter = 54
+
+[[dynamic]]
+measure = 49
+value = "p"
+
+[[jump]]                         # 有这一项就不用自动识别的 D.C. / D.S.
+measure = 36
+kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
+```
+
+小节号按谱面：弱起是 0；小节中途有反复记号时切成两半，后半是 `16b`。
+
+## 核对
+
+    python3 -I tools/check.py x.mxl                       # 能导入，每小节时值，演奏顺序，可疑的音
+    python3 -I tools/lycheck.py x.mxl work/ly/…/x.mid     # 导出对不对：和 lilypond 自己的 MIDI 比
+    python3 -I tools/lycheck.py x.mxl work/ly/…/x.unfold.mid
+    python3 -I tools/lycheck.py x.mxl 网站.mid            # Mutopia 网站上的 MIDI
+    python3 -I tools/lycheck.py --diff …-原样.mxl x.mxl   # 修正改了什么
+    python3 -I tools/check.py x.mxl --against 乙.mxl      # 和第二份独立录入比
+
+- 前三项只能证明**转换**没错。它们和 .ly 同源，录入者打错的音在 MIDI 里一样错。
+- 音对不对要靠独立的资料：另一个人录入的数字乐谱（带 NC 的可以比，不能收），每处不同查公版扫描件（IMSLP），最好查两个版本。
+- 演奏顺序看 `check.py` 打印的那一行，对照扫描件上的反复记号。
+- 渲染开头、最密处、换谱号处和结尾看一遍：`W=1800 H=600 SECS=1 work/bin/snapshot x.mxl 前缀 0 60 120`。
+
+## 许可证
+
+- 2026 年 12 月 Mutopia 仓库把所有 .ly 里的 CC BY、CC BY-SA 批量改成了 4.0，不是录入者自己改的。版本号以作品在 Mutopia 网站上的页面为准（或者看这次批量修改之前的文件，提交 `cb1527be8168c8f264fab56994f2f3faf3141303`）。
+- 署名看 `maintainer`，也看 `tagline`、`copyright` 里的 "Typeset by"，可能不止一人。
+- `source` 用带提交号的 GitHub 地址，不用 `master`。
+- `arranger` 也要去世满 70 年。
+
+## 常见的坑
+
+- **D.C. / D.S. / Fine 只是文字**：按文字自动识别，警告里写着识别成了什么。Fine 常常只画了双小节线，要自己加 `[[jump]]`。
+- **结尾多出空白**：弱起的曲子最后一小节应该缺几拍，来源却常写满，反复时会空一拍，用 `[[edit]]` 删掉。
+- **同一个反复里几个声部写得不一样**（主声部 `\repeat`，副声部用 `s1*163` 跳过）：`.unfold.mid` 会错位，改和 `.mid` 比。
+- **隐藏的音头**（`\hideNotes`、`transparent`）多半是为了画延音线。转换器把线接到同一位置看得见的音上，lilypond 的 MIDI 则会重弹。
+- **长串倚音**：Staveflow 每个倚音只给 1/8 拍，超过 12 个会叠在一起，默认超过 8 个就写成占时值的音。这一处之后 MIDI 会整体错开；要比较就先用 `cadenza = false` 转一份。
+- **"Going back in MIDI time"**：有倚音时 lilypond 的 MIDI 会从某处起整体晚一点，lycheck 会找出来并写明。
+- **MIDI 合并同音**：两个声部同时弹同一个键，MIDI 里只有一个音，时值也会变。
+- **力度**：Staveflow 只认 p、f 这类记号，文字 "sempre pp" 要用 `[[dynamic]]` 补，否则按 80 播放。
+- **速度**：没有 `\tempo` 时播放是 120。源文件 `\midi` 块里的数不一定合理，按常见演奏取值，写进 `changes`。
+- **颤音、波音、琶音**：Staveflow 不弹，源文件专门给 MIDI 写开的声部也不要用。
+- 源文件里有可疑的 Scheme（读写文件、执行命令）会直接拒绝。正常的也在沙箱里跑：不能上网，只能写临时目录。
+
+## 不支持
+
+不是钢琴两行谱的（自动判断失败时用 `staves`，三行谱会并到两行）；带 8 的移调谱号；微分音。

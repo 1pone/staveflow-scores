@@ -1,0 +1,23 @@
+title = "Piano Sonata No. 14, Op. 27 No. 2 “Moonlight” – II. Allegretto"
+title_zh = "第14号钢琴奏鸣曲《月光》Op. 27 No. 2 第二乐章"
+aliases = ["Moonlight", "Moonlight Sonata", "月光", "月光奏鸣曲"]
+level = 3
+license = "CC BY-SA 2.5"
+credit = "Chris Sawer and Stewart Holmes, Mutopia Project (Mutopia-2007/02/11-276)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly"
+edition = "Berners, 1908（A. Winterberger 编订）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：按书写顺序 373 个音、展开反复后 630 个音，起点、音高、时值全部一致",
+    "和 Mutopia 网站上的 MIDI 逐音比较：373 个音全部一致",
+    "和依据 Durand 1915 年版的独立录入逐音比较：音高全部一致，只有第 43 小节 @2 的 Ab2 双符头写法不同，声音一样",
+    "演奏顺序对照 Schenker 版：第 0–16 小节不反复，第 16 小节后半到第 36 小节、Trio 的两段各反复一次，D.C. 后不再反复，停在第 36 小节",
+    "用 Staveflow 渲染看过开头、第 42–44、51–56 小节和结尾",
+]
+changes = [
+    "第 60 小节去掉多余的一拍空白，回到开头时正好接上弱起；音没有变",
+    "按谱上的文字 Allegretto D. C. 加上可播放的 D.C. 和第 36 小节的 Fine",
+    "速度取四分音符 = 184（近似值：来源没有印出速度，源文件注释里的 228 偏快）",
+]
+issues = []

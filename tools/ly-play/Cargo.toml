@@ -1,0 +1,8 @@
+[package]
+name = "lyplay"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+staveflow = { path = "../../../Staveflow", default-features = false }
+anyhow = "1"

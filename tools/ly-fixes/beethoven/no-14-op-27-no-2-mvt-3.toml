@@ -1,0 +1,24 @@
+source = "ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly"
+score = 1
+out = "scores/beethoven/piano-sonatas/no-14-op-27-no-2-mvt-3.mxl"
+title = "Piano Sonata No. 14, Op. 27 No. 2 “Moonlight” – III. Presto agitato"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Chris Sawer and Stewart Holmes for the Mutopia Project. CC BY-SA 2.5"
+cadenza = { scale = "1/2" }     # 第 188 小节的小音符：八分写成十六分的速度
+
+[[tempo]]
+measure = 1
+quarter = 160
+
+[[tempo]]
+measure = 188
+at = 9.75         # 华彩最后三个四分小音符，渐慢
+quarter = 90
+
+[[tempo]]
+measure = 189     # Adagio
+quarter = 66
+
+[[tempo]]
+measure = 191     # Tempo I
+quarter = 160

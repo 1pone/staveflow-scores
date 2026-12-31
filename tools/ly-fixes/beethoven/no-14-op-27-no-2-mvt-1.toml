@@ -1,0 +1,28 @@
+source = "ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly"
+out = "scores/beethoven/piano-sonatas/no-14-op-27-no-2-mvt-1.mxl"
+title = "Piano Sonata No. 14, Op. 27 No. 2 “Moonlight” – I. Adagio sostenuto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Chris Sawer and Stewart Holmes for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''      \fingerscript cis-"4 - 5" ~ |
+      cis |'''
+new = '''      \fingerscript cis-"4 - 5" ~ |
+      cis2 s2 |'''
+why = "第 67 小节低音 C#2 是二分音符，和同时的 G#2 一起放开：1802 年初版（Cappi）和 Schenker 版都是这样"
+
+[[tempo]]
+measure = 1
+quarter = 54
+
+[[dynamic]]
+measure = 1
+value = "pp"      # 谱上是文字 sempre pianissimo
+
+[[dynamic]]
+measure = 49
+value = "p"       # 初版和 Schenker 版都有
+
+[[dynamic]]
+measure = 60
+value = "pp"      # 初版和 Schenker 版都有

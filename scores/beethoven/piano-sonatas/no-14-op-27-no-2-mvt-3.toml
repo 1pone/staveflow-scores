@@ -1,0 +1,23 @@
+title = "Piano Sonata No. 14, Op. 27 No. 2 “Moonlight” – III. Presto agitato"
+title_zh = "第14号钢琴奏鸣曲《月光》Op. 27 No. 2 第三乐章"
+aliases = ["Moonlight", "Moonlight Sonata", "月光", "月光奏鸣曲"]
+level = 5
+license = "CC BY-SA 2.5"
+credit = "Chris Sawer and Stewart Holmes, Mutopia Project (Mutopia-2007/02/11-276)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly"
+edition = "Berners, 1908（A. Winterberger 编订）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较（华彩写开之前）：4777 个音和 89 个倚音全部对上；第 164–167 小节 MIDI 把琶音后面用延音线连着的和弦又弹了一遍，初版和 Schenker 版都是连着不重弹",
+    "和 Mutopia 网站上的 MIDI 逐音比较：4775 个音对上；第 191 小节 @0.25、@0.75 的 C#3 和第 188 小节的一个 G#3 在 MIDI 里并进了同时响着的同一个音",
+    "和依据 Durand 1915 年版的独立录入逐音比较，不同的地方都查了 1802 年初版（Cappi）或 Schenker 版的扫描件，都和这里相同：第 53 小节 @1 G#5，第 82 小节 @3 F#4，第 100 小节后半左手 A，第 160 小节 @2.25 A3，第 183 小节 A#5",
+    "第 188 小节的 30 个小音符逐个对过初版和 Schenker 版的扫描件",
+    "演奏顺序：1–65，回到 2，第二遍 2–64 接 66–201",
+    "用 Staveflow 渲染看过开头、第 17、68、161–162、186–188、200–201 小节",
+]
+changes = [
+    "第 188 小节的小音符写成占时值的音（八分的按十六分弹，最后三个四分的按八分弹），小节因此变长：Staveflow 会把太多的倚音挤在一起；音高和次序没有变",
+    "速度取四分音符 = 160（源文件注释里的数），第 188 小节最后三个小音符 90，第 189 小节 Adagio 66，第 191 小节 Tempo I 回到 160，后三个是近似值",
+]
+issues = []
