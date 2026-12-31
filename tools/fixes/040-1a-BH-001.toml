@@ -1,0 +1,53 @@
+out = "polonaises/op-40-no-1"
+title = "Polonaise in A major, Op. 40 No. 1 (Military)"
+title_zh = "A大调波兰舞曲 Op. 40 No. 1（军队）"
+aliases = ["Military", "Military Polonaise", "军队", "军队波兰舞曲"]
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 84 }
+changes = ["速度：来源只有 Allegro con brio，按常见演奏取 ♩=84"]
+fix = [
+  { line = 21, find = "*>[A,A,B,B,C,C,D,D,E]\t*>[A,A,B,B,C,C,D,D,E]", replace = "*>[A,A,B,B,C,D,D,E]\t*>[A,A,B,B,C,D,D,E]", note = "三声中部第一段在谱面上已经写了两遍，不再多反复一次", why = "来源的演奏顺序表和小节线矛盾；Troupenas 版和现代版的结构是这一段只奏写出来的两遍" },
+  { bar = 1, hand = "LH", at = 0, note = "E2", to = "", why = "@e" },
+  { bar = 17, hand = "LH", at = 0, note = "E2", to = "", why = "@e" },
+  { bar = 81, hand = "LH", at = 0, note = "E2", to = "", why = "@e" },
+  { bar = 97, hand = "LH", at = 0, note = "E2", to = "", why = "@e" },
+  { bar = 3, hand = "RH", at = 0, note = "A4", to = "", why = "同一段落第 19 小节、Troupenas 版、现代版和 MIDI 都只有八度 C#" },
+  { bar = 3, hand = "LH", at = 2.75, note = "A3", to = "B3", why = "Troupenas 版、现代版和 MIDI 都是 B3" },
+  { bar = 19, hand = "LH", at = 2.75, note = "A3", to = "B3", why = "Troupenas 版、现代版和 MIDI 都是 B3" },
+  { bar = 99, hand = "LH", at = 2.75, note = "A3", to = "B3", why = "Troupenas 版、现代版和 MIDI 都是 B3" },
+  { bar = 34, hand = "LH", at = 0.5, note = "A3", to = "", why = "@a" },
+  { bar = 34, hand = "LH", at = 0.75, note = "A3", to = "", why = "@a" },
+  { bar = 50, hand = "LH", at = 0.5, note = "A3", to = "", why = "@a" },
+  { bar = 50, hand = "LH", at = 0.75, note = "A3", to = "", why = "@a" },
+  { bar = 74, hand = "LH", at = 0.5, note = "A3", to = "", why = "@a" },
+  { bar = 74, hand = "LH", at = 0.75, note = "A3", to = "", why = "@a" },
+  { bar = 37, hand = "RH", at = 0, add = "Eb5", dur = 0.5, why = "Troupenas 版、现代版和 MIDI 的八度里都有降 E5" },
+  { bar = 53, hand = "RH", at = 0, add = "Eb5", dur = 0.5, why = "Troupenas 版、现代版和 MIDI 的八度里都有降 E5" },
+  { bar = 77, hand = "RH", at = 0, add = "Eb5", dur = 0.5, why = "Troupenas 版、现代版和 MIDI 的八度里都有降 E5" },
+  { bar = 53, hand = "RH", at = 1.75, note = "C#5", to = "", why = "同一段落第 37 小节和其余版本都没有这个 C#5" },
+  { bar = 12, hand = "RH", at = 0, add = "C#5", dur = 0.5, why = "现代版、MIDI 有 C#5；Troupenas 版第 12 小节也有" },
+  { bar = 92, hand = "RH", at = 0, add = "C#5", dur = 0.5, why = "现代版、MIDI 有 C#5；Troupenas 版第 12 小节也有" },
+  { bar = 12, hand = "RH", at = 1, add = "D#4", dur = 0.5, why = "@g" },
+  { bar = 12, hand = "RH", at = 1, add = "G#4", dur = 0.5, why = "@g" },
+  { bar = 40, hand = "RH", at = 1, add = "A6", dur = 1, why = "Troupenas 版、现代版和 MIDI 的和弦中间都有 A（Troupenas 录成 A#，与调号和现代版不合）" },
+  { bar = 56, hand = "RH", at = 1, add = "A6", dur = 1, why = "Troupenas 版、现代版和 MIDI 的和弦中间都有 A（Troupenas 录成 A#，与调号和现代版不合）" },
+  { bar = 80, hand = "RH", at = 1, add = "A6", dur = 1, why = "Troupenas 版、现代版和 MIDI 的和弦中间都有 A（Troupenas 录成 A#，与调号和现代版不合）" },
+  { bar = 93, hand = "RH", at = 2.5, add = "G#5", dur = 0.5, why = "Troupenas 版、现代版和 MIDI 都有 G#5" },
+  { bar = 96, hand = "RH", at = 2, note = "B4", to = "D5", why = "同一段落第 16 小节和其余版本都是 D5" },
+  { bar = 62, hand = "LH", at = 2.75, note = "F#2", to = "G2", why = "@s" },
+  { bar = 62, hand = "LH", at = 2.5, note = "E2", to = "F#2", why = "@s" },
+  { bar = 62, hand = "RH", at = 2.75, note = "F#3", to = "G3", why = "@s" },
+  { bar = 62, hand = "RH", at = 2.5, note = "E3", to = "F#3", why = "@s" },
+]
+checks = [
+  "用 Staveflow 渲染看过开头和第 35–37 小节",
+  "和 Troupenas 版（法国）的录入、Knute Snortum 的 LilyPond 版（去掉小字的另一种写法后转换，只用于核对）和一份人工录入的 MIDI 逐音比较，只有底本不同的地方逐条看过",
+  "两种初版一致而现代版不同的地方照初版，如第 3 小节末的 C#4（现代版是 D4）",
+]
+[why]
+s = "只有德国版是 C# D E F#；Troupenas 版、现代版和 MIDI 都是 C# D F# G"
+e = "只有德国版在开头多一个 E2，Troupenas 版、现代版和 MIDI 都没有"
+a = "Troupenas 版、现代版和 MIDI 的和弦都没有这个 A3"
+g = "同一段落第 92 小节、Troupenas 版和现代版都有 D#4、G#4"
