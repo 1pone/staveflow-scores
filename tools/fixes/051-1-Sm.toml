@@ -1,0 +1,51 @@
+out = "impromptus/op-51"
+title = "Impromptu in G-flat major, Op. 51"
+title_zh = "降G大调即兴曲 Op. 51"
+aliases = ["Impromptu No. 3", "第三即兴曲"]
+level = 4
+edition = "M. Schlesinger, Paris（法国初版）"
+status = "draft"
+checks = [
+  "只和另一种初版（Hofmeister）的录入逐音比较过（没有可用的现代版；手头的 MIDI 小节结构对不上，只用来旁证个别音），两版不同处对照曲中重复的段落看过",
+  "转换前音数核对过；渲染看过改动的段落",
+]
+issues = [
+  "还没有和任何现代版对照，两版初版共同的错误可能没发现",
+  "第 60 小节开头：两版初版都把上一小节的降 Fa4 连过来、同时又弹 Fa4，这里只保留 Fa4",
+  "第 28 与第 85 小节是同一段，第三拍右手下方音两版都分别记作 Eb4 和 F4，照录",
+  "第 48 小节开头 Eb4：法国初版重弹、德国初版连音，照法国初版",
+]
+tempo = { 1 = 116, 49 = 96, 76 = 116 }
+changes = [
+  "速度：来源只有 Vivace、Sostenuto 等文字，数值按常见演奏取近似值",
+]
+fix = [
+  { line = 960, find = "[6f-", replace = "6f-", note = "第 59 小节末的降 Fa4 不连到下一小节", why = "下一小节同一拍另弹 Fa4" },
+  { line = 964, find = "6f-]", replace = "6ryy", note = "第 60 小节开头去掉连过来的降 Fa4", why = "和同时弹的 Fa4 冲突" },
+  { bar = 10, hand = "RH", at = 2.5, note = "Gb5", to = "F5", why = "德国初版、第 26、83 小节和 MIDI 都是 F5" },
+  { bar = 13, hand = "LH", at = 0.5, note = "Db4", to = "Eb4", why = "德国初版和相同的第 29、86 小节都是 Eb4" },
+  { bar = 13, hand = "RH", at = 2.5, add = "Gb4", grace = true, why = "德国初版和第 29、86 小节都有这个倚音" },
+  { bar = 13, hand = "RH", at = 5.5, note = "Cb5", tie = true, why = "@v" },
+  { bar = 14, hand = "RH", at = 2, note = "Db4", to = "D4", why = "第 30、87 小节两版和 MIDI 都是还原 Re，和声也要求还原" },
+  { bar = 14, hand = "RH", at = 2.5, note = "C5", tie = true, why = "@v" },
+  { bar = 15, hand = "RH", at = 0, note = "Gb4", dur = 1.5, why = "@v" },
+  { bar = 15, hand = "RH", at = 0, note = "Gb4", tie = true, why = "@v" },
+  { bar = 21, hand = "RH", at = 2, note = "F5", to = "F#5", why = "德国初版和 MIDI 都是升 Fa，和声为 G 大调和弦上的下行音阶" },
+  { bar = 23, hand = "RH", at = 4, note = "G4", to = "", hide = true, why = "德国初版和相同的第 24 小节没有另弹这个音" },
+  { bar = 23, hand = "RH", at = 0, note = "G4", tie = true, why = "@v" },
+  { bar = 23, hand = "LH", at = 4, note = "Gb4", to = "G4", why = "相同的第 24 小节和同一拍右手都是还原 Sol，漏印还原记号" },
+  { bar = 30, hand = "RH", at = 2.5, note = "C5", tie = true, why = "@v" },
+  { bar = 30, hand = "RH", at = 5.5, note = "F4", tie = true, why = "@v" },
+  { bar = 31, hand = "RH", at = 0, note = "Gb4", tie = true, why = "@v" },
+  { bar = 31, hand = "LH", at = 0.5, note = "Bb3", tie = true, why = "@v" },
+  { bar = 38, hand = "LH", at = 0, note = "Cb3", to = "Eb3", why = "德国初版和相同的第 95 小节两版都是 Eb3" },
+  { bar = 37, hand = "LH", at = 4.5, note = "Eb3", tie = true, why = "@v" },
+  { bar = 71, hand = "LH", at = 2, note = "Eb3", to = "Gb3", why = "德国初版和相同的第 55 小节都是 Gb3" },
+  { bar = 80, hand = "LH", at = 0.5, note = "Bb3", tie = true, why = "@v" },
+  { bar = 85, hand = "RH", at = 5.5, note = "Cb5", tie = true, why = "@v" },
+  { bar = 89, hand = "RH", at = 0, note = "Bb4", tie = true, why = "@v" },
+  { bar = 99, hand = "LH", at = 3.5, note = "Ab4", to = "F4", why = "德国初版和相同的第 42、44、101 小节都是 F4" },
+]
+
+[why]
+v = "德国初版和曲中相同的段落都是连音"
