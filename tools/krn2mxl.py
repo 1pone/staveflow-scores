@@ -78,7 +78,7 @@ def pitch(tok):
     s = m[0]
     octave = 3 + len(s) if s[0].islower() else 4 - len(s)
     # “n#”是先还原再升（重升改回单升），实际就是升；“#n”看不出是哪个，当录入错误报出来
-    acc, wrong = re.match(r'\.?n?(#+|-+|)(n?)', tok[m.end():]).groups()
+    acc, wrong = re.match(r'[<>]*\.?n?(#+|-+|)(n?)', tok[m.end():]).groups()  # “D<-”：连线方向记号夹在音名和降号之间
     if acc and wrong:
         return None
     return s[0].upper(), (len(acc) if '#' in acc else -len(acc)), octave
