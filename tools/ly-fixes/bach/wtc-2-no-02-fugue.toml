@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV871/wtk2-fugue2/wtk2-fugue2.ly"
+out = "scores/bach/well-tempered-clavier-2/no-02-bwv-871-fugue.mxl"
+title = "Fugue in C minor, BWV 871 (The Well-Tempered Clavier, Book II)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Felix Braun for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 58

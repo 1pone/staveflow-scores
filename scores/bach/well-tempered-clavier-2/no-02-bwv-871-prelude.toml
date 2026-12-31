@@ -1,0 +1,21 @@
+title = "Prelude in C minor, BWV 871 (The Well-Tempered Clavier, Book II)"
+title_zh = "c小调前奏曲 BWV 871（平均律钢琴曲集第二册）"
+aliases = ["Prelude in C minor", "WTC II No. 2", "c小调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Jesse Mehrbach, Mutopia Project (Mutopia-2013/01/08-316)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV871/wtk2-prelude2/wtk2-prelude2.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高一致",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较（反复展开）：不一致的地方看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 96、97 页，剩下的差别是装饰音写法和第 18 小节的 A4（印刷谱是还原 A）；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "按印刷谱改：第 8、9、17 小节共 8 个音的八度（来源有误）",
+    "按印刷谱改：第 12 小节两个 Eb4 之间的连线是延音线",
+    "速度取四分音符 = 96（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "装饰音没有导出",
+]

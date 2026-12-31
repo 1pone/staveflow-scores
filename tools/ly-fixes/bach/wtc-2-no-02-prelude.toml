@@ -1,0 +1,39 @@
+source = "ftp/BachJS/BWV871/wtk2-prelude2/wtk2-prelude2.ly"
+out = "scores/bach/well-tempered-clavier-2/no-02-bwv-871-prelude.mxl"
+title = "Prelude in C minor, BWV 871 (The Well-Tempered Clavier, Book II)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Jesse Mehrbach for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 96
+
+[[edit]]
+old = '''g bes ees g f ees f d'''
+new = '''g bes ees g, f ees' f, d''''
+why = "印刷谱 p96 第 9 小节右手是 G4 Bb4 Eb5 G4 F4 Eb5 F4 D5，来源有三个音高了八度"
+
+[[edit]]
+old = '''d bes aes bes c aes g aes bes,8'''
+new = '''d, bes' aes bes c, aes' g aes bes,8'''
+why = "印刷谱 p96 第 8 小节左手是 D3 和 C3，来源高了八度"
+
+[[edit]]
+old = '''ees, ees' aes ees |'''
+new = '''ees, ees' aes, ees' |'''
+why = "印刷谱 p96 第 9 小节左手第 7 音是 Ab2"
+
+[[edit]]
+old = '''f8 aes f des e g ees c |'''
+new = '''f8 aes f des' e, g ees c' |'''
+why = "印刷谱 p97 第 17 小节左手是高音的 Db4 和 C4"
+
+[[edit]]
+old = '''d! f des bes' c, d e c |'''
+new = '''d,! f des bes' c, d e c |'''
+why = "上一处改动后保持第 18 小节原来的八度"
+
+[[edit]]
+old = '''ees4(  ees16)'''
+new = '''ees4~  ees16'''
+why = "印刷谱 p96 第 12 小节两个 Eb4 之间是延音线"
