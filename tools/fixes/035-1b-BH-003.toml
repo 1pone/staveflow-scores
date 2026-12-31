@@ -7,7 +7,7 @@ edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 checks = [
   "和法国初版（Troupenas）的录入及一份 MIDI 逐音比较，差异逐条看过",
-  "第二次复查：和法国初版、MIDI 及 MAESTRO 数据集里的 1 份钢琴家演奏录制对齐比较（后两者只作旁证），音符没有改动",
+  "第二次复查：和法国初版、MIDI 及 MAESTRO 数据集里的 1 份钢琴家演奏录制对齐比较（后两者只作旁证），改了第 30 小节左手第三拍",
   "第 45 小节左手第 2 个八分音符的降 G3：两个初版一致，MIDI 和录制弹的是降 E3，存疑，照初版",
   "转换前音数核对过；渲染看过第 20–21 小节",
 ]
@@ -21,6 +21,7 @@ fix = [
   { bar = 20, hand = "LH", at = 0, note = "Gb2", to = "F2", why = "@t" },
   { bar = 28, hand = "LH", at = 0, note = "Gb2", to = "F2", why = "@t" },
   { bar = 75, hand = "LH", at = 0, note = "Gb2", to = "F2", why = "@t" },
+  { bar = 30, hand = "LH", at = 2, note = "Db3", to = "Bb2", why = "和弦音印高了三度：同一段落的第 14、22、69、77 小节都是 Bb2，3 份演奏也都是 Bb2" },
 ]
 
 [why]

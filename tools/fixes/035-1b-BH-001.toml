@@ -11,6 +11,7 @@ checks = [
   "和法国初版（Troupenas）的录入逐音比较；和 2 份演奏 MIDI（网上的 1 份、MAESTRO 1 份，只作旁证）对齐比较",
   "用 check.py --twins 查过曲中相近的小节",
   "版本或演奏有分歧的地方抽查了公版的 Breitkopf & Härtel 全集版扫描（不是逐小节通读）",
+  "第二个人复查过：再和 3 份演奏对齐比较，并把录入者推定的临时记号逐处核对，补改了第 61、162 小节；第 79、85 小节的 G♭5 核对无误",
 ]
 issues = []
 fix = [
@@ -55,6 +56,8 @@ fix = [
   { line = 2227, find = "6e-n/", replace = "6en/", note = "第一个和弦的 E 是还原 E（原录入写法有误）", why = "@b218" },
   { bar = 237, hand = "LH", at = 2, note = "A4", why = "@two", to = "F4" },
   { bar = 242, hand = "LH", at = 0, add = "Bb1", dur = 4, why = "@two" },
+  { bar = 61, hand = "LH", at = 0, note = "Db3", to = "Db2", why = "印高了八度：法国初版和同一段落的第 57 小节都是 Db2，多数演奏也是" },
+  { bar = 162, hand = "LH", at = 3.333, note = "Eb3", tie = true, why = "漏延音线：法国初版连，3 份演奏都不重弹" },
 ]
 
 [why]

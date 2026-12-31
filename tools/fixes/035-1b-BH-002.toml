@@ -11,6 +11,7 @@ checks = [
   "和法国初版（Troupenas）的录入逐音比较；和 3 份演奏 MIDI（网上的 1 份、MAESTRO 2 份，只作旁证）对齐比较",
   "相同段落（主题的几次出现、第 27–55 小节和第 217–245 小节）逐小节对比过",
   "版本或演奏有分歧的地方对照公版的 Breitkopf & Härtel 全集版扫描核对",
+  "第二个人复查过：再和 3 份演奏对齐比较，补改了第 115、143 小节",
 ]
 issues = []
 fix = [
@@ -82,6 +83,8 @@ fix = [
   { bar = 254, hand = "RH", at = 2, note = "Bb5", to = "Bb6", why = "@o" },
   { bar = 254, hand = "RH", at = 2, note = "Bb4", to = "Bb5", why = "@o" },
   { bar = 266, hand = "RH", at = 2, add = "G#5", dur = 1, why = "@g266" },
+  { bar = 115, hand = "LH", at = 2, note = "F4", to = "Db4", why = "法国初版和演奏都是降 Re" },
+  { bar = 143, hand = "RH", at = 2, note = "D4", to = "Db4", why = "漏降号：左手同时是降 Re3，3 份演奏都是降 Re" },
 ]
 [allow]
 1 = "反复记号在第 144 小节（全集版扫描），不是从头反复"
