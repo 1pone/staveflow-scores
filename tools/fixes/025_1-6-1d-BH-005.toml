@@ -14,6 +14,9 @@ fix = [
   { bar = 9, hand = "LH", at = 0, note = "F#3", to = "E2", why = "低音应是主音 E2：法国初版、MIDI 和 4 份演奏录制都是 E2" },
   { bar = 14, hand = "RH", at = 2, note = "C6", to = "B5", why = "高音线是 D6–C6–B5，和下声部的 F5–E5–D5 逐个成六度，相同段落第 111 小节也是 B5；ASAP 现代版、MIDI 和 4 份演奏录制都是 B5" },
   { bar = 83, hand = "LH", at = 0, note = "E2", to = "C#2", why = "相同段落第 47 小节是八度 C♯2–C♯3；ASAP 现代版和 4 份演奏录制也是 C♯2" },
+  { bar = 131, hand = "RH", at = 0, note = "E4", tie = true, why = "@t131" },
+  { bar = 132, hand = "RH", at = 0, note = "E4", tie = true, why = "@t131" },
+  { bar = 133, hand = "RH", at = 0, note = "E4", tie = true, why = "@t131" },
 ]
 checks = [
   "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
@@ -27,4 +30,5 @@ checks = [
 1245 = "左手十六分和右手八分和弦本来时值不同"
 
 [why]
+t131 = "漏延音线：法国初版连，和弦里别的音也连，5 份演奏都不重弹"
 a = "末小节和弦后面的上行大琶音原来记成倚音，后面没有主音，Staveflow 会把它显示、弹到曲首；改成接在和弦上的三十二分音符"
