@@ -8,3 +8,15 @@ rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
 [[tempo]]
 measure = 1
 quarter = 168
+
+[[tempo]]
+measure = 267
+quarter = 176      # 谱上 accelerando
+
+[[tempo]]
+measure = 271
+quarter = 184
+
+[[tempo]]
+measure = 275
+quarter = 192
