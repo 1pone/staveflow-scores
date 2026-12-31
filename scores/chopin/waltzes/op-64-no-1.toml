@@ -1,0 +1,24 @@
+title = "Waltz in D-flat major, Op. 64 No. 1"
+title_zh = "降D大调圆舞曲 Op. 64 No. 1"
+aliases = ["Minute Waltz", "Little Dog Waltz", "Valse du petit chien", "一分钟圆舞曲", "小狗圆舞曲", "瞬间圆舞曲"]
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/064_1-1-BR-001.krn"
+edition = "Brandus, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；并和一份人工录入的 MIDI 比较过（它删节了段落、把装饰音展开写，只作旁证）",
+    "德国初版第一房子第 3 拍左手多一个和弦，第 42、68、93 小节左手写法不同，这里都照法国初版（与现代版一致）",
+    "第 41–42、56–57 小节两种初版都重弹右手 F5，现代版有延音线，照初版",
+    "第一房子末尾的 F5 两种初版都不连到反复开头，现代版连着，照初版",
+    "演奏顺序 1–36、21–35、37–125，和现代版展开后的小节一一对得上",
+    "用 Staveflow 渲染看过开头、第 33–37、123–124 小节",
+]
+changes = [
+    "第 34 小节右手 @2.5 A4 改为 Ab4：来源注明原谱这个还原号有刮擦痕迹；德国初版和现代版都是降 A",
+    "第 37 小节右手 @2 Ab4 连到下一个同音：德国初版和现代版都把中段起句的降 A 连到下一小节，不重弹",
+    "速度：来源只有 Molto vivace，按常见演奏取附点二分音符 80（♩=240），中段 sostenuto 取 ♩=216，再现处回到 ♩=240",
+]
+issues = []

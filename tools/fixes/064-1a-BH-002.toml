@@ -1,0 +1,25 @@
+out = "waltzes/op-64-no-2"
+title = "Waltz in C-sharp minor, Op. 64 No. 2"
+title_zh = "升c小调圆舞曲 Op. 64 No. 2"
+aliases = ["Valse in C-sharp minor", "升c小调圆舞曲"]
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 0 = 168, 33 = 210, 65 = 138, 97 = 210, 129 = 168, 161 = 210 }
+changes = ["速度：来源只有 Tempo giusto、Più lento、Più mosso、Tempo I 的文字，按常见演奏取 ♩=168、138、210；第 33 小节来源没有印 Più mosso，按第 97、161 小节同一段的写法一并加快"]
+fix = [
+  { bar = 37, hand = "LH", at = 1, note = "D#3", to = "F#3", why = "@f" },
+  { bar = 37, hand = "LH", at = 1, note = "A3", to = "C#4", why = "@f" },
+  { bar = 69, hand = "LH", at = 0, add = "Bb3", dur = 1, why = "德国初版漏了第 1 拍的降 B；法国初版和现代版都有" },
+  { bar = 72, hand = "LH", at = 0, note = "G4", to = "Gb4", why = "漏降号；法国初版和现代版都是降 G" },
+  { bar = 84, hand = "LH", at = 0, note = "Bb3", tie = true, why = "法国初版把降 B 一直连到第 85 小节第 1 拍，现代版也一直保持，不重弹" },
+  { bar = 88, hand = "LH", at = 0, note = "C4", dur = 3, why = "法国初版保持整小节，现代版也一直保持到这里" },
+]
+checks = [
+  "和法国初版（Brandus）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "现代版在一些小节的第 2、3 拍左手多音或少音，在第 27–28、29–30、155–158 小节右手加延音线；两种初版一致的地方都照初版",
+  "演奏顺序 0–192，来源把反复全部写开，和现代版展开后的小节数一致",
+  "用 Staveflow 渲染看过开头和第 83–84 小节",
+]
+[why]
+f = "德国初版这一拍是 D#3、A3；法国初版、现代版以及同一乐段的第 101、165 小节都是 F#3、C#4"
