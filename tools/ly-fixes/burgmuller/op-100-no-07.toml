@@ -12,11 +12,3 @@ why = "第 9 小节右手第三拍的升 F 改为 E（独立 MIDI 与后面第 1
 [[tempo]]
 measure = 1
 quarter = 176
-
-[[jump]]
-measure = 8
-kind = "fine"
-
-[[jump]]
-measure = 16
-kind = "dacapo"
