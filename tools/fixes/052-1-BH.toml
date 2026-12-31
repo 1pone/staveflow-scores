@@ -1,0 +1,196 @@
+out = "ballades/op-52"
+title = "Ballade No. 4 in F minor, Op. 52"
+title_zh = "F小调第四叙事曲 Op. 52"
+aliases = ["Ballade No. 4", "第四叙事曲", "四叙"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 66, "7+1.5" = 30, 8 = 66, 58 = 69, 73 = 80, 76 = 100, 80 = 72, 100 = 69, 121 = 66, "134+1.5" = 40, "134+3" = 80, 135 = 66, 152 = 72, 165 = 84, 169 = 76, 202 = 66, 211 = 116, 227 = 132 }
+changes = [
+  "速度：来源只有 Andante con moto 等文字，数值按常见演奏取近似值；第 7 小节和第 134 小节的延长记号、第 73–80 小节的 accel.–ritenuto 用放慢或加快表示",
+  "第 134 小节延长和弦后的一长串小音符（两手各三十多个）写成匀速的十六分音符，节奏同现代版；Staveflow 一处最多响 12 个倚音",
+]
+fix = [
+  { line = 127, find = "16cc 16g", replace = "16cc 16f", note = "第 7 小节右手内声部 G4、F4、G4 改为 F4、G4、F4（本条 @0.25）", why = "@g7" },
+  { line = 129, find = "16cc 16f", replace = "16cc 16g", note = "第 7 小节右手内声部 @0.75 F4 改为 G4", why = "@g7" },
+  { line = 131, find = "16ccJJ 16g", replace = "16ccJJ 16f", note = "第 7 小节右手内声部 @1.25 G4 改为 F4", why = "@g7" },
+  { line = [1956, 2011], regex = true, find = "8qq", replace = "16", note = "第 134 小节的小音符串写成十六分音符", why = "初版是华彩小音符；现代版写成占时值的十六分音符" },
+  { line = [2013, 2021], regex = true, find = "qq", replace = "", note = "第 134 小节华彩结尾的小音符写成占时值的音", why = "同上" },
+  { line = 601, find = "2.gg- 2.b- 2.g-X", replace = "[2.gg- [2.b- [2.g-X", note = "第 39 小节右手和弦连到第 40 小节", why = "@t39" },
+  { line = 608, find = "[>4.gg-X [>4.b- [<4.g-X", replace = "4.gg-X>] 4.b->] 4.g-X<]", note = "第 40 小节开头的和弦接第 39 小节，不重弹", why = "@t39" },
+  { line = 611, find = "4gg-] 4b-] 4g-]", replace = "4gg- 4b- 4g-", note = "第 40 小节第二个附点四分拍重弹和弦", why = "@t39" },
+  { line = 928, find = "8ff-XJ)", replace = "4ff-XJ)", note = "第 63 小节右手 @1 Fb5 时值改为四分音符", why = "漏录延音线：法国初版和两份现代版都把 Fb5 延到下一个八分音符，不重弹" },
+  { line = 935, find = "8r", replace = ".", note = "第 63 小节右手 @1.5 的休止去掉", why = "同上" },
+  { line = 1867, find = "(>N[>16b\t8ryy/", replace = "(>N>16b\t[8b", note = "第 128 小节末的 B4 另记一个八分音符，连到第 129 小节", why = "漏录延音线：法国初版和两份现代版这个 B4 都保持到下一小节" },
+  { line = 2215, find = "[>8ee-J", replace = "8ee->J", note = "第 150 小节右手 @1 Eb5 不连", why = "@b150" },
+  { line = 2218, find = "8ee-L]", replace = "8ee-L", note = "第 150 小节右手 @1.5 Eb5 重弹", why = "@b150" },
+  { line = 2774, find = "[<8qf", replace = "8qf", note = "第 173 小节倚音 F4 和主音不连", why = "倚音和主音是同一个键，弧线录成了延音线；法国初版和现代版重弹" },
+  { line = 2776, find = "4f:\\]", replace = "4f:\\", note = "同上，主音一侧", why = "同上" },
+
+  { bar = 16, hand = "LH", at = 0.5, note = "F4", to = "", hide = true, why = "两份现代版都没有；两种初版自己的第 36 小节（同一段落）也没有" },
+  { bar = 20, hand = "LH", at = 2, note = "E4", to = "Eb4", why = "@b20" },
+  { bar = 20, hand = "LH", at = 2.5, note = "E4", to = "Eb4", why = "@b20" },
+  { bar = 23, hand = "LH", at = 2, note = "Bb4", to = "", hide = true, why = "两份现代版都没有；两种初版同一音型的其他各处（第 24、33、34 小节）也没有" },
+  { bar = 24, hand = "LH", at = 2.5, note = "Eb4", to = "E4", why = "@one" },
+  { bar = 29, hand = "RH", at = 2.25, note = "Fb5", to = "F5", why = "@one" },
+  { bar = 29, hand = "RH", at = 2.75, note = "Fb5", to = "F5", why = "@one" },
+  { bar = 34, hand = "LH", at = 2.5, note = "Eb4", to = "E4", why = "@one" },
+  { bar = 43, hand = "RH", at = 0, note = "Fb4", tie = true, why = "@tie" },
+  { bar = 43, hand = "RH", at = 0, note = "Ab4", tie = true, why = "@tie" },
+  { bar = 43, hand = "RH", at = 0, note = "Fb5", tie = true, why = "@tie" },
+  { bar = 46, hand = "LH", at = 0.5, note = "C4", to = "", hide = true, why = "@one" },
+  { bar = 48, hand = "LH", at = 0.5, note = "F3", to = "", hide = true, why = "@one" },
+  { bar = 48, hand = "LH", at = 0.5, note = "Bb3", to = "Ab3", why = "@one" },
+  { bar = 48, hand = "LH", at = 1, note = "Bb3", to = "", hide = true, why = "@one" },
+  { bar = 51, hand = "LH", at = 0.5, note = "C4", to = "Eb4", why = "@one" },
+  { bar = 58, hand = "RH", at = 1, add = "C5", dur = 0.5, why = "@one" },
+  { bar = 58, hand = "RH", at = 1.5, add = "Bb4", dur = 0.5, why = "两份现代版有，和第 59 小节（同一音型）一致" },
+  { bar = 65, hand = "RH", at = 1.5, note = "A4", dur = 1, why = "@one" },
+  { bar = 65, hand = "RH", at = 2.5, add = "A4", dur = 0.5, why = "@one" },
+  { bar = 68, hand = "RH", at = 0, note = "A4", tie = false, why = "@one" },
+  { bar = 70, hand = "LH", at = 1, note = "E3", to = "Eb3", why = "@b70" },
+  { bar = 70, hand = "LH", at = 1, note = "E4", to = "Eb4", why = "@b70" },
+  { bar = 70, hand = "LH", at = 2.5, note = "E2", to = "Eb2", why = "@b70" },
+  { bar = 70, hand = "LH", at = 2.5, note = "E3", to = "Eb3", why = "@b70" },
+  { bar = 72, hand = "RH", at = 1.75, note = "Db4", to = "Ebb4", why = "@b72" },
+  { bar = 72, hand = "RH", at = 2.25, note = "Db4", to = "Ebb4", why = "@b72" },
+  { bar = 72, hand = "RH", at = 2.25, note = "Fb4", to = "F4", why = "@b72" },
+  { bar = 72, hand = "RH", at = 2.5, note = "Bb4", to = "Bbb4", why = "@b72" },
+  { bar = 72, hand = "RH", at = 2.75, note = "Fb4", to = "F4", why = "@b72" },
+  { bar = 73, hand = "RH", at = 0.75, note = "Eb4", to = "Fb4", why = "@b73" },
+  { bar = 73, hand = "RH", at = 1.25, note = "Fb4", to = "Eb4", why = "@b73" },
+  { bar = 73, hand = "RH", at = 2.25, note = "F4", to = "Gb4", why = "@b73" },
+  { bar = 73, hand = "RH", at = 2.75, note = "Cb5", to = "C5", why = "@b73" },
+  { bar = 73, hand = "LH", at = 2.25, note = "Cb4", to = "C4", why = "@b73" },
+  { bar = 76, hand = "RH", at = 1, note = "F#7", to = "F7", why = "两份现代版都是还原 F；录入里这个升号标的是“初版没有印、录入者推的”" },
+  { bar = 83, hand = "LH", at = 0, add = "D3", dur = 1, why = "德国初版录入漏了这个音；两份现代版是 D3（法国初版漏还原号印成 Db3），同前一小节的五度低音" },
+  { bar = 84, hand = "RH", at = 1, note = "Ab4", to = "F4", why = "@one" },
+  { bar = 87, hand = "RH", at = 1.5, note = "Ab4", tie = true, why = "@tie" },
+  { bar = 87, hand = "RH", at = 1.5, note = "Bb4", tie = true, why = "@tie" },
+  { bar = 87, hand = "RH", at = 1.5, note = "F5", tie = true, why = "@tie" },
+  { bar = 92, hand = "RH", at = 2.5, add = "Bb4", dur = 0.5, why = "@one" },
+  { bar = 94, hand = "RH", at = 2.5, note = "G4", tie = true, why = "@b94" },
+  { bar = 94, hand = "RH", at = 2.5, note = "Bb4", tie = true, why = "@b94" },
+  { bar = 94, hand = "RH", at = 2.5, note = "G5", tie = true, why = "@b94" },
+  { bar = 94, hand = "LH", at = 2.5, note = "E3", tie = true, why = "@b94" },
+  { bar = 94, hand = "LH", at = 2.5, note = "Bb3", tie = true, why = "@b94" },
+  { bar = 94, hand = "LH", at = 2.5, note = "C#4", tie = true, why = "@b94" },
+  { bar = 99, hand = "RH", at = 1.5, add = "Bb3", dur = 1, why = "@one" },
+  { bar = 99, hand = "RH", at = 2.5, note = "D4", tie = true, why = "@tie" },
+  { bar = 103, hand = "RH", at = 0.5, note = "Db5", to = "D5", why = "@one" },
+  { bar = 104, hand = "LH", at = 0.75, note = "B3", to = "", hide = true, why = "@b104" },
+  { bar = 104, hand = "LH", at = 1, note = "G#3", to = "", hide = true, why = "@b104" },
+  { bar = 104, hand = "LH", at = 1.25, note = "F3", to = "", hide = true, why = "@b104" },
+  { bar = 104, hand = "LH", at = 0.5, note = "E3", dur = 1, why = "@b104" },
+  { bar = 104, hand = "LH", at = 2.25, note = "C4", to = "", hide = true, why = "@b104" },
+  { bar = 104, hand = "LH", at = 2.5, note = "A3", to = "", hide = true, why = "@b104" },
+  { bar = 104, hand = "LH", at = 2.75, note = "F3", to = "", hide = true, why = "@b104" },
+  { bar = 104, hand = "LH", at = 2, note = "E3", dur = 1, why = "@b104" },
+  { bar = 104, hand = "LH", at = 0.5, note = "E3", tie = true, why = "@b104" },
+  { bar = 106, hand = "RH", at = 1.5, note = "F6", to = "F5", why = "@one" },
+  { bar = 107, hand = "RH", at = 2.75, note = "C5", tie = true, why = "@b107" },
+  { bar = 107, hand = "RH", at = 2.75, note = "A5", tie = true, why = "@b107" },
+  { bar = 110, hand = "RH", at = 2.75, note = "C5", tie = true, why = "@b107" },
+  { bar = 110, hand = "RH", at = 2.75, note = "Ab5", tie = true, why = "@b107" },
+  { bar = 113, hand = "RH", at = 0.75, note = "Ab4", to = "", hide = true, why = "@one" },
+  { bar = 123, hand = "RH", at = 1, note = "Ab4", tie = true, why = "@tie" },
+  { bar = 133, hand = "RH", at = 0.75, add = "G#4", dur = 0.25, why = "两份现代版都有；德国初版自己的第 130 小节（同一段）也有" },
+  { bar = 143, hand = "RH", at = 2, note = "D5", to = "Db5", why = "@one" },
+  { bar = 143, hand = "RH", at = 2.5, add = "Ab4", dur = 0.5, why = "@one" },
+  { bar = 149, hand = "LH", at = 1, note = "Eb4", to = "E4", why = "@one" },
+  { bar = 150, hand = "LH", at = 2.5, add = "A3", dur = 0.5, why = "@one" },
+  { bar = 154, hand = "LH", at = 2.75, note = "C5", to = "Ab4", why = "@one" },
+  { bar = 156, hand = "RH", at = 2.5, note = "Ab5", tie = true, why = "@tie" },
+  { bar = 157, hand = "RH", at = 2, note = "Fb5", to = "F5", why = "@one" },
+  { bar = 157, hand = "RH", at = 2.66667, note = "B5", to = "Bb5", why = "两份现代版都是降 B；两种初版录入里这个还原号都标的是“没有印、录入者推的”" },
+  { bar = 158, hand = "LH", at = 0, note = "Bb2", to = "Ab2", why = "@one" },
+  { bar = 158, hand = "RH", at = 2.16667, note = "Fb5", to = "F5", why = "@one" },
+  { bar = 158, hand = "RH", at = 2.83333, note = "Fb5", to = "F5", why = "@one" },
+  { bar = 159, hand = "RH", at = 1.66667, note = "Fb5", to = "F5", why = "两份现代版都是还原 F；录入里这个降号标的是“没有印、录入者推的”" },
+  { bar = 159, hand = "LH", at = 2.75, note = "C5", to = "A4", why = "@one" },
+  { bar = 161, hand = "LH", at = 2, note = "G3", to = "Gb3", why = "@one" },
+  { bar = 162, hand = "RH", at = 2.5, note = "Eb5", to = "E5", why = "@one" },
+  { bar = 163, hand = "RH", at = 2.5, note = "Eb6", to = "E6", why = "@one" },
+  { bar = 164, hand = "RH", at = 0.66667, note = "A6", to = "Ab6", why = "@one" },
+  { bar = 164, hand = "RH", at = 2.66667, note = "D5", to = "Db5", why = "@turn" },
+  { bar = 164, hand = "RH", at = 2.83333, note = "B4", to = "Bb4", why = "@turn" },
+  { bar = 165, hand = "RH", at = 0.66667, note = "A5", to = "Ab5", why = "@one" },
+  { bar = 165, hand = "RH", at = 2.66667, note = "D4", to = "Db4", why = "@turn" },
+  { bar = 165, hand = "LH", at = 2.83333, note = "D3", to = "Db3", why = "@one" },
+  { bar = 177, hand = "RH", at = 0, note = "Ab4", to = "F4", why = "@one" },
+  { bar = 187, hand = "RH", at = 2.5, note = "Eb4", to = "F4", why = "@one" },
+  { bar = 190, hand = "LH", at = 1.5, note = "Ab2", to = "Ab1", why = "@one" },
+  { bar = 190, hand = "LH", at = 1.66667, note = "Eb3", to = "Ab2", why = "@one" },
+  { bar = 190, hand = "LH", at = 1.83333, note = "Ab3", to = "Eb3", why = "@one" },
+  { bar = 196, hand = "RH", at = 2, note = "Gb4", to = "G4", why = "@b196" },
+  { bar = 196, hand = "RH", at = 2.5, note = "Gb5", to = "G5", why = "@b196" },
+  { bar = 212, hand = "LH", at = 1.5, note = "Gb2", to = "G2", why = "@one" },
+  { bar = 212, hand = "RH", at = 1.375, note = "Db5", tie = true, why = "@tie" },
+  { bar = 212, hand = "RH", at = 2.33333, note = "Ab4", tie = true, why = "@tie" },
+  { bar = 212, hand = "RH", at = 2.66667, note = "Gb4", to = "G4", why = "法国初版和两份现代版都是还原 G" },
+  { bar = 213, hand = "LH", at = 1.5, note = "F4", to = "Ab4", why = "@one" },
+  { bar = 214, hand = "LH", at = 1.5, note = "Gb3", to = "G3", why = "@one" },
+  { bar = 214, hand = "RH", at = 2.66667, note = "Gb5", to = "G5", why = "两份现代版都是还原 G；两种初版自己的第 212 小节（法国初版）和同时响的 E 支持" },
+  { bar = 216, hand = "RH", at = 1.5, note = "G#5", to = "G5", why = "@b216" },
+  { bar = 216, hand = "RH", at = 1.83333, note = "G#5", to = "G5", why = "@b216" },
+  { bar = 216, hand = "RH", at = 2.16667, note = "G#5", to = "G5", why = "@b216" },
+  { bar = 216, hand = "RH", at = 2.5, note = "G#5", to = "G5", why = "@b216" },
+  { bar = 216, hand = "RH", at = 2.66667, note = "C#6", to = "C6", why = "@b216" },
+  { bar = 216, hand = "RH", at = 2.83333, note = "D#6", to = "Db6", why = "@b216" },
+  { bar = 217, hand = "LH", at = 1.33333, note = "Bb3", to = "Db4", why = "@one" },
+  { bar = 218, hand = "RH", at = 0.33333, note = "F5", tie = true, why = "@tie" },
+  { bar = 218, hand = "RH", at = 0.83333, note = "Db5", tie = true, why = "@tie" },
+  { bar = 219, hand = "RH", at = 1, note = "Db4", to = "D4", why = "@one" },
+  { bar = 221, hand = "LH", at = 0.66667, note = "Db2", to = "F2", why = "@one" },
+  { bar = 223, hand = "RH", at = 0, note = "F4", to = "Eb4", why = "@b223" },
+  { bar = 225, hand = "RH", at = 0, add = "Eb4", dur = 0.16667, why = "@b223" },
+  { bar = 224, hand = "RH", at = 1, add = "Bb4", dur = 0.5, why = "@one" },
+  { bar = 224, hand = "LH", at = 1.66667, note = "Gb1", to = "G1", why = "@g224" },
+  { bar = 224, hand = "LH", at = 1.66667, note = "Gb2", to = "G2", why = "@g224" },
+  { bar = 224, hand = "LH", at = 1.83333, note = "Gb1", to = "G1", why = "@g224" },
+  { bar = 224, hand = "LH", at = 1.83333, note = "Gb2", to = "G2", why = "@g224" },
+  { bar = 224, hand = "LH", at = 2, note = "Gb1", to = "G1", why = "@g224" },
+  { bar = 224, hand = "LH", at = 2, note = "Gb2", to = "G2", why = "@g224" },
+  { bar = 226, hand = "RH", at = 1.5, add = "Db5", dur = 0.5, why = "@one" },
+  { bar = 226, hand = "LH", at = 1.66667, note = "Gb2", to = "G2", why = "@g224" },
+  { bar = 226, hand = "LH", at = 1.66667, note = "Gb3", to = "G3", why = "@g224" },
+  { bar = 226, hand = "LH", at = 1.83333, note = "Gb2", to = "G2", why = "@g224" },
+  { bar = 226, hand = "LH", at = 1.83333, note = "Gb3", to = "G3", why = "@g224" },
+  { bar = 226, hand = "LH", at = 2, note = "Gb2", to = "G2", why = "@g224" },
+  { bar = 226, hand = "LH", at = 2, note = "Gb3", to = "G3", why = "@g224" },
+  { bar = 226, hand = "RH", at = 2.5, note = "C5", to = "", hide = true, why = "@one" },
+  { bar = 227, hand = "LH", at = 1.75, note = "G2", to = "Bb2", why = "@one" },
+  { bar = 229, hand = "RH", at = 1.33333, note = "B4", to = "Bb4", why = "两份现代版是降 B；两种初版自己的第 228 小节同一位置也是降 B" },
+  { bar = 229, hand = "LH", at = 2.75, note = "B4", to = "Bb4", why = "@one" },
+]
+checks = [
+  "和法国初版（Schlesinger）的录入、Knute Snortum 的 LilyPond 版、ASAP 数据集的 MusicXML 逐音比较（没有这首的 MIDI），音高差异逐条看过",
+  "这些地方两种现代版和德国初版不同，但两种初版一致、曲中没有可对照的相同段落，照初版：第 55 小节右手第一个和弦低音 Eb4（现代版 Gb4）、第 60 小节第二拍末的 Db4、第 87 小节左手 Ab4、第 167 小节左手没有 C3、第 170 小节没有添加的 Gb4、第 200 小节没有 C#5",
+  "转换出的音数和 krn 里的音数一致（修正前）",
+  "用 Staveflow 渲染看过开头、第 72、134 小节和尾声开头",
+]
+issues = []
+[why]
+one = "只有德国初版的录入是这样；法国初版（或曲中相同段落）和现代版一致，照它们改"
+tie = "漏录延音线：现代版连着，不重弹；同样的写法别处连着"
+g7 = "只有德国初版的录入 G、F 次序颠倒；法国初版和两份现代版都是 F、G、F"
+b20 = "两份现代版都是降 E；两种初版这里是还原 E，但德国初版自己的再现段（第 149 小节）是降 E"
+t39 = "德国初版漏了这条延音线：法国初版和现代版把第 39 小节的和弦延到第 40 小节第二个附点四分拍才重弹，第 43–44 小节是同样的写法"
+b70 = "两份现代版都是降 E；和声是 A 减七（A–Gb–Eb–C），两种初版都漏降号"
+b72 = "两份现代版一致；照和声是 Cb 小三和弦接 F 减七（F–Abb–Cb–Ebb），初版的 Db、Fb、降 B 构不成和弦"
+b73 = "两份现代版一致，和同一模进里其他各组（减和弦接三和弦）相符"
+b94 = "两种初版这里重弹；两份现代版连到下一小节，和两种初版自己的第 86–87 小节（同一段落）一致"
+b104 = "只有德国初版的录入让左手低八度重复右手的十六分音符；法国初版、现代版以及德国初版自己的第 100 小节（同一音型）都是长音 E3"
+b107 = "小节末的和弦连到下一小节：法国初版或现代版连着，第 108、109 小节末的同类地方两种初版都连着"
+b150 = "法国初版和两份现代版都是两个八分音符重弹"
+turn = "两份现代版是降号；两种初版自己的第 166 小节同一回音音型是 Db、Bb；初版录入的还原号有的标的是推测"
+b196 = "两份现代版是还原 G，同时响的左手也是还原 G"
+b216 = "两份现代版都是还原 G、C 和降 D：这一串是平行小三度，左手是还原 G"
+b223 = "两份现代版是降 E，和后两拍高八度、高两个八度的同一音型 (G#–Eb) 一致"
+g224 = "法国初版和两份现代版都是还原 G"
+[allow]
+879 = "两个音的时值本来就不同"
+1859 = "两个音的时值本来就不同"
+1861 = "两个音的时值本来就不同"
+1944 = "华彩写开以后这一小节比拍号长，是自由节奏"
+1956 = "谱表分出的第二声部在延长和弦后没有别的内容"
