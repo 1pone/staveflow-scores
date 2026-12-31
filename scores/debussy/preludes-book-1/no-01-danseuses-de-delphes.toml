@@ -1,0 +1,21 @@
+title = "Préludes, Book 1: I. Danseuses de Delphes"
+title_zh = "前奏曲第一册 第 1 首 德尔斐的舞女"
+aliases = ["Danseuses de Delphes", "Dancers of Delphi", "德尔斐的舞女", "德尔菲的舞姬"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Javier Ruiz-Alma, Mutopia Project (Mutopia-2014/05/26-1956)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/L117-prel-1.ly"
+edition = "Durand, 1910"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致，只差第 9 小节一个来源里用来排版的隐藏音 A2（印刷谱没有，已去掉）",
+    "31 小节全部对照初版谱图像（Durand 1910，波兰国家图书馆扫描件）逐小节、逐和弦看过音高、升降号、延音线和力度；除下面改动的第 4、6、13 小节外都一致",
+    "第 4 小节末和第 9 小节、第 13 小节右手和左手和弦互相对照，也支持改动",
+    "用 Staveflow 渲染看过第 4–7、13–14、16–17、23–26 小节",
+]
+changes = [
+    "第 4 小节右手第 1 拍末的十六分音符 A 改为 B♭；第 6 小节右手第一个和弦去掉 D5；第 13 小节右手第一个和弦的 F4 改为 E♭4，左手同一和弦去掉 C3：都按初版",
+    "去掉第 6 小节的 pp、第 18 小节旋律的 p：来源为播放加的隐藏记号，初版没有",
+    "速度按谱面四分音符 = 44；第 20 小节末和最后一小节的延长号用 30 表示",
+]
+issues = []

@@ -1,0 +1,53 @@
+source = "ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/L117-prel-1.ly"
+score = 1
+out = "scores/debussy/preludes-book-1/no-01-danseuses-de-delphes.mxl"
+title = "Préludes, Book 1: I. Danseuses de Delphes"
+composer = "Claude Debussy"
+rights = "Typeset by Javier Ruiz-Alma for the Mutopia Project. CC BY-SA 4.0"
+
+[[edit]]
+old = '''g8.^\ten a16 s2.'''
+new = '''g8.^\ten bes16 s2.'''
+why = "bar 4: the last note of beat 1 is B flat in the first edition (Durand 1910), as in bar 9"
+
+[[edit]]
+old = '''\stemUp <f,bes d f>4-.('''
+new = '''\stemUp <f,bes f'>4-.('''
+why = "bar 6: the first chord has no D in the right hand (first edition); it is there only in bar 7"
+
+[[edit]]
+old = '''<aes f c aes>4_.<bes f d bes>_.'''
+new = '''<aes ees c aes>4_.<bes f d bes>_.'''
+why = "bar 13: E flat, not F (first edition; A flat chord like the left hand)"
+
+[[edit]]
+old = '''<ees,c aes>4-.<f d bes>-.'''
+new = '''<ees, aes,>4-.<f d bes>-.'''
+why = "bar 13: the left hand has only A flat and E flat (first edition)"
+
+[[edit]]
+old = '''s8 <f,,,bes d>4^.-\hidePP'''
+new = '''s8 <f,,,bes d>4^.'''
+why = "bar 6: hidden pp, not printed (the first edition has p)"
+
+[[edit]]
+old = '''<c c,>4. <d d,>4-\hideP <f f,>8'''
+new = '''<c c,>4. <d d,>4 <f f,>8'''
+why = "bar 18: hidden p, not printed"
+
+[[tempo]]
+measure = 1
+quarter = 44      # printed: Lent et grave, quarter = 44
+
+[[tempo]]
+measure = 20
+at = 2
+quarter = 30      # fermata on the breath
+
+[[tempo]]
+measure = 21
+quarter = 44
+
+[[tempo]]
+measure = 31
+quarter = 30      # fermata
