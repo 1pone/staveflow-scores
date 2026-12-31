@@ -1,0 +1,66 @@
+source = "ftp/MozartWA/KV457/sonata1/sonata1.ly"
+out = "scores/mozart/piano-sonatas/no-14-k-457-mvt-1.mxl"
+title = "Piano Sonata No. 14 in C minor, K. 457 – I. Molto allegro"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Will Oram for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''e-flat,-[ b-flat' g b-flat-] d-[ b-flat f b-flat-]'''
+new = '''e-flat,-[ b-flat' g b-flat-] d,-[ b-flat' f b-flat-]'''
+why = "第 27 小节左手第 3 拍是 D3 不是 D4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''f-[ d' g, d'-]'''
+new = '''f-[ d' b-flat d-]'''
+why = "第 64 小节左手第 4 拍是 Bb3，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''< e-flat a-flat >-.-) r r < b-flat f' a-flat >-(
+
+  < e-flat g >-.-) r r
+'''
+new = '''< e-flat a-flat >-.-) r r < e-flat f a-flat >-(
+
+  < e-flat g >-.-) r r
+'''
+why = "第 68 小节左手第 4 拍是 Eb4–F4–Ab4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''% gl (Breitkopf): < e-flat a-flat >-.-) r r < e-flat f a-flat >-(
+  < e-flat a-flat >-.-) r r < b-flat f' a-flat >-('''
+new = '''  < e-flat a-flat >-.-) r r < e-flat f a-flat >-('''
+why = "第 70 小节左手第 4 拍是 Eb3–F3–Ab3，旧全集版和新全集版的两份录入都是这样（来源的注释里也记着 Breitkopf 是这样）"
+
+[[edit]]
+old = '''< d, f a-flat >1-\pp-('''
+new = '''< d,~ f~ a-flat >1-\pp-('''
+why = "第 98–99 小节右手 D3、F3 是延音，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''< b,, b' >1-\sustainOn-(
+
+  < b-flat b-flat' >4-\sustainOff-)'''
+new = '''< b,, b' >1-\sustainOn~
+
+  < b b' >4-\sustainOff'''
+why = "第 98–99 小节左手是延音的 B1+B2，第 99 小节不是 Bb，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''< g b-flat > r r2'''
+new = '''< g b > r r2'''
+why = "第 129 小节左手是 B3 不是 Bb3，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''b,-[ g' b, g'-] c,-[ g' c, g'-]'''
+new = '''b,-[ g' b, g'-] c,-[ g' d g-]'''
+why = "第 135 小节左手第 4 拍是 D4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''f-[ g d g-] e-flat-[ g c, g'-]'''
+new = '''f-[ g f g-] e-flat-[ g e-flat g-]'''
+why = "第 138 小节左手第 2 拍是 F4、第 4 拍是 Eb4，旧全集版和新全集版的两份录入都是这样"
+
+[[edit]]
+old = '''c,-[ g' e-flat a-flat-] d,-[ b' g b-]'''
+new = '''c,-[ g' e-flat g-] d-[ b' g b-]'''
+why = "第 161 小节左手第 2 拍末一个音是 G3，旧全集版和新全集版的两份录入都是这样"
