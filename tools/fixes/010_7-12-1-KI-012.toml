@@ -1,0 +1,18 @@
+out = "etudes/op-10-no-12"
+title = "Etude in C minor, Op. 10 No. 12"
+title_zh = "c小调练习曲 Op. 10 No. 12"
+aliases = ["Revolutionary", "Revolutionary Etude", "革命", "革命练习曲"]
+level = 5
+edition = "Kistner, Leipzig 1833（德国初版）"
+status = "checked"
+fix = [
+  { bar = 31, hand = "LH", at = 0, note = "F1", to = "F#1", why = "漏升号：法国初版、两份现代谱和 MIDI 都是 F#1，和右手的升 F 小三和弦一致" },
+  { bar = 68, hand = "RH", at = 0, note = "Ab4", tie = true, why = "法国初版和两份现代谱第 3 拍都不重弹降 A4，两份现代谱是延音" },
+  { bar = 82, hand = "RH", at = 0.75, note = "F4", to = "G4", why = "这一句两手八度齐奏，左手是 G3；两份现代谱和 MIDI 右手都是 G4" },
+]
+checks = [
+  "和法国初版（M. Schlesinger）的录入逐音比较，差异逐条看过",
+  "和 Mutopia 的 LilyPond 版（依据 Peters，Scholtz 校订）、ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "第 27 小节左手附点节奏（现代谱写得更尖锐）和第 62 小节第 3 拍右手多弹的 C5、E♭5 两种初版一致，照初版",
+  "用 Staveflow 渲染看过第 1、31–32、68–69、82–84 小节",
+]

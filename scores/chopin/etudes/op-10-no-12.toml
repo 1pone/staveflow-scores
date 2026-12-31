@@ -1,0 +1,22 @@
+title = "Etude in C minor, Op. 10 No. 12"
+title_zh = "c小调练习曲 Op. 10 No. 12"
+aliases = ["Revolutionary", "Revolutionary Etude", "革命", "革命练习曲"]
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/010_7-12-1-KI-012.krn"
+edition = "Kistner, Leipzig 1833（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（M. Schlesinger）的录入逐音比较，差异逐条看过",
+    "和 Mutopia 的 LilyPond 版（依据 Peters，Scholtz 校订）、ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+    "第 27 小节左手附点节奏（现代谱写得更尖锐）和第 62 小节第 3 拍右手多弹的 C5、E♭5 两种初版一致，照初版",
+    "用 Staveflow 渲染看过第 1、31–32、68–69、82–84 小节",
+]
+changes = [
+    "第 31 小节左手 @0 F1 改为 F#1：漏升号：法国初版、两份现代谱和 MIDI 都是 F#1，和右手的升 F 小三和弦一致",
+    "第 68 小节右手 @0 Ab4 连到下一个同音：法国初版和两份现代谱第 3 拍都不重弹降 A4，两份现代谱是延音",
+    "第 82 小节右手 @0.75 F4 改为 G4：这一句两手八度齐奏，左手是 G3；两份现代谱和 MIDI 右手都是 G4",
+]
+issues = []
