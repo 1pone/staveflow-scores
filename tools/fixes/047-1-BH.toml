@@ -53,19 +53,40 @@ fix = [
   { bar = 181, hand = "LH", at = 2.5, note = "F##3", to = "F#3", why = "两份现代版和 2 份演奏录制（MAESTRO 数据集）都是 F#2–F#3；底本低音是 F#，上方录成 F##，德国初版两个都是 F##" },
   { bar = 178, hand = "LH", at = 1, note = "F#2", to = "F#4", why = "德国初版、ASAP 现代版和 2 份演奏录制（MAESTRO 数据集）都是 F#3–F#4，下一小节同一音型也是向上进行" },
   { bar = 201, hand = "RH", at = 1.5, note = "Ab4", to = "A4", grace = true, why = "漏还原号：法国初版印了还原号，2 份演奏录制也是还原 A" },
+  { bar = 19, hand = "RH", at = 1, note = "Bb4", tie = true, why = "@t2" },
+  { bar = 23, hand = "RH", at = 1, note = "Bb5", tie = true, why = "@t2" },
+  { bar = 45, hand = "LH", at = 0, note = "Eb3", tie = true, why = "@t2" },
+  { bar = 57, hand = "LH", at = 1.5, note = "C4", tie = true, why = "@t2" },
+  { bar = 61, hand = "LH", at = 1.5, note = "C4", tie = true, why = "@t2" },
+  { bar = 139, hand = "RH", at = 1, note = "Ab5", tie = true, why = "@t2" },
+  { bar = 139, hand = "RH", at = 1, note = "Ab6", tie = true, why = "@t2" },
+  { bar = 140, hand = "RH", at = 1.5, note = "Db5", tie = true, why = "@t2" },
+  { bar = 153, hand = "LH", at = 1, note = "Eb3", tie = true, why = "@t2" },
+  { bar = 160, hand = "RH", at = 2.5, note = "G#3", tie = true, why = "@t2" },
+  { bar = 161, hand = "RH", at = 1, note = "C#4", tie = true, why = "@t2" },
+  { bar = 161, hand = "RH", at = 1, note = "E4", tie = true, why = "@t2" },
+  { bar = 161, hand = "RH", at = 1, note = "C#5", tie = true, why = "@t2" },
+  { bar = 162, hand = "RH", at = 2.5, note = "G#4", tie = true, why = "@t2" },
+  { bar = 218, hand = "RH", at = 0, note = "G5", tie = true, why = "@t3" },
+  { bar = 220, hand = "RH", at = 0, note = "G5", tie = true, why = "@t3" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
   "现代版和两种初版不同的地方照初版，如第 16、54、64、96、229 小节",
   "和 2 份演奏录制对齐比较，改了第 201 小节的倚音",
+  "按“前面紧接同一个音、演奏都不重弹”找漏掉的延音线，对照 Breitkopf 后来版本的扫描补了 16 处",
   "用 Staveflow 渲染看过开头、第 213 小节和结尾",
 ]
-issues = ["第 74 小节 @0 左手 Eb3：两种初版都是，Snortum 版和 2 份演奏录制是 C3，照初版"]
+issues = ["第 74 小节 @0 左手 Eb3：两种初版都是，Snortum 版和 2 份演奏录制是 C3，照初版",
+  "第 155→156 小节右手 Ab4→G#4 是同一个音换写法，扫描版有延音线、演奏也不重弹；转换脚本不支持换写法的延音线，暂时重弹",
+]
 [allow]
 1018 = "左手空着的第二声部，音符和法国初版、现代版一致"
 1784 = "同一和弦里两个音时值不同，按各自时值输出"
 2812 = "同一和弦里两个音时值不同，按各自时值输出"
 [why]
+t2 = "漏延音线：Breitkopf 后来的版本有，2 份演奏录制也不重弹；多数几处现代版也连"
+t3 = "漏延音线：Breitkopf 后来的版本和现代版的长音 G5 都连到 @1.5，和第 214 小节的 G6 一样"
 arp = "倚音用延音线连进和弦，照抄会弹两遍"
 st = "延音线跨了两行谱表，应用里只在同一行内接，放到同一行"
 one = "只有底本和别的版本不同，照法国初版和现代版"
