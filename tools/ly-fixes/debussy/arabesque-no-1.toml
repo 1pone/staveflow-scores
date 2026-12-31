@@ -1,0 +1,42 @@
+source = "ftp/DebussyC/L66/debussy_Arabesque_1/debussy_Arabesque_1.ly"
+out = "scores/debussy/arabesques/no-1.mxl"
+title = "Arabesque No. 1"
+composer = "Claude Debussy"
+rights = "Typeset by Keith OHara for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''e,8( cs e gs cs' gs e b,) |
+  e,8( b, e gs b gs e b,) |
+  e,8( cs e gs cs' gs e b,) |'''
+new = '''e,8( cs e gs cs' gs e cs) |
+  e,8( b, e gs b gs e b,) |
+  e,8( cs e gs cs' gs e cs) |'''
+why = "第 7、9 小节左手末音应为 C#3：独立录入和独立 MIDI 都是这样，结尾相同段落来源自己写的也是 cs"
+
+[[edit]]
+old = '''e,8( b, e gs cs' gs e b,) |
+  e,8( b, e gs b gs e b,) |
+  e,8( b, e gs cs' gs e b,) |'''
+new = '''e,8( cs e gs cs' gs e cs) |
+  e,8( b, e gs b gs e b,) |
+  e,8( cs e gs cs' gs e cs) |'''
+why = "第 77、79 小节左手第 2 个和末一个音应为 C#3：独立录入、MIDI 都是这样，和第 7、9 小节同一音型"
+
+[[edit]]
+old = '''e,8( b, e gs b gs e b) |
+  e,8( cs e gs cs' gs e cs) |
+  e,8( b, e gs b gs e b) |'''
+new = '''e,8( b, e gs b gs e b,) |
+  e,8( cs e gs cs' gs e cs) |
+  e,8( b, e gs b gs e b,) |'''
+why = "第 99、101 小节左手末音应为 B2（来源漏了低八度记号）：独立录入、MIDI 都是这样，和第 6 小节同一音型"
+
+[[tempo]]
+measure = 1
+quarter = 100
+[[tempo]]
+measure = 39
+quarter = 92
+[[tempo]]
+measure = 63
+quarter = 100

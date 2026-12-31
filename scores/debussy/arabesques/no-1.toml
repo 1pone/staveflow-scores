@@ -1,0 +1,22 @@
+title = "Arabesque No. 1"
+title_zh = "阿拉伯风格曲第 1 首 E大调"
+aliases = ["Arabesque No. 1", "Première Arabesque", "阿拉伯风格曲", "阿拉贝斯克"]
+level = 3
+license = "Public Domain"
+credit = "Keith OHara, Mutopia Project (Mutopia-2011/10/25-1777)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L66/debussy_Arabesque_1/debussy_Arabesque_1.ly"
+edition = "Durand & Fils, Paris 1904"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致",
+    "和 DCMLab debussy_deux_arabesques 的独立录入逐小节比较起音：只有第 54、60、97 小节不同。第 54 小节该录入低音是 B（本谱 D，独立 MIDI 同本谱，低音线 B–D–E 通到第 55 小节）；第 60 小节该录入把左手 B2+A3 放在第 2 拍（本谱第 3 拍，和右手内声部换到 D#4 的和声变化同时，独立 MIDI 同本谱）；第 97 小节最后一个音该录入是 C#5（本谱 B4，独立 MIDI 和第 98 小节同一音型都是 B4）。都保留来源",
+    "和另一份独立 MIDI（drengskapur/midi-classical-music）逐音比较：第 39 小节它重弹了连音的 E5（独立录入连着）；第 41 小节它左手是 E3（本谱和独立录入是 G#3）；第 106 小节它最高声部是 B6（本谱和独立录入是 E6）；其余是长音时值。都保留来源",
+    "没有对照印刷谱图像",
+    "演奏顺序 1–107，没有反复",
+    "用 Staveflow 渲染看过第 49–52、82–83、105–107 小节等处",
+]
+changes = [
+    "第 7、9 小节左手末音改为 C#3；第 77、79 小节左手第 2 个和末一个音改为 C#3；第 99、101 小节左手末音改为 B2：独立录入和独立 MIDI 都是这样，曲中相同音型也一致",
+    "速度按常见演奏取四分音符 = 100，第 39 小节（Tempo rubato）92，第 63 小节起 100；来源只有文字",
+]
+issues = []
