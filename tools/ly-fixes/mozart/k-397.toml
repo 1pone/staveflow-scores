@@ -1,0 +1,15 @@
+source = "ftp/MozartWA/KV397/Fantasia/Fantasia.ly"
+out = "scores/mozart/other-works/k-397.mxl"
+title = "Fantasia in D minor, K. 397"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Andrés Necochea for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''r16^\presto a-2[ c!-4  b a g f!-3 e d-1]'''
+new = '''r16^\presto a-2[ c!-4  bes a g f!-3 e d-1]'''
+why = "第 33 小节第一串下行音阶里是 Bb5：同一段后面几组来源自己写的都是 bes，另一份录入也是 Bb"
+
+[[edit]]
+old = '''b8_4 fis_5 g_3 f_4'''
+new = '''bes8_4 fis_5 g_3 f_4'''
+why = "第 42 小节开头左手是 Bb3：g 小调和弦，另一份录入也是 Bb"

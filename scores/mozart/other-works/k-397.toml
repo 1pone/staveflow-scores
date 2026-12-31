@@ -1,0 +1,20 @@
+title = "Fantasia in D minor, K. 397"
+title_zh = "d小调幻想曲 K. 397"
+aliases = ["Fantasia in D minor", "Fantasie d-Moll", "莫扎特幻想曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Andrés Necochea, Mutopia Project (Mutopia-2015/07/09-2034)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV397/Fantasia/Fantasia.ly"
+edition = "Mozart Album: Zongorára, Zeneműkiadó, Budapest 1951（来源所注；结尾几小节是后人补完的通行版本）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 比较：改音之前音高和起点全部一致，改音之后只差下面两处",
+    "和 huggingface drengskapur/midi-classical-music 的另一份录入按音高顺序比较（它是带琶音和演奏时值的 MIDI，只能比音高和先后）：除下面两处外，差别是琶音、颤音写开和它多走的反复",
+    "演奏顺序：第三段两次反复，第二个反复有两个房子",
+    "用 Staveflow 渲染看过开头和靠后的一处",
+]
+changes = [
+    "第 33 小节第一串下行音阶 B5 改为 Bb5：另一份录入是 Bb，同一段后面几组来源自己写的也是 bes",
+    "第 42 小节开头左手 B3 改为 Bb3：g 小调和弦，另一份录入是 Bb",
+]
+issues = []
