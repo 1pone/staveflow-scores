@@ -1,0 +1,21 @@
+out = "etudes/op-10-no-09"
+title = "Etude in F minor, Op. 10 No. 9"
+title_zh = "F小调练习曲 Op. 10 No. 9"
+level = 4
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+fix = [
+  { bar = 28, hand = "RH", at = 0, note = "Bb5", to = "Bb6", why = "@v" },
+  { bar = 28, hand = "RH", at = 0, note = "Bb4", to = "Bb5", why = "@v" },
+  { bar = 28, hand = "RH", at = 0.25, note = "C6", to = "C7", why = "@v" },
+  { bar = 28, hand = "RH", at = 0.25, note = "C5", to = "C6", why = "@v" },
+  { bar = 28, hand = "RH", at = 0.5, note = "Db6", to = "Db7", why = "@v" },
+  { bar = 28, hand = "RH", at = 0.5, note = "Db5", to = "Db6", why = "@v" },
+]
+checks = [
+  "和德国初版（Kistner）的录入、Mutopia 的 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高；差异逐条看过：和 Mutopia 版只有第 28 小节开头不同；第 20、27、65 小节个别音 MIDI 不同，照两种版本",
+  "曲内相近小节互查过",
+  "用 Staveflow 渲染看过开头、第 27–29 小节和结尾",
+]
+[why]
+v = "8va 早收了一小节：上一小节的半音上行应接着向上；两种初版记在低八度，Mutopia 版和 MIDI 都高八度"

@@ -1,0 +1,19 @@
+title = "Etude in F minor, Op. 10 No. 9"
+title_zh = "F小调练习曲 Op. 10 No. 9"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/010-1b-Sm-009.krn"
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Kistner）的录入、Mutopia 的 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高；差异逐条看过：和 Mutopia 版只有第 28 小节开头不同；第 20、27、65 小节个别音 MIDI 不同，照两种版本",
+    "曲内相近小节互查过",
+    "用 Staveflow 渲染看过开头、第 27–29 小节和结尾",
+]
+changes = [
+    "第 28 小节右手 @0 Bb5 改为 Bb6；右手 @0 Bb4 改为 Bb5；右手 @0.25 C6 改为 C7；右手 @0.25 C5 改为 C6；右手 @0.5 Db6 改为 Db7；右手 @0.5 Db5 改为 Db6：8va 早收了一小节：上一小节的半音上行应接着向上；两种初版记在低八度，Mutopia 版和 MIDI 都高八度",
+]
+issues = []
