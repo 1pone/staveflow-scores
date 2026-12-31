@@ -23,16 +23,22 @@ fix = [
   { bar = 89, hand = "LH", at = 2, add = "C#4", dur = 1, why = "@c" },
   { bar = 101, hand = "LH", at = 0, add = "G#2", dur = 1, why = "@p" },
   { bar = 101, hand = "LH", at = 0, add = "E3", dur = 1, why = "@p" },
+  { bar = 94, hand = "RH", at = 0.75, note = "F#4", to = "E4", why = "@s" },
+  { bar = 94, hand = "RH", at = 0.75, note = "G#4", to = "F#4", why = "@s" },
+  { bar = 94, hand = "RH", at = 1, note = "F#4", to = "E4", why = "@s" },
+  { bar = 94, hand = "RH", at = 1, note = "G#4", to = "F#4", why = "@s" },
 ]
 checks = [
   "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、ksnortum 的现代版 LilyPond 核对，它们只用来核对",
   "第 71 小节右手照两个初版和 ksnortum 版的升 A（Mikuli 版录入是还原 A，第 87 小节它也是升 A）",
   "全曲没有反复记号",
   "第 127–129 小节左手照德国初版和 ksnortum 版（法国初版和 Mikuli 版每个和弦多一个升 C4）",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
   "用 Staveflow 渲染看过第 53–54 小节",
 ]
 
 [why]
+s = "两个初版重复了上一小节的音；相同的第 78 小节各版都是 E4、升 F4，Mikuli 版和现代版这里也是，低音下行一度时右手跟着下行"
 c = "法国初版和 Mikuli 版有升 C4，德国初版在相同的第 73 小节也有"
 p = "法国初版和 Mikuli 版这一拍是完整和弦，和第 5 小节同一乐句一致"
 t = "法国初版和现代版这两个音都连到第 4 小节，德国初版的录入漏了延音线"

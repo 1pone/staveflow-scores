@@ -5,9 +5,12 @@ level = 3
 edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 fix = [
-  { line = 727, find = "[2f&]", replace = "[2f&", note = "第 93 小节左手 @1 的 F4 去掉前面的延音线", why = "这一小节第 1 拍是休止，前面没有音可以接，录入的延音线没有意义" },
+  { line = 727, find = "[2f&]", replace = ".", note = "第 92 小节左手的 F4 一直保持到第 95 小节，第 93 小节不重弹", why = "法国初版和 Mikuli 版是一个延续的长音，演奏录制也没有重弹" },
+  { line = 725, find = "4ryy\t4d 4A", replace = "2.f_\t4d 4A", why = "配合下一条" },
+  { bar = 55, hand = "LH", at = 0, note = "Ab3", to = "G3", why = "法国初版、Mikuli 版、演奏录制和相同的第 7、15、23 小节都是 G3，只有德国初版和一份现代版是降 A3" },
 ]
 checks = [
   "和法国初版（Schlesinger）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
-  "音高上和现代版的实质差异只有第 55 小节第 1 拍左手：两个初版都是降 A3，现代版是 G3（第 7、15、23 等相似小节也是 G3）。初版一致，照初版",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "和 MAESTRO 数据集里的 1 份钢琴家演奏录制对齐比较，它只作旁证",
 ]
