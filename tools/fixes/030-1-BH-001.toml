@@ -1,0 +1,19 @@
+out = "mazurkas/op-30-no-1"
+title = "Mazurka in C minor, Op. 30 No. 1"
+title_zh = "c小调玛祖卡 Op. 30 No. 1"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 112 }
+changes = ["速度：来源只有 Allegretto non tanto，按常见演奏取 ♩=112"]
+fix = [
+  { bar = 7, hand = "RH", at = 0, add = "Eb4", dur = 1, why = "法国初版和现代版第 1 拍有降 E4" },
+  { line = 192, find = "[<4B\\", replace = "[<4B-\\", note = "第 24 小节第 3 拍 B3 改为降 B3", why = "@bb" },
+  { line = 198, find = "4B]", replace = "4B-]", note = "第 25 小节延过来的 B3 同样改为降 B3", why = "@bb" },
+]
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+]
+
+[why]
+bb = "两个初版都漏降号（同小节前面的还原 B 影响到这里）：低音还原 E 上的减七和弦应为降 B，现代版也是降 B"

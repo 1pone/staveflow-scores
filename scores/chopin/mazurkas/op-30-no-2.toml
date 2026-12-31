@@ -1,0 +1,20 @@
+title = "Mazurka in B minor, Op. 30 No. 2"
+title_zh = "b小调玛祖卡 Op. 30 No. 2"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/030-1-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "第 31、63 小节左手照德国初版的升 E（法国初版是还原 E，现代版是升 E）",
+]
+changes = [
+    "第 28 小节左手 @1 去掉 C#4：法国初版和现代版这一拍没有升 C4，相似的第 52 小节也没有",
+    "第 51 小节右手 @0 G4 改为 G#4：法国初版和现代版是升 G4，相似的第 27 小节也是",
+    "速度：来源只有 Vivace，按常见演奏取 ♩=152",
+]
+issues = []

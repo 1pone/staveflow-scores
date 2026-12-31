@@ -1,0 +1,16 @@
+out = "mazurkas/op-30-no-2"
+title = "Mazurka in B minor, Op. 30 No. 2"
+title_zh = "b小调玛祖卡 Op. 30 No. 2"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 152 }
+changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=152"]
+fix = [
+  { bar = 28, hand = "LH", at = 1, note = "C#4", to = "", why = "法国初版和现代版这一拍没有升 C4，相似的第 52 小节也没有" },
+  { bar = 51, hand = "RH", at = 0, note = "G4", to = "G#4", why = "法国初版和现代版是升 G4，相似的第 27 小节也是" },
+]
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+  "第 31、63 小节左手照德国初版的升 E（法国初版是还原 E，现代版是升 E）",
+]
