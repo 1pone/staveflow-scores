@@ -53,6 +53,12 @@ def recip(tok):
     return base * (2 - F(1, 2 ** dots)), base, dots
 
 
+def undot(dur):
+    """能写成一个附点音符的时值 → 去掉附点；别的原样。"""
+    base = dur * F(2, 3)
+    return base if base in (2, 4) or base.numerator == 1 and base.denominator & (base.denominator - 1) == 0 else dur
+
+
 def shape(base):
     """时值（不含附点）→ (几分音符, 连音的 实际:正常)。"""
     whole = F(4) / base
@@ -135,9 +141,19 @@ class Krn:
                 j = next(j for j in range(i + 1, len(self.text)) if self.text[j][:1] not in '!*' and self.text[j].split('\t')[col] != '.')
                 c = self.text[j].split('\t')
                 old, new = c[col], m[1]
-                if n:
-                    parts = old.split(' ')
+                parts = old.split(' ')
+                several = re.findall(r':n=(\d+):s=([^:]*)', t)
+                name = lambda p: re.sub('[^A-Ga-g]', '', p)
+                same = [i for i, p in enumerate(parts) if name(p) == name(new)]
+                if len(several) > 1:  # 一行里更正了几个音
+                    for i, v in several:
+                        parts[int(i) - 1] = v
+                    new = ' '.join(p for p in parts if p)
+                elif n:
                     parts[int(n[1]) - 1:int(n[1])] = [new] if new else []
+                    new = ' '.join(parts)
+                elif len(parts) > 1 and ' ' not in new and len(same) == 1:  # 没写第几个，只给了和弦里的一个音：别的音不动
+                    parts[same[0]] = new
                     new = ' '.join(parts)
                 c[col] = new
                 self.text[j] = '\t'.join(c)
@@ -176,7 +192,7 @@ class Krn:
                     n.dur = t - span - n.start
                     if n.dur <= 0:
                         sys.exit(f'前面的音不够长：{x}')
-                    base = n.dur * F(2, 3) if (n.dur * F(2, 3)).numerator == 1 or n.dur in (3, 6) else n.dur
+                    base = undot(n.dur)
                     n.dots, (n.type, n.tm) = int(base != n.dur), shape(base)
                     n.pitches = [(p[0], p[1], None, n.dur) for p in n.pitches]
             for i, n in enumerate(run):
@@ -208,7 +224,7 @@ class Krn:
                 n.rest, n.pitches = False, [(q, None, None, n.dur)]
             else:
                 n = Note()
-                base = dur * F(2, 3) if (dur * F(2, 3)).numerator == 1 or dur == 3 or dur == 6 else dur
+                base = undot(dur)
                 n.start, n.line, n.staff, n.grace, n.slash, n.dur = t, bar.line, st, False, False, dur
                 n.voice = max([m.voice for m in bar.notes if m.staff == st], default=0) + 1
                 n.dots = int(base != dur)
@@ -250,7 +266,7 @@ class Krn:
             return say(f'{"倚音 " if n.grace else ""}{x["note"]} 改为 {x["to"]}')
         if 'dur' in x:
             dur = F(x['dur']).limit_denominator(5000)
-            base = dur * F(2, 3) if (dur * F(2, 3)).numerator == 1 or dur == 3 or dur == 6 else dur
+            base = undot(dur)
             if len(n.pitches) == 1:
                 n.dur, n.dots = dur, int(base != dur)
                 n.type, n.tm = shape(base)

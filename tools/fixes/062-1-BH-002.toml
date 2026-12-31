@@ -1,0 +1,49 @@
+out = "nocturnes/op-62-no-2"
+title = "Nocturne in E major, Op. 62 No. 2"
+title_zh = "E大调夜曲 Op. 62 No. 2"
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1846（德国初版）"
+status = "checked"
+tempo = { 0 = 60, 40 = 72, 58 = 60 }
+changes = ["速度：来源只有 Lento，按常见演奏取 ♩=60，第 40 小节 agitato 起 72，第 58 小节 in tempo 起回到 60"]
+fix = [
+  { bar = 5, hand = "LH", at = 2, note = "D#4", to = "D4", why = "@v" },
+  { bar = 14, hand = "LH", at = 1, note = "A3", to = "A#3", why = "@v" },
+  { bar = 14, hand = "RH", at = 2, note = "A4", to = "A#4", why = "@v" },
+  { bar = 20, hand = "LH", at = 1, note = "A3", to = "A#3", why = "@v" },
+  { bar = 25, hand = "RH", at = 2.889, note = "B5", to = "F#6", why = "法国初版和现代版都是 F#6，上行、下行经过同样的音" },
+  { line = 476, find = "2g# 2e 2G#)", replace = "2.g# 2.e 2.G#)", note = "右手 @0 的和弦由 2 拍改为 3 拍", why = "漏附点：法国初版和现代版都是 3 拍，第 71 小节也是" },
+  { line = 483, find = "4ryy", replace = ".", note = "右手 @2 去掉隐藏的休止", why = "配合上一条" },
+  { line = 620, find = "16e>KL]", replace = "16e>KL", note = "左手 @0 E4 前面没有延音线", why = "前一小节没有 E4；法国初版没有" },
+  { bar = 40, hand = "LH", at = 3.75, note = "B3", to = "B#3", why = "法国初版和现代版都是 B#；同一小节右手也是 B#" },
+  { bar = 43, hand = "RH", at = 1, note = "A4", to = "A#4", why = "@v" },
+  { bar = 43, hand = "RH", at = 1.25, note = "C##4", to = "C#4", why = "@v" },
+  { bar = 43, hand = "RH", at = 1.75, note = "A4", to = "A#4", why = "@v" },
+  { bar = 43, hand = "RH", at = 1.75, note = "C##4", to = "C#4", why = "@v" },
+  { bar = 43, hand = "LH", at = 2.5, note = "A3", to = "A#3", why = "@v" },
+  { bar = 43, hand = "LH", at = 3.25, note = "E#3", to = "E3", why = "@v" },
+  { bar = 43, hand = "RH", at = 3.25, add = "A#4", dur = 0.5, why = "@m" },
+  { bar = 43, hand = "RH", at = 3.25, add = "C#4", dur = 0.5, why = "@m" },
+  { bar = 43, hand = "RH", at = 3.75, add = "A#4", dur = 0.25, why = "@m" },
+  { bar = 43, hand = "RH", at = 3.75, add = "F##4", dur = 0.25, why = "@m" },
+  { bar = 43, hand = "RH", at = 3.75, add = "C#4", dur = 0.25, why = "@m" },
+  { bar = 44, hand = "LH", at = 2.5, note = "F##3", to = "F#3", grace = true, why = "初版没有印临时记号，重升是录入者推的；法国初版、现代版和 MIDI 都是 F#" },
+  { bar = 71, hand = "LH", at = 0, add = "D#3", dur = 1, why = "法国初版和现代版都有；第 33 小节同一处也有这个加长的 D#3" },
+  { bar = 77, hand = "LH", at = 3, note = "B#1", to = "B1", why = "初版没有印临时记号，升号是录入者推的；法国初版印了还原号，现代版和 MIDI 也是 B" },
+  { bar = 77, hand = "LH", at = 3.25, note = "B#2", to = "B2", why = "漏还原号：前一个音是 B1，和右手的 D#4、A3 合成 B7 和弦；现代版也是 B2" },
+  { bar = 80, hand = "LH", at = 2, note = "E3", to = "", hide = true, why = "改成另一个声部的二分音符，见下一条" },
+  { bar = 80, hand = "LH", at = 2, add = "E3", dur = 2, why = "法国初版和现代版都是二分音符" },
+  { bar = 81, hand = "RH", at = 1, note = "B3", dur = 3, why = "漏附点：法国初版和现代版都是 3 拍" },
+]
+checks = [
+  "和法国初版（Brandus）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum 的现代版、人工录入的 MIDI 逐音比较",
+  "两种初版一致、只有现代版不同的地方照初版：第 49 小节 @0 右手没有 C4，第 75 小节 @3.875 右手 B#3（现代版 B3；同一小节 @2 已经是 B#3 到 C#4）",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 25、40、43–44、77、80–81 小节",
+]
+[why]
+v = "漏升降号：法国初版、现代版和 MIDI 都是这样"
+m = "德国初版这里没有录到这组后半拍的和弦：法国初版和现代版都有，和前面每拍的伴奏型一样"
+[allow]
+764 = "C#4 和 B3 的时值本来就不同"

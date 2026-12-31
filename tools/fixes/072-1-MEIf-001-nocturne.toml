@@ -1,0 +1,13 @@
+out = "nocturnes/op-72-no-1"
+title = "Nocturne in E minor, Op. 72 No. 1 (Op. posth.)"
+title_zh = "e小调夜曲 Op. 72 No. 1（遗作）"
+level = 4
+edition = "J. Meissonnier Fils, Paris 1855（法国初版）"
+status = "checked"
+checks = [
+  "来源只有这一种初版；和 Mutopia 的现代版、人工录入的 MIDI 逐音比较，差异逐条看过",
+  "现代版和初版不同、MIDI 和初版一致的地方照初版：第 19 小节 @2.333 左手 B2（现代版 E3），第 40 小节 @2 E2（现代版 G2），第 41 小节 @0 B1（现代版 D#2）",
+  "第 13、42 小节右手中间的 G4 照初版用延音线连着（现代版重弹三次）",
+  "用 check.py --twins 找出曲中相近的小节互相核对",
+  "用 Staveflow 渲染看过第 1、12、23–24、36–37、55–56 小节",
+]
