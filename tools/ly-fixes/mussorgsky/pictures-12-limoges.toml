@@ -1,0 +1,30 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-12-limoges.mxl"
+title = "Pictures at an Exhibition: The Market at Limoges"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 116
+
+[[tempo]]
+measure = 37
+quarter = 80
+
+[[edit]]
+old = """a-. b-. bf-. cs-."""
+new = """a-. b-. bs-. cs-."""
+why = "第 13 小节左手第 3 拍的半音阶：来源写成 B♭，Bessel 初版是 B♯；第 15 小节的平行句也是 B–C♯–C𝄪–D♯ 一路上行，独立 MIDI 同"
+
+[[edit]]
+old = """| <ef g>16 q q q <g bf> q q q bf' ( af <d, e>8-. ) bf16 ( cf <ef f>8-. )
+  |
+  <<
+    { cf16 ( bf )"""
+new = """| <ef g>16 q q q <g bf> q q q bf ( af <d, e>8-. ) bf16 ( cf <ef f>8-. )
+  |
+  <<
+    { cf'16 ( bf )"""
+why = "第 35 小节左手后两拍来源高了一个八度（和右手撞在同一组音上）：Bessel 初版、第 34 小节的平行写法和独立 MIDI 都是低八度；下一小节开头相应补回八度记号，使第 36 小节不变"

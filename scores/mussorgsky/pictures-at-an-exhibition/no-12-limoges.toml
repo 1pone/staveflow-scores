@@ -1,0 +1,24 @@
+title = "Pictures at an Exhibition: The Market at Limoges"
+title_zh = "图画展览会：利摩日市场"
+aliases = ["Limoges. Le marché", "La grande nouvelle", "利摩日的市场", "利莫日市场", "Лимож. Рынок", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按起音顺序比较：它有些段落整体高八度、装饰和重复音记法不同，没有逐处对到一致；它支持第 13、35 小节修正后的音",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲 40 小节的音：第 13、35 小节来源笔误，已改；其余除 issues 所列外一致",
+    "用 Staveflow 渲染看过第 37 小节开头",
+]
+changes = [
+    "第 13 小节左手第 3 拍第 3 个音 B♭ 改为 B♯",
+    "第 35 小节左手第 3、4 拍降低八度",
+    "速度：四分音符 = 116，Meno mosso（第 37 小节起）80（来源的 MIDI 版全曲 108）",
+]
+issues = [
+    "第 27 小节第 1 拍左手：初版是 D–F，来源和独立 MIDI 是 E♭–G（同第 2 小节），照来源",
+    "第 15 小节左手末组的 F♯：初版漏印升号，照来源",
+]
