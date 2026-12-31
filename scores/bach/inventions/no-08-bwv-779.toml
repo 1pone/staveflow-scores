@@ -10,7 +10,7 @@ status = "checked"
 checks = [
     "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点、音高、时值一致",
     "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：起点和音高全部一致",
-    "和 madrisan/open-scores 的 LilyPond 录入及 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）核对过：上面的不同逐处对照过，其余差异是装饰音奏法",
+    "和 madrisan/open-scores 的 LilyPond 录入及 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）比较过",
     "演奏顺序和反复核对过",
     "用 Staveflow 渲染看过开头",
 ]

@@ -9,8 +9,9 @@ edition = "Bach-Gesellschaft 版"
 status = "checked"
 checks = [
     "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点、音高、时值一致",
-    "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：起点和音高全部一致",
-    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）核对过：上面的不同逐处对照过，其余差异是装饰音奏法",
+    "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：不同之处的结论见下一条",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）比较过",
+    "对照 Bach-Gesellschaft 全集第 3 卷（1853，Badische Landesbibliothek 扫描）的结论。第 15 小节一个 G4 的时值记法不同（两个声部落在同一个键上），起点和音高一致",
     "演奏顺序和反复核对过",
     "用 Staveflow 渲染看过开头",
 ]

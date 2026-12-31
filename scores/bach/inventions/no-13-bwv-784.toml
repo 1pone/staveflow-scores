@@ -8,13 +8,15 @@ source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b
 edition = "Bach-Gesellschaft 版"
 status = "checked"
 checks = [
-    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点、音高、时值一致",
-    "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：第 15 小节 @0.5 右手这里和 madrisan 都是 A5（Humdrum 为 G#5）",
-    "和 madrisan/open-scores 的 LilyPond 录入及 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）核对过：上面的不同逐处对照过，其余差异是装饰音奏法",
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除下面改过的一处外，起点、音高、时值一致",
+    "和 KernScores 的 Humdrum 录入（只用于比较）逐音比较：不同之处的结论见下一条",
+    "和 madrisan/open-scores 的 LilyPond 录入及 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）比较过",
+    "对照 Bach-Gesellschaft 全集第 3 卷（1853，Badische Landesbibliothek 扫描）的结论。第 15 小节 @0.5 右手来源原作还原 A5：印刷谱印有降号，和左手的降 A、第 14 小节的降 B 构成模进，Humdrum 录入的 G# 与之同音，已改为 Ab5（madrisan 录入的 A5 不采用）",
     "演奏顺序和反复核对过",
     "用 Staveflow 渲染看过开头",
 ]
 changes = [
+    "第 15 小节第 1 拍右手第三个十六分音符由 A5 改为降 A5（依据 Bach-Gesellschaft 第 3 卷印刷谱）",
     "速度取四分音符 = 80（来源未给出可用的演奏速度，按常见演奏取近似值）",
 ]
 issues = []

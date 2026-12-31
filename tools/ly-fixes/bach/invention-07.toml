@@ -7,3 +7,8 @@ rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
 [[tempo]]
 measure = 1
 quarter = 72
+
+[[edit]]
+old = "fis[ e fis a]  d[ a g fis]"
+new = "fis[ e fis a]  dis[ a g fis]"
+why = "第 16 小节第 4 拍右手第一个十六分音符应为 D#5：Bach-Gesellschaft 第 3 卷（1853）印有升号，低音持续 B 上是属和弦"

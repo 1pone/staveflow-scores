@@ -7,3 +7,8 @@ rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
 [[tempo]]
 measure = 1
 quarter = 80
+
+[[edit]]
+old = "r16  f'[ a f]  d["
+new = "r16  f'[ aes f]  d["
+why = "第 15 小节第 1 拍右手第三个十六分音符应为降 A：Bach-Gesellschaft 第 3 卷（1853）印有降号，和同小节左手的降 A、第 14 小节的降 B 构成模进"
