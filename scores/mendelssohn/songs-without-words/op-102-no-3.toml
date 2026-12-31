@@ -9,7 +9,9 @@ edition = "Breitkopf & Härtel, Leipzig"
 status = "draft"
 checks = [
     "对照 Peters 版印刷谱（6420，波兰国家图书馆扫描件，第 45 首）逐小节通读全曲音高和时值",
-    "没有用独立的电子录入比较过；没有用 Staveflow 渲染看过",
+    "两处改动另对照 Simrock 版（Bonn，版号 6526，巴伐利亚州立图书馆藏本 bsb11152223）：和 Peters 版相同",
+    "用 Staveflow 渲染看过第 22–24、54–57 小节",
+    "没有用独立的电子录入比较过",
 ]
 changes = [
     "补上来源漏掉的第 54 小节（Peters 版）",
@@ -17,5 +19,5 @@ changes = [
     "速度取四分音符 = 180（附点四分 = 120，谱上标 Presto）",
 ]
 issues = [
-    "两处改动只以 Peters 版为据，没有查来源所依据的 Breitkopf 版",
+    "没有找到独立录入的 MIDI / MusicXML / kern，没做逐音比较",
 ]
