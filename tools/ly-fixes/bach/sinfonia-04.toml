@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV790/bwv790/bwv790.ly"
+out = "scores/bach/sinfonias/no-04-bwv-790.mxl"
+title = "Sinfonia No. 4 in D minor, BWV 790"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 60
