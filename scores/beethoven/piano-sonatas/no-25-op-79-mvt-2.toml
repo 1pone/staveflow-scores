@@ -1,0 +1,21 @@
+title = "Piano Sonata No. 25, Op. 79 – II. Andante"
+title_zh = "第25号钢琴奏鸣曲 Op. 79 第二乐章"
+aliases = []
+level = 4
+license = "Public Domain"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2007/04/15-956)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O79/LVB_Sonate_79_2/LVB_Sonate_79_2.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI 比较：一致",
+    "拿全集版扫描件（巴伐利亚州立图书馆 bsb00042386，第 5–6 页，扫描页 9–10）把全曲逐小节通读了一遍（音高和时值；连线、力度没有逐个核对）",
+    "和 craigsapp/beethoven-piano-sonatas（仅用于比较）逐音比较：34 小节中 33 小节一致；第 20 小节扫描件是 G3，与来源一致",
+]
+changes = [
+    "第 11 小节最后一个音 A4 改为 A♭4",
+    "第 12 小节倚音后的主音 F4 改为 F5",
+    "第 20 小节 B4 改为 B♭4，其后两个 C4 改为 C#4",
+    "速度沿用来源的四分音符 = 72（扫描件只有 Andante）",
+]
+issues = ["第 13、14 小节的颤音记号没有弹出来"]

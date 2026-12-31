@@ -1,0 +1,22 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O79/LVB_Sonate_79_2/LVB_Sonate_79_2.ly"
+out = "scores/beethoven/piano-sonatas/no-25-op-79-mvt-2.mxl"
+title = "Piano Sonata No. 25 in G major, Op. 79 – II. Andante"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
+
+# 以下均照旧全集版扫描件（bsb00042386）
+[[edit]]
+old = "g' bes'4 a'8)"
+new = "g' bes'4 aes'8)"
+why = "第 11 小节最后一个音前没有还原号，是 A♭4"
+
+[[edit]]
+old = '''\acciaccatura f'16 f'8( ees'' '''
+new = '''\acciaccatura f'16 f''8( ees'' '''
+why = "第 12 小节倚音 F4 后的主音是 F5"
+
+[[edit]]
+old = "<cis' b'>8) << { g'8.( bes'16 a' g') } \\\\ { c'4 c'8 } >>"
+new = "<cis' bes'>8) << { g'8.( bes'16 a' g') } \\\\ { cis'4 cis'8 } >>"
+why = "第 20 小节第 3 拍是 B♭4，之后下声部的 C4 仍受本小节升号影响，是 C#4"

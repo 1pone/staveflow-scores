@@ -1,0 +1,6 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O79/LVB_Sonate_79_3/LVB_Sonate_79_3.ly"
+out = "scores/beethoven/piano-sonatas/no-25-op-79-mvt-3.mxl"
+title = "Piano Sonata No. 25 in G major, Op. 79 – III. Vivace"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. Public Domain"
