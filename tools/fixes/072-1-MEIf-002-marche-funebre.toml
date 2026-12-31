@@ -1,0 +1,27 @@
+out = "other-works/marche-funebre-op-72-2"
+title = "Marche funèbre in C minor, Op. 72 No. 2"
+title_zh = "c小调葬礼进行曲 Op. 72 No. 2"
+aliases = ["Funeral March", "葬礼进行曲", "送葬进行曲"]
+level = 3
+edition = "J. Meissonnier fils, Paris（法国初版，遗作）"
+status = "checked"
+tempo = { 1 = 84 }
+changes = ["速度：按原版标记 ♩=84"]
+checks = [
+  "对照公版扫描从头到尾逐小节通读",
+  "和德国初版（Schlesinger）逐音比较：只有第 9、17、41、57 小节一个和弦内音的时值写法不同",
+  "第 10、68 小节两种初版左手只弹第一拍、后面休止（扫描的现代版和第 18、26 小节一样接着弹节奏型）；第 39 小节两种初版左手是均分八分音符（扫描版是附点）：照初版",
+  "没有用演奏录音对照",
+]
+issues = []
+fix = [
+  { line = 138, find = "N[<8.e-L", replace = "<8.e-L", why = "@slur" },
+  { line = 142, find = "4e-N]", replace = "4e-", why = "@slur" },
+  { line = 200, find = "N[<8.e-L", replace = "<8.e-L", why = "@slur" },
+  { line = 204, find = "4e-N]", replace = "4e-", why = "@slur" },
+  { line = 613, find = "N[<8.e-L", replace = "<8.e-L", why = "@slur" },
+  { line = 617, find = "4e-N]", replace = "4e-", why = "@slur" },
+]
+
+[why]
+slur = "这里是连线不是延音线（两个降 E 中间隔着别的音，扫描上是连线）"
