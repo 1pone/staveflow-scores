@@ -3,10 +3,12 @@ title = "Mazurka in F-sharp minor, Op. 59 No. 3"
 title_zh = "升f小调玛祖卡 Op. 59 No. 3"
 level = 5
 edition = "Stern, Berlin（初版）"
-status = "draft"
+status = "checked"
 tempo = { 1 = 180 }
 changes = ["速度：♩=180（和 Mikuli 版的标记一致）"]
 fix = [
+  { line = 1151, find = ".\t.\t12d#\t.", replace = "", why = "配合第 135 小节的改动" },
+  { line = 1153, find = ".\t.\t12bJ\t.", replace = "", why = "配合第 135 小节的改动" },
   { line = 105, find = "8b/J", replace = "8b#/J", note = "第 9 小节第 3 拍后半是升 B4", why = "@d" },
   { line = 194, find = "4E\\ 4d\\", replace = "4E\\ 4G#\\ 4d\\", note = "第 19 小节第 3 拍左手和弦有升 G3", why = "@d" },
   { line = 368, find = "4F#/ 4B/", replace = "4F#/ [4B/", note = "第 38、40、110 小节第 2、3 拍的 B3 是连音线", why = "@d" },
@@ -34,8 +36,27 @@ fix = [
   { line = 1201, find = "4FF#/", replace = "4BB/", note = "第 142 小节开头左手是 B2 和升 F3", why = "@d" },
   { line = 1238, find = "4c#\\", replace = "4ryy", note = "第 146 小节第 3 拍的升 C4 是八分音符", why = "@d" },
   { line = 1269, find = "4CC#", replace = "4FF#", note = "第 150 小节第 3 拍左手是升 F2 和升 C3", why = "@d" },
+  { line = 1150, find = "12a#X", replace = "8a#X", note = "第 135 小节第 3 拍右手是 A#4、B4 两个八分音符，下面是四分音符 D#4", why = "法国版和 Mikuli 版都是这样；相同的第 137 小节也是" },
+  { line = 1152, find = "8bJ\t.", replace = "8bJ\t8ryy", why = "配合上一条" },
+  { bar = 105, hand = "RH", at = 2.5, note = "B4", to = "B#4", why = "初版漏印升号：相同的第 1、9、33 小节都是升 B；Mikuli 版是升 B" },
+  { bar = 133, hand = "RH", at = 2, note = "B#3", to = "B3", why = "初版漏印还原号：这里是升 C 大属七和弦，B 下行解决到下一小节的升 A；Mikuli 版是还原 B" },
+  { bar = 138, hand = "LH", at = 1, note = "B2", to = "C#3", why = "初版误印：相同的第 72、82、136、140 小节都是升 C3，和右手的升 A、升 C 是同一个和弦；Mikuli 版是升 C3" },
+  { bar = 135, hand = "RH", at = 2, add = "D#4", dur = 1, why = "法国版和 Mikuli 版都是这样；相同的第 137 小节也是" },
 ]
-checks = ["和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 57–58 小节"]
+checks = [
+  "和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+  "全曲没有反复记号",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "第 145 小节右手 Mikuli 版是还原 A、还原 D，两种初版都是升 A、升 D，和第 85、143 小节一致。照初版",
+  "用 Staveflow 渲染看过第 57–58 小节",
+]
+
+[allow]
+277 = "来源的休止符漏写了 r，没有漏音"
+308 = "上下两个声部同一个音，来源只写了一个，没有漏音"
+320 = "来源的休止符漏写了 r，没有漏音"
+403 = "来源的休止符漏写了 r，没有漏音"
+406 = "来源的休止符漏写了 r，没有漏音"
 
 [why]
 d = "法国版和 Mikuli 版一致"

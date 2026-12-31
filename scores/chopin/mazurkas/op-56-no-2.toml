@@ -6,11 +6,12 @@ license = "CC BY 4.0"
 credit = "The Fryderyk Chopin Institute, chopinscores.org"
 source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/056-1-BH-002.krn"
 edition = "Breitkopf & Härtel, Leipzig（德国初版）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
     "演奏顺序：第 29–36 小节反复一次，和法国初版一致",
+    "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
     "用 Staveflow 渲染看过第 26 小节附近",
 ]
 changes = [

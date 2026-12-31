@@ -7,20 +7,19 @@ status = "checked"
 tempo = { 1 = 160 }
 changes = ["速度：来源只有 Vivace，按常见演奏取 ♩=160", "第 65–67 小节的长音升 F4 只保持到第 66 小节末（原谱跨到另一行谱表上多连半拍，程序接不上）"]
 fix = [
-  { line = 491, find = "2.f#\\N_<", replace = "2.f#\\N]<", why = "@x" },
-  { line = 502, find = "8f#>N]L 8F#", replace = "8F#>NL", why = "@x" },
   { line = 551, find = "4F#\\ 4FF#", replace = "4FF#", note = "第 73 小节第 2 拍低音只有升 F2", why = "德国初版和 Mikuli 版没有高八度的重复" },
   { line = 678, find = "(>16a#Jk", replace = "(>16g#Jk", note = "第 86 小节第 1 拍的十六分音符是升 G4，不带倚音", why = "德国初版和 Mikuli 版是升 G" },
   { line = 679, find = ".\t8qg#\t.", replace = "!\t!\t!", why = "配合上一条" },
   { line = 742, find = "2.B ", replace = "[2.B ", note = "第 93–94 小节左手的 B3 是连音线", why = "德国初版和 Mikuli 版连到第 94 小节" },
   { line = 750, find = "2B\t", replace = "2B]\t", why = "配合上一条" },
   { line = 806, find = "4bbb 4ddd# 4bb", replace = "4bb 4dd# 4b", note = "倒数第二个和弦右手是 B4、升 D5、B5", why = "法国版录入高了一个八度；德国初版和 Mikuli 版一致" },
+  { bar = 67, hand = "LH", at = 0, note = "F#4", staff = "RH", why = "从第 65 小节延续过来的长音，放在同一行谱表才能接上，不会重弹" },
 ]
 checks = [
   "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
   "全曲没有反复记号",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
   "用 Staveflow 渲染看过第 65–67 小节",
 ]
 
 [why]
-x = "跨行的延音线"

@@ -10,21 +10,32 @@ fix = [
   { line = 529, find = "4f# 4c#", replace = "4f## 4c#", note = "第 62 小节第 1 拍左手是重升 F4", why = "和右手同一拍的重升 F 一致，德国初版和 Mikuli 版也是" },
   { line = 324, find = "2G-<", replace = "4G-<", note = "第 36 小节的降 G3 只有一拍", why = "@g" },
   { line = 352, find = "2G-<", replace = "4G-<", note = "第 40 小节同上", why = "@g" },
-  { line = 326, find = "[[>2A-<", replace = "[>2A-<", note = "第 37 小节第 1 拍左手降 A3 重新弹", why = "@a" },
-  { line = 331, find = "4A-<]]", replace = "4A-<]", why = "@a" },
   { line = 572, find = "4g#", replace = "[4g#", note = "第 67 小节第 3 拍下声部的升 G4 连到下一小节第 1 个八分音符", why = "@c" },
   { line = 579, find = "8f#", replace = "8g#]", why = "@c" },
   { line = 593, find = "(<4c#", replace = "(<[4c#", note = "第 69 小节第 3 拍下声部的升 C4 连到下一小节第 1 个八分音符", why = "@c" },
   { line = 598, find = "8d#", replace = "8c#]", why = "@c" },
+  { bar = 36, hand = "RH", at = 1, note = "Ab3", tie = false, why = "@a" },
+  { bar = 37, hand = "RH", at = 0, note = "Ab3", staff = "LH", why = "@lh" },
+  { bar = 37, hand = "RH", at = 0, note = "Eb3", staff = "LH", why = "@lh" },
+  { bar = 37, hand = "RH", at = 0, note = "Ab2", staff = "LH", why = "@lh" },
+  { bar = 37, hand = "RH", at = 0, note = "Ab1", staff = "LH", why = "@lh" },
 ]
 checks = [
   "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
   "第 5–7 小节左手照法国版和 Mikuli 版（德国初版的录入低了八度或谱号不对）",
   "全曲没有反复记号",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
   "用 Staveflow 渲染看过第 67–70 小节",
 ]
 
+[allow]
+324 = "两个音的时值本来就不同"
+326 = "两个音的时值本来就不同"
+352 = "两个音的时值本来就不同"
+354 = "两个音的时值本来就不同"
+
 [why]
+lh = "来源把左手的和弦记在右手声部里；Mikuli 版这四个音都在左手"
 g = "德国初版和 Mikuli 版这个音只占一拍"
 a = "德国初版和 Mikuli 版在这一小节开头重新弹"
 c = "卡农声部：Mikuli 版扫描页和录入是连过小节线的音，不是重新弹的音"

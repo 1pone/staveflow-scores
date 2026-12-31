@@ -3,7 +3,7 @@ title = "Mazurka in C minor, Op. 56 No. 3"
 title_zh = "c小调玛祖卡 Op. 56 No. 3"
 level = 5
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "draft"
+status = "checked"
 tempo = { 1 = 120 }
 changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=120"]
 fix = [
@@ -41,8 +41,20 @@ fix = [
   { line = 1331, find = "4enX", replace = "4ryy", note = "第 192 小节第 1 拍右手没有还原 E4", why = "@d" },
   { line = 1396, find = "8dddX/)", replace = "8ddd-/)", note = "第 199 小节第 1 拍是降 D6", why = "@d" },
   { line = 1480, find = "4r\t2.C", replace = "4CC\t2.C", note = "第 209 小节开头有低音 C2", why = "@d" },
+  { bar = 16, hand = "RH", at = 1, note = "D4", tie = false, why = "德国初版和 Mikuli 版在第 17 小节开头重新弹 D4，第 41 小节也是" },
+  { bar = 100, hand = "LH", at = 1, note = "A3", to = "Ab3", why = "@aflat" },
+  { bar = 100, hand = "LH", at = 2, note = "A3", to = "Ab3", why = "@aflat" },
+  { bar = 136, hand = "LH", at = 2.5, note = "G#3", to = "G3", why = "初版漏印还原号：前一个音已经写成降 A，再写升 G 就是同一个键；Mikuli 版是还原 G" },
+  { bar = 198, hand = "RH", at = 0, note = "D5", to = "Db5", why = "初版漏印降号：相同的第 190 小节是降 D（德国初版和 Mikuli 版），Mikuli 版这里也是降 D" },
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 103–104 小节"]
+checks = [
+  "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+  "全曲没有反复记号",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "第 93 小节的还原 D：两种初版都是这样，Mikuli 版是降 D。照初版",
+  "用 Staveflow 渲染看过第 103–104 小节",
+]
 
 [why]
+aflat = "初版漏印降号：前后第 99、101 小节都是降 A，这里是解决到 F 小调的增六和弦（降 D、F、降 A、B）；Mikuli 版是降 A"
 d = "德国初版和 Mikuli 版一致"

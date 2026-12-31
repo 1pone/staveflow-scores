@@ -3,7 +3,7 @@ title = "Mazurka in B major, Op. 56 No. 1"
 title_zh = "B大调玛祖卡 Op. 56 No. 1"
 level = 5
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "draft"
+status = "checked"
 tempo = { 1 = 144 }
 changes = ["速度：来源只有 Allegro non tanto，取 Mikuli 版的 ♩=144"]
 fix = [
@@ -22,8 +22,15 @@ fix = [
   { line = 1630, find = "4aa# 4cc#", replace = "4aa#", note = "第 190 小节第 3 拍不重复弹升 C5", why = "@d" },
   { line = 1754, find = "4BB[<\t<8.BB[L", replace = "4BB<\t<8.BBL", note = "末小节低音 B2 在最后和弦上重新弹", why = "@t" },
   { line = 1756, find = "2BB] 2FF#]", replace = "2BB 2FF#]", why = "@t" },
+  { bar = 69, hand = "LH", at = 1, note = "A3", to = "Ab3", why = "初版这里没有印还原号，调号里就是降 A；和弦是降 A 大三和弦，同一段落的第 53 小节和 Mikuli 版都吻合" },
+  { bar = 194, hand = "RH", at = 0.75, note = "A#4", to = "A4", why = "初版漏印还原号：相同的第 186 小节是还原 A，低音 B 上是属七和弦；Mikuli 版是还原 A" },
 ]
-checks = ["和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对", "全曲没有反复记号", "用 Staveflow 渲染看过第 10 小节附近"]
+checks = [
+  "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+  "全曲没有反复记号",
+  "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+  "用 Staveflow 渲染看过第 10 小节附近",
+]
 
 [why]
 d = "德国初版和 Mikuli 版一致"

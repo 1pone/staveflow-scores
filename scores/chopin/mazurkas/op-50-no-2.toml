@@ -6,11 +6,13 @@ license = "CC BY 4.0"
 credit = "The Fryderyk Chopin Institute, chopinscores.org"
 source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/050-1a-Sm-002.krn"
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "和德国初版（Mechetti）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
     "演奏顺序：第 60–67、68–83 小节各反复一次，和德国初版一致",
+    "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
+    "第 71 小节右手的还原 A4：两种初版都写明还原号，左手是 F 大属七和弦；Mikuli 版是降 A。照初版",
     "用 Staveflow 渲染看过第 70 小节附近",
 ]
 changes = [
