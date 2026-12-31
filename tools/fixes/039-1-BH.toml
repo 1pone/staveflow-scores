@@ -7,13 +7,14 @@ edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 checks = [
   "和法国初版（Troupenas）的录入、ASAP 数据集的 MusicXML 逐音比较（没有这首的 Snortum 版和 MIDI），音高差异逐条看过，并和曲中重复的段落对照",
+  "第二个人复查过：和 MAESTRO 数据集里的 2 份钢琴家演奏录制对齐比较，补改了第 31、47、64、81、95、113、117、129、166、192–199、236–239、264、345、389、406、423、433、460、486–493 小节",
+  "第 197、241、491 小节左手低音两种初版都是单音，照初版（现代版是八度）；第 260、268 小节左手的 Db、第 62、404 小节左手的 F#4 有演奏录制支持，照初版",
   "转换前音数与来源逐音一致；渲染看过改动较多的段落",
 ]
 issues = []
 tempo = { 1 = 288, 155 = 264, 367 = 288, 448 = 264, 494 = 240, 573 = 288 }
 changes = [
   "速度：来源只有 Presto con fuoco、meno mosso、sostenuto、più lento 等文字，数值按常见演奏取近似值",
-  "和其他版本不同而照德国初版保留：第 192–199、236–243、486–493 小节左手低音是单音（法国初版和现代版另有或改为低一个八度）；第 64、406 小节右手第三拍没有另弹 C#4，第 460 小节和弦里没有 C#4；第 47、129、389 小节第二拍的起点；第 260、264、268 小节一份现代版多出的降号不采用",
 ]
 fix = [
   { bar = 36, hand = "LH", at = 0, note = "G#3", staff = "RH", why = "@s" },
@@ -45,8 +46,6 @@ fix = [
   { bar = 595, hand = "RH", at = 2, add = "E4", dur = 0.5, why = "法国初版和现代版都有，第 593、594 小节同一位置也是两个音" },
   { bar = 596, hand = "RH", at = 2.5, note = "E##4", to = "E4", why = "法国初版和现代版都是 E4；E## 和同时按的 F## 是同一个键，显然是印错" },
   { bar = 599, hand = "RH", at = 0, note = "D#4", to = "E4", why = "法国初版和现代版都是 E4，与第 597 小节同一和弦一致" },
-  { bar = 80, hand = "LH", at = 0, note = "F#3", tie = true, why = "@t" },
-  { bar = 422, hand = "LH", at = 0, note = "F#3", tie = true, why = "@t" },
   { bar = 123, hand = "LH", at = 0, note = "C#3", tie = true, why = "@t" },
   { bar = 133, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t" },
   { bar = 134, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t" },
@@ -55,10 +54,58 @@ fix = [
   { bar = 526, hand = "RH", at = 0, note = "C#4", tie = true, why = "@t" },
   { bar = 526, hand = "RH", at = 0, note = "D#4", tie = true, why = "@t" },
   { bar = 528, hand = "RH", at = 0, note = "D#4", tie = true, why = "@t" },
+  { bar = 95, hand = "LH", at = 2, note = "D#2", to = "D2", why = "@d2" },
+  { bar = 95, hand = "LH", at = 2, note = "D#3", to = "D3", why = "@d2" },
+  { bar = 433, hand = "LH", at = 2, note = "D#2", to = "D2", why = "@d2" },
+  { bar = 433, hand = "LH", at = 2, note = "D#3", to = "D3", why = "@d2" },
+  { bar = 264, hand = "RH", at = 1.5, note = "C6", to = "Cb6", why = "漏降号：同小节左手和前后各小节的这个声部都是 C♭；现代版和 2 份演奏录制都是 C♭6" },
+  { bar = 264, hand = "RH", at = 2.5, note = "C6", to = "Cb6", why = "漏降号：同小节左手和前后各小节的这个声部都是 C♭；现代版和 2 份演奏录制都是 C♭6" },
+  { bar = 345, hand = "LH", at = 0, note = "F#4", to = "F##4", why = "漏重升号：前后两小节和同一段落的第 337 小节都是 F##；现代版和 2 份演奏录制也是" },
+  { bar = 166, hand = "LH", at = 2, note = "Bb2", to = "Eb3", why = "法国初版、现代版和 2 份演奏录制都是 Eb2–Eb3 八度，和同一段落的第 298 小节一致" },
+  { bar = 117, hand = "RH", at = 0, note = "G#3", tie = true, why = "漏延音线：现代版和同一段落的第 35–36、377–378 小节都连，2 份演奏录制都不重弹" },
+  { bar = 64, hand = "RH", at = 2, add = "C#4", dur = 1, why = "@c4" },
+  { bar = 406, hand = "RH", at = 2, add = "C#4", dur = 1, why = "@c4" },
+  { bar = 460, hand = "RH", at = 1.5, add = "C#4", dur = 0.5, why = "@c4" },
+  { bar = 460, hand = "RH", at = 2, add = "C#4", dur = 1, why = "@c4" },
+  { bar = 192, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 193, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 194, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 195, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 198, hand = "LH", at = 0, add = "Eb1", dur = 3, why = "@low" },
+  { bar = 199, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 236, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 237, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 238, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 239, hand = "LH", at = 0, add = "Db1", dur = 3, why = "@low" },
+  { bar = 486, hand = "LH", at = 0, add = "E1", dur = 3, why = "@low" },
+  { bar = 487, hand = "LH", at = 0, add = "E1", dur = 3, why = "@low" },
+  { bar = 488, hand = "LH", at = 0, add = "E1", dur = 3, why = "@low" },
+  { bar = 489, hand = "LH", at = 0, add = "E1", dur = 3, why = "@low" },
+  { bar = 492, hand = "LH", at = 0, add = "F#1", dur = 3, why = "@low" },
+  { bar = 493, hand = "LH", at = 0, add = "E1", dur = 3, why = "@low" },
+  { line = 165, find = "8r\t8r", replace = "4r\t4r", note = "第 31 小节第二个八度移到第 2 拍后半拍", why = "@dot" },
+  { line = 166, find = "4E 4EE\t4ee 4e", replace = "8E 8EE\t8ee 8e", note = "同上，时值为八分音符", why = "@dot" },
+  { line = 229, find = "8r\t8r", replace = "4r\t4r", note = "第 47 小节第二个八度移到第 2 拍后半拍", why = "@dot" },
+  { line = 230, find = "4E 4EE\t4ee 4e", replace = "8E 8EE\t8ee 8e", note = "同上，时值为八分音符", why = "@dot" },
+  { line = 520, find = "8r\t8r", replace = "4r\t4r", note = "第 113 小节第二个八度移到第 2 拍后半拍", why = "@dot" },
+  { line = 521, find = "4E 4EE\t4ee 4e", replace = "8E 8EE\t8ee 8e", note = "同上，时值为八分音符", why = "@dot" },
+  { line = 581, find = "8r\t8r", replace = "4r\t4r", note = "第 129 小节第二个八度移到第 2 拍后半拍", why = "@dot" },
+  { line = 582, find = "4E 4EE\t4ee'< 4e'<", replace = "8E 8EE\t8ee'< 8e'<", note = "同上，时值为八分音符", why = "@dot" },
+  { line = 2014, find = "8r\t8r", replace = "4r\t4r", note = "第 389 小节第二个八度移到第 2 拍后半拍", why = "@dot" },
+  { line = 2015, find = "4E 4EE\t4ee 4e", replace = "8E 8EE\t8ee 8e", note = "同上，时值为八分音符", why = "@dot" },
+  { bar = 118, hand = "LH", at = 0, note = "G#3", staff = "RH", why = "@s" },
 ]
 
 [why]
+d2 = "漏还原号：右手前一拍刚印了还原 D；现代版和 2 份演奏录制都是还原 D"
+c4 = "法国初版和现代版都有，演奏录制里也弹"
+low = "法国初版、现代版和 2 份演奏录制都有低一个八度的音；德国初版同一句的后面几小节（如第 242–243 小节）也是八度"
+dot = "两种初版这一处写法不一：德国初版第 373 小节、法国初版第 47、129、389 小节是后半拍起的八分音符，其余写成第 2 拍起的四分音符；现代版六处全是八分音符，2 份演奏录制六处弹法也相同"
 s = "延音线从另一行谱表接过来的同一个音，放到一行谱表上才连得住"
 t = "法国初版和现代版都连，是持续音，德国初版漏了延音线"
 c = "法国初版和现代版都是 C 本位音（右手是 C 大三和弦）"
 d = "法国初版和现代版都是重升 C：第 551 小节同一和弦是重升，德国初版过小节线后漏印"
+
+[allow]
+988 = "几个音的时值本来就不同"
+1920 = "几个音的时值本来就不同"

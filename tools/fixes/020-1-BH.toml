@@ -7,6 +7,7 @@ edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 checks = [
   "和法国初版（Schlesinger）的录入、Knute Snortum 的 LilyPond 版、ASAP 数据集的 MusicXML、一份 MIDI 逐音比较，音高和延音线差异逐条看过，并和曲中重复的段落对照",
+  "第二个人复查过：和 MAESTRO 数据集里的 3 份钢琴家演奏录制对齐比较，补改了第 3、56、70、176、187、243、256、292、370、388、451、539、556、599 小节；第 29、149、265、413、529 小节的 G4 恢复初版的重弹（两种初版和 3 份演奏录制都如此，两份现代版连着）",
   "转换前音数与来源核对过；渲染看过开头、中段开头和尾声前的段落",
 ]
 issues = []
@@ -34,11 +35,6 @@ fix = [
   { bar = 261, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
   { bar = 409, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
   { bar = 525, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
-  { bar = 28, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
-  { bar = 148, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
-  { bar = 264, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
-  { bar = 412, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
-  { bar = 528, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
   { bar = 29, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
   { bar = 149, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
   { bar = 265, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
@@ -82,9 +78,33 @@ fix = [
   { bar = 413, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
   { bar = 378, hand = "LH", at = 0.5, note = "A#3", to = "A3", why = "@a" },
   { bar = 259, hand = "LH", at = 0, note = "D3", to = "B2", why = "两份现代版、Schlesinger 版和第 23、143、407、523 小节同一处都是 B2" },
+  { bar = 243, hand = "LH", at = 1, note = "A2", to = "B2", why = "两份现代版、MIDI、3 份演奏录制和第 123、127、239、503 小节同一处都是 B2" },
+  { bar = 256, hand = "RH", at = 0.5, note = "C#4", to = "D#4", why = "两份现代版、MIDI、3 份演奏录制和第 18、138、254、402 小节同一音型都是 D#4" },
+  { bar = 55, hand = "LH", at = 0, note = "B1", tie = false, why = "@b56" },
+  { bar = 55, hand = "LH", at = 0, note = "B2", tie = false, why = "@b56" },
+  { bar = 175, hand = "LH", at = 0, note = "B1", tie = false, why = "@b56" },
+  { bar = 175, hand = "LH", at = 0, note = "B2", tie = false, why = "@b56" },
+  { bar = 291, hand = "LH", at = 0, note = "B1", tie = false, why = "@b56" },
+  { bar = 291, hand = "LH", at = 0, note = "B2", tie = false, why = "@b56" },
+  { bar = 555, hand = "LH", at = 0, note = "B1", tie = false, why = "@b56" },
+  { bar = 555, hand = "LH", at = 0, note = "B2", tie = false, why = "@b56" },
+  { line = 29, find = "[2.cc#_", replace = "2.cc#_", note = "第 3 小节 C#5 不重弹", why = "录入多写了一个延音线起点，会多弹一次" },
+  { line = 2771, find = "[2.cc#_", replace = "2.cc#_", note = "第 370 小节 C#5 不重弹", why = "录入多写了一个延音线起点，会多弹一次；3 份演奏录制都不重弹" },
+  { bar = 69, hand = "RH", at = 0, note = "C#5", tie = true, why = "@t2" },
+  { bar = 186, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t2" },
+  { bar = 450, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t2" },
+  { bar = 538, hand = "LH", at = 0, note = "G2", tie = true, why = "@t2" },
+  { bar = 598, hand = "LH", at = 0, note = "D4", tie = true, why = "@t2" },
+  { bar = 598, hand = "RH", at = 0, note = "B5", tie = true, why = "@t2" },
+  { line = 2903, find = "(<8C#J", replace = "[(<8C#J", note = "第 387 小节左手 @1.5 的 C#3 连到下一小节", why = "@c388" },
+  { line = 2904, find = "[>4G# [4E#X", replace = "[>4G# [4E#X 4C#_", note = "同上，中间一拍", why = "@c388" },
+  { line = 2906, find = "2.C#))", replace = "2.C#]))", note = "第 388 小节左手 C#3 不重弹", why = "@c388" },
 ]
 
 [why]
+c388 = "德国初版把延音线录成了连线：两份现代版和 MIDI 都不重弹，3 份演奏录制也都不重弹，第 390 小节同一写法也连"
+b56 = "法国初版、ASAP 现代版、MIDI 和 3 份演奏录制都在第二小节重弹这个八度"
+t2 = "漏录延音线：两份现代版都连，同一和弦里别的音或同一段落（第 71、186、390 小节，第 39、159、275、423 小节）也连"
 h = "延音线从下方谱表接到上方谱表的同一个音，放在一行谱表上才连得住"
 t = "初版这一段同样的写法只有部分处带延音线（第 30–31、31–32 小节有，Schlesinger 版第 268、532 小节的 F#3 也有）；两份现代版各处都连，按漏刻处理"
 s = "这两个音是记在下方谱表的右手和弦，延到下一小节，放回右手谱表以便连线"
@@ -92,3 +112,7 @@ p = "初版漏了延音线：两份现代版都连，初版自己的同一段落
 e = "两份现代版都连，和初版第 558–560 小节的同一写法一致"
 g = "初版把倚音 B4 用弧线接到主音上，现代版重弹"
 a = "两份现代版都是还原 A（和声是减七和弦，初版漏刻还原号）；MIDI 在第 386、387 小节也是 A"
+
+[allow]
+1 = "从第 9 小节的反复记号起反复，来源的顺序写法是按段落标的"
+1292 = "两个音的时值本来就不同"
