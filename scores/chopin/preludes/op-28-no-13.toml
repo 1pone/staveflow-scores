@@ -1,0 +1,26 @@
+title = "Prelude in F-sharp major, Op. 28 No. 13"
+title_zh = "升F大调前奏曲 Op. 28 No. 13"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_13-24-1a-C-013.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "第 4、12、35 小节内声部长音的时值几个版本写法不同，照法国初版",
+    "左右手分配和 Snortum 版核对过",
+    "用 tools/check.py --twins 看过曲内相近小节",
+    "用 Staveflow 渲染看过开头、第 35–36 小节附近",
+]
+changes = [
+    "第 6 小节第 6 小节 @3 右手和弦补附点；第 6 小节 @5 去掉右手休止：德国初版和三份现代版都按满三拍",
+    "第 31 小节右手 @3 D#5 连到下一个同音：漏连线：德国初版和三份现代版都是一个长音，不重弹",
+    "第 37 小节左手 @3 A#3 移到上行谱表；左手 @3.5 C#4 移到上行谱表；左手 @4 B3 移到上行谱表；左手 @4.5 A#3 移到上行谱表；左手 @5 A#3 移到上行谱表；左手 @5.5 A#3 移到上行谱表：初版为排版印在下行谱表，左手同时弹低音、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+    "第 38 小节左手 @0 A#3 移到上行谱表：初版为排版印在下行谱表，左手同时弹低音、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+    "速度：法国初版的录入没有数值，Lento 和 Tempo I 取 ♩=92，Più lento 取 ♩=80",
+]
+issues = []

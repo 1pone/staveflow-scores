@@ -1,0 +1,42 @@
+out = "preludes/op-28-no-17"
+title = "Prelude in A-flat major, Op. 28 No. 17"
+title_zh = "降A大调前奏曲 Op. 28 No. 17"
+level = 4
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 10, hand = "RH", at = 0, note = "Bb4", tie = true, why = "@t" },
+  { bar = 14, hand = "RH", at = 1.5, note = "F5", tie = true, why = "@t" },
+  { line = 223, find = "8ryy", replace = ".", note = "右手 @1 的休止并入前面的长音", why = "@d" },
+  { line = 220, find = "(>4g#X", replace = "(>4.g#X", note = "第 19 小节开头右手 G#4 补附点", why = "@d" },
+  { line = 455, find = "8ryy", replace = ".", note = "右手 @1 的休止并入前面的长音", why = "@d" },
+  { line = 452, find = "4ee-^>", replace = "4.ee-^>", note = "第 38 小节开头右手 Eb5 补附点", why = "@d" },
+  { line = 461, find = "8ryy", replace = ".", note = "右手 @2.5 的休止并入前面的长音", why = "@d" },
+  { line = 458, find = "[[>4ff^>)", replace = "[[>4.ff^>)", note = "右手 @1.5 F5 补附点", why = "@d" },
+  { bar = 19, hand = "RH", at = 2, note = "F4", to = "F#4", why = "两种初版都漏升号；三份现代版都是升 F" },
+  { bar = 22, hand = "RH", at = 0.5, note = "E#4", to = "E4", why = "@a" },
+  { bar = 22, hand = "RH", at = 1, note = "E#4", to = "E4", why = "@a" },
+  { bar = 22, hand = "RH", at = 1.5, note = "E#4", to = "E4", why = "@a" },
+  { bar = 22, hand = "RH", at = 2, note = "E#4", to = "E4", why = "@a" },
+  { bar = 22, hand = "RH", at = 2.5, note = "E#4", to = "E4", why = "@a" },
+  { bar = 25, hand = "LH", at = 1, note = "G3", to = "G#3", why = "@a" },
+  { bar = 43, hand = "RH", at = 1.5, note = "C5", to = "C#5", grace = true, why = "@a" },
+  { bar = 44, hand = "RH", at = 0.5, note = "C4", to = "C#4", why = "@a" },
+  { bar = 44, hand = "RH", at = 1, note = "C4", to = "C#4", why = "@a" },
+  { bar = 45, hand = "RH", at = 2, note = "Eb5", to = "E5", why = "@a" },
+  { bar = 78, hand = "LH", at = 0, note = "G4", to = "Gb4", why = "@a" },
+  { bar = 78, hand = "LH", at = 0.5, note = "G4", to = "Gb4", why = "@a" },
+  { bar = 78, hand = "LH", at = 1, note = "G4", to = "Gb4", why = "@a" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 11、23、56、58、60、69 小节有个别现代版或 MIDI 多出的音（两种初版都没有），照初版",
+  "用 tools/check.py --twins 看过曲内相近小节",
+  "用 Staveflow 渲染看过开头、第 27–28、55 小节附近",
+]
+[why]
+a = "德国初版和三份现代版都一致"
+t = "漏连线：德国初版和三份现代版都是一个长音，不重弹"
+d = "漏附点：德国初版和三份现代版都按满一拍半"
