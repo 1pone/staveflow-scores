@@ -24,3 +24,8 @@ old = '''mid si' la sold fad la mi4. fad8 red4 |
 new = '''mi si' la sold fad la mi4. fad8 red4 |
   dod2 red4 mid2.'''
 why = "第 38 小节第 1 个八分音符是还原 E4（印刷谱有还原号，另一份录入一致），来源作升 E"
+
+[[edit]]
+old = '\time 3/2'
+new = '\time 6/4'
+why = "拍号照印刷谱为 6/4（来源上谱表写 6/4，下谱表写 3/2，实际生效的是后者）"
