@@ -17,12 +17,19 @@ fix = [
   { line = 1172, find = "24gg-J", replace = "[24gg-J", note = "第 89 小节右手第 2 拍的降 G5 补延音线起点", why = "同上" },
   { line = 1239, find = "N[>8ffL", replace = "N>8ffL", note = "第 94 小节右手的 F5 不用延音线", why = "两个 F5 中间隔着别的音，是弧线不是延音线；第 62 小节同一处没有" },
   { line = 1241, find = "8ffN]L", replace = "8ffNL", note = "同上", why = "同上" },
+  { bar = 57, hand = "LH", at = 0, note = "Ab2", to = "Ab1", why = "初版自己第 89 小节相同段落是低八度的 Ab1，现代版和 MIDI 也是" },
+  { bar = 62, hand = "LH", at = 2.5, note = "D4", to = "F4", why = "@r94" },
+  { bar = 63, hand = "LH", at = 0, note = "Db4", to = "Eb4", why = "@r94" },
+  { bar = 63, hand = "LH", at = 1.5, note = "C4", to = "Eb4", why = "@r94" },
+  { bar = 63, hand = "LH", at = 2, note = "Ab3", to = "", why = "@r94" },
 ]
 checks = [
   "用 Staveflow 渲染看过第 56–58 小节",
   "和法国初版（M. Schlesinger）的录入、Knute Snortum 的 LilyPond 版、一份人工录入的 MIDI（后两份只用于核对）逐音比较，只有底本不同的地方逐条看过",
-  "两种初版一致而现代版不同的地方照初版，如第 62–63 小节左手内声部、第 77 小节第 1 拍的 C5（现代版和 MIDI 是降 C）",
+  "两种初版一致而现代版不同的地方照初版，如第 77 小节第 1 拍的 C5（现代版和 MIDI 是降 C）",
   "初版在三声中部末尾标 Fine，全曲到此结束，不反复开头，和现代版一致",
 ]
+issues = ["第 41 小节右手低音颤音的主音：两种初版的录入是 B#2，现代版和 MIDI 先是还原 B2，小节末才到 B#2，照初版"]
 [why]
+r94 = "初版自己第 94、95 小节相同段落是这样，现代版和 MIDI 也是"
 d = "法国初版印的是降 D，现代版和 MIDI 也是"
