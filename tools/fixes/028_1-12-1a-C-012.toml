@@ -1,0 +1,74 @@
+out = "preludes/op-28-no-12"
+title = "Prelude in G-sharp minor, Op. 28 No. 12"
+title_zh = "升G小调前奏曲 Op. 28 No. 12"
+level = 5
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 1, hand = "RH", at = 1.5, note = "F#4", to = "E#4", why = "@b1" },
+  { bar = 1, hand = "RH", at = 2, note = "E4", to = "E#4", why = "@b1" },
+  { bar = 3, hand = "RH", at = 2, note = "G##4", to = "G#4", why = "@b3" },
+  { bar = 43, hand = "RH", at = 2, note = "G##4", to = "G#4", why = "@b3" },
+  { bar = 11, hand = "LH", at = 1, note = "G#1", to = "G1", why = "@acc" },
+  { bar = 12, hand = "LH", at = 1, note = "G#1", to = "G1", why = "@acc" },
+  { bar = 12, hand = "LH", at = 1, note = "G#2", to = "G2", why = "@acc" },
+  { bar = 12, hand = "LH", at = 2, note = "G#2", to = "G2", why = "@acc" },
+  { bar = 24, hand = "LH", at = 0, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 24, hand = "LH", at = 0, note = "A#3", to = "A3", why = "@acc" },
+  { bar = 24, hand = "RH", at = 0, note = "A#4", to = "A4", why = "@acc" },
+  { bar = 24, hand = "LH", at = 1, note = "A#1", to = "A1", why = "@acc" },
+  { bar = 24, hand = "LH", at = 1, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 24, hand = "LH", at = 2, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 25, hand = "LH", at = 0, note = "A#3", to = "A3", why = "@acc" },
+  { bar = 25, hand = "RH", at = 0, note = "A#4", to = "A4", why = "@acc" },
+  { bar = 25, hand = "LH", at = 1, note = "A#1", to = "A1", why = "@acc" },
+  { bar = 25, hand = "LH", at = 1, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 25, hand = "LH", at = 2, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 26, hand = "LH", at = 0, note = "A#3", to = "A3", why = "@acc" },
+  { bar = 26, hand = "RH", at = 0, note = "A#4", to = "A4", why = "@acc" },
+  { bar = 26, hand = "LH", at = 1, note = "A#1", to = "A1", why = "@acc" },
+  { bar = 26, hand = "LH", at = 1, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 26, hand = "LH", at = 2, note = "A#2", to = "A2", why = "@acc" },
+  { bar = 27, hand = "RH", at = 0, note = "A#4", to = "A4", why = "@acc" },
+  { bar = 27, hand = "RH", at = 1.5, note = "A#4", to = "A4", why = "@acc" },
+  { bar = 27, hand = "RH", at = 2, note = "A#4", to = "A4", why = "@acc" },
+  { bar = 27, hand = "LH", at = 0, note = "A#3", to = "A3", why = "@acc" },
+  { bar = 27, hand = "LH", at = 2, note = "A#3", to = "A3", why = "@acc" },
+  { bar = 27, hand = "LH", at = 1, note = "D#2", to = "D2", why = "@acc" },
+  { bar = 28, hand = "LH", at = 0, note = "G#3", to = "G3", why = "@acc" },
+  { bar = 28, hand = "LH", at = 1, note = "G#1", to = "G1", why = "@acc" },
+  { bar = 28, hand = "LH", at = 2, note = "G#3", to = "G3", why = "@acc" },
+  { bar = 29, hand = "LH", at = 1, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 29, hand = "LH", at = 2, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 30, hand = "LH", at = 0, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 30, hand = "LH", at = 1, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 31, hand = "LH", at = 1, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 31, hand = "LH", at = 2, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 32, hand = "LH", at = 0, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 32, hand = "LH", at = 1, note = "C#4", to = "C4", why = "@acc" },
+  { bar = 25, hand = "RH", at = 0, note = "A4", tie = true, why = "@tie21" },
+  { bar = 30, hand = "RH", at = 2.5, note = "D5", to = "D#5", why = "@d30" },
+  { bar = 23, hand = "RH", at = 0.5, note = "C#5", to = "C5", why = "@b23" },
+  { bar = 23, hand = "RH", at = 1, note = "C#5", to = "C5", why = "@b23" },
+  { bar = 23, hand = "RH", at = 2.5, note = "C#5", to = "C5", why = "@b23" },
+  { bar = 21, hand = "RH", at = 0, note = "B4", tie = true, why = "@tie21" },
+  { bar = 21, hand = "LH", at = 2, note = "B2", tie = true, why = "@tie21" },
+  { line = 699, find = "A4e", replace = "4e", note = "第 80 小节右手第一拍补出四分音符 E4", why = "录入笔误（A4e 读不成音符）；德国初版之外的三份现代版和 MIDI 这一拍都是 E4" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "以法国初版为底：德国初版的录入比现代版少两小节（81 对 79），法国初版与两份 LilyPond 版小节数一致",
+  "第 70 小节左手第一拍两种初版是 E 八度、现代版是 G# 八度，照初版",
+  "第 23 小节和第 3、43 小节两种初版都缺记号，按现代版补（见 fix）",
+  "用 Staveflow 渲染看过开头、第 24–25、79–81 小节",
+]
+
+[why]
+acc = "法国初版漏印还原号（同一和弦或同一拍的另一个八度已是还原音）；德国初版、两份 LilyPond 版和 MIDI 都是还原音"
+b1 = "半音上行应为 E、E#、E#、F#；德国初版、两份 LilyPond 版和 MIDI 一致，法国初版这一小节印法不通"
+b3 = "两种初版都漏了取消重升的记号（旋律前面的 G## 不该管到持续的和弦音）；三份现代版是 G#"
+b23 = "两种初版都漏了还原号；两份 LilyPond 版和 MIDI 是 C 还原，这一小节的和声是 E 属七"
+d30 = "左手同拍的旋律是 D#4，高八度的 D 漏了升号；两份 LilyPond 版和 MIDI 都是 D#"
+tie21 = "长音延到下一小节不重弹；德国初版、Snortum 版和 MIDI 一致（法国初版的连线只画到小节线）"
