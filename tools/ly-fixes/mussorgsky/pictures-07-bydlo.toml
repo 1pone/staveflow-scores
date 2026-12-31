@@ -1,0 +1,15 @@
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-07-bydlo.mxl"
+title = "Pictures at an Exhibition: Bydlo"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 63
+
+[[edit]]
+old = """(make-music 'MarkEvent"""
+new = """(make-music 'AdHocMarkEvent"""
+why = "新版 lilypond 里这个记号事件改了名（只是画在终止线下面的延长号，不影响音）"

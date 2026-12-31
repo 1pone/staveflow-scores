@@ -1,0 +1,24 @@
+title = "Pictures at an Exhibition: Bydlo"
+title_zh = "图画展览会：牛车"
+aliases = ["Bydlo", "Cattle", "The Ox-Cart", "牛车", "波兰牛车", "Быдло", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按起音顺序比较：右手一致；左手它在很多和弦里另加了低音，此外只在第 8 小节末、第 24/26 小节（它省了一个音）和第 28 小节后半不同，这几处初版支持来源",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲 64 小节的音：除 issues 所列，音高一致",
+    "用 Staveflow 渲染看过第 7–11 小节",
+]
+changes = [
+    "终止线下的延长号记号按新版 lilypond 改写（不影响音）",
+    "速度：四分音符 = 63（来源的 MIDI 版是 50）",
+]
+issues = [
+    "第 7 小节第 1 个和弦左手中间音：来源是 A♯1，初版印的是 C♯2；同小节第 3 个和弦和独立 MIDI 支持来源，未改",
+    "第 45 小节右手 A♯ 来源和独立 MIDI 是四分音符，初版是带跳音的八分音符加休止，照来源",
+    "来源开头没有力度记号（初版开头也没有），也没有初版第 47 小节的 p",
+]
