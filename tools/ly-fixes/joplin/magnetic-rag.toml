@@ -1,0 +1,92 @@
+# 源文件里反复出现的段落写了两遍，用 tools/ly-fixes/patch.py 运行（不是 ly2mxl.py）。old 按 convert-ly 之前的原文写。
+source = "ftp/JoplinS/magnetic/magnetic.ly"
+score = 1
+out = "scores/joplin/rags/magnetic-rag.mxl"
+title = "Magnetic Rag"
+composer = "Scott Joplin"
+rights = "Typeset by Kurt Holtrop for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''\cresc <f bes d>2. \endcresc '''
+new = '''<f bes d>2. '''
+count = 2
+why = "当前版本 LilyPond 不认这个旧写法（只是渐强文字），不去掉会让右手错位"
+
+[[edit]]
+old = '''{c8 g8 a8 bes8 ~ bes4 }
+      >> s4 |'''
+new = '''{c8 g8 a8 bes8 ~ bes4 }
+      >>'''
+why = "第二房子只有 3 拍，和后面的弱起拍合成一小节"
+
+[[edit]]
+old = '''<bes bes,> s4 }	%21'''
+new = '''<bes bes,> }	%21'''
+why = "同上（左手）"
+
+[[edit]]
+old = '''\partial 4 '''
+new = ''''''
+count = 2
+why = "同上"
+
+[[edit]]
+old = '''<g g,>4 bes <d, d,>'''
+new = '''<f f,>4 bes <d, d,>'''
+why = "第 40 小节左手第一拍是 F2F3"
+
+[[edit]]
+old = '''<ees f>8 ~ f8 g8 <ees f>4'''
+new = '''f8 ~ f8 g8 <ees f>4'''
+count = 2
+why = "E♭4 在隐藏声部里已经写了一遍（连到四分音符），去掉重复的一个"
+
+[[edit]]
+old = '''<d f>8 ~ f8 g8 <d f>4'''
+new = '''f8 ~ f8 g8 <d f>4'''
+count = 2
+why = "同上（D4）"
+
+[[edit]]
+old = '''<ees fis,>8 ~ <ees fis,>8 d <fis, a>4'''
+new = '''<ees~ fis,~>8 <ees fis,~>8 <d fis,>8 <fis, a>4'''
+count = 2
+why = "F♯5 是八分连四分，一直响到第四拍"
+
+[[edit]]
+old = '''<bes ees,>8 bes, <ees g> g,'''
+new = '''<bes~ ees,~>8 <bes, ees bes'>8 <ees~ g~>8 <g, ees' g>8'''
+count = 2
+why = "初版上声部是两个四分音符和弦（下声部八分音符），原文件把长音丢了"
+
+[[edit]]
+old = '''<ees bes'>8 bes <ees g> g,'''
+new = '''<ees~ bes'~>8 <bes ees bes'>8 <ees~ g~>8 <g, ees' g>8'''
+count = 6
+why = "同上"
+
+[[edit]]
+old = '''<(bes,?) ees g>8(-\\f)? bes' <bes, ees g>4 <f bes d>8 f' <f, bes d>4'''
+new = '''<\1~ ees~ g>8\2 <bes ees bes'>8 <bes ees g>4 <f~ bes~ d>8 <f bes f'>8 <f bes d>4'''
+count = 4
+regex = true
+why = "初版：和弦是四分音符，上面的两个八分音符在它之上"
+
+[[edit]]
+old = '''<ees' a c>8 a f <des f bes> ~'''
+new = '''<ees'~ a c>8 <ees~ a>8 <ees f>8 <des f bes> ~'''
+why = "初版 E♭5 是附点四分音符"
+
+[[edit]]
+old = '''<bes' f'>8 bes' <bes, e> bes' <bes, ees> bes''''
+new = '''<bes'~ f'~>8 <bes f' bes>8 <bes~ e~>8 <bes e bes'>8 <bes~ ees~>8 <bes' ees, bes>8'''
+why = "初版 F5、E5、E♭5 和 B♭4 一起是四分音符"
+
+[[edit]]
+old = '''<<{bes'1} \\ {d,4'''
+new = '''<<{bes'4 s2.} \\ {d,4'''
+why = "第 107 小节：全音符 B♭4 下面的三个四分音符和弦各要重新弹 B♭4"
+
+[[tempo]]
+measure = 1
+quarter = 120

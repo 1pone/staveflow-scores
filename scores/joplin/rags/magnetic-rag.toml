@@ -1,0 +1,27 @@
+title = "Magnetic Rag"
+title_zh = "磁力拉格"
+aliases = ["Magnetic Rag", "磁力拉格", "磁性拉格"]
+level = 4
+license = "Public Domain"
+credit = "Kurt Holtrop, Mutopia Project (Mutopia-2008/09/08-441)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/magnetic/magnetic.ly"
+edition = "Scott Joplin Music Pub. Co., New York 1914（初版）"
+status = "checked"
+checks = [
+    "108 小节全部对照初版扫描件（1914，只用来阅读；craigsapp/joplin 仓库的 reference-edition）按每次一行谱逐小节看过音高、时值、延音线（力度、连线、踏板没有逐个核对）",
+    "和独立录入的 humdrum（craigsapp/joplin，CC BY-NC-SA，只用来比较）逐音比较：修改后剩下的不同只在同度重复音的记法（两个声部写同一个音，本谱只弹一次），和第 107 小节左手一个音（本谱 A♭4，对方 A4；初版印了降号）",
+    "演奏顺序 1–20、5–19、21–37、22–36、38–62、39–61、63–81、66–79、82–99、84–98、100–108：和初版的反复、房子一致，末尾停在 Fine",
+    "tools/check.py 的提示（半音相撞、大跨度和弦）是初版本来的写法",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "原文件里两处旧式渐强写法当前 LilyPond 不认，会让右手错位，去掉（只是文字记号）",
+    "第 21 小节：第二房子多写了一拍休止并另起弱起小节，按初版合成一个 4/4 小节",
+    "第 40 小节左手第一拍：G2–G3 改为 F2–F3",
+    "第 11 小节（及再现的第 90 小节）内声部 F♯5 只写了两个八分，按初版延到第四拍前",
+    "第 13、15、17、19、43、44、57、58 小节及再现段：初版上声部是四分音符和弦、八分音符在另一声部，原文件只录了八分音符，补回长音",
+    "第 80 小节 E♭5 补成附点四分音符；第 107 小节 F5、E5、E♭5 和 B♭4 补成四分音符",
+    "第 7、8、86、87 小节：两个声部重复写的同一个音去掉一个",
+    "速度：初版写 Allegretto ma non troppo，按常见演奏取四分音符 = 120",
+]
+issues = []
