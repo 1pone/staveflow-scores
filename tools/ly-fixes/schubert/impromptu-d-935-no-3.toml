@@ -5,9 +5,6 @@ title = "Impromptu in B-flat major, D. 935 No. 3"
 composer = "Franz Schubert"
 rights = "Typeset by Simon Otten for the Mutopia Project. Public Domain"
 
-[[tempo]]
-measure = 1
-quarter = 84
 
 [[edit]]
 old = '''          b[ es, g c] es[ es, ges c] b[ c, f b] a[ c, f a]'''
@@ -31,8 +28,8 @@ why = "第 48 小节左手和弦里的 F3 改为 G3"
 
 [[edit]]
 old = '''    c8 <f bes c e>4 <c' e>8 f,16[( es') c-. a-.] f16-.[ es-. c-. f-.]'''
-new = '''    c8 <g bes c e>4 <c e>8 f,16[( es') c-. a-.] f16-.[ es-. c-. f-.]'''
-why = "第 49 小节左手和弦里的 F3 改为 G3"
+new = '''    c,8 <g' bes c e>4 <c e>8 f,16[( es') c-. a-.] f16-.[ es-. c-. f-.]'''
+why = "第 49 小节左手和弦里的 F3 改为 G3，低音仍是 C3"
 
 [[edit]]
 old = '''    bes8[( cis16 d] cis[ d f d]) c4->( bes8) r16. bes32('''
@@ -91,3 +88,41 @@ why = "第 115 小节旋律首音 Bb5 改为 D6"
 old = '''  <bes, f' bes>4-.( <bes f' bes>8-. <bes f' bes>-. <d bes d'>4-. <d bes d'>4-.)'''
 new = '''  <bes, f' bes>4-.( <bes f' bes>8-. <bes f' bes>-. <d f d'>4-. <d f d'>4-.)'''
 why = "第 126 小节左手后两个和弦 Bb1 改为 F2"
+
+[[edit]]
+old = '''b[ es, g c] es[ es, ges c] b[ d, f b] a[ c, f a]'''
+new = '''b[ es, g c] es[ es, ges c] bes[ d, f bes] a[ c, f a]'''
+why = "第 22 小节第 3 拍应为降B：全集版漏印降号，Litolff 版印有降号，和声是降B大三和弦的四六和弦"
+
+[[edit]]
+old = '''ges2( ges4-.)( ges4.-.)'''
+new = '''ges2~ ges4( ges4.-.)'''
+why = "第 102、103 小节的 G♭4 是延音线（全集版跨行的弧线连同一个音，Litolff 版同）"
+
+[[edit]]
+old = '''\staffBackToUpper <c' es>2^\fp'''
+new = '''\staffBackToUpper <c' es>2^\fz'''
+why = "第 127 小节全集版是 fz"
+
+[[edit]]
+old = '''b8.[ c16] es8.[ c16] b8.[ b16] a8.[ a16]'''
+new = '''b8.[ c16] es8.[ c16] bes8.[ bes16] a8.[ a16]'''
+why = "第 22 小节第 3 拍旋律声部同样改为降B，理由同上"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[tempo]]
+measure = 125
+at = 1
+quarter = 72      # 谱上 ritard.
+
+[[tempo]]
+measure = 125
+at = 2
+quarter = 60
+
+[[tempo]]
+measure = 126
+quarter = 54      # 谱上 Più lento；来源是 80 → 50，按同样比例
