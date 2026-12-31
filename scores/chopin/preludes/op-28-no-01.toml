@@ -1,0 +1,22 @@
+title = "Prelude in C major, Op. 28 No. 1"
+title_zh = "C大调前奏曲 Op. 28 No. 1"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_1-12-1a-C-001.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "内声部长音的时值写法各版本不同（三连音、五连音中按住的长短），照法国初版",
+    "用 Staveflow 渲染看过第 32–34 小节",
+]
+changes = [
+    "第 33 小节左手 @0 C2 移到下行谱表；左手 @0 C2 时值改为 1 拍；左手 @0.167 G2 移到下行谱表；左手 @0.167 G2 时值改为 0.833333 拍；左手 @0.333 C3 移到下行谱表；左手 @0.333 C3 时值改为 0.666667 拍；右手 @0.5 E3 移到上行谱表；右手 @0.5 E3 时值改为 0.5 拍；右手 @0.667 G3 移到上行谱表；右手 @0.667 G3 时值改为 0.333333 拍：结尾的琶音各音要一直按到下一小节（连线），按各自的起点延长到小节末，否则连不上、下一小节会重弹",
+    "第 34 小节左手 @0 去掉 E2：德国初版和三份现代版结尾都没有这个音",
+    "速度：来源只有 Agitato，按常见演奏取 ♩=56",
+]
+issues = []

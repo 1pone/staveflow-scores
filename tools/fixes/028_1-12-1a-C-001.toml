@@ -1,0 +1,36 @@
+out = "preludes/op-28-no-01"
+title = "Prelude in C major, Op. 28 No. 1"
+title_zh = "C大调前奏曲 Op. 28 No. 1"
+level = 4
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+tempo = { 1 = 56 }
+changes = ["速度：来源只有 Agitato，按常见演奏取 ♩=56"]
+fix = [
+  { bar = 33, hand = "LH", at = 0, note = "C2", staff = "LH", why = "@h" },
+  { bar = 33, hand = "LH", at = 0, note = "C2", dur = 1, why = "@h" },
+  { bar = 33, hand = "LH", at = 0.167, note = "G2", staff = "LH", why = "@h" },
+  { bar = 33, hand = "LH", at = 0.167, note = "G2", dur = 0.83333, why = "@h" },
+  { bar = 33, hand = "LH", at = 0.333, note = "C3", staff = "LH", why = "@h" },
+  { bar = 33, hand = "LH", at = 0.333, note = "C3", dur = 0.66667, why = "@h" },
+  { bar = 33, hand = "RH", at = 0.5, note = "E3", staff = "RH", why = "@h" },
+  { bar = 33, hand = "RH", at = 0.5, note = "E3", dur = 0.5, why = "@h" },
+  { bar = 33, hand = "RH", at = 0.667, note = "G3", staff = "RH", why = "@h" },
+  { bar = 33, hand = "RH", at = 0.667, note = "G3", dur = 0.33333, why = "@h" },
+  { bar = 34, hand = "LH", at = 0, note = "E2", to = "", why = "德国初版和三份现代版结尾都没有这个音" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "内声部长音的时值写法各版本不同（三连音、五连音中按住的长短），照法国初版",
+  "用 Staveflow 渲染看过第 32–34 小节",
+]
+[allow]
+218 = "这个没有音名的“20”是休止，逐音比较没有缺音"
+233 = "这个没有音名的“20”是休止，逐音比较没有缺音"
+247 = "这个没有音名的“20”是休止，逐音比较没有缺音"
+283 = "这个没有音名的“20”是休止，逐音比较没有缺音"
+310 = "这个没有音名的“20”是休止，逐音比较没有缺音"
+324 = "这个没有音名的“20”是休止，逐音比较没有缺音"
+[why]
+h = "结尾的琶音各音要一直按到下一小节（连线），按各自的起点延长到小节末，否则连不上、下一小节会重弹"
