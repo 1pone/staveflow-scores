@@ -1,0 +1,36 @@
+source = "ftp/BeethovenLv/O57/LVB_Sonate_57_2/LVB_Sonate_57_2.ly"
+out = "scores/beethoven/piano-sonatas/no-23-op-57-mvt-2.mxl"
+title = "Piano Sonata No. 23, Op. 57 “Appassionata” – II. Andante con moto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Andreas Scherer for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''<<{aes''8 ~} \\ {ges (}>>'''
+new = '''<<{aes''8 ~} \\ {ges~ (}>>'''
+why = "第 30 小节开头的降 G 改为由上一小节延音（两份独立资料一致）"
+
+[[edit]]
+old = '''<des des'>8[ r \clef "bass" <c, ees aes> ] r'''
+new = '''<bes bes'>8[ r \clef "bass" <c, ees aes> ] r'''
+why = "第 33 小节右手第一个八度由降 D 改为降 B（两份独立资料一致）"
+
+[[edit]]
+old = '''ges, des ges f ges[ des' c des]'''
+new = '''ges, aes ges f ges[ des' c des]'''
+why = "第 66 小节右手一个降 D 改为降 A（两份独立资料一致）"
+
+[[edit]]
+old = '''<aes'' f'>16'''
+new = '''<aes'' f f'>16'''
+why = "第 97 小节右手和弦补上 F4（两份独立资料一致）"
+
+[[edit]]
+old = '''<f aes>8. des''16^( ees8 des) |
+  <ges,, aes>4 <ees aes>8.. <ges aes>32 \clef "violin"'''
+new = '''<f aes>8. des''16^( c8 des) |
+  <ges,, aes>4 <ees aes>8.. <ges aes>32 \clef "violin"'''
+why = "第 97 小节左手降 E 改为 C（两份独立资料一致）"
+
+[[tempo]]
+measure = 1
+quarter = 56

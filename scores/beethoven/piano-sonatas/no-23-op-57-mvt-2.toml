@@ -1,0 +1,24 @@
+title = "Piano Sonata No. 23, Op. 57 “Appassionata” – II. Andante con moto"
+title_zh = "第二十三钢琴奏鸣曲《热情》第二乐章"
+aliases = ["热情", "热情奏鸣曲", "Appassionata"]
+level = 5
+license = "CC0-1.0"
+credit = "Typeset by Andreas Scherer for the Mutopia Project (CC0 1.0)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O57/LVB_Sonate_57_2/LVB_Sonate_57_2.ly"
+edition = "Schott Einzelausgabe"
+status = "checked"
+checks = [
+    "lilypond 自己生成的 MIDI 逐音比对",
+    "与独立的 kern 数字乐谱（仅比较）及一份独立 MIDI 逐音比对",
+    "第 44、51–52 小节左手重弹与否、第 55 小节一音（降 G / F）、第 68 小节两音（还原 B / 降 B）及个别时值两份资料不一致或仅 kern 谱不同，保留底本",
+]
+changes = [
+    "第 30 小节开头的降 G 改为由上一小节延音（两份独立资料一致）",
+    "第 33 小节右手第一个八度由降 D 改为降 B（两份独立资料一致）",
+    "第 66 小节右手一个降 D 改为降 A（两份独立资料一致）",
+    "第 97 小节右手和弦补上 F4（两份独立资料一致）",
+    "第 97 小节左手降 E 改为 C（两份独立资料一致）",
+    "速度按常见演奏取每分钟 56 个四分音符",
+    "底本没有力度记号，未补",
+]
+issues = []
