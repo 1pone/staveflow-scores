@@ -47,11 +47,14 @@ fix = [
   { line = 1935, find = "4r\t.", replace = "4r\t2ryy", note = "（接上条）补看不见的休止", why = "@a136" },
   { line = 1938, find = "8ryy", replace = ".", note = "（接上条）", why = "@a136" },
   { bar = 170, hand = "RH", at = 5.5, note = "E5", to = "Eb5", why = "两种初版都漏降号：@1.2 的还原号按规则管到小节末，但后半小节和声已换成 F 小七和弦（左手 Ab、C、F），两份现代版和 MIDI 都是降 E" },
+  { bar = 26, hand = "RH", at = 3, note = "D5", tie = true, why = "漏延音线：Snortum 版连，10 份演奏录制都不重弹" },
+  { line = 2355, find = "8qff/", replace = "8qfff/", note = "倚音 F5 改为 F6", why = "倚音低了八度：主音是 F5+F7，倚音填在中间；Snortum 版和 10 份演奏录制都是 F6" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",
   "现代版和两种初版不同的地方照初版，如第 29 小节右手的还原 C（D7 和弦）、第 43 小节左手降 E、第 102 小节升 F、第 103–104 小节末拍的左手和弦、第 226 小节 C5（MIDI 也是）、第 245 小节末音升 C",
   "第二个人复查过：和两份现代版（Snortum、ASAP 数据集）及一份 MIDI 重新逐音比较，补改了第 4、55、69、77、82、134、136、170 小节",
+  "和 MAESTRO 数据集的 10 份演奏录制对齐比较，补了第 26 小节的延音线，改了第 162 小节的倚音",
   "用 Staveflow 渲染看过开头、第 33、138、208 小节",
 ]
 issues = []
