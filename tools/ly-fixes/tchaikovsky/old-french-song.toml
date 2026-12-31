@@ -4,6 +4,11 @@ title = "Old French Song, Op. 39 No. 16"
 composer = "Pyotr Ilyich Tchaikovsky"
 rights = "Typeset by David McNamara for the Mutopia Project. Public Domain"
 
+[[edit]]
+old = '''g,8\staccato[ g\staccato c'\staccato ees'\staccato]'''
+new = '''g,8\staccato[ g\staccato bes\staccato d'\staccato]'''
+why = "bar 18: G Bb D under the melody Bb (Rahter, edition revised by the composer); the source repeats the C Eb of the neighbouring bars"
+
 [[tempo]]
 measure = 1
 quarter = 72

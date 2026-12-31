@@ -6,15 +6,15 @@ license = "Public Domain"
 credit = "David McNamara, Mutopia Project (Mutopia-2015/11/27-2080)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O39/16OldFrenchSong/16OldFrenchSong.ly"
 edition = "Schirmer, 1904"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
-    "用 Staveflow 渲染看过一处",
+    "32 小节全部对照印刷谱图像（Hamburg: D. Rahter，第 3 册，作曲家修订版，巴伐利亚州立图书馆藏本）逐小节看过：除第 18 小节外音符和延音都一致",
+    "第 8 小节末的 pp 只见于来源所据的 Schirmer 版，Rahter 版没有，保留来源写法",
+    "用 Staveflow 渲染看过改动的第 18 小节",
 ]
 changes = [
+    "第 18 小节左手后两音 C4 E♭4 改为 B♭3 D4：印刷谱如此，来源误抄成前后小节的和弦",
     "速度取四分音符 = 72",
 ]
-issues = [
-    "未经独立资料校对",
-]
+issues = []
