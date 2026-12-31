@@ -1,0 +1,21 @@
+source = "ftp/HanonCL/virtuoso-pianist-pt1/virtuoso-pianist-pt1-lys/hanon-book.ly"
+score = 14
+out = "scores/hanon/virtuoso-pianist/no-14.mxl"
+title = "The Virtuoso Pianist, Exercise 14"
+composer = "Charles-Louis Hanon"
+rights = "Typeset by Steve Taylor and Javier Ruiz-Alma for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+# 来源按印刷谱把一只手的音换到另一行谱表；应用按谱表分左右手，所以改成原谱表上换谱号
+[[edit]]
+old = '''staffUp = \change Staff = "upper"'''
+new = '''staffUp = \clef treble'''
+why = "右手的音留在上行谱表、左手的留在下行，换谱号代替跨谱表"
+
+[[edit]]
+old = '''staffDown = \change Staff = "lower"'''
+new = '''staffDown = \clef bass'''
+why = "同上"

@@ -1,0 +1,21 @@
+title = "The Virtuoso Pianist, Exercise 4"
+title_zh = "哈农钢琴练指法 第4条"
+aliases = ["Hanon 4", "哈农4", "哈农练指法 No. 4"]
+level = 2
+license = "CC BY-SA 4.0"
+credit = "Steve Taylor and Javier Ruiz-Alma, Mutopia Project (Mutopia-2015/07/23-2037)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/HanonCL/virtuoso-pianist-pt1/virtuoso-pianist-pt1-lys/hanon-book.ly"
+edition = "G. Schirmer, 1900（来源所据）；核对用法文版（Boulogne-sur-Mer, 1878，白俄罗斯国家图书馆扫描件，Wikimedia Commons）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 比较：一致（只说明转换没错）",
+    "和 DutraIRS/Kallimacheia 的录入（CC0，自称据 Schirmer 扫描件转写、未经他人复核；只用来比较）逐音比较：完全一致。这份录入是否完全独立于 Mutopia 无法确认",
+    "脚本检查了模进：左右手相差八度、各小节音型相同、起音逐小节级进",
+    "看过 1878 法文版第 4–5 页本条的整页图像，核对了小节走向和反复记号；没有逐音辨认每一个音头",
+    "演奏顺序：整条反复一次，再接结束音；用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度：印刷谱为节拍器 60–108，取四分音符 = 84",
+    "来源照印刷谱把一只手的音写到另一行谱表（如开头几小节右手写在下行）；应用按谱表分左右手，改为右手留在上行、左手留在下行，用换谱号代替",
+]
+issues = []
