@@ -1,0 +1,25 @@
+source = "ftp/JoplinS/original/original.ly"
+score = 1
+out = "scores/joplin/rags/original-rags.mxl"
+title = "Original Rags"
+composer = "Scott Joplin"
+rights = "Typeset by Tom Harke for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''<d d, >-> s }'''
+new = '''<d d,>4-> }'''
+why = "第 24 小节左手 D 是四分音符（原文件漏写时值，成了八分音符）"
+
+[[edit]]
+old = '''<g, g, >-> s }'''
+new = '''<g, g,>4-> }'''
+why = "第 25 小节左手同上"
+
+[[edit]]
+old = '''<g g,>8 r <g g, >-> s |'''
+new = '''<g g,>8 r <g g,>4-> |'''
+why = "第 77 小节左手同上"
+
+[[tempo]]
+measure = 1
+quarter = 88

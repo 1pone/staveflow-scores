@@ -1,0 +1,22 @@
+title = "Original Rags"
+title_zh = "原创拉格"
+aliases = ["Original Rags", "原创拉格"]
+level = 4
+license = "Public Domain"
+credit = "Tom Harke, Mutopia Project (Mutopia-2013/01/08-345)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/original/original.ly"
+edition = "Carl Hoffman, Kansas City 1899（初版）"
+status = "checked"
+checks = [
+    "109 小节全部对照初版扫描件（Carl Hoffman 1899，只用来阅读；craigsapp/joplin 仓库的 reference-edition）逐小节看过音高、时值、延音线（力度、连线没有逐个核对）：发现第 24、25、77 小节左手时值错误，已改",
+    "和独立录入的 humdrum（craigsapp/joplin，CC BY-NC-SA，只用来比较）逐音比较：修改后只有第 24、31、87、88 小节不同，逐处查初版：第 24 小节初版是四分音符，第 31 小节画了延音线，第 87、88 小节印了升号，均按本谱",
+    "演奏顺序 1–24、9–23、25–41、26–57、42–93、78–109、94–109：和初版的反复、房子一致，末尾停在 Fine",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 24、25、77 小节左手最后一拍由八分音符改为四分音符（初版如此）",
+    "速度：初版没有标速度，按常见演奏取四分音符 = 88",
+]
+issues = [
+    "第 64、72 小节第三个音初版只印了 G5，平行处（第 11 小节）是 E5 加 G5；本谱照原文件用 E5 加 G5",
+]
