@@ -1,0 +1,64 @@
+out = "scherzos/op-39"
+title = "Scherzo No. 3 in C-sharp minor, Op. 39"
+title_zh = "升C小调第三谐谑曲 Op. 39"
+aliases = ["Scherzo No. 3", "第三谐谑曲", "谐三"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+checks = [
+  "和法国初版（Troupenas）的录入、ASAP 数据集的 MusicXML 逐音比较（没有这首的 Snortum 版和 MIDI），音高差异逐条看过，并和曲中重复的段落对照",
+  "转换前音数与来源逐音一致；渲染看过改动较多的段落",
+]
+issues = []
+tempo = { 1 = 288, 155 = 264, 367 = 288, 448 = 264, 494 = 240, 573 = 288 }
+changes = [
+  "速度：来源只有 Presto con fuoco、meno mosso、sostenuto、più lento 等文字，数值按常见演奏取近似值",
+  "和其他版本不同而照德国初版保留：第 192–199、236–243、486–493 小节左手低音是单音（法国初版和现代版另有或改为低一个八度）；第 64、406 小节右手第三拍没有另弹 C#4，第 460 小节和弦里没有 C#4；第 47、129、389 小节第二拍的起点；第 260、264、268 小节一份现代版多出的降号不采用",
+]
+fix = [
+  { bar = 36, hand = "LH", at = 0, note = "G#3", staff = "RH", why = "@s" },
+  { bar = 378, hand = "LH", at = 0, note = "G#3", staff = "RH", why = "@s" },
+  { bar = 54, hand = "LH", at = 2, note = "A3", staff = "RH", why = "@s" },
+  { bar = 396, hand = "LH", at = 2, note = "A3", staff = "RH", why = "@s" },
+  { bar = 54, hand = "RH", at = 2, note = "A3", tie = true, why = "@t" },
+  { bar = 135, hand = "RH", at = 0, note = "F#3", staff = "LH", why = "@s" },
+  { bar = 151, hand = "RH", at = 0, note = "Eb3", staff = "LH", why = "@s" },
+  { bar = 59, hand = "RH", at = 0, note = "B3", to = "G#3", why = "法国初版和现代版都是 G#3，第 61、63 小节同一和弦也是 G#3" },
+  { bar = 401, hand = "RH", at = 0, note = "B3", to = "G#3", why = "法国初版和现代版都是 G#3，第 61、63 小节同一和弦也是 G#3" },
+  { bar = 120, hand = "RH", at = 0, note = "D#4", to = "E4", why = "法国初版和现代版都是 E4：G# 持续低音上的减七和弦，下一小节解决到 D#" },
+  { bar = 149, hand = "LH", at = 0, note = "A1", to = "Ab1", why = "来源录成 A 本位音；调号是降 D 大调，上方是降 A 大三和弦，现代版作 Ab1，录入漏了降号" },
+  { bar = 253, hand = "RH", at = 2, note = "Gb5", to = "G5", why = "现代版作 G5，紧接着的第 255 小节同一音型各版都是 G5" },
+  { bar = 277, hand = "LH", at = 0.5, note = "Eb5", to = "C5", why = "法国初版和现代版都是 C5，第 276 小节同一音型也是 C5" },
+  { bar = 278, hand = "LH", at = 0.5, note = "Eb5", to = "C5", why = "法国初版和现代版都是 C5，第 276 小节同一音型也是 C5" },
+  { bar = 293, hand = "LH", at = 1, note = "Bb4", to = "Db5", why = "法国初版和现代版都是 Db5，第 291 小节同一音型的左手也取 Db" },
+  { bar = 296, hand = "RH", at = 0, note = "C4", to = "Cb4", why = "法国初版和现代版都是 Cb4（降 D 上的属七和弦，下一小节解决到降 G）" },
+  { bar = 350, hand = "RH", at = 2, note = "D#4", to = "E4", why = "法国初版和现代版都是 E4，内声部从 D# 走到 E" },
+  { bar = 438, hand = "LH", at = 0, note = "C#2", to = "C2", why = "@c" },
+  { bar = 438, hand = "LH", at = 0, note = "C#3", to = "C3", why = "@c" },
+  { bar = 531, hand = "RH", at = 0, note = "E4", to = "F#4", why = "法国初版和现代版都是 F#4，同一串琶音每个八度都是 F#–C#–E–D#" },
+  { bar = 533, hand = "LH", at = 0, note = "C#5", to = "A4", why = "法国初版和现代版都是 A4–A5 八度，与第 532 小节一致" },
+  { bar = 552, hand = "RH", at = 0, note = "C#5", to = "C##5", why = "@d" },
+  { bar = 552, hand = "RH", at = 1.5, note = "C#5", to = "C##5", why = "@d" },
+  { bar = 552, hand = "RH", at = 2, note = "C#5", to = "C##5", why = "@d" },
+  { bar = 591, hand = "RH", at = 0.5, note = "E6", to = "G6", why = "法国初版和现代版都是 G6，第 589–592 小节每组的上方音都是起始音的高八度" },
+  { bar = 591, hand = "LH", at = 2, add = "C#4", dur = 1, why = "法国初版和现代版都有，与本小节第一拍的和弦相同" },
+  { bar = 595, hand = "RH", at = 2, add = "E4", dur = 0.5, why = "法国初版和现代版都有，第 593、594 小节同一位置也是两个音" },
+  { bar = 596, hand = "RH", at = 2.5, note = "E##4", to = "E4", why = "法国初版和现代版都是 E4；E## 和同时按的 F## 是同一个键，显然是印错" },
+  { bar = 599, hand = "RH", at = 0, note = "D#4", to = "E4", why = "法国初版和现代版都是 E4，与第 597 小节同一和弦一致" },
+  { bar = 80, hand = "LH", at = 0, note = "F#3", tie = true, why = "@t" },
+  { bar = 422, hand = "LH", at = 0, note = "F#3", tie = true, why = "@t" },
+  { bar = 123, hand = "LH", at = 0, note = "C#3", tie = true, why = "@t" },
+  { bar = 133, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t" },
+  { bar = 134, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t" },
+  { bar = 154, hand = "RH", at = 0, note = "Ab3", tie = true, why = "@t" },
+  { bar = 476, hand = "LH", at = 2, note = "B2", tie = true, why = "@t" },
+  { bar = 526, hand = "RH", at = 0, note = "C#4", tie = true, why = "@t" },
+  { bar = 526, hand = "RH", at = 0, note = "D#4", tie = true, why = "@t" },
+  { bar = 528, hand = "RH", at = 0, note = "D#4", tie = true, why = "@t" },
+]
+
+[why]
+s = "延音线从另一行谱表接过来的同一个音，放到一行谱表上才连得住"
+t = "法国初版和现代版都连，是持续音，德国初版漏了延音线"
+c = "法国初版和现代版都是 C 本位音（右手是 C 大三和弦）"
+d = "法国初版和现代版都是重升 C：第 551 小节同一和弦是重升，德国初版过小节线后漏印"
