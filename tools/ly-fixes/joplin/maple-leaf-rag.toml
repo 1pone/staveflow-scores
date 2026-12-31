@@ -1,9 +1,53 @@
 source = "ftp/JoplinS/maple/maple.ly"
+score = 1
 out = "scores/joplin/rags/maple-leaf-rag.mxl"
 title = "Maple Leaf Rag"
 composer = "Scott Joplin"
 rights = "Typeset by Chris Sawer for the Mutopia Project. Public Domain"
 
+[[edit]]
+old = '''{ <des f,>16 des f as <des des,>8 r }'''
+new = '''{ <des f,>16\repeatTie des f as <des des,>8 r }'''
+why = "bar 67: the notes at the start of the second ending are tied (Stark 1899)"
+
+[[edit]]
+old = '''<as as,> \! es f c es <f as,>8 <as, fes>16 ~ |
+  <as fes!> bes <ces fes,> as bes <c es,>8 as16 |
+  <c es,> as <bes es,>8 <as es> r16 <as as,> ~ |
+  <as as,>8 <as as,> <as as,> <as as,>16 <as as,> ~ |
+  <as as,> es <f as,> c es <f as,>8 <as, fes>16 ~ |
+  <as fes> bes <ces fes,> as bes <c es,>8 as16 |
+  <c es,> as <bes es,>8 <as es> <as' as,> |'''
+new = '''<as as,> \! es <f as,> c es <f as,>8 <as, fes>16 ~ |
+  <as fes!> bes <ces fes,> as bes <c es,>8 as16 |
+  <c es,> as <bes es,>8 <as es> r16 <as as,> ~ |
+  <as as,>8 <as as,> <as as,> <as as,>16 <as as,> ~ |
+  <as as,> es <f as,> c es <f as,>8 <as, fes>16 ~ |
+  <as fes> bes <ces fes,> as bes <c es,>8 as16 |
+  <c es,> as <bes es,>8 <as es> <as' as,> |'''
+why = "bar 44: Ab5 under the first F6 was missing (Stark 1899)"
+
+[[edit]]
+old = '''<c as es> <des g, es> <c as> r \clef bass |
+  <b, as f d> <b as f d> <b as f d> <b as f d> |
+  <c as es> <c as es> <c as es> <c as es> |
+  <ces as fes> <ces as fes> <c as es> <c as es> |
+  <c as es> <des g, es> <c as> r |
+
+  \key des'''
+new = '''<c as es> <des g, es> <c as es> r \clef bass |
+  <b, as f d> <b as f d> <b as f d> <b as f d> |
+  <c as es> <c as es> <c as es> <c as es> |
+  <ces as fes> <ces as fes> <c as es> <c as es> |
+  <c as es> <des g, es> <c as> r |
+
+  \key des'''
+why = "bar 46: Eb4 of the third left-hand chord was missing (Stark 1899)"
+
 [[tempo]]
 measure = 1
 quarter = 92
+
+[[dynamic]]
+measure = 18
+value = "f"      # printed: f stacc.

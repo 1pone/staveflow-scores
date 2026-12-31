@@ -5,6 +5,11 @@ title = "The Entertainer"
 composer = "Scott Joplin"
 rights = "Typeset by Chris Sawer for the Mutopia Project. Public Domain"
 
+[[edit]]
+old = '''{ <c g e>4 <c' g e c>8 r }'''
+new = '''{ <c g e>4\repeatTie <c' g e c>8 r }'''
+why = "bar 92: the chord at the start of the second ending is tied (Stark 1902)"
+
 [[tempo]]
 measure = 1
 quarter = 72
