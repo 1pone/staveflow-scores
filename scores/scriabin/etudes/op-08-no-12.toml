@@ -1,0 +1,21 @@
+title = "Etude in D-sharp minor, Op. 8 No. 12"
+title_zh = "练习曲 升d小调 Op. 8 No. 12"
+aliases = ["Patetico", "Scriabin Etude Op. 8 No. 12", "悲怆练习曲", "斯克里亚宾练习曲"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, github.com/ksnortum/scriabin-opus-8"
+source = "https://github.com/ksnortum/scriabin-opus-8/blob/5861cc5b721a47c9c247cc603dd5871353376ab1/includes/etude-op8-no12-parts.ily"
+edition = "来源文件注明依据 Muzgiz（莫斯科）版和另一份扫描版；本谱对照 M. P. Belaieff 原版（版号 1180/1192）通读"
+status = "checked"
+checks = [
+    "和独立 MIDI（drengskapur/midi-classical-music，演奏时值）按和弦序列对齐、逐小节比较音高：剩下的差异在通读印刷谱时看过，印刷谱和本谱一致；第 16 小节 MIDI 和来源一样是 B3，按印刷谱改",
+    "对照 Belaieff 原版印刷谱（巴伐利亚国立图书馆扫描件 bsb11513220）逐小节通读了 0–55 小节的音和延音线",
+    "修正后的版本和 lilypond 由同一源文件生成的 MIDI 逐音比较：只有第 16 小节这一处改动不同",
+    "演奏顺序 0–55，没有反复",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 16 小节左手第 1 拍第 2 个音 B3 改为 D#4（Belaieff 原版）",
+    "速度取四分音符 = 106（原版标 Patetico ♩=100–112）；第 33 小节 rit. 处放慢到 88，第 34 小节恢复；来源 MIDI 里另外几处加快减慢没有照搬",
+]
+issues = []

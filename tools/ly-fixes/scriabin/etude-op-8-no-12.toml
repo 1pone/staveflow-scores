@@ -1,0 +1,26 @@
+# 来源不在 Mutopia：github.com/ksnortum/scriabin-opus-8，克隆到 score-library-work/src/snortum/。
+# 用 tools/ly-fixes/patch.py 生成（音在 includes/*.ily 里）
+source = "../snortum/scriabin-opus-8/etude-op8-no12-individual.ly"
+score = 2                        # 第 1 个是给 MIDI 用的（\articulate）
+out = "scores/scriabin/etudes/op-08-no-12.mxl"
+title = "Etude in D-sharp minor, Op. 8 No. 12"
+composer = "Alexander Scriabin"
+rights = "Engraved by Knute Snortum, github.com/ksnortum/scriabin-opus-8. CC BY-SA 4.0"
+
+[[edit]]
+old = '''gs,8 b' ds,  gs ds' gs,,  cs cs' cs,  b' es cs, |'''
+new = '''gs,8 ds'' ds,  gs ds' gs,,  cs cs' cs,  b' es cs, |'''
+why = "第 16 小节左手第 1 拍第 2 个音应为 D#4（来源写成 B3）：Belaieff 原版印的是带一条上加线上方的 D#，和同组第 5 个音一样高"
+
+[[tempo]]
+measure = 1
+quarter = 106
+
+[[tempo]]
+measure = 33
+at = 2
+quarter = 88
+
+[[tempo]]
+measure = 34
+quarter = 106
