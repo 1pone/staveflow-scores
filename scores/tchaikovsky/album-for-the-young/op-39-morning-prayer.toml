@@ -6,10 +6,12 @@ license = "CC0 1.0"
 credit = "Rem Zolotykh, Mutopia Project (Mutopia-2015/07/09-2032)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O39/01MorningPrayer/01MorningPrayer.ly"
 edition = "Schirmer, 1904"
-status = "draft"
+status = "checked"
 checks = [
     "24 小节全部对照印刷谱图像（Leipzig: D. Rahter，E. v. Sauer 校订版）逐小节看过音符和延音",
-    "没有用独立的电子录入比较过；没有用 Staveflow 渲染看过",
+    "和一份独立的钢琴演奏扒谱 MIDI（GiantMIDI-Piano 收的全套《儿童曲集》录音，自动转录，只用来比较）按顺序对齐：第 12 小节第 3 拍弹的是 E5，第 22–24 小节的长音没有重弹，和改正后一致；其余多出、缺少的音是扒谱的泛音和漏检",
+    "第 12、22–24 小节又放大看了一遍印刷谱",
+    "用 Staveflow 渲染看过第 12–14、22–24 小节",
 ]
 changes = [
     "第 12 小节右手上声部第三拍 F#5 改为 E5：印刷谱如此",

@@ -6,10 +6,11 @@ license = "CC0 1.0"
 credit = "Mutopia Project 匿名录入者 (Mutopia-2015/01/17-1806)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O39/05MarchOfTheWoodenSoldiers/05MarchOfTheWoodenSoldiers.ly"
 edition = "Schirmer, 1904"
-status = "draft"
+status = "checked"
 checks = [
     "48 小节全部对照印刷谱图像（Leipzig: D. Rahter，E. v. Sauer 校订版）逐小节看过音高和时值",
-    "没有用独立的电子录入比较过；没有用 Staveflow 渲染看过",
+    "和一份独立的钢琴演奏扒谱 MIDI（GiantMIDI-Piano 收的全套《儿童曲集》录音，自动转录，只用来比较）按顺序对齐：第 43 小节的 A4 弹了；对不上的地方是扒谱的泛音和漏检的同音，没有别的音高分歧",
+    "用 Staveflow 渲染看过第 41–43 小节",
 ]
 changes = [
     "第 43 小节右手第一个和弦补上 A4：印刷谱如此",
