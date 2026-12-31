@@ -1,0 +1,24 @@
+title = "Piano Sonata No. 1, Op. 2 No. 1 – IV. Prestissimo"
+title_zh = "第1号钢琴奏鸣曲 Op. 2 No. 1 第四乐章"
+aliases = []
+level = 5
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2008/02/13-1277)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O2/LVB_Sonate_02no1_4/LVB_Sonate_02no1_4.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（改过的）生成的 MIDI 比较：一致",
+    "对照全集版扫描件（巴伐利亚州立图书馆 bsb00042362）全曲逐小节通读",
+    "和 craigsapp/beethoven-piano-sonatas（另一版本的录入，仅用于比较）全曲逐音比较，不同处逐一看扫描件：第 32、101、126、134-135、153、174、175 小节印刷谱和本文件一致；第 150、151 小节它多出的倚音印刷谱上没有（只标 tr）；第 171 小节见 changes",
+    "演奏顺序 1–57、1b–55、57b–197、60–197（两段都反复）",
+]
+changes = [
+    "第一房子末尾两手各删去两拍多余的间隔",
+    "第 171 小节左手第 4 拍由本位 A 改为降 A（源文件和全集版都没写降号；第 167 小节同一音型印有降号，右手同时弹降 A）",
+    "速度由源文件 MIDI 的 ♩=180 改为 ♩=208",
+]
+issues = [
+    "反复从小节中间开始，第 1 小节分成两个半小节，检查工具会报“第 1b 小节只有 2 拍”，和印刷谱一致",
+    "颤音记号（tr）都没有发声",
+]

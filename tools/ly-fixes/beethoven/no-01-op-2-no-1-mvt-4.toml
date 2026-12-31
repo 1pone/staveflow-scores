@@ -1,0 +1,27 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/BeethovenLv/O2/LVB_Sonate_02no1_4/LVB_Sonate_02no1_4.ly"
+out = "scores/beethoven/piano-sonatas/no-01-op-2-no-1-mvt-4.mxl"
+title = "Piano Sonata No. 1 in F minor, Op. 2 No. 1 – IV. Prestissimo"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 源文件的 MIDI 速度 ♩=180 对 ¢ 拍 Prestissimo 偏慢，按常见演奏取 ♩=208（二分音符 104）
+[[tempo]]
+measure = 1
+quarter = 208
+
+# 以下均照旧全集版扫描件（bsb00042362）
+[[edit]]
+old = "<f' aes'>\\staccato r s2 }"
+new = "<f' aes'>\\staccato r }"
+why = "第一房子末尾右手多了两拍间隔（印刷谱第一房子最后一小节只有两拍，接反复处的半小节）"
+
+[[edit]]
+old = "f\\p[ aes c'] f[ aes c'] } s2"
+new = "f\\p[ aes c'] f[ aes c'] }"
+why = "第一房子末尾左手同样多了两拍间隔"
+
+[[edit]]
+old = "g,![ g! a, a]"
+new = "g,![ g! aes, aes]"
+why = "第 171 小节第 4 拍左手应为降 A：它是第 167 小节的八度重复，第 167 小节印有降号，右手同时弹降 A；全集版此处漏印降号"
