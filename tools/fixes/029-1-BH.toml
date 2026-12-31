@@ -1,0 +1,36 @@
+out = "impromptus/op-29"
+title = "Impromptu in A-flat major, Op. 29"
+title_zh = "降A大调即兴曲 Op. 29"
+aliases = ["Impromptu No. 1", "第一即兴曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 144 }
+changes = ["速度：来源只有 Allegro assai quasi presto，按常见演奏取 ♩=144"]
+fix = [
+  { bar = 19, hand = "LH", at = 2.667, note = "G3", to = "Eb3", why = "法国、英国初版和现代版都是降 E，第 101 小节的同一音型也是" },
+  { bar = 27, hand = "LH", at = 3, note = "Db3", longest = true, to = "D3", why = "@d" },
+  { bar = 27, hand = "LH", at = 3, note = "Db3", to = "D3", why = "@d" },
+  { bar = 80, hand = "RH", at = 0, note = "Ab6", to = "C7", why = "法国、英国初版和现代版都是 C（和低八度的 C6 成八度）" },
+  { bar = 93, hand = "RH", at = 0.333, note = "D5", to = "C5", why = "@m93" },
+  { bar = 93, hand = "RH", at = 0.667, note = "Eb5", to = "Db5", why = "@m93" },
+  { bar = 48, hand = "RH", at = 4, spread = 1.5, why = "长音后的 13 个小音符是华彩，写成匀速的小音符，同现代版的节奏" },
+  { line = 811, find = "8qqe-^>/", replace = "8qqe-^>/J", note = "倚音串在 Eb4 处收尾", why = "@arp" },
+  { line = 812, find = "[<8qqa-/J", replace = ".", note = "倚音串里去掉 Ab4", why = "@arp" },
+  { line = 814, find = "2a-\\]))", replace = "2a-\\))", note = "和弦里的 Ab4 不再接倚音", why = "@arp" },
+  { line = 1015, find = "8qqc/", replace = ".", note = "去掉重复的倚音 C4，其余倚音连进和弦，写成琶音记号", why = "@arp" },
+  { bar = 63, hand = "LH", at = 2, note = "A3", to = "Ab3", why = "底本这里的还原号是录入者推的（没有印）；和声是降 D 七和弦，第 79 小节的同一处三种初版都是降 A，现代版两处都是降 A" },
+  { bar = 84, hand = "RH", at = 0.333, note = "Db4", to = "D4", why = "初版漏还原号：这是开头主题的再现，第 2、83 小节同一音型是还原 D，现代版这里也是还原 D" },
+  { line = 1404, regex = true, find = "b-n", replace = "b-", note = "右手第 4 拍的两个 B 读作降 B", why = "原文记号写成“降还原”；第 17 小节的同一处和现代版都是降 B" },
+  { bar = 112, hand = "RH", at = 1.333, note = "C5", to = "Cb5", why = "漏降号：第 30 小节的同一处、英国初版和现代版都是降 C" },
+]
+checks = [
+  "和法国初版（Schlesinger）、英国初版（Wessel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过",
+  "各版本不同而照底本的地方：第 3、85 小节末音降 E（法、英初版为还原 E，现代版同底本）；第 50 小节左手降 D（现代版为还原 D，两种初版同底本）",
+  "用 Staveflow 渲染看过开头、第 48、74 小节",
+]
+issues = []
+[why]
+arp = "倚音用延音线连进后面的和弦，是写开的琶音，照抄会弹两遍"
+d = "底本里这个降号是录入者推的；另两种初版、现代版和第 109 小节都是还原 D"
+m93 = "高了一度：另两种初版、现代版和第 11 小节的同一乐句都是这两个音"
