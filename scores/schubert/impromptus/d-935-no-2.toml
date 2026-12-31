@@ -8,15 +8,17 @@ source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b
 edition = "Breitkopf & Härtel, 1888"
 status = "checked"
 checks = [
-    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：只有下面 3 处改动不同",
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：只有下面 2 处改音不同",
     "和独立 MIDI（drengskapur/midi-classical-music）逐音比较，不同处都对过 Peters（Niemann 校订，10463）印刷谱：改了第 88、145 小节；其余保留（第 28、53、61、85、126 小节是 MIDI 漏了还原号或降号，别处是回音、颤音、倚音展开和同音合并）",
     "演奏顺序 0–16、0–46、16b–58、47–90、59–148，和 Peters 版的反复记号一致",
     "用 Staveflow 渲染看过开头、第 18–22、86–89 小节",
+    "全曲对过 Breitkopf 全集版第 11 辑（1888，F.S.110，巴伐利亚州立图书馆扫描）：除已改的第 88、145 小节外，音、节奏、反复都一致，这两处印刷谱都是改后的样子",
+    "第 95、96 小节的低音和弦 G1、E♭2、G2：全集版没有延音线，第 96 小节重新印了还原号，来源没有录错；Peters 版和 Litolff 版（约 1880）印有延音线。按全集版不连",
 ]
 changes = [
     "第 88 小节左手上声部第 3 拍 G3 改为降G3（Peters 版、独立 MIDI，同第 56 小节）",
     "第 145 小节左手第 1 拍 F2 改为降F2（Peters 版、独立 MIDI，同第 37、45、143 小节）",
-    "第 95、96 小节低音和弦 G1、E♭2、G2 加延音线（Peters 版）",
     "速度取四分音符 = 96",
+    "第 147 小节按谱上的 ritard. 放慢（84、72）",
 ]
 issues = []
