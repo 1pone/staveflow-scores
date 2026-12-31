@@ -1,0 +1,17 @@
+source = "ftp/BachJS/BWV826/2-Partita/2-Partita-lys/21title-hub.ly"
+out = "scores/bach/partitas/no-2-bwv-826-mvt-1-sinfonia.mxl"
+title = "Partita No. 2 in C minor, BWV 826: 1. Sinfonia"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Carl Bolstad for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 40
+
+[[tempo]]
+measure = 8
+quarter = 66
+
+[[tempo]]
+measure = 30
+quarter = 100
