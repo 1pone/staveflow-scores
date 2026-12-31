@@ -1,0 +1,38 @@
+out = "etudes/op-25-no-08"
+title = "Etude in D-flat major, Op. 25 No. 8"
+title_zh = "降D大调练习曲 Op. 25 No. 8"
+aliases = ["Sixths", "Sixths Etude", "六度练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+fix = [
+  { bar = 3, hand = "LH", at = 1.667, note = "Gb3", to = "Eb3", why = "@b" },
+  { bar = 3, hand = "RH", at = 3.333, note = "F#5", to = "F5", why = "@x" },
+  { bar = 7, hand = "RH", at = 2.667, note = "Bb5", to = "B5", why = "漏了还原号：半音上行的六度 A5–Bb5–B5；法国初版、现代版和 MIDI 都是 B5" },
+  { bar = 7, hand = "RH", at = 3.667, note = "F#5", to = "F5", why = "@x" },
+  { bar = 8, hand = "RH", at = 3, note = "E6", to = "Eb6", why = "@x" },
+  { bar = 10, hand = "LH", at = 2.333, note = "Db3", to = "D3", why = "@b" },
+  { bar = 10, hand = "LH", at = 3.667, note = "Db3", to = "D3", why = "漏了还原号：同一小节前面的 D2、D3 都是还原 D；现代版和 MIDI 都是 D3" },
+  { bar = 15, hand = "RH", at = 3.667, note = "D5", to = "Db5", why = "@x" },
+  { bar = 16, hand = "RH", at = 3.667, note = "D5", to = "Db5", why = "@x" },
+  { bar = 23, hand = "LH", at = 3.333, note = "D4", to = "Db4", why = "漏了降号：这一拍前面的 D3 印了降号，是同一个音的八度交替；现代版和 MIDI 都是 Db4" },
+  { bar = 25, hand = "LH", at = 3, add = "Bbb1", dur = 1, why = "@o" },
+  { bar = 26, hand = "LH", at = 0, add = "Ab1", dur = 1, why = "@o" },
+  { bar = 35, hand = "RH", at = 0, note = "F5", to = "F6", why = "@v" },
+  { bar = 35, hand = "RH", at = 0, note = "Db6", to = "Db7", why = "@v" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML 逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过",
+  "右手每个双音的音程检查过，改后全部是六度",
+  "两种初版一致而现代版不同的照初版：第 1、5、21 小节左手第 3 拍末是 Db3（ASAP 为 C3），第 3 小节右手的降 E、第 4、12、16、31 小节个别音与现代版不同",
+  "初版之间不同的地方照本版（和现代版一致），如第 32–34 小节",
+  "用 Staveflow 渲染看过第 3、7–8、35 小节附近",
+]
+[allow]
+225 = "左手二分音符和八分音符本来就同时记"
+[why]
+b = "只有本版这样，法国初版、现代版和 MIDI 都是改后的音"
+x = "漏了临时记号：右手是平行六度，原记法在这里不成六度；现代版和 MIDI 都是改后的音"
+o = "低音应是八度：法国初版、现代版和 MIDI 都有"
+v = "右手的 8va 早收了一拍；法国初版、现代版和 MIDI 都高八度"
