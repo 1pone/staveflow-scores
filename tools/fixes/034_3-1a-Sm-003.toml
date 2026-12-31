@@ -1,0 +1,24 @@
+out = "waltzes/op-34-no-3"
+title = "Waltz in F major, Op. 34 No. 3"
+title_zh = "F大调圆舞曲 Op. 34 No. 3"
+aliases = ["Cat Waltz", "Valse du chat", "小猫圆舞曲", "猫圆舞曲"]
+level = 4
+edition = "M. Schlesinger, Paris 1838（法国初版）"
+status = "checked"
+tempo = { 1 = 252 }
+changes = ["速度：来源只有 Vivace，按常见演奏取附点二分音符 84（♩=252）"]
+fix = [
+  { bar = 32, hand = "RH", at = 0, note = "F6", to = "F7", why = "八度记号提早收了一小节；德国初版和现代版都是高八度的 F" },
+  { bar = 49, hand = "LH", at = 1, note = "E3", to = "Eb3", why = "@e" },
+  { bar = 49, hand = "LH", at = 1, note = "E4", to = "Eb4", why = "@e" },
+  { bar = 49, hand = "LH", at = 2, note = "E3", to = "Eb3", why = "@e" },
+  { bar = 49, hand = "LH", at = 2, note = "E4", to = "Eb4", why = "@e" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "两种初版一致、现代版不同的地方（第 148、152、162、164 小节等）照初版",
+  "来源把反复全部写开，共 173 小节",
+  "用 Staveflow 渲染看过开头和第 61–64 小节",
+]
+[why]
+e = "漏降号：德国初版和现代版都是降 E"
