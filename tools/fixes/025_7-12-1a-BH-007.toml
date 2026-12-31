@@ -1,0 +1,44 @@
+out = "etudes/op-25-no-07"
+title = "Etude in C-sharp minor, Op. 25 No. 7"
+title_zh = "升C小调练习曲 Op. 25 No. 7"
+aliases = ["Cello Etude", "大提琴练习曲"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig 1837（德国初版）"
+status = "checked"
+fix = [
+  { bar = 1, hand = "LH", at = 8, note = "F##3", to = "F#3", why = "法国初版和 MIDI 都是 F♯3" },
+  { bar = 1, hand = "LH", at = 8.75, note = "F##3", to = "F#3", why = "法国初版和 MIDI 都是 F♯3" },
+  { bar = 20, hand = "RH", at = 1.5, add = "B3", dur = 0.5, why = "伴奏和弦漏了：法国初版和 MIDI 都有，前面每个八分音符都有这两个音" },
+  { bar = 20, hand = "RH", at = 1.5, add = "E4", dur = 0.5, why = "伴奏和弦漏了：法国初版和 MIDI 都有，前面每个八分音符都有这两个音" },
+  { bar = 22, hand = "RH", at = 2, note = "C##5", to = "C#5", why = "@d" },
+  { bar = 22, hand = "RH", at = 2.5, note = "C##5", to = "C#5", why = "@d" },
+  { bar = 22, hand = "RH", at = 2, note = "F##5", to = "F#5", why = "@d" },
+  { line = 300, find = "[>4dd#", replace = ">4dd#", note = "第 22 小节长音 D♯5 不连到后面的回音上", why = "@t" },
+  { line = 302, find = "32qqdd#/L]", replace = ".", note = "第 22 小节回音开头重复的 D♯5 删去（就是前面还按着的那个音）", why = "@t" },
+  { bar = 26, hand = "RH", at = 1, note = "B4", to = "", why = "法国初版和 MIDI 的这组和弦都没有 B4" },
+  { bar = 26, hand = "RH", at = 1.5, note = "B4", to = "", why = "法国初版和 MIDI 的这组和弦都没有 B4" },
+  { bar = 26, hand = "RH", at = 2, note = "B4", to = "", why = "法国初版和 MIDI 的这组和弦都没有 B4" },
+  { bar = 26, hand = "RH", at = 2.5, note = "B4", to = "", why = "法国初版和 MIDI 的这组和弦都没有 B4" },
+  { bar = 27, hand = "LH", at = 2.58333, note = "Db2", to = "D#2", why = "半音下行里 D♭ 出现在 D 前面，应是 E–D♯–D–C♯；法国初版和 MIDI 是 E♭2（即 D♯2）" },
+  { line = 573, find = "(>8cc#Jk", replace = "(16ryy", note = "第 33 小节旋律的 C♯5 移到第四个十六分（和左手的十六分对齐）", why = "@r" },
+  { line = 575, find = "16c#Jk\t.\t.", replace = "16c#Jk\t.\t16cc#Jk", note = "第 33 小节旋律的 C♯5 改为十六分音符", why = "@r" },
+  { bar = 33, hand = "RH", at = 0.5, note = "G#4", to = "G4", why = "@g" },
+  { bar = 33, hand = "RH", at = 1, note = "G#4", to = "G4", why = "@g" },
+  { bar = 33, hand = "RH", at = 1.5, note = "G#4", to = "G4", why = "@g" },
+  { bar = 33, hand = "RH", at = 2, note = "G#4", to = "G4", why = "@g" },
+  { bar = 33, hand = "RH", at = 2.5, note = "G#4", to = "G4", why = "@g" },
+  { bar = 40, hand = "RH", at = 0, note = "G#4", to = "G4", why = "@g" },
+  { bar = 40, hand = "RH", at = 0.5, note = "G#4", to = "G4", why = "@g" },
+  { bar = 49, hand = "RH", at = 2, note = "B3", to = "B#3", why = "漏了升号：和弦是 B♯ 上的减七和弦；法国初版和 MIDI 一致" },
+  { bar = 49, hand = "RH", at = 2.5, note = "B3", to = "B#3", why = "漏了升号：和弦是 B♯ 上的减七和弦；法国初版和 MIDI 一致" },
+]
+checks = [
+  "和法国初版（Lemoine）的录入逐音比较，并和一份人工录入的 MIDI 比较音高（按起音分组对齐）；差异逐条看过",
+  "没有找到可用的现代版数字乐谱（ASAP、Mutopia、Snortum 都没有这首）；两种初版不同处取和 MIDI 一致的那种",
+  "用 Staveflow 渲染看过开头、第 22、27、33 小节和结尾",
+]
+[why]
+d = "法国初版印明了升号（C♯、F♯），MIDI 一致；和弦是 D♯ 属七和弦"
+t = "应用里延音线接不到装饰音上；这样弹出来和 MIDI 一致（按住 D♯5，接着弹 E–D♯–C𝄪–D♯）"
+g = "漏了还原号：法国初版和 MIDI 是还原 G，左手同时是还原 G"
+r = "法国初版和 MIDI 的 C♯5 都在第四个十六分上"
