@@ -1,0 +1,32 @@
+out = "etudes/op-10-no-06"
+title = "Etude in E-flat minor, Op. 10 No. 6"
+title_zh = "降E小调练习曲 Op. 10 No. 6"
+level = 4
+edition = "M. Schlesinger, Paris 1833（法国初版）"
+status = "checked"
+changes = ["速度用来源的节拍器数值（附点四分音符 69），现在的演奏普遍比它慢很多"]
+fix = [
+  { bar = 7, hand = "RH", at = 1.5, note = "Cb4", to = "C4", why = "漏了还原号：左手低音 A 还原，是减七和弦；德国初版和 MIDI 都是 C4" },
+  { bar = 15, hand = "LH", at = 1.5, note = "Fb3", to = "F3", why = "德国初版是 F3；Fb 和这里的辅助音型不合" },
+  { bar = 15, hand = "LH", at = 1.75, note = "G3", to = "Gb3", why = "@g" },
+  { bar = 15, hand = "LH", at = 2.25, note = "G3", to = "Gb3", why = "@g" },
+  { line = 300, find = "[<4.f", replace = "<4.f", note = "第 19 小节开头的 F4 重新弹（去掉延音线起点）", why = "@f" },
+  { line = 310, find = "4.f]", replace = "4.f", note = "第 19 小节开头的 F4 重新弹（去掉延音线终点）", why = "@f" },
+  { bar = 18, hand = "RH", at = 0, note = "Cb4", to = "C4", why = "漏了还原号：左手分解的是 F 小三和弦（印明还原的 C3 同时在响），内声部 C 到下半小节才降为 C♭（B）；MIDI 是 C4" },
+  { bar = 19, hand = "LH", at = 0, note = "Cb2", to = "C2", why = "@c" },
+  { bar = 19, hand = "LH", at = 1.5, note = "Cb3", to = "C3", why = "@c" },
+  { bar = 27, hand = "RH", at = 0.5, note = "C#4", to = "C##4", why = "漏了重升号：同样音型的第 25、26 小节是 C𝄪；德国初版和 MIDI 一致" },
+  { bar = 28, hand = "RH", at = 2.75, note = "D4", to = "D#4", why = "漏了升号：应是和弦上方音 D♯5 的低八度；德国初版和 MIDI 一致" },
+  { bar = 35, hand = "RH", at = 2.75, note = "A3", to = "Ab3", why = "漏了降号（本小节前面的还原 A 一直管到这里）：此处是上方 A♭4 的低八度；MIDI 是 A♭3" },
+  { line = 829, find = "[2EE-", replace = "2EE-", note = "倒数第二小节的低音 E♭2 不连到末和弦", why = "来源只录了延音线起点，末和弦的 E♭2 没有终点，两个音中间还隔着一拍" },
+]
+checks = [
+  "和德国初版（Kistner）的录入逐音比较，并和一份人工录入的 MIDI 比较音高；差异逐条看过",
+  "没有找到可用的现代版数字乐谱（ASAP、Mutopia、Snortum 都没有这首），两种初版一致而只有 MIDI 不同的地方，按和声和同样音型逐条判断，除上面列出的以外照初版",
+  "曲内相近小节互查过",
+  "用 Staveflow 渲染看过第 15、18–19 小节和结尾",
+]
+[why]
+g = "同一辅助音型在第 8、47、48 小节都是 G♭；MIDI 这里也是降 G；初版里前半拍的还原 G 按记谱规则管到了这里"
+f = "德国初版和 MIDI 都重新弹 F4"
+c = "漏了还原号：右手同时是 C 大和弦（印明还原的 E、G、C），低音线 B–C 半音上行；MIDI 是还原 C"
