@@ -1,0 +1,35 @@
+title = "Mazurka in C-sharp minor, Op. 30 No. 4"
+title_zh = "升c小调玛祖卡 Op. 30 No. 4"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/030-1-BH-004.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+    "第 71 小节右手照两个初版和 ksnortum 版的升 A（Mikuli 版录入是还原 A，第 87 小节它也是升 A）",
+    "全曲没有反复记号",
+    "第 127–129 小节左手照德国初版和 ksnortum 版（法国初版和 Mikuli 版每个和弦多一个升 C4）",
+    "用 Staveflow 渲染看过第 53–54 小节",
+]
+changes = [
+    "第 3 小节右手 @0 D#4 连到下一个同音；右手 @0 F#4 连到下一个同音：法国初版和现代版这两个音都连到第 4 小节，德国初版的录入漏了延音线",
+    "第 5 小节第 5 小节第 1 拍左手低音是升 C2：升号写在琶音记号后面，会读成还原；法国初版和现代版是升 C",
+    "第 5 小节右手 @1 补上 E4（0.5 拍）：法国初版和现代版第 2 拍是升 G、E 两个音（德国初版录入把 E 标成了不印出）",
+    "第 53 小节左手 @1 B3 改为 B#3：ksnortum 版和 Mikuli 版是升 B；同一音型的第 33、35、37、49、51 小节德国初版都是升 B",
+    "第 53 小节右手 @0 G#4 连到下一个同音：配合上一条",
+    "第 54 小节右手 @0 补上 G#4（3 拍）：第 52 小节起的升 G4 长音在这里还要保持一小节：德国初版第 53 小节标了继续连线，法国初版和 Mikuli 版也保持到这一小节",
+    "第 59 小节第 59 小节右手升 D5 是附点二分音符，连到第 60 小节；同时删掉重复录入的 B4：法国初版、Mikuli 版和 ksnortum 版的升 D5 一直连到第 60 小节",
+    "第 60 小节第 60 小节的升 D5 接上一小节：法国初版、Mikuli 版和 ksnortum 版的升 D5 一直连到第 60 小节",
+    "第 64 小节右手 @1 G4 连到下一个同音：法国初版和 Mikuli 版扫描页这里是上一小节的 G4 延过来，F#4 在第 2 拍才出现",
+    "第 65 小节右手 @0 F#4 改为 G4：法国初版和 Mikuli 版扫描页这里是上一小节的 G4 延过来，F#4 在第 2 拍才出现",
+    "第 89 小节左手 @1 补上 C#4（1 拍）；左手 @2 补上 C#4（1 拍）：法国初版和 Mikuli 版有升 C4，德国初版在相同的第 73 小节也有",
+    "第 97 小节第 97 小节升 C4 是附点二分音符，连到第 98 小节：法国初版和 Mikuli 版这里是一个两小节的长音",
+    "第 101 小节左手 @0 补上 G#2（1 拍）；左手 @0 补上 E3（1 拍）：法国初版和 Mikuli 版这一拍是完整和弦，和第 5 小节同一乐句一致",
+    "第 139 小节末小节低音是升 C2：同上",
+    "速度：来源只有 Allegretto，按常见演奏取 ♩=126",
+]
+issues = []

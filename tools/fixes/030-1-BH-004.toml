@@ -1,0 +1,42 @@
+out = "mazurkas/op-30-no-4"
+title = "Mazurka in C-sharp minor, Op. 30 No. 4"
+title_zh = "升c小调玛祖卡 Op. 30 No. 4"
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 126 }
+changes = ["速度：来源只有 Allegretto，按常见演奏取 ♩=126"]
+fix = [
+  { line = 45, find = "4CC:#", replace = "4CC#:", note = "第 5 小节第 1 拍左手低音是升 C2", why = "升号写在琶音记号后面，会读成还原；法国初版和现代版是升 C" },
+  { line = 1195, find = "2.CC;<#", replace = "2.CC#;<", note = "末小节低音是升 C2", why = "同上" },
+  { bar = 3, hand = "RH", at = 0, note = "D#4", tie = true, why = "@t" },
+  { bar = 3, hand = "RH", at = 0, note = "F#4", tie = true, why = "@t" },
+  { bar = 5, hand = "RH", at = 1, add = "E4", dur = 0.5, why = "法国初版和现代版第 2 拍是升 G、E 两个音（德国初版录入把 E 标成了不印出）" },
+  { bar = 53, hand = "LH", at = 1, note = "B3", to = "B#3", why = "ksnortum 版和 Mikuli 版是升 B；同一音型的第 33、35、37、49、51 小节德国初版都是升 B" },
+  { line = 545, find = "2dd#]", replace = "[2.dd#]", note = "第 59 小节右手升 D5 是附点二分音符，连到第 60 小节", why = "@h" },
+  { line = 549, find = "(>4b\t", replace = ".\t", note = "同时删掉重复录入的 B4", why = "@h" },
+  { line = 555, find = "2.dd#)", replace = "2.dd#])", note = "第 60 小节的升 D5 接上一小节", why = "@h" },
+  { line = 829, find = "[2c#/]", replace = "[2.c#/", note = "第 97 小节升 C4 是附点二分音符，连到第 98 小节", why = "法国初版和 Mikuli 版这里是一个两小节的长音" },
+  { bar = 54, hand = "RH", at = 0, add = "G#4", dur = 3, why = "第 52 小节起的升 G4 长音在这里还要保持一小节：德国初版第 53 小节标了继续连线，法国初版和 Mikuli 版也保持到这一小节" },
+  { bar = 53, hand = "RH", at = 0, note = "G#4", tie = true, why = "配合上一条" },
+  { bar = 65, hand = "RH", at = 0, note = "F#4", to = "G4", why = "@g" },
+  { bar = 64, hand = "RH", at = 1, note = "G4", nth = 2, tie = true, why = "@g" },
+  { bar = 89, hand = "LH", at = 1, add = "C#4", dur = 1, why = "@c" },
+  { bar = 89, hand = "LH", at = 2, add = "C#4", dur = 1, why = "@c" },
+  { bar = 101, hand = "LH", at = 0, add = "G#2", dur = 1, why = "@p" },
+  { bar = 101, hand = "LH", at = 0, add = "E3", dur = 1, why = "@p" },
+]
+checks = [
+  "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页、ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+  "第 71 小节右手照两个初版和 ksnortum 版的升 A（Mikuli 版录入是还原 A，第 87 小节它也是升 A）",
+  "全曲没有反复记号",
+  "第 127–129 小节左手照德国初版和 ksnortum 版（法国初版和 Mikuli 版每个和弦多一个升 C4）",
+  "用 Staveflow 渲染看过第 53–54 小节",
+]
+
+[why]
+c = "法国初版和 Mikuli 版有升 C4，德国初版在相同的第 73 小节也有"
+p = "法国初版和 Mikuli 版这一拍是完整和弦，和第 5 小节同一乐句一致"
+t = "法国初版和现代版这两个音都连到第 4 小节，德国初版的录入漏了延音线"
+h = "法国初版、Mikuli 版和 ksnortum 版的升 D5 一直连到第 60 小节"
+g = "法国初版和 Mikuli 版扫描页这里是上一小节的 G4 延过来，F#4 在第 2 拍才出现"
