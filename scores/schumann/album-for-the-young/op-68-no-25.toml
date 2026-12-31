@@ -1,0 +1,21 @@
+title = "Album for the Young, Op. 68 No. 25: Nachklänge aus dem Theater"
+title_zh = "少年曲集第 25 首：剧院的余音"
+aliases = ["Nachklänge aus dem Theater", "Echoes from the Theatre", "剧院的余音", "剧院回声", "少年曲集", "Album for the Young"]
+level = 4
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-787)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-25-theater/schumann-op68-25-theater.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较（按书写顺序、反复展开各一遍）：一致",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了两遍全曲的音、时值、延音线和反复（一遍按行，一遍按半行放大）：除第 17 小节左手（已改）外一致",
+    "逐处核对了同一小节内变音记号改变的地方，初版都印了记号",
+    "演奏顺序对照初版的反复记号：0–8 反复，8b–31 反复",
+    "用 Staveflow 渲染看过第 17 小节附近",
+]
+changes = [
+    "第 17 小节左手第 4 个八分音符 G3 改为 G#3：初版这里没有还原号，沿用本小节的升号（下一小节的 G 前另印了还原号）",
+    "速度：初版只写 Etwas agitirt，取 ♩=88",
+]
+issues = []

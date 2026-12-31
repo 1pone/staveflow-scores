@@ -1,0 +1,15 @@
+source = "ftp/SchumannR/O68/schumann-op68-25-theater/schumann-op68-25-theater.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-25.mxl"
+title = "Album for the Young, Op. 68 No. 25: Nachklänge aus dem Theater"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[tempo]]
+measure = 0
+quarter = 88
+
+[[edit]]
+old = '''gis[ b a g]'''
+new = '''gis[ b a gis]'''
+why = "初版第 17 小节左手第 4 个音前没有还原号，沿用本小节的升号为 G#3（下一小节的 G 前另印了还原号）；来源写成 G 还原"
