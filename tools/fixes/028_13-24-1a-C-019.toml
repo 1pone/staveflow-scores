@@ -1,0 +1,23 @@
+out = "preludes/op-28-no-19"
+title = "Prelude in E-flat major, Op. 28 No. 19"
+title_zh = "降E大调前奏曲 Op. 28 No. 19"
+level = 5
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 3, hand = "LH", at = 0.667, note = "Bb3", to = "B3", why = "@b" },
+  { bar = 11, hand = "LH", at = 0.667, note = "Bb3", to = "B3", why = "@b" },
+  { bar = 35, hand = "LH", at = 0.667, note = "Bb3", to = "B3", why = "@b" },
+  { bar = 44, hand = "LH", at = 2, note = "Gb3", to = "G3", why = "法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 G 还原" },
+  { bar = 44, hand = "RH", at = 2.667, note = "Gb5", to = "G5", why = "同一拍左手已是 G 还原，高音漏了还原号；两份 LilyPond 版和 MIDI 是 G 还原（德国初版同法国初版）" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 1、33、49 小节个别音 Snortum 版与两种初版不同，照初版",
+  "用 Staveflow 渲染看过第 2–4、44–45 小节",
+]
+
+[why]
+b = "法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 B 还原"

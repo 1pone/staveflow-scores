@@ -1,0 +1,24 @@
+title = "Prelude in E-flat major, Op. 28 No. 19"
+title_zh = "降E大调前奏曲 Op. 28 No. 19"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_13-24-1a-C-019.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "第 1、33、49 小节个别音 Snortum 版与两种初版不同，照初版",
+    "用 Staveflow 渲染看过第 2–4、44–45 小节",
+]
+changes = [
+    "第 3 小节左手 @0.667 Bb3 改为 B3：法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 B 还原",
+    "第 11 小节左手 @0.667 Bb3 改为 B3：法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 B 还原",
+    "第 35 小节左手 @0.667 Bb3 改为 B3：法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 B 还原",
+    "第 44 小节左手 @2 Gb3 改为 G3：法国初版漏印还原号；德国初版、两份 LilyPond 版和 MIDI 都是 G 还原",
+    "第 44 小节右手 @2.667 Gb5 改为 G5：同一拍左手已是 G 还原，高音漏了还原号；两份 LilyPond 版和 MIDI 是 G 还原（德国初版同法国初版）",
+]
+issues = []
