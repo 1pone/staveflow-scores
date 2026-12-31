@@ -1,0 +1,23 @@
+title = "Bethena"
+title_zh = "贝瑟娜"
+aliases = ["Bethena", "Bethena: A Concert Waltz", "贝瑟娜", "贝瑟娜圆舞曲"]
+level = 4
+license = "Public Domain"
+credit = "Magnus Lewis-Smith, Mutopia Project (Mutopia-2015/03/25-463)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/bethena/bethena-lys/joplin_bethena.ly"
+edition = "T. Bahnsen Piano Mfg. Co., St. Louis 1905（初版）"
+status = "checked"
+checks = [
+    "164 小节全部对照初版扫描件（T. Bahnsen 1905，只用来阅读；craigsapp/joplin 仓库的 reference-edition）按每次一行谱逐小节看过音高、时值、延音线（力度、踏板、连线没有逐个核对）：发现第 35、43 小节两处录入错误，已改",
+    "和独立录入的 humdrum（craigsapp/joplin，CC BY-NC-SA，只用来比较）逐音比较：修改后只有第 123 小节左手一个音不同（本谱 E♯3，对方 E3），初版印了升号，按本谱",
+    "演奏顺序 1–44、29–43、45–92、77–87、93–117、102–116、118–134、119–132、135–164：和初版的反复、房子一致，末尾停在 Fine",
+    "tools/check.py 有两处提示（第 99 小节 D5 与 D♭4、第 137 小节 F♯3 与 F4）：初版就是这样印的",
+    "用 Staveflow 渲染看过第 35–37 小节",
+]
+changes = [
+    "第 35 小节右手二分音符下声部：E♭4 改为 E♮4（初版印了还原号）",
+    "第 43 小节：E♭4 改为 E♮4（同第 35 小节）；第三拍和弦的 B♭4 改为 A4",
+    "原文件的踏板声部 partSevenSub 多写了一小节空白，转换后末尾多出一个空小节，删去",
+    "速度：初版只写 Valse Tempo，按常见演奏取四分音符 = 132；第 156 小节 Andante 取 92，第 160 小节 Tempo primo 回到 132",
+]
+issues = []

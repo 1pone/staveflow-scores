@@ -1,0 +1,72 @@
+source = "ftp/JoplinS/bethena/bethena-lys/joplin_bethena.ly"
+score = 1
+out = "scores/joplin/rags/bethena.mxl"
+title = "Bethena"
+composer = "Scott Joplin"
+rights = "Typeset by Magnus Lewis-Smith for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''<bf, ef,>2 <bf ef,>4
+    <a ef>2.'''
+new = '''<bf, e,>2 <bf ef,>4
+    <a ef>2.'''
+why = "bar 35: the half note under D5 is E4 natural, not E-flat4 (T. Bahnsen 1905)"
+
+[[edit]]
+old = '''<bf, ef,>2 <bf ef,>4
+  }'''
+new = '''<bf, e,>2 <a ef>4
+  }'''
+why = "bar 43: E4 natural as in bar 35; the last chord has A4, not Bb4 (T. Bahnsen 1905)"
+
+[[edit]]
+old = '''
+partSevenSub =  {
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s \sustainOff s |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s \sustainOff s |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s \sustainOff s |
+  \barRest |
+}'''
+new = '''
+partSevenSub =  {
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s \sustainOff s |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s \sustainOff s |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s s \sustainOff |
+  s4 \sustainOn s \sustainOff s |
+}'''
+why = "partSevenSub（只有踏板记号）比其他声部多一小节空白，末尾多出一个空的第 165 小节；印刷谱止于第 164 小节。"
+
+[[tempo]]
+measure = 1
+quarter = 132
+
+[[tempo]]
+measure = 156
+quarter = 92      # Andante
+
+[[tempo]]
+measure = 160
+quarter = 132     # Tempo primo
