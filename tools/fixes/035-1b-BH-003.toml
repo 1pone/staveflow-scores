@@ -1,0 +1,25 @@
+out = "piano-sonatas/no-2-op-35-mvt-3"
+title = "Piano Sonata No. 2 in B-flat minor, Op. 35: III. Marche funèbre"
+title_zh = "降b小调第二钢琴奏鸣曲 Op. 35：第三乐章 葬礼进行曲"
+aliases = ["Funeral March", "Sonata No. 2", "葬礼进行曲", "第二奏鸣曲"]
+level = 4
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+checks = [
+  "和法国初版（Troupenas）的录入及一份 MIDI 逐音比较，差异逐条看过",
+  "转换前音数核对过；渲染看过第 18–21 小节",
+]
+issues = []
+tempo = { 1 = 54 }
+changes = [
+  "速度：来源只有 Lento，数值按常见演奏取近似值",
+  "颤音没有展开，按本音演奏",
+]
+fix = [
+  { bar = 20, hand = "LH", at = 0, note = "Gb2", to = "F2", why = "@t" },
+  { bar = 28, hand = "LH", at = 0, note = "Gb2", to = "F2", why = "@t" },
+  { bar = 75, hand = "LH", at = 0, note = "Gb2", to = "F2", why = "@t" },
+]
+
+[why]
+t = "颤音的本音是 Fa、上方音是降 Sol：德国初版这里印错（录入里也注明应为 Fa），MIDI 是 Fa–降 Sol 交替"
