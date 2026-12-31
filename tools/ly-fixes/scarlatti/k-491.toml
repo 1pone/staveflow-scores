@@ -1,0 +1,9 @@
+source = "ftp/ScarlattiD/K491/scarlatti-k491/scarlatti-k491.ly"
+out = "scores/scarlatti/sonatas/k-491.mxl"
+title = "Keyboard Sonata in D major, K. 491"
+composer = "Domenico Scarlatti"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 100

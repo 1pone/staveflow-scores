@@ -1,0 +1,20 @@
+title = "Keyboard Sonata in D major, K. 491"
+title_zh = "D大调奏鸣曲 K. 491"
+aliases = ["K. 491", "L. 164", "斯卡拉蒂 D大调奏鸣曲"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2015/12/24-2088)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScarlattiD/K491/scarlatti-k491/scarlatti-k491.ly"
+edition = "威尼斯抄本（马尔恰纳图书馆，为王后 Maria Barbara 抄写，1756）（来源所据）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 比较：一致",
+    "拿来源所据的抄本影像（意大利数字图书馆 internetculturale.it，Sonata 8，4 页）把 87 小节逐小节通读了一遍：音高和时值一致",
+    "和 craigsapp/scarlatti-keyboard-sonatas 的 Longo 版录入（仅用于比较）以及 drengskapur/midi-classical-music 的 MIDI 逐音比较，差异都对过抄本：Longo 版多出或改过的音（第 8 小节左手 D4，第 20、24 小节的还原 C，第 21 小节的声部记法，第 25、64 小节左手的低音，第 31、35 小节倚音的升号，第 32、36 小节左手第二个音 A4，第 29、72 小节的颤音尾音，第 50 小节的 F#3 等）抄本里都没有，照抄本",
+    "演奏顺序：两段各反复一次，和抄本的反复记号一致",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "来源没有速度，按常见演奏取四分音符 = 100（抄本只写 Allegro）",
+]
+issues = ["颤音记号没有弹出来"]
