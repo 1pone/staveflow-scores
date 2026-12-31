@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV865/BWV865_Praeludium20/BWV865_Praeludium20.ly"
+out = "scores/bach/well-tempered-clavier-1/no-20-bwv-865-prelude.mxl"
+title = "Prelude in A minor, BWV 865 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 106

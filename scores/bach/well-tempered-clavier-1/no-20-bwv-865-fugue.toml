@@ -1,0 +1,17 @@
+title = "Fugue in A minor, BWV 865 (The Well-Tempered Clavier, Book I)"
+title_zh = "a小调赋格 BWV 865（平均律钢琴曲集第一册）"
+aliases = ["Fugue in A minor", "WTC I No. 20", "a小调赋格"]
+level = 5
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2015/08/21-807)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV865/BWV865_Fuga20/BWV865_Fuga20.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致；时值不同 7 处是两个声部共用同一个键",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不一致的地方看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 71–73 页，结论是本谱和印刷谱一致（对方第 1–8 小节整体高八度，另有第 21、75、83 小节等）；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "速度取四分音符 = 76（照来源的标记）",
+]
+issues = []
