@@ -9,12 +9,13 @@ edition = "Breitkopf & Härtel 1866（Bach-Gesellschaft 第 14 卷）"
 status = "checked"
 checks = [
     "和 LilyPond 由来源文件生成的 MIDI 逐音比较（改音之前）：起点和音高全部一致",
-    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 21、24、26、29、37、38 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 37、38 小节来源有错已改，其余印刷谱和本谱一致；其余差别是琶音、装饰音奏法和时值",
-    "没有逐小节通读印刷谱",
+    "和 drengskapur/midi-classical-music 里的一份独立录入 MIDI（只用于比较）逐音比较，音高有出入的第 21、24、26、29、37、38 小节对照 Bach-Gesellschaft 第 14 卷扫描页（公版）：第 26、37、38 小节来源有错已改，其余印刷谱和本谱一致；其余差别是琶音、装饰音奏法和时值",
+    "Bach-Gesellschaft 第 14 卷第 14–15 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线",
     "演奏顺序：1–39，没有反复",
     "用 Staveflow 渲染看过开头",
 ]
 changes = [
+    "第 3 小节后半和弦里的升 D 由升 D4 改为升 D5，第 26 小节中声部第三拍由升 D5 改为升 B4（照印刷谱）",
     "拍号由 3/2 改为 6/4（照印刷谱）",
     "第 37 小节中声部补上漏掉的一个八分音符 B4",
     "第 37 小节后半一个还原 E4 改为升 E4",

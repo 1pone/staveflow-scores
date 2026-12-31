@@ -29,3 +29,13 @@ why = "第 38 小节第 1 个八分音符是还原 E4（印刷谱有还原号，
 old = '\time 3/2'
 new = '\time 6/4'
 why = "拍号照印刷谱为 6/4（来源上谱表写 6/4，下谱表写 3/2，实际生效的是后者）"
+
+[[edit]]
+old = 'fad2. <sold red>2\arpeggio'
+new = "fad2. <sold red'>2\\arpeggio"
+why = "第 3 小节后半的和弦是升 G4、升 D5、升 G5（Bach-Gesellschaft 第 14 卷第 14 页），来源的升 D 低了八度"
+
+[[edit]]
+old = 'red4. mi8 red4 dod2. ~'
+new = 'red4. mi8 sid4 dod2. ~'
+why = "第 26 小节中声部第三拍是升 B4（印刷谱第 15 页有升号），来源误作升 D5"

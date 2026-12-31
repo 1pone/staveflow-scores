@@ -12,3 +12,8 @@ quarter = 84
 old = "fadd sold lad fad red4 ~"
 new = "fadd sold lad fadd red4 ~"
 why = "第 54 小节左手第 4 音应为重升 F3：同小节开头的重升号继续有效（Bach-Gesellschaft 第 14 卷这个音没有改记号，到后面的 F 才印还原加升号），独立录入也如此"
+
+[[edit]]
+old = "sold,8 \\so sold'16 fad sold lad"
+new = "sold,8 \\so sold'16 fadd sold lad"
+why = "第 46 小节第一拍末的 F：Bach-Gesellschaft 第 14 卷 p.13 在音下加注重升号，和第 5 小节同型，照加注取重升 F"
