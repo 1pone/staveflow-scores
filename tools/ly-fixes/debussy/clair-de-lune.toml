@@ -1,0 +1,43 @@
+source = "ftp/DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair.ly"
+out = "scores/debussy/suite-bergamasque/clair-de-lune.mxl"
+title = "Suite bergamasque – III. Clair de lune"
+composer = "Claude Debussy"
+rights = "Typeset by Keith OHara for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''\tuplet 2/3 {<af af,> <f f,>} |'''
+new = '''\tuplet 2/3 {<af af,> <f~ f,>} |'''
+why = "第 13 小节末尾的 F5 延到第 14 小节：独立录入和 MIDI 都不重弹"
+
+[[edit]]
+old = '''s4.  bf'2._~ |
+  f,16('''
+new = '''s4.  bf'2. |
+  f,16('''
+why = "第 53 小节：同一个 B♭5 由两个声部同时连到下一小节，应用里会接错，只留上声部的延音线"
+
+[[edit]]
+old = '''<bf df>8 <af c> <bf df> <af c>2.\) |
+  bf8 s1 |'''
+new = '''<bf df>8 <af c> <bf df> <af c>2.\) |
+  s8 s1 |'''
+why = "第 54 小节开头的 B♭5 是上声部延过来的同一个音，去掉下声部重复写的一个"
+
+[[tempo]]
+measure = 1
+quarter = 60
+[[tempo]]
+measure = 15
+quarter = 66
+[[tempo]]
+measure = 27
+quarter = 80
+[[tempo]]
+measure = 37
+quarter = 90
+[[tempo]]
+measure = 43
+quarter = 72
+[[tempo]]
+measure = 51
+quarter = 60

@@ -1,0 +1,24 @@
+title = "Suite bergamasque – III. Clair de lune"
+title_zh = "《贝加马斯克组曲》之三：月光"
+aliases = ["Clair de lune", "Moonlight", "月光", "德彪西月光"]
+level = 4
+license = "Public Domain"
+credit = "Keith OHara, Mutopia Project (Mutopia-2010/12/21-1778)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair.ly"
+edition = "E. Fromont, Paris 1905"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致（MIDI 多出的 1 个音是源文件里隐藏的 A6），时值不同的 6 处是两个声部同弹一个键",
+    "和 DCMLab debussy_suite_bergamasque 的独立录入逐小节比较起音：只有第 25–26、51–54 小节不同，是该录入按 8va 记号下的书写音高，实际音高一致",
+    "和一份独立制作的 MIDI（drengskapur/midi-classical-music）逐音比较：第 24 小节反复音型、第 26 小节琶音、第 33 小节 F#5、第 39 小节三个十六分音符的次序不同，这几处独立录入和本谱一致，照来源；第 59 小节见下",
+    "第 59 小节开头的低音 A♭2：MIDI 不重弹，独立录入另有一个附点二分音符要弹，照来源重弹",
+    "第 59、64 小节低音的长音，独立录入记成三拍，来源记得短；踏板下听感几乎一样，不改",
+    "演奏顺序 1–72，没有反复",
+    "用 Staveflow 渲染看过第 13–16 小节",
+]
+changes = [
+    "第 13–14 小节的 F5 补上延音线（独立录入和 MIDI 都不重弹）",
+    "第 53–54 小节两个声部同时写了同一个 B♭5 并各自带延音线，只保留上声部，避免在第 54 小节重弹",
+    "速度按常见演奏取四分音符 = 60（开头），第 15 小节 66，第 27 小节 80，第 37 小节 90，第 43 小节 72，第 51 小节 60；来源只有文字",
+]
+issues = []
