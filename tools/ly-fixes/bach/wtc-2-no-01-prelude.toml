@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV870/wtk2prelude1/wtk2prelude1.ly"
+out = "scores/bach/well-tempered-clavier-2/no-01-bwv-870-prelude.mxl"
+title = "Prelude in C major, BWV 870 (The Well-Tempered Clavier, Book II)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Urs Metzger for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 70

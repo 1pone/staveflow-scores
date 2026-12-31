@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV870/wtk2fuga1/wtk2fuga1.ly"
+out = "scores/bach/well-tempered-clavier-2/no-01-bwv-870-fugue.mxl"
+title = "Fugue in C major, BWV 870 (The Well-Tempered Clavier, Book II)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Jarle Fagerheim for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 80

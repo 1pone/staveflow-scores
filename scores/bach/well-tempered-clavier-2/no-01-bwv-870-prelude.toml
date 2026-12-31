@@ -1,0 +1,19 @@
+title = "Prelude in C major, BWV 870 (The Well-Tempered Clavier, Book II)"
+title_zh = "C大调前奏曲 BWV 870（平均律钢琴曲集第二册）"
+aliases = ["Prelude in C major", "WTC II No. 1", "C大调前奏曲"]
+level = 4
+license = "CC0 1.0"
+credit = "Urs Metzger, Mutopia Project (Mutopia-2018/06/01-2223)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV870/wtk2prelude1/wtk2prelude1.ly"
+edition = "Bach-Gesellschaft 第 14 卷"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：除第 30 小节的 F5 外起点和音高一致（印刷谱这里是延音线，本谱照印刷谱不重弹）",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较，对方部分声部叠了高八度、装饰音展开）逐音比较：不一致的地方看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 92、93 页，结论是本谱和印刷谱一致（第 16 小节左手 G3，第 30、31 小节的延音线）；其余没有逐小节通读印刷谱",
+]
+changes = [
+    "速度取四分音符 = 70（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "装饰音没有导出",
+]
