@@ -292,7 +292,7 @@ class Krn:
             m = Note()
             for a in Note.__slots__:
                 setattr(m, a, getattr(n, a))
-            m.pitches, m.staff, m.beam, m.stem = [n.pitches.pop(k)], other, None, None
+            m.pitches, m.staff, m.beam, m.stem = [n.pitches.pop(k)], other, None if n.pitches else n.beam, None  # 整个音移走时符杠跟着走
             taken = [o for o in bar.notes if o.staff == other]
             free = [o.voice for o in bar.notes if o.staff == other and o.order == -1  # 之前移过来的音所在的声部，时间不重叠就接着用
                     and not any(p.voice == o.voice and p.start < m.start + m.dur and m.start < p.start + p.dur for p in taken)]
