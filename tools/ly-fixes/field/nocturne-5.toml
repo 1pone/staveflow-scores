@@ -8,33 +8,3 @@ rights = "Typeset by Alex Schreiber for the Mutopia Project. CC BY-SA 4.0"
 [[tempo]]
 measure = 1
 quarter = 84
-
-[[edit]]
-old = '''<bes d> <bes, f' bes>-.( <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f'>-. <bes f'>-. <bes f'>-. <bes f'>-. <bes f'>-.)'''
-new = '''<bes d> <bes, f' bes>-.( <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-.)'''
-why = "第 38 小节左手后 5 个和弦缺最上面的 B♭3；印刷谱（Schuberth 版）和独立录入的 MIDI 都是 11 个三音和弦，本曲第 18、20 小节也是"
-
-[[edit]]
-old = '''<bes f'> <bes f' bes>-.( <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f'>-. <bes f'>-. <bes f'>-. <bes f'>-. <bes f'>-.)'''
-new = '''<bes f'> <bes f' bes>-.( <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-. <bes f' bes>-.)'''
-why = "第 40 小节左手后 5 个和弦缺最上面的 B♭3；印刷谱（Schuberth 版）和独立录入的 MIDI 都是 11 个三音和弦，本曲第 18、20 小节也是"
-
-[[edit]]
-old = '''c,( f' f,)'''
-new = '''c,( es' f,)'''
-why = "第 30 小节左手最后一组应为 C3–E♭4–F3：印刷谱、MIDI 和本曲平行的第 8 小节一致，来源的 F4 是笔误"
-
-[[edit]]
-old = '''g es'( c g f' b, c g' es <a, c> f' c)'''
-new = '''g g'( es g, f' b, c g' es <a, c> f' es)'''
-why = "第 32 小节左手第一组应为 G3–G4–E♭4、末音应为 E♭4；印刷谱和 MIDI 一致"
-
-[[edit]]
-old = '''\\{bes,4.~ bes~ bes s}'''
-new = '''\\{bes,4.~ bes bes s}'''
-why = "第 10 小节下声部后一个附点四分 B♭4 要重新弹（印刷谱两个符头之间没有延音线，MIDI 也重弹）"
-
-[[edit]]
-old = '''~ f'8 ~ f16 e g f'''
-new = '''~ f'8 f16 e g f'''
-why = "第 31 小节的十六分 F5 要重新弹（印刷谱没有连到它的线，还标了指法 4；MIDI 也重弹）"

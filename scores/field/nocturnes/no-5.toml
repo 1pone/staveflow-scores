@@ -8,21 +8,22 @@ source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b
 edition = "Neue Musik-Zeitung, 1889（来源所写）"
 status = "draft"
 checks = [
-    "和 lilypond 由同一源文件（含修正）生成的展开 MIDI 逐音比较：除第 9、31 小节两个倚音之后的同音主音这里重新弹以外一致",
-    "和另一份独立录入的 MIDI（drengskapur/midi-classical-music 的 field-nocturne_2.mid，只用来比较）逐音比较，音高和时值上的不同逐类对过印刷谱",
-    "和 J. Schuberth 版（李斯特序、Klauser 校订，Wikimedia Commons 公版扫描；不是来源所依据的版本）逐小节通读全曲 43 小节",
+    "和 lilypond 由同一源文件生成的展开 MIDI 逐音比较：除第 9、31 小节两个倚音之后的同音主音这里重新弹以外一致",
+    "和另一份独立录入的 MIDI（drengskapur/midi-classical-music 的 field-nocturne_2.mid，只用来比较）逐音比较，音高和时值上的不同见 issues（其余是延音重弹、回音和琶音的记法）",
+    "没有见到来源所依据的 Neue Musik-Zeitung 1889 版印刷谱",
+    "和另一个版本 J. Schuberth 版（李斯特序、Klauser 校订，Wikimedia Commons 公版扫描）逐小节通读全曲 43 小节，只作参照，没有据它改音",
     "用 Staveflow 渲染看过第 31 小节",
 ]
 changes = [
-    "第 10 小节下声部最后的 B♭4 改为重新弹（原为延音线连住）",
-    "第 30 小节左手末组的 F4 改为 E♭4（与第 8 小节一致）",
-    "第 31 小节的十六分 F5 改为重新弹（原为延音线连住）",
-    "第 32 小节左手第一组改为 G3–G4–E♭4，末音 C4 改为 E♭4",
-    "第 38、40 小节左手后 5 个和弦补上 B♭3",
     "速度：附点四分音符 = 56（四分 84，按常见演奏）",
 ]
 issues = [
-    "来源所依据的 Neue Musik-Zeitung 1889 版没有找到扫描，以上改动依据的是 Schuberth 版和独立 MIDI",
-    "第 24 小节 F5 八分到十六分：Schuberth 版有一条短弧线（可读作延音线），来源和 MIDI 都重新弹，保留来源",
-    "第 17 小节 Schuberth 版在 B♭4 后有回音记号，来源和 MIDI 都没有，未加",
+    "以下几处来源与 Schuberth 版不同（独立 MIDI 同 Schuberth 版），看不到来源所依据的版本，保留来源：",
+    "第 10 小节下声部最后的 B♭4：来源用延音线连住，另一版重新弹",
+    "第 30 小节左手末组：来源是 C3–F4–F3，另一版是 C3–E♭4–F3（本曲第 8 小节也是 E♭4，但那里旋律是 E♭5，这里是 F5，不能断定是笔误）",
+    "第 31 小节的十六分 F5：来源连到前一个音，另一版重新弹",
+    "第 32 小节左手：第一组来源是 G3–E♭4–C4、末音 C4，另一版是 G3–G4–E♭4、末音 E♭4",
+    "第 38、40 小节左手后 5 个和弦：来源只有两个音（两小节写法一致），另一版有 B♭3 三个音",
+    "第 24 小节 F5 八分到十六分：Schuberth 版有一条短弧线（可读作延音线），来源和 MIDI 都重新弹",
+    "第 17 小节 Schuberth 版在 B♭4 后有回音记号，来源和 MIDI 都没有",
 ]
