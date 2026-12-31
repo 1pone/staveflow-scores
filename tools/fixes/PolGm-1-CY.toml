@@ -1,0 +1,22 @@
+out = "polonaises/g-minor-kk-iia-1"
+title = "Polonaise in G minor, KK IIa/1 (B. 1)"
+title_zh = "g小调波兰舞曲（KK IIa/1）"
+aliases = ["Polonaise in G minor", "g小调波兰舞曲", "g小调波罗乃兹"]
+level = 3
+edition = "I. J. Cybulski, Warsaw（初版，1817）"
+status = "draft"
+tempo = { 1 = 88 }
+changes = ["速度：来源没有速度记号，按波兰舞曲常见演奏取四分音符 = 88"]
+checks = [
+  "没有找到公版印刷谱扫描（查过 Wikimedia Commons 和波兰国家图书馆 Polona），没有对照扫描通读；音符完全照 NIFC 录入的华沙初版",
+  "和 Commons 上一份现代人重新制谱的版本（不是公版印刷谱，只作参考）看过一遍，差异见 issues",
+  "渲染看过开头",
+]
+issues = [
+  "第 8 小节倚音录入是 E#6，那份现代制谱是 Eb6",
+  "第 11 小节最后两个八分音符的和弦录入是 C4 和 F4 A4，那份现代制谱是 C#4 和 Eb4 A4（第 7 小节同一处是 C#4）",
+  "第 12 小节第二个和弦里是 F4，旋律同时有 F#5，可能漏了升号",
+  "第 17 小节第三拍第二个音录入是 A5，那份现代制谱是 G5",
+  "第 38 小节第二个和弦是 Bb3 Eb4 F3，相同的第 30 小节是 F3 A3 Eb4，可能有误",
+  "那份现代制谱在曲末标 d.c. al fine，初版录入里没有，这里没有做",
+]
