@@ -1,0 +1,15 @@
+out = "mazurkas/op-24-no-3"
+title = "Mazurka in A-flat major, Op. 24 No. 3"
+title_zh = "降A大调玛祖卡 Op. 24 No. 3"
+level = 3
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+fix = [
+  { bar = 13, hand = "LH", at = 2, add = "C4", dur = 1, why = "德国初版和现代版第 3 拍左手有 C4" },
+  { bar = 37, hand = "LH", at = 2, add = "C4", dur = 1, why = "德国初版和现代版第 3 拍左手有 C4" },
+  { line = 150, find = "N[>4a-", replace = "4a-", note = "第 13 小节的降 A4 不延到下一小节", why = "德国初版和现代版第 14 小节重弹降 A4" },
+  { line = 156, find = "4a->N]", replace = "4a->", note = "第 14 小节第 1 拍降 A4 重弹", why = "同上" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+]

@@ -1,0 +1,20 @@
+title = "Mazurka in A-flat major, Op. 24 No. 3"
+title_zh = "降A大调玛祖卡 Op. 24 No. 3"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/024-1-Sm-003.krn"
+edition = "Maurice Schlesinger, Paris（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）逐小节比对，另以 ksnortum 的现代版 LilyPond 核对，它们只用来核对",
+]
+changes = [
+    "第 13 小节左手 @2 补上 C4（1 拍）：德国初版和现代版第 3 拍左手有 C4",
+    "第 13 小节第 13 小节的降 A4 不延到下一小节：德国初版和现代版第 14 小节重弹降 A4",
+    "第 14 小节第 14 小节第 1 拍降 A4 重弹：同上",
+    "第 37 小节左手 @2 补上 C4（1 拍）：德国初版和现代版第 3 拍左手有 C4",
+]
+issues = []
