@@ -41,6 +41,12 @@ class Ties(unittest.TestCase):
             with self.subTest(middle):
                 self.assertEqual(right('[4cc#', middle, '4cc#]')[0], [('C#5', '['), ('C#5', '_'), ('C#5', ']')])
 
+    def test_fix_joins_a_respelled_note(self):
+        fix = {'title': 'T', 'title_zh': 'T', 'level': 1, 'edition': 'E', 'status': 'draft', 'fix': [
+            {'bar': 1, 'hand': 'RH', 'at': 0, 'note': 'Ab4', 'tie': True, 'why': 'a'}]}
+        k = convert(['4a-', '4g#'], fix)
+        self.assertEqual([(krn2mxl.show(q[0]), q[1]) for b in k.bars for n in b.notes if n.staff == 1 for q in n.pitches], [('Ab4', '['), ('G#4', ']')])
+
 
 class Changes(unittest.TestCase):
     def test_text_of_line_fixes(self):

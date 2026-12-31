@@ -179,10 +179,10 @@ class Krn:
         say = lambda what: self.changes.append((str(x['bar']), f'{"右手" if st == 1 else "左手"} @{float(x["at"]):g} {what}', x['why']))
         every = sorted((n for b in self.bars for n in b.notes if not n.grace), key=lambda n: n.start)
 
-        def follow(n, k):
+        def follow(n, k, same=lambda p, q: p == q):
             """延音线接着的下一个音。"""
             q, end = n.pitches[k][0], n.start + n.pitches[k][3]
-            c = [(m, i) for m in every if close(m.start, end) for i, p in enumerate(m.pitches) if p[0] == q]
+            c = [(m, i) for m in every if close(m.start, end) for i, p in enumerate(m.pitches) if same(p[0], q)]
             return min(c, key=lambda c: (c[0].staff != n.staff, c[0].voice != n.voice), default=None)
         if 'spread' in x:  # 这里的一串倚音改成正常的音，平均占前面 spread 拍（到 before 拍之前为止），同声部的长音让出这段时间；keep=true 时长音不动，倚音另立声部
             run = sorted((n for n in here if n.grace), key=lambda n: n.order)
@@ -284,6 +284,8 @@ class Krn:
             if not nxt and not x['tie'] and tie in ('[', '_'):
                 n.pitches[k] = (q, {'_': ']'}.get(tie), vis, own)
                 return say(f'{x["note"]} 去掉没有接上的延音线')
+            if not nxt:  # 换了写法的同一个音，如 Ab4→G#4
+                nxt = follow(n, k, lambda p, q: midi(p) == midi(q))
             if not nxt:
                 sys.exit(f'后面没有可以连的同音：{x}')
             m, i = nxt
@@ -935,6 +937,10 @@ def xml(k, fix, name):
         o.append('</measure>')
     o.append('</part></score-partwise>')
     return '\n'.join(o)
+
+
+def midi(q):
+    return 12 * q[2] + dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)[q[0]] + q[1]
 
 
 def height(q):
