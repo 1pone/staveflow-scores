@@ -8,6 +8,7 @@ status = "checked"
 checks = [
   "和法国初版（Schlesinger）的录入、Knute Snortum 的 LilyPond 版、ASAP 数据集的 MusicXML、一份 MIDI 逐音比较，音高和延音线差异逐条看过，并和曲中重复的段落对照",
   "第二个人复查过：和 MAESTRO 数据集里的 3 份钢琴家演奏录制对齐比较，补改了第 3、56、70、176、187、243、256、292、370、388、451、539、556、599 小节；第 29、149、265、413、529 小节的 G4 恢复初版的重弹（两种初版和 3 份演奏录制都如此，两份现代版连着）",
+  "再和全部演奏录制对齐一遍找延音线：第 52、54 小节和同一段落各处（172、174、288、290、436、438、552、554）的低音八度改为重弹",
   "转换前音数与来源核对过；渲染看过开头、中段开头和尾声前的段落",
 ]
 issues = []
@@ -15,7 +16,7 @@ tempo = { 1 = 360, 309 = 108, 393 = 360 }
 changes = [
   "速度：用来源标的节拍器数值（附点二分音符 = 120，中段四分音符 = 108），ritenuto、animato 等不另外表示",
   "第 565、567、569 小节的倚音 B4 不和主音连（应用里倚音不能延续）",
-  "和现代版不同而照初版保留：第 51–56、169–176 等处左手低音八度重弹还是延留（两份现代版彼此不同）；第 20、140 小节左手 C4，第 539 小节左手 G2 重弹，第 422、538 小节右手 F#4（半音上行；一份现代版作 D#4）",
+  "和现代版不同而照初版保留：第 51–56、169–176 等处左手低音八度重弹还是延留（两份现代版彼此不同，取法国初版和演奏录制一致的读法）；第 378 小节左手 A#3（两种初版都是，4 份演奏里 3 份也是，现代版作还原 A）；第 20、140 小节左手 C4，第 539 小节左手 G2 重弹，第 422、538 小节右手 F#4（半音上行；一份现代版作 D#4）",
 ]
 fix = [
   { line = 187, find = "8ddc", replace = "8ddd", note = "右手 @0.5 补上 D6", why = "来源录入笔误；两份现代版、MIDI 和同一段落各处都是 D6" },
@@ -66,7 +67,6 @@ fix = [
   { bar = 563, hand = "LH", at = 0, note = "E4", tie = true, why = "@e" },
   { bar = 564, hand = "RH", at = 0, note = "E5", tie = true, why = "@e" },
   { bar = 346, hand = "LH", at = 1.5, note = "D#3", to = "B#2", why = "两份现代版、MIDI 和第 314、378 小节同一音型都是 B#2" },
-  { bar = 378, hand = "LH", at = 0.5, note = "A#3", to = "A3", why = "@a" },
   { bar = 386, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@a" },
   { bar = 387, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@a" },
   { bar = 400, hand = "RH", at = 0, note = "G6", to = "B6", why = "两份现代版、MIDI 和第 16、136、252、516 小节同一处都是 B6" },
@@ -76,7 +76,6 @@ fix = [
   { bar = 29, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
   { bar = 149, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
   { bar = 413, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
-  { bar = 378, hand = "LH", at = 0.5, note = "A#3", to = "A3", why = "@a" },
   { bar = 259, hand = "LH", at = 0, note = "D3", to = "B2", why = "两份现代版、Schlesinger 版和第 23、143、407、523 小节同一处都是 B2" },
   { bar = 243, hand = "LH", at = 1, note = "A2", to = "B2", why = "两份现代版、MIDI、3 份演奏录制和第 123、127、239、503 小节同一处都是 B2" },
   { bar = 256, hand = "RH", at = 0.5, note = "C#4", to = "D#4", why = "两份现代版、MIDI、3 份演奏录制和第 18、138、254、402 小节同一音型都是 D#4" },
@@ -97,9 +96,30 @@ fix = [
   { line = 2903, find = "(<8C#J", replace = "[(<8C#J", note = "第 387 小节左手 @1.5 的 C#3 连到下一小节", why = "@c388" },
   { line = 2904, find = "[>4G# [4E#X", replace = "[>4G# [4E#X 4C#_", note = "同上，中间一拍", why = "@c388" },
   { line = 2906, find = "2.C#))", replace = "2.C#]))", note = "第 388 小节左手 C#3 不重弹", why = "@c388" },
+  { bar = 51, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 51, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 53, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 53, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 171, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 171, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 173, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 173, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 287, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 287, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 289, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 289, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 435, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 435, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 437, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 437, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 551, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 551, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
+  { bar = 553, hand = "LH", at = 0, note = "B1", tie = false, why = "@b52" },
+  { bar = 553, hand = "LH", at = 0, note = "B2", tie = false, why = "@b52" },
 ]
 
 [why]
+b52 = "法国初版、ASAP 现代版和 4 份演奏都在下一小节重弹这个八度，和第 56 小节一样；这一段每小节的低音都重弹"
 c388 = "德国初版把延音线录成了连线：两份现代版和 MIDI 都不重弹，3 份演奏录制也都不重弹，第 390 小节同一写法也连"
 b56 = "法国初版、ASAP 现代版、MIDI 和 3 份演奏录制都在第二小节重弹这个八度"
 t2 = "漏录延音线：两份现代版都连，同一和弦里别的音或同一段落（第 71、186、390 小节，第 39、159、275、423 小节）也连"

@@ -58,14 +58,27 @@ fix = [
   { line = 2676, find = "4c#\\", replace = "8c#\\", note = "第 394 小节右手 C#4 改八分音符（@2.5）", why = "@r394" },
   { bar = 73, hand = "RH", at = 0, note = "Db5", tie = true, why = "@m74" },
   { bar = 73, hand = "RH", at = 2, note = "Eb5", tie = false, why = "@m74" },
+  { bar = 267, hand = "RH", at = 0, note = "F#4", tie = true, why = "@long" },
+  { bar = 270, hand = "RH", at = 0, note = "F#4", tie = true, why = "@long" },
+  { bar = 271, hand = "RH", at = 0, note = "F#3", tie = true, why = "@long" },
+  { bar = 294, hand = "RH", at = 0, note = "E4", tie = true, why = "@long" },
+  { bar = 295, hand = "LH", at = 2, note = "A2", tie = true, why = "@long" },
+  { bar = 310, hand = "RH", at = 0, note = "E5", tie = true, why = "@long" },
+  { bar = 324, hand = "RH", at = 0, note = "F#5", tie = true, why = "@long" },
+  { bar = 375, hand = "RH", at = 0, note = "G#3", tie = true, why = "@long" },
+  { bar = 375, hand = "RH", at = 0, note = "E4", tie = true, why = "@long" },
+  { bar = 495, hand = "RH", at = 0, note = "D5", tie = true, why = "@long" },
+  { bar = 503, hand = "RH", at = 0, note = "G5", tie = true, why = "@long" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过；结尾音另用两份 MIDI 核对",
   "现代版和两种初版不同的地方照初版，如第 374、544 小节",
+  "和 MAESTRO 数据集的 13 份演奏录制对齐比较，补了第 267、270、271、294、295、310、324、375、495、503 小节漏掉的延音线",
   "用 Staveflow 渲染看过开头、第 494 小节和结尾",
 ]
 issues = []
 [why]
+long = "漏延音线：现代版连，13 份演奏录制里 11 份以上不重弹，同一段落别处（第 387–393、492–493、499–500、509–512 小节）德国初版自己也连"
 m74 = "录入把延音线接错了音：同一段落的第 205–206、656–657 小节是 Db5 延续、Eb5 重弹；法国初版这里也重弹 Eb5，11 份演奏录制（MAESTRO 数据集）没有一份单独重弹 Db5"
 r394 = "初版第 292 小节同一句是 四分–附点四分–八分，现代版也是；法国初版这里附点印在 E 上，德国初版漏了"
 twin = "初版自己相同的段落（307↔409，445↔335、343、437，655↔72、204，686↔87、103、219、235、670）都是改后的音，现代版也是"
