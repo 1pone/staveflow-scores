@@ -1,0 +1,25 @@
+title = "Album for the Young, Op. 68 No. 11: Sicilianisch"
+title_zh = "少年曲集第 11 首：西西里舞曲"
+aliases = ["Sicilienne", "Sicilianisch", "西西里舞曲", "西西里风格", "少年曲集", "Album for the Young"]
+level = 3
+license = "CC BY-SA 2.5"
+credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/11-783)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchumannR/O68/schumann-op68-11-sicilienne/schumann-op68-11-sicilienne.ly"
+edition = "Peters（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：一致（倚音 2/2）",
+    "没有找到独立录入；改为和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了两遍全曲的音、时值、延音线和反复（一遍按行，一遍按半行放大）：除下面 issues 所列两处外一致",
+    "演奏顺序对照初版和 Henle 版 HN 45 校勘报告公开部分：主体部分两个反复段、第二房子、重现段、2/4 段、不反复返始到重现段结束",
+    "用 Staveflow 渲染看过第 17 小节附近",
+]
+changes = [
+    "返始部分来源整段抄了一遍，改为初版那样的 D.C.（不反复）和 Fine；来源返始弱起前多出的 5 个八分休止随之去掉",
+    "第一房子按初版只占 5 个八分（和反复回去的弱起合成一小节）",
+    "第二房子末尾的换谱号移到前一小节末尾（初版位置）",
+    "速度：取附点四分音符 = 72（♩=108），第二房子延长记号处放慢，2/4 段 ♩=76（来源只在 MIDI 块里写了 110）",
+]
+issues = [
+    "第 7、23 小节右手第二个音 F：初版漏印升号（Henle 校勘报告：舒曼自用本上手写补入），来源和 Henle 版为 F#，保留 F#",
+    "初版把“Schluss.”（结束）印在第二房子下面；Henle 校勘报告认为是刻版者看错手稿，应在重现段末尾（第 24 小节），这里和来源一致取第 24 小节",
+]

@@ -1,0 +1,146 @@
+source = "ftp/SchumannR/O68/schumann-op68-11-sicilienne/schumann-op68-11-sicilienne.ly"
+score = 1
+out = "scores/schumann/album-for-the-young/op-68-no-11.mxl"
+title = "Album for the Young, Op. 68 No. 11: Sicilianisch"
+composer = "Robert Schumann"
+rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+
+[[edit]]
+old = '''  %comme au début sans les répétitions
+  \time 6/8
+  r4 r8 r4 e'8\(
+  gis,4\) gis8 gis_._\( a_. b_.\)
+  a4 a8 a4 e'8\(
+  gis,4\) gis8 gis_._\( a_. b_.\)
+  a4.^^ ~ a4 g!8_\(
+  fis4\) \once \override TextScript.extra-offset = #'(0 . -1) fis8_\markup { \italic \fontsize #0 "cresc." } fis ais cis
+  b4 b8 b4 a!8
+  g fis e b'4 b,8
+  e4.^^ ~e4 % bar "||"
+  g'8\(
+  ais,4\) ais8 ais^.^\( b^. cis^.\)
+  b4 b8 b4 g'8\(
+  ais,4\) ais8 ais^.^\( b^. cis^.\)
+  \grace { b16[ cis] } b4.^^ ~b4 <fis a>8
+  g4 g8 g fis e
+  \once \override TextScript.extra-offset = #'(0 . -1)
+  <e c'>4_\markup { \italic \fontsize #0 "cresc." } <e c'>8 <e c'>4 c'8
+  b a g d'4 d,8
+  g4\( \tempo 4 = 40 <e gis>8\) ~ <e gis>4\fermata \tempo 4 = 110 e'8\(
+  gis,4\) gis8 gis_._\( a_. b_.\)
+  a4 a8 a4 e'8\(
+  gis,4\) gis8 gis_._\( a_. b_.\)
+  a4.^^ ~ a4 g!8_\(
+  fis4\) \once \override TextScript.extra-offset = #'(0 . -1) fis8_\markup { \italic \fontsize #0 "cresc." } fis ais cis
+  b4 b8 b4 a!8
+  g fis e b'4 b,8
+  e4.^^ ~e4 r8 \bar "|."'''
+new = ''''''
+why = "返始部分按初版不写出，改用 D.C. / Fine：来源把它整段抄了一遍，弱起前还多了占位休止"
+
+[[edit]]
+old = '''  % comme au début sans les répétitions
+  \time 6/8
+  r4 r8 r4 r8 \clef treble
+  <b d>4 <b d>8 <b d>4.
+  <c e>4 <c e>8 <c e>4.
+  <b d>4 <b d>8 <b d>4.
+  <c e>4. ~ <c e>4 \clef bass <b d>8\(
+  <ais cis>4\) <ais cis>8 <ais cis>4.
+  <b dis>4 <b dis>8 <b dis>4 b8
+  e4\( g,8\) b4 b,8
+  e4.^^ ~ e4     % bar "||"
+  r8 \clef treble
+  <cis' e>4 <cis e>8 <cis e>4.
+  <dis fis>4 <dis fis>8 <dis fis>4.
+  <cis e>4 <cis e>8 <cis e>4.
+  <dis fis>4.^^ ~ <dis fis>4 dis8
+  e4 e8 e8 r8 r8 \clef bass
+  <a, c>4 <a c>8 <a c>4 c8
+  b a g d'4 d,8
+  g4\( <e b'>8\) ~ <e b'>4\fermata r8
+  <b' d>4 <b d>8 <b d>4.
+  <c e>4 <c e>8 <c e>4.
+  <b d>4 <b d>8 <b d>4.
+  <c e>4. ~ <c e>4 \clef bass <b d>8\(
+  <ais cis>4\) <ais cis>8 <ais cis>4.
+  <b dis>4 <b dis>8 <b dis>4 b8
+  e4\( g,8\) b4 b,8
+  e4.^^ ~ e4_\markup { \italic \fontsize #0 "(Fin.)" } r8 \bar "|."'''
+new = ''''''
+why = "返始部分按初版不写出，改用 D.C. / Fine：来源把它整段抄了一遍，弱起前还多了占位休止"
+
+[[edit]]
+old = '''  % comme au début sans les répétitions
+  s4. s4 s8\p
+  s2.*4
+  s4 s8 s4.
+  s2 s8 s8\f
+  s2.
+  s2 s8 s8\p
+  s2.*5
+  s2 s8 s8\f
+  s2.
+  s8\< s8 s8\f s8\> s8 s8\p
+  s2.*4
+  s4 s8 s4.
+  s2 s8 s8\f
+  s2.
+  s2. %\bar "|."'''
+new = ''''''
+why = "返始部分按初版不写出，改用 D.C. / Fine：来源把它整段抄了一遍，弱起前还多了占位休止"
+
+[[edit]]
+old = '''{g4.^^ ~ g4 s8}
+    {g4\( \tempo'''
+new = '''{g4.^^ ~ g4}
+    {g4\( \tempo'''
+why = "第一房子按初版只有 5 个八分（和反复回去的弱起合成一小节）；来源用占位休止补满了一小节"
+
+[[edit]]
+old = '''  \alternative {
+    {g4.^^ ~ g4 s8}
+    {g4\( <e b'>8\) ~ <e b'>4\fermata r8}'''
+new = '''  \alternative {
+    {g4.^^ ~ g4}
+    {g4\( <e b'>8\) ~ <e b'>4\fermata r8}'''
+why = "第一房子按初版只有 5 个八分（和反复回去的弱起合成一小节）；来源用占位休止补满了一小节（左手）"
+
+[[jump]]
+measure = 24
+kind = "fine"
+
+[[jump]]
+measure = 36
+kind = "dacapo"
+
+[[tempo]]
+measure = 0
+quarter = 108
+
+[[tempo]]
+measure = "16b"
+at = 1
+quarter = 54
+
+[[tempo]]
+measure = "16b"
+at = 2.5
+quarter = 108
+
+[[tempo]]
+measure = 25
+quarter = 76
+
+[[edit]]
+old = '''  s2 s8 s8    %\bar ""    %1ere alternative'''
+new = '''  s2 s8    %\bar ""    %1ere alternative'''
+why = "第一房子 5 个八分（力度行）"
+
+[[edit]]
+old = '''<e b'>4\fermata r8}
+  } \clef treble'''
+new = '''<e b'>4\fermata r8 \clef treble }
+  }'''
+why = "换谱号印在第二房子末尾（初版如此）"
