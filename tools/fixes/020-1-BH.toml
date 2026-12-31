@@ -1,0 +1,94 @@
+out = "scherzos/op-20"
+title = "Scherzo No. 1 in B minor, Op. 20"
+title_zh = "B小调第一谐谑曲 Op. 20"
+aliases = ["Scherzo No. 1", "第一谐谑曲", "谐一"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+checks = [
+  "和法国初版（Schlesinger）的录入、Knute Snortum 的 LilyPond 版、ASAP 数据集的 MusicXML、一份 MIDI 逐音比较，音高和延音线差异逐条看过，并和曲中重复的段落对照",
+  "转换前音数与来源核对过；渲染看过开头、中段开头和尾声前的段落",
+]
+issues = []
+tempo = { 1 = 360, 309 = 108, 393 = 360 }
+changes = [
+  "速度：用来源标的节拍器数值（附点二分音符 = 120，中段四分音符 = 108），ritenuto、animato 等不另外表示",
+  "第 565、567、569 小节的倚音 B4 不和主音连（应用里倚音不能延续）",
+  "和现代版不同而照初版保留：第 51–56、169–176 等处左手低音八度重弹还是延留（两份现代版彼此不同）；第 20、140 小节左手 C4，第 539 小节左手 G2 重弹，第 422、538 小节右手 F#4（半音上行；一份现代版作 D#4）",
+]
+fix = [
+  { line = 187, find = "8ddc", replace = "8ddd", note = "右手 @0.5 补上 D6", why = "来源录入笔误；两份现代版、MIDI 和同一段落各处都是 D6" },
+  { line = 4219, find = "[<8qb/", replace = "<8qb/", note = "倚音 B4 不和主音连", why = "@g" },
+  { line = 4222, find = "[2.b]", replace = "[2.b", note = "同上，主音一侧", why = "@g" },
+  { line = 4233, find = "[<(>8qb/", replace = "<(>8qb/", note = "倚音 B4 不和主音连", why = "@g" },
+  { line = 4236, find = "[2.b]", replace = "[2.b", note = "同上，主音一侧", why = "@g" },
+  { line = 4246, find = "([<8qb/", replace = "(<8qb/", note = "倚音 B4 不和主音连", why = "@g" },
+  { line = 4248, find = "2.b]", replace = "2.b", note = "同上，主音一侧", why = "@g" },
+  { bar = 30, hand = "LH", at = 0, add = "F#3", dur = 1, why = "@t" },
+  { bar = 150, hand = "LH", at = 0, add = "F#3", dur = 1, why = "@t" },
+  { bar = 266, hand = "LH", at = 0, add = "F#3", dur = 1, why = "@t" },
+  { bar = 414, hand = "LH", at = 0, add = "F#3", dur = 1, why = "@t" },
+  { bar = 530, hand = "LH", at = 0, add = "F#3", dur = 1, why = "@t" },
+  { bar = 25, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
+  { bar = 145, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
+  { bar = 261, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
+  { bar = 409, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
+  { bar = 525, hand = "LH", at = 1, note = "G5", tie = true, why = "@t" },
+  { bar = 28, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
+  { bar = 148, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
+  { bar = 264, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
+  { bar = 412, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
+  { bar = 528, hand = "LH", at = 2, note = "G4", tie = true, why = "@t" },
+  { bar = 29, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 149, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 265, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 413, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 529, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 32, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 152, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 268, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 416, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 532, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 51, hand = "LH", at = 0, note = "G3", staff = "RH", why = "@s" },
+  { bar = 51, hand = "LH", at = 0, note = "C#4", staff = "RH", why = "@s" },
+  { bar = 171, hand = "LH", at = 0, note = "G3", staff = "RH", why = "@s" },
+  { bar = 171, hand = "LH", at = 0, note = "C#4", staff = "RH", why = "@s" },
+  { bar = 287, hand = "LH", at = 0, note = "G3", staff = "RH", why = "@s" },
+  { bar = 287, hand = "LH", at = 0, note = "C#4", staff = "RH", why = "@s" },
+  { bar = 435, hand = "LH", at = 0, note = "G3", staff = "RH", why = "@s" },
+  { bar = 435, hand = "LH", at = 0, note = "C#4", staff = "RH", why = "@s" },
+  { bar = 551, hand = "LH", at = 0, note = "G3", staff = "RH", why = "@s" },
+  { bar = 551, hand = "LH", at = 0, note = "C#4", staff = "RH", why = "@s" },
+  { bar = 551, hand = "RH", at = 0, note = "G3", tie = true, why = "@p" },
+  { bar = 169, hand = "RH", at = 2, note = "E4", tie = true, why = "@p" },
+  { bar = 169, hand = "RH", at = 2, note = "G4", tie = true, why = "@p" },
+  { bar = 434, hand = "LH", at = 0, note = "B1", tie = true, why = "@p" },
+  { bar = 434, hand = "LH", at = 0, note = "B2", tie = true, why = "@p" },
+  { bar = 421, hand = "LH", at = 0, note = "C#2", tie = true, why = "@p" },
+  { bar = 545, hand = "LH", at = 0, note = "B2", tie = true, why = "@p" },
+  { bar = 562, hand = "RH", at = 0, note = "E5", tie = true, why = "@e" },
+  { bar = 563, hand = "LH", at = 0, note = "E4", tie = true, why = "@e" },
+  { bar = 564, hand = "RH", at = 0, note = "E5", tie = true, why = "@e" },
+  { bar = 346, hand = "LH", at = 1.5, note = "D#3", to = "B#2", why = "两份现代版、MIDI 和第 314、378 小节同一音型都是 B#2" },
+  { bar = 378, hand = "LH", at = 0.5, note = "A#3", to = "A3", why = "@a" },
+  { bar = 386, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@a" },
+  { bar = 387, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@a" },
+  { bar = 400, hand = "RH", at = 0, note = "G6", to = "B6", why = "两份现代版、MIDI 和第 16、136、252、516 小节同一处都是 B6" },
+  { bar = 425, hand = "RH", at = 0.5, note = "D4", to = "C#4", why = "两份现代版、MIDI 和第 41、161、277、541 小节同一处都是 C#4" },
+  { bar = 472, hand = "RH", at = 2.5, note = "G5", to = "G#5", why = "两份现代版、MIDI 和第 92、96、208、212、476 小节同一处都是 G#5" },
+  { bar = 507, hand = "LH", at = 1, note = "A2", to = "B2", why = "两份现代版、MIDI 和第 123、127、239、243、503 小节同一处都是 B2" },
+  { bar = 29, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
+  { bar = 149, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
+  { bar = 413, hand = "RH", at = 0, note = "G4", staff = "LH", why = "@h" },
+  { bar = 378, hand = "LH", at = 0.5, note = "A#3", to = "A3", why = "@a" },
+  { bar = 259, hand = "LH", at = 0, note = "D3", to = "B2", why = "两份现代版、Schlesinger 版和第 23、143、407、523 小节同一处都是 B2" },
+]
+
+[why]
+h = "延音线从下方谱表接到上方谱表的同一个音，放在一行谱表上才连得住"
+t = "初版这一段同样的写法只有部分处带延音线（第 30–31、31–32 小节有，Schlesinger 版第 268、532 小节的 F#3 也有）；两份现代版各处都连，按漏刻处理"
+s = "这两个音是记在下方谱表的右手和弦，延到下一小节，放回右手谱表以便连线"
+p = "初版漏了延音线：两份现代版都连，初版自己的同一段落（如第 49–51、169–171 小节）也连"
+e = "两份现代版都连，和初版第 558–560 小节的同一写法一致"
+g = "初版把倚音 B4 用弧线接到主音上，现代版重弹"
+a = "两份现代版都是还原 A（和声是减七和弦，初版漏刻还原号）；MIDI 在第 386、387 小节也是 A"
