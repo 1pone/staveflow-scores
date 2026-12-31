@@ -34,3 +34,18 @@ why = "第 97 小节左手降 E 改为 C（两份独立资料一致）"
 [[tempo]]
 measure = 1
 quarter = 56
+
+[[edit]]
+old = '''{  aes'16[ f8 ees16 ( ] ~  ees8  des)  }'''
+new = '''{  aes'16\repeatTie[ f8 ees16 ( ] ~  ees8  des)  }'''
+why = "第 35 小节（第 2 房子）开头的降 A 由反复前延音过来（全集版）"
+
+[[edit]]
+old = '''{ aes,8 des16( f) f(des f aes) }'''
+new = '''{ aes,8\repeatTie des16( f) f(des f aes) }'''
+why = "第 44 小节（第 2 房子）开头的降 A 由反复前延音过来（全集版）"
+
+[[edit]]
+old = '''      <aes des>8 des, \clef "violin"'''
+new = '''      <aes\repeatTie des>8 des, \clef "violin"'''
+why = "第 53 小节（第 2 房子）开头的降 A 由反复前延音过来（全集版）"

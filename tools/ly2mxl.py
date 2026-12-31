@@ -179,7 +179,7 @@ def export(src, tmp, edits=(), version=None, timeout=120):
 
 # ---------------------------------------------------------------- 读导出的数据
 
-Note = collections.namedtuple("Note", "id t g dur log dots scale oct step alter staff voice ott hidden rtie pos")
+Note = collections.namedtuple("Note", "id t g dur log dots scale oct step alter staff voice ott hidden pos")
 
 
 class Score:
@@ -195,8 +195,8 @@ class Score:
         self.header = {k: v for k, v in self.rec["header"]}
         self.has_layout, self.has_midi = (x == "1" for x in self.rec["score"][0])
         self.notes = [Note(int(n), F(t), F(g), F(d), int(lg), int(dots), F(sc), int(o) + 4, int(st), int(2 * F(al)),
-                           int(s), int(v), int(F(ott)), h == "1", r == "1", pos)
-                      for n, t, g, d, lg, dots, sc, o, st, al, s, v, ott, h, r, pos in self.rec["note"]]
+                           int(s), int(v), int(F(ott)), h == "1", pos)
+                      for n, t, g, d, lg, dots, sc, o, st, al, s, v, ott, h, pos in self.rec["note"]]
         self.end = max([F(self.rec["end"][0][0])] + [n.t + n.dur for n in self.notes if n.g == 0])
 
     def cadenza(self, limit, scale):
@@ -392,7 +392,7 @@ def build(sc, cfg):
         if a in dur:
             dur[a] = max(dur[a], end - by[a].t)
     staff_of = {n.id: staff[n.staff] for n in visible}
-    t_start, t_stop = set(), {n.id for n in visible if n.rtie}
+    t_start, t_stop = set(), set()
     nxt, prv = {}, {}
     for a, b in sorted(ties, key=lambda p: by[p[0]].t if p[0] in by else 0):
         if a not in by or b not in by:
@@ -421,6 +421,44 @@ def build(sc, cfg):
         if not n.g:
             key_of[pitch(n)].append(n.id)
     end = lambda i: by[i].t + dur[i]
+
+    # \repeatTie、\laissezVibrer：延音线跨过反复。把真正先后相接的两个音连起来
+    first = None
+    before_volta = {}  # 第 2 个以后的房子的起点 → 第 1 房子的起点，也就是反复的正文到哪里为止
+    for a, x in sorted((F(a), x) for a, _, x in sc.rec["volta"]):
+        m = re.search(r"\d+", x)
+        if m and int(m[0]) == 1:
+            first = a
+        elif m and first is not None:
+            before_volta[a] = first
+
+    def comes_from(t):
+        """演奏时 t 的前面可以是哪些时刻。"""
+        if t in before_volta:
+            return [before_volta[t]]
+        if t and "start" not in rep.get(t, ()):
+            return [t]
+        stop = min([u for u in rep if u > t and "start" in rep[u]], default=sc.end)
+        return [t] + [u for u in rep if t < u <= stop and "end" in rep[u]]
+
+    semi = {k: {alias.get(int(i), int(i)) for g, i in sc.rec["semitie"] if g == k} for k in ("RepeatTie", "LaissezVibrerTie")}
+    into = lambda b: [a for a in key_of[pitch(by[b])] if a != b and end(a) in comes_from(by[b].t)]
+    for b in sorted(semi["RepeatTie"] & set(by)):
+        if by[b].g or b in t_stop:
+            continue
+        if found := into(b):
+            t_start |= set(found)
+            t_stop.add(b)
+        else:
+            warn.append(f"\\repeatTie 前面没有相接的同音，没有连：{STEPS[by[b].step]}{by[b].oct}（{pos(by[b].t)}）")
+    ring = {a for a in semi["LaissezVibrerTie"] & set(by) if not by[a].g} - t_start
+    if ring:
+        for b in t_stop:
+            t_start |= ring & set(into(b))
+    for t, t0 in sorted(before_volta.items()):
+        for n in visible:
+            if n.t == t and not n.g and n.id not in t_stop and t_start & set(into(n.id)):
+                warn.append(f"{STEPS[n.step]}{n.oct}（{pos(t)}）在后一个房子开头，反复前的同音有延音线连进第 1 房子；源文件没写 \\repeatTie，这里会重弹，要核对")
 
     def chain(i):
         c = [i]

@@ -10,8 +10,8 @@ quarter = 132
 
 [[edit]]
 old = "bes2^\\markup"
-new = "\\bar \".|:\" \\set Score.repeatCommands = #'((volta \"x\")) bes2^\\markup"
-why = "第二小步舞曲开头补反复起点（源文件只在第 48、56 小节画了反复终点）。无编号的括线只是给转换器定界，不出现在结果里：否则第一小步舞曲的第 2 房子会一直延伸到曲末"
+new = "\\bar \".|:\" bes2^\\markup"
+why = "第二小步舞曲开头补反复起点（源文件只在第 48、56 小节画了反复终点）"
 
 [[jump]]
 measure = 40

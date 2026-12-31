@@ -8,17 +8,3 @@ rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
 [[tempo]]
 measure = 1
 quarter = 116
-
-[[edit]]
-old = '''\KEYB \bar ".|:-|"
-  %--- 107'''
-new = '''\KEYB \bar ".|:"
-  %--- 107'''
-why = "第 107 小节的反复起始记号换成转换器认得的写法，否则中段会从第 1 小节反复"
-
-[[edit]]
-old = '''\KEYB \bar ".|:-|" \oneVoice
-  %--- 107'''
-new = '''\KEYB \bar ".|:" \oneVoice
-  %--- 107'''
-why = "第 107 小节下行谱表的反复起始记号换成转换器认得的写法，否则中段会从第 1 小节反复"
