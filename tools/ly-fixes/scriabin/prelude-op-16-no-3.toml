@@ -4,3 +4,22 @@ out = "scores/scriabin/preludes/op-16-no-3.mxl"
 title = "Prelude Op. 16 No. 3"
 composer = "Alexander Scriabin"
 rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
+
+[[edit]]
+old = '''<bes des ges bes>2\arpeggio^\fermata\) s2'''
+new = '''<bes des ges bes>2\arpeggio^\fermata\)'''
+why = "末小节初版只印一个带延长号的二分音符，去掉来源用来占位的空拍"
+
+[[edit]]
+old = '''<ges, ges' des'>\arpeggio_\fermata s2'''
+new = '''<ges, ges' des'>\arpeggio_\fermata'''
+why = "同上"
+
+[[edit]]
+old = '''  s4 s4\pp s2
+  s1*5
+}'''
+new = '''  s4 s4\pp s2
+  s1*4 s2
+}'''
+why = "同上（力度那一行的长度）"
