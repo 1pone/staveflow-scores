@@ -7,13 +7,14 @@ edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 checks = [
   "和法国初版（Schlesinger）的录入、Knute Snortum 的 LilyPond 版逐音比较（没有这首的 ASAP 和 MIDI），两者一致而德国初版不同的地方按两者改",
+  "第二个人复查过：和 MAESTRO 数据集里的 11 份钢琴家演奏录制对齐比较，补改了第 159、161、166、191、201、225、235、306、365、476、484、520、540、570、571、635、653、692、747、759、798、801、819 小节；第 376 小节的 F##4 有录制支持，照初版",
   "转换前音数与来源核对过；渲染看过改动较多的段落",
 ]
 issues = []
 tempo = { 1 = 300, 393 = 240, 601 = 300 }
 changes = [
   "速度：来源只有 Presto、più lento、Tempo I 等文字，数值按常见演奏取近似值；accel.、rallent. 不另外表示",
-  "和其他版本不同而照初版保留：两种初版一致、只有现代版不同的音（如第 201、225、365、376、476、540、653 小节）",
+  "和其他版本不同而照初版保留：两种初版一致、只有现代版不同的音（如第 376 小节）",
 ]
 fix = [
   { line = 5216, find = "*\t*8va", replace = "*8va\t*8va", note = "左手也标上高八度记号（和结束记号对应）", why = "@o" },
@@ -126,13 +127,47 @@ fix = [
   { bar = 321, hand = "RH", at = 0, note = "E3", staff = "LH", why = "@s" },
   { bar = 798, hand = "RH", at = 0, note = "B3", staff = "LH", why = "@s" },
   { bar = 159, hand = "LH", at = 0, note = "A#1", tie = true, why = "@t" },
-  { bar = 160, hand = "RH", at = 0, note = "D#4", tie = false, why = "@db" },
-  { bar = 161, hand = "RH", at = 0, note = "D#4", to = "Db4", why = "@db" },
+  { line = 748, find = "[<2.d#)] (<2.c#] (>2.F##X<] (>2.D#<]", replace = "2.d#_ 2.c#_ 2.F##X_ 2.D#_", note = "第 160 小节右手和弦连到下一小节", why = "@db" },
+  { line = 755, find = "(>2.e-) 2.d#] 2.G<) 2.E-<)", replace = "2.e-] 2.d-] 2.G] 2.E-]", note = "第 161 小节右手和弦不重弹，D#4 记作 Db4", why = "@db" },
+  { bar = 225, hand = "RH", at = 0, note = "F#6", to = "F##6", why = "漏重升号：两种初版自己的第 825 小节是 F##6；现代版和 11 份演奏录制也都是" },
+  { bar = 201, hand = "LH", at = 2, note = "A3", to = "A#3", why = "现代版是 A#3；演奏录制里第 801 小节 10 份、第 201 小节 6 份弹 A#，没有弹还原 A 的" },
+  { bar = 801, hand = "LH", at = 2, note = "A3", to = "A#3", why = "现代版是 A#3；演奏录制里第 801 小节 10 份、第 201 小节 6 份弹 A#，没有弹还原 A 的" },
+  { bar = 365, hand = "RH", at = 0, note = "G#4", to = "G4", why = "漏还原号：现代版和多数演奏录制（11 份里 8 份）是还原 G" },
+  { bar = 476, hand = "RH", at = 0, note = "A4", to = "A#4", why = "漏升号：左手同时是 A#3；现代版和 11 份演奏录制都是 A#4" },
+  { bar = 483, hand = "RH", at = 0, note = "F#4", tie = false, why = "法国初版和 11 份演奏录制都重弹 F#4，和第 476 小节同一音型一致" },
+  { bar = 520, hand = "RH", at = 2, note = "B#4", to = "B4", why = "左手同时是还原 B3；现代版和 11 份演奏录制都是还原 B" },
+  { bar = 540, hand = "LH", at = 1, note = "D#4", to = "D4", why = "@d540" },
+  { bar = 540, hand = "LH", at = 2, note = "D#3", to = "D3", why = "@d540" },
+  { bar = 570, hand = "LH", at = 2.5, note = "A##4", to = "F##4", why = "@f570" },
+  { bar = 571, hand = "LH", at = 0, note = "A##4", to = "F##4", why = "@f570" },
+  { bar = 653, hand = "RH", at = 0, note = "F5", to = "F#5", why = "@m653" },
+  { bar = 653, hand = "LH", at = 0, note = "D#5", to = "D5", why = "@m653" },
+  { bar = 653, hand = "LH", at = 1, note = "D#5", to = "D5", why = "@m653" },
+  { line = 744, find = "[<2.d#_<", replace = "2.d#_<", note = "第 159 小节右手 D#4 不重弹", why = "@dbl" },
+  { line = 775, find = "[>2.B-", replace = "2.B-_", note = "第 166 小节左手 Bb3 不重弹", why = "@dbl" },
+  { line = 853, find = "[>2.cc", replace = "2.cc_", note = "第 191 小节右手 C5 不重弹", why = "@dbl" },
+  { bar = 234, hand = "RH", at = 0, note = "F##4", tie = true, why = "@t2" },
+  { bar = 305, hand = "RH", at = 0, note = "E4", tie = true, why = "@t2" },
+  { bar = 634, hand = "RH", at = 0, note = "E4", tie = true, why = "@t2" },
+  { bar = 691, hand = "RH", at = 0, note = "A#4", tie = true, why = "@t2" },
+  { bar = 746, hand = "LH", at = 0, note = "B2", tie = true, why = "@t2" },
+  { bar = 758, hand = "RH", at = 0, note = "D#3", tie = true, why = "@t2" },
+  { bar = 797, hand = "LH", at = 0, note = "D3", tie = true, why = "@t2" },
+  { bar = 818, hand = "RH", at = 0, note = "B3", tie = true, why = "@t2" },
+  { bar = 818, hand = "RH", at = 0, note = "E#4", tie = true, why = "@t2" },
 ]
 
 [why]
+t2 = "漏延音线：演奏录制里几乎没有人重弹（11 份里 0–3 份），法国初版或现代版也连"
+dbl = "录入在延续的音上又写了延音线起点，会多弹一次；法国初版和现代版都是一直延续"
+m653 = "两种初版自己的第 53、325 小节（同一段落）是 F#5、还原 D5；现代版和演奏录制也是"
+f570 = "现代版和 9 份以上演奏录制（共 11 份）是 F##4，和这两小节里的 F##3 成八度；初版录成 A##"
+d540 = "漏还原号：右手第三拍印的是还原 D；现代版和 10 份以上演奏录制都是还原 D"
+db = "同一个和弦换了记法（升 D 上的属七和弦写成降 E 上的），印的是连线；11 份演奏录制都不重弹。Db4 照现代版"
 s = "延音线从另一行谱表接过来的同一个音，放到一行谱表上才连得住"
-db = "现代版作 Db4（降 E 上的属七和弦）；初版印作 D#4，与同时的 Eb4 是同一个键"
 t = "法国初版和现代版都连，德国初版漏了延音线"
 two = "法国初版和现代版一致"
 o = "法国初版和现代版都高一个八度（德国初版漏了八度记号）"
+
+[allow]
+2869 = "上方声部第三拍本来没有音符，和其他版本一致"
