@@ -1,0 +1,23 @@
+title = "Fantaisie-Impromptu in C-sharp minor, Op. 66"
+title_zh = "升c小调幻想即兴曲 Op. 66"
+aliases = ["Fantaisie-Impromptu", "幻想即兴曲", "即兴幻想曲"]
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/066-1-Sam.krn"
+edition = "A. M. Schlesinger, Berlin 1855（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和另一种初版（Compagnie Musicale）的录入逐音比较，差异逐条看过",
+    "和 Mutopia（依据 Scholtz 版）、Knute Snortum 两份 LilyPond 版及一份人工录入的 MIDI 逐音比较，差异逐条看过；只有个别现代版不同的地方照初版（如第 16、45、76、121–124 小节）",
+    "用 Staveflow 渲染看过开头、第 41–43 小节和结尾",
+]
+changes = [
+    "第 40 小节右手 @3.25 B##3 改为 B#3：两种初版都印成重升；两份现代版和 MIDI 都是升 B，第 118 小节的同一音型也是升 B",
+    "第 44 小节右手第二声部补上占位休止：录入时这个声部只写了时值没写休止，不影响发声",
+    "第 52 小节右手第二声部补上占位休止：录入时这个声部只写了时值没写休止，不影响发声",
+    "第 64 小节右手第二声部补上占位休止：录入时这个声部只写了时值没写休止，不影响发声",
+    "速度：开头按谱上 M.M. 二分音符 = 84（♩=168），Presto 起同此；Largo 和 Moderato cantabile 来源没有数值，按现代版取 ♩=88",
+]
+issues = []
