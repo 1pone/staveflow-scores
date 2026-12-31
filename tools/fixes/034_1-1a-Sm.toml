@@ -49,11 +49,35 @@ fix = [
   { bar = 285, hand = "RH", at = 1.75, note = "Ab3", tie = false, why = "@t" },
   { line = 185, find = "*ped", replace = "*", note = "去掉没有放开记号的踏板", why = "@p" },
   { line = 1570, find = "*ped", replace = "*", note = "去掉没有放开记号的踏板", why = "@p" },
+  { bar = 64, hand = "RH", at = 1.5, note = "F6", tie = false, why = "@t2" },
+  { bar = 89, hand = "RH", at = 1.5, note = "F4", tie = false, why = "@t2" },
+  { bar = 93, hand = "RH", at = 1.5, note = "Ab5", tie = false, why = "@t2" },
+  { bar = 93, hand = "RH", at = 2.75, note = "Ab5", tie = false, why = "@t2" },
+  { bar = 105, hand = "RH", at = 1.5, note = "F4", tie = false, why = "@t2" },
+  { bar = 141, hand = "RH", at = 1.5, note = "Ab5", tie = false, why = "@t2" },
+  { bar = 141, hand = "RH", at = 2.75, note = "Ab5", tie = false, why = "@t2" },
+  { bar = 90, hand = "RH", at = 2.75, note = "Gb4", to = "Ab4", why = "两种初版都印成 Gb4，但第 91、106、107、138、139 小节同样的一拍都是 Ab4，现代版也是；按印错处理" },
+  { bar = 187, hand = "RH", at = 0, note = "G4", to = "Gb4", why = "@g187" },
+  { bar = 187, hand = "RH", at = 0, note = "G4", to = "Gb4", grace = true, why = "@g187" },
+  { bar = 190, hand = "LH", at = 1, add = "Eb4", dur = 1, why = "@e190" },
+  { bar = 190, hand = "LH", at = 2, add = "Eb4", dur = 1, why = "@e190" },
+  { bar = 222, hand = "LH", at = 0, note = "Bb3", to = "Db2", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 0, note = "Bb4", to = "Db3", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 1, note = "Bb5", to = "Db4", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 1, note = "G5", to = "Bb3", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 1, note = "F5", to = "Ab3", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 1, note = "Db5", to = "F3", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 2, note = "Db6", to = "F4", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 2, note = "Bb5", to = "Db4", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 2, note = "G5", to = "Bb3", why = "@clef222" },
+  { bar = 222, hand = "LH", at = 2, note = "F5", to = "Ab3", why = "@clef222" },
+  { bar = 233, hand = "RH", at = 1.143, note = "Db6", to = "D6", why = "两种初版都漏还原号：第 73 小节同一个音阶是还原 D，现代版也是，和声是降 E 大三和弦" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
-  "两种初版一致、现代版不同的地方（第 70、90、93、141、187、256 小节等）照初版",
+  "两种初版一致、现代版不同的地方照初版：第 26、122、165、169 小节第 1 拍重弹降 G4 或降 A4，第 70 小节左手 @1 的 Ab3，第 256 小节末的降 E6（半音上行到下一小节的还原 E）",
   "演奏顺序 1–48、17–47、49–306，和现代版一致",
+  "第二个人复查过：逐条对照相同段落，补改了第 64、89、90、93、105、141、187、190、222、233 小节",
   "用 Staveflow 渲染看过第 19–23 小节",
 ]
 [why]
@@ -62,3 +86,7 @@ d = "漏还原号：现代版三处同样的乐句都是还原 D，德国初版�
 g = "漏降号：德国初版和现代版都是降 G"
 t = "录入把两个相同音之间的弧线当成了延音线；德国初版和现代版都是重弹"
 p = "录入里踏板踩下后很多小节没有放开，照着播放会糊在一起"
+t2 = "弧线被录成延音线：同一和弦里的另一个音照样重弹；相同段落（第 109、137、224 小节）两种初版都没有延音线，现代版也重弹"
+g187 = "两种初版都漏降号：第 26 小节同一乐句两种初版都是降 G，现代版也是"
+e190 = "两种初版都漏了这个音：第 21、29、182 小节同样的和弦都有降 E4，现代版也有"
+clef222 = "两种初版都漏了低音谱号，按高音谱号读就高了一个多八度：第 62 小节是同一小节，写在低音区；现代版也是"
