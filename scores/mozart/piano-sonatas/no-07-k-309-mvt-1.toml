@@ -1,0 +1,25 @@
+title = "Piano Sonata No. 7 in C major, K. 309 – I. Allegro con spirito"
+title_zh = "第7号钢琴奏鸣曲 K. 309 第一乐章"
+aliases = ["K. 309", "K309", "莫扎特C大调奏鸣曲 K. 309"]
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2008/04/16-1379)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MozartWA/KV309/KV309_1/KV309_1.ly"
+edition = "Breitkopf & Härtel 1877–83（旧全集第 20 系列）"
+status = "checked"
+checks = [
+    "改完后和 LilyPond 由同一源文件生成的 MIDI（展开反复）比较：一致",
+    "和 craigsapp/mozart-piano-sonatas（仅用于比较）逐音比较：155 小节中 152 小节一致；第 53、147 小节只是后倚音的记法位置不同，第 155 小节右手第 1 拍扫描件确有 E5",
+    "和 DCMLab/mozart_piano_sonatas（新全集版，仅用于比较）比较：不同处是倚音与写出的长短音、琶音记法，以及第 25、30、103、107、120、122、124、131、132 小节的版本差异，照旧全集版",
+    "对过旧全集版扫描件（巴伐利亚州立图书馆 bsb11363278，第 72–75 页）；没有整个乐章逐音通读",
+    "用 Staveflow 渲染看过开头、第 41、58 小节和反复的接头",
+]
+changes = [
+    "每处和弦前的三个小音符改成倚音（来源用不计拍的写法，之后的小节线全部并错）",
+    "补上呈示部反复（扫描件有反复记号，来源只画了终止线）",
+    "第 41、42 小节右手改为十六分加附点八分（来源作八分加十六分休止；扫描件和再现部对应处都是附点）",
+    "速度取四分音符 = 146",
+]
+issues = [
+    "第 53、147 小节颤音的结尾小音符按 LilyPond 的默认位置排在第 4 拍上",
+]

@@ -1,0 +1,49 @@
+# 用 tools/ly-fixes/patch.py 转
+source = "ftp/MozartWA/KV309/KV309_1/KV309_1.ly"
+out = "scores/mozart/piano-sonatas/no-07-k-309-mvt-1.mxl"
+title = "Piano Sonata No. 7 in C major, K. 309 – I. Allegro con spirito"
+composer = "Wolfgang Amadeus Mozart"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 呈示部反复（来源只画了终止线，AMA 印刷谱是反复记号）
+[[edit]]
+old = '''\tempo 4 = 146'''
+new = '''\tempo 4 = 146 \repeat volta 2 {'''
+why = "呈示部反复"
+[[edit]]
+old = '''<b' d'' g''>4\arpeggio r4 \bar "|."'''
+new = '''<b' d'' g''>4\arpeggio r4 }'''
+why = "呈示部反复"
+[[edit]]
+regex = true
+old = '''(\\time 4/4\s+)(\\cadenzaOn s32)'''
+new = '''\1\\repeat volta 2 { \2'''
+why = "呈示部反复（下行谱表）"
+[[edit]]
+old = '''g,4 <g, g> <g, g> r4 \bar "|."'''
+new = '''g,4 <g, g> <g, g> r4 }'''
+why = "呈示部反复（下行谱表）"
+
+# 第 41、42 小节：AMA 印的是附点八分音符（再现部对应处来源也是附点），来源误作八分加十六分休止
+[[edit]]
+old = '''g''16( fis''8) r16 e''16( d''8) r16 b'16( c''8) r16 r4 c''16( b'8) r16 a'16( g'8) r16 e''16( d''8) r16 r4'''
+new = '''g''16( fis''8.) e''16( d''8.) b'16( c''8.) r4 c''16( b'8.) a'16( g'8.) e''16( d''8.) r4'''
+why = "第 41、42 小节附点"
+
+# 来源用 \cadenzaOn 画和弦前的三个小音符，LilyPond 不计小节，之后的小节线全部并错
+[[edit]]
+regex = true
+old = '''\\cadenzaOn \\override NoteHead #'font-size = #-2 (\S+?32(?:\\f)?\[ \S+ \S+?\])\s+\\override NoteHead #'font-size = #0 (.*?) \\cadenzaOff \\bar "\|"'''
+new = '''\\grace { \1 } \2 |'''
+count = 9
+why = "三个小音符写成倚音"
+[[edit]]
+regex = true
+old = '''\\cadenzaOn s32 s32 s32 (.*?) \\cadenzaOff \\bar "\|"'''
+new = '''\\grace { s32 s32 s32 } \1 |'''
+count = 9
+why = "下行谱表同上"
+
+[[tempo]]
+measure = 1
+quarter = 146
