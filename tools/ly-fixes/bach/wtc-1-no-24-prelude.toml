@@ -7,3 +7,13 @@ rights = "Typeset by Heikki Junes for the Mutopia Project. CC BY-SA 4.0"
 [[tempo]]
 measure = 1
 quarter = 90
+
+[[edit]]
+old = "f8 [ fis8 ] gis2 fis8 [ e8 ]"
+new = "eis8 [ fis8 ] gis2 fis8 [ e8 ]"
+why = "第 24 小节中声部第一个音，印刷谱记升 E（和同小节低音的升 E 一样），来源记成还原 F；音高相同，只改写法"
+
+[[edit]]
+old = "gis8 fis8 ] f8 [ cis8"
+new = "gis8 fis8 ] eis8 [ cis8"
+why = "第 25 小节左手第五个音，印刷谱记升 E，来源记成还原 F；音高相同，只改写法"

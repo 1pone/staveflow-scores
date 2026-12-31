@@ -9,9 +9,11 @@ edition = "手抄本（约 1733–1740，照 LilyPond 源文件的标注）"
 status = "checked"
 checks = [
     "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：起点和音高一致；时值不同的地方是两个声部共用同一个键",
-    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不一致的地方看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 84 页，结论是本谱和印刷谱一致（第 16、17 小节是对方的颤音写法，第 36 小节对方把 G5 记成 E5）；其余没有逐小节通读印刷谱",
+    "和 drengskapur/midi-classical-music 的公开 MIDI（只用于比较）逐音比较：不一致的地方看 Bach-Gesellschaft 第 14 卷扫描页（公版，Badische Landesbibliothek）第 84 页，结论是本谱和印刷谱一致（第 16、17 小节是对方的颤音写法，第 36 小节对方把 G5 记成 E5）",
+    "Bach-Gesellschaft 第 14 卷第 84–85 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线",
 ]
 changes = [
+    "对照印刷谱改写法：第 24 小节中声部第一个音、第 25 小节左手第五个音，来源记成还原 F，改为升 E（音高相同）",
     "速度取四分音符 = 90（照来源的标记）",
 ]
 issues = [
