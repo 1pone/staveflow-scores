@@ -1,0 +1,26 @@
+out = "waltzes/op-34-no-2"
+title = "Waltz in A minor, Op. 34 No. 2"
+title_zh = "a小调圆舞曲 Op. 34 No. 2"
+aliases = ["Grande valse brillante No. 2", "Waltz No. 3", "a小调圆舞曲"]
+level = 3
+edition = "M. Schlesinger, Paris 1838（法国初版）"
+status = "checked"
+tempo = { 1 = 132, 53 = 144, 69 = 132, 121 = 144, 137 = 132 }
+changes = ["速度：来源只有 Lento（中间有 sostenuto），按常见演奏取 ♩=132，两段 A 大调部分稍快（♩=144）"]
+fix = [
+  { bar = 7, hand = "LH", at = 0, note = "E3", tie = true, why = "德国初版和现代版的这个低音 E 一直连到第 8 小节，不重弹" },
+  { bar = 8, hand = "LH", at = 0, note = "E4", dur = 2, why = "德国初版和现代版都是二分音符" },
+  { bar = 29, hand = "RH", at = 0, note = "A5", dur = 3, nth = 1, why = "@a" },
+  { bar = 30, hand = "RH", at = 0, note = "A5", dur = 3, why = "@a" },
+  { bar = 30, hand = "RH", at = 0, note = "G5", dur = 1.5, why = "@a" },
+  { bar = 31, hand = "RH", at = 0, note = "A5", dur = 3, why = "@a" },
+  { bar = 97, hand = "RH", at = 0, note = "A5", dur = 3, nth = 1, why = "@a" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
+  "剩下的差异只是长音和另一声部的记法长短不同，照底本",
+  "来源把反复全部写开，共 204 小节",
+  "用 Staveflow 渲染看过第 5–9、29–31 小节",
+]
+[why]
+a = "底本这个长音短了一拍（半拍），德国初版和现代版都保持整小节"
