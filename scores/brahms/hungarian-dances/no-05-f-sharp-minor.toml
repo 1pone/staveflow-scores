@@ -1,0 +1,27 @@
+title = "Hungarian Dance No. 5 in F-sharp minor (Piano Solo)"
+title_zh = "匈牙利舞曲第 5 首 升f小调（钢琴独奏版）"
+aliases = ["Hungarian Dance No. 5", "Ungarische Tänze", "Danse hongroise", "WoO 1", "匈牙利舞曲第五号"]
+level = 4
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://polona.pl/preview/4d5a094c-d76d-4de4-a1f2-68c0c6f2e179"
+edition = "Ungarische Tänze für das Pianoforte，Heft I，N. Simrock，柏林，版号 7196（勃拉姆斯自己的独奏改编，1872 年初版；扫描的这本 Polona 记为约 1890 年印；第 20–23 页）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是 Simrock 独奏版的扫描件（波兰国家图书馆，Polona 标为公版），每两三小节裁成一张图抄写",
+    "两遍互不参看、各自读图抄完再逐音比较：1465 个发声的音、倚音、延音线、力度、八度记号和反复全部一致",
+    "和莫斯科 Jurgenson 约 1890 年的独奏版（Polona 扫描件）逐小节看过全部 104 小节，音符没有发现不同；它多半是照 Simrock 版重刻的，不算完全独立的来源",
+    "和一份公开的 MIDI（移成 g 小调、右手添了些八度的同一个独奏改编，只用来比较）按展开后的 126 小节逐音比较：每小节的音级几乎全部一致，不同的地方都回到底本图像看过，照底本",
+    "反复展开后的演奏顺序 1–48、33–54、49–104，和底本的反复记号一致",
+    "用 check.py --twins 找出相近的小节，差别都回到底本看过；用 Staveflow 渲染看过开头、第 25–29、45–52、101–104 小节",
+]
+changes = [
+    "速度底本只有文字，按常见演奏取四分音符：Allegro 112，Vivace 138；第 41–44、95–98 小节 poco rit. 取 92，第 55–56、59–60、63–64、67–68 小节 poco rit. 取 108",
+    "第 61、65、69 小节底本没有再写 in tempo，但 poco rit. 的虚线到这里为止，按恢复原速处理",
+    "左手的琶音记号没有录，和弦同时弹；连线、跳音、重音、渐强渐弱记号和指法没有录",
+]
+issues = [
+    "第 63、64 小节左手 @1.5 的最高音是 D♯3 和 B2，第 55、56 小节同样的位置都是 C♯3：底本和 Jurgenson 版都这样印，比较用的 MIDI 四处都是 C♯3，照底本",
+    "第 5、75 小节左手 @1.5 底本是 D3、B3，MIDI 是 B2、B3；第 103 小节左手 @0 最低音底本是 B1，MIDI 高半音：照底本",
+]
