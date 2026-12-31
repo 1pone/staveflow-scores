@@ -1,0 +1,92 @@
+source = "ftp/BachJS/BWV903/bwv903fug/bwv903fug.ly"
+out = "scores/bach/chromatic-fantasy/bwv-903-mvt-2-fugue.mxl"
+title = "Chromatic Fantasy and Fugue in D minor, BWV 903: 2. Fugue"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Greg Louis for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 92
+
+[[edit]]
+old = '''e8 g16 f e8 e16 d c8 c16 b'''
+new = '''e8 g16 f e8 e16 d c8 c16 bes'''
+why = "第 27 小节低声部最后一音应为降 B（Bach-Gesellschaft 第 36 卷 p.76），来源漏了降号"
+
+[[edit]]
+old = '''  d c d ees f c
+'''
+new = '''  d c d ees f ees
+'''
+why = "第 32 小节左手上声部最后一音应为降 E（Bach-Gesellschaft 第 36 卷 p.76），来源误作 C"
+
+[[edit]]
+old = '''gis, b c e d c b a g b fis b'''
+new = '''gis, b c e d c b a gis b fis b'''
+why = "第 55 小节左手第三拍的 G 沿用本小节升号（Bach-Gesellschaft 第 36 卷 p.77），来源误作还原"
+
+[[edit]]
+old = '''fis, gis a c gis a b d c b a g'''
+new = '''fis, gis a c gis a b d c b a gis'''
+why = "第 58 小节左手最后的 G 沿用本小节升号（Bach-Gesellschaft 第 36 卷 p.77），来源误作还原"
+
+[[edit]]
+old = '''a16 g fis a f a b a g fis e g'''
+new = '''a16 g fis a g a b a g fis e g'''
+why = "第 90 小节第二拍第一个十六分音符应为 G（Bach-Gesellschaft 第 36 卷 p.78），来源误作 F"
+
+[[edit]]
+old = '''b4 a g
+  f g8 f e d'''
+new = '''bes4 a g
+  f g8 f e d'''
+why = "第 111 小节应为降 B（Bach-Gesellschaft 第 36 卷 p.79 没有还原号），来源误作还原 B"
+
+[[edit]]
+old = '''c d, c' d'''
+new = '''c f, c' d'''
+why = "第 127 小节左手第九个音应为 F（Bach-Gesellschaft 第 36 卷 p.79），来源误作 D"
+
+[[edit]]
+old = '''  b4 b2
+  b2.
+  b2.~
+  <b dis gis>8 s8 s2'''
+new = '''  b4~ b2~
+  b2.~
+  b2.~
+  <b dis fis>8 s8 s2'''
+why = "第 91-94 小节低音 B 持续音缺延音线；第 94 小节首拍和弦应含升 F，来源误作升 G（Bach-Gesellschaft 第 36 卷 p.78）"
+
+[[edit]]
+old = '''  g2.
+  g2.
+  g2.
+  g2.~'''
+new = '''  g2.~
+  g2.~
+  g2.~
+  g2.~'''
+why = "第 107-111 小节低音 G 持续音缺延音线（Bach-Gesellschaft 第 36 卷 p.79）"
+
+[[edit]]
+old = '''  d'2.
+  d2.
+  \barNumberCheck #134 d2.
+'''
+new = '''  d'2.~
+  d2.~
+  \barNumberCheck #134 d2.~
+'''
+why = "持续音 D（到和弦那一小节为止）缺延音线（Bach-Gesellschaft 第 36 卷 p.79-80）"
+
+[[edit]]
+old = '''  a,2.                                                               | %lower 155
+
+  a2.
+'''
+new = '''  a,2.~                                                              | %lower 155
+
+  a2.~
+'''
+why = "第 156-158 小节低音 A 持续音缺延音线（Bach-Gesellschaft 第 36 卷 p.80）"

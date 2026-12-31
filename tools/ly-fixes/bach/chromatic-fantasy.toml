@@ -1,0 +1,24 @@
+source = "ftp/BachJS/BWV903/bwv903fan/bwv903fan.ly"
+out = "scores/bach/chromatic-fantasy/bwv-903-mvt-1-fantasy.mxl"
+title = "Chromatic Fantasy and Fugue in D minor, BWV 903: 1. Fantasy"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Greg Louis for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = '''ees^( ges f %{2..'''
+new = '''ees16^( ges16 f16 %{2..'''
+why = "第 54 小节第四拍应是十六分音符（Bach-Gesellschaft 第 36 卷 p.73），来源漏写时值后整小节多出附点四分音符，之后左右手错开"
+
+[[edit]]
+old = '''%{1%} <e' g b c>2 << { <e a>2 }'''
+new = '''%{1%} <e' gis b c>2 << { <e a>2 }'''
+why = "第 46 小节首个和弦左手应含升 G（Bach-Gesellschaft 第 36 卷 p.73），来源漏了升号"
+
+[[edit]]
+old = '''cis16 e <b, gis'>4 r'''
+new = '''cis16 d <b, gis'>4 r'''
+why = "第 59 小节左手第二拍最后一个十六分音符应为 D（Bach-Gesellschaft 第 36 卷 p.74），来源误作 E"

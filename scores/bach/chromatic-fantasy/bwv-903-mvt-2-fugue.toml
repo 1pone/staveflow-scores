@@ -1,0 +1,22 @@
+title = "Chromatic Fantasy and Fugue in D minor, BWV 903: 2. Fugue"
+title_zh = "半音阶幻想曲与赋格 BWV 903：赋格"
+aliases = ["Chromatic Fantasy and Fugue", "BWV 903", "半音阶幻想曲与赋格", "Chromatic Fugue"]
+level = 5
+license = "Public Domain"
+credit = "Greg Louis, Mutopia Project (Mutopia-2008/12/10-1604)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV903/bwv903fug/bwv903fug.ly"
+edition = "Bach-Gesellschaft 版（1890）"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致；不同之处只在两个声部共用一个键时的时值",
+    "和一份独立的 LilyPond 录入（github madrisan/open-scores，Busoni 校订版，只用于比较）按音高序列对齐比较，双向差别逐处处理",
+    "差别处和持续音对照 Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 75-80 页判断；没有逐小节通读",
+]
+changes = [
+    "第 27、111 小节的降 B，第 32 小节的降 E，第 55、58 小节沿用的 G#，第 90 小节的 G，第 94 小节和弦的 F#，第 127 小节的 F：来源记错，已按印刷谱改",
+    "第 91-94、107-111、133-136、156-158 小节低音持续音补上来源缺的延音线",
+    "速度取四分音符 = 92（来源未给出，按常见演奏取近似值）",
+]
+issues = [
+    "颤音、波音、回音只显示记号，应用不展开",
+]

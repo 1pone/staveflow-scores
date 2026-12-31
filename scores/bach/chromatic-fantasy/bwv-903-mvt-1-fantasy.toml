@@ -1,0 +1,25 @@
+title = "Chromatic Fantasy and Fugue in D minor, BWV 903: 1. Fantasy"
+title_zh = "半音阶幻想曲与赋格 BWV 903：幻想曲"
+aliases = ["Chromatic Fantasy and Fugue", "BWV 903", "半音阶幻想曲与赋格", "Chromatic Fantasy"]
+level = 5
+license = "Public Domain"
+credit = "Greg Louis, Mutopia Project (Mutopia-2008/12/10-1603)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV903/bwv903fan/bwv903fan.ly"
+edition = "Bach-Gesellschaft 版（1890）"
+status = "draft"
+checks = [
+    "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点、音高、时值一致；不同之处只在两个声部共用一个键时的时值",
+    "和一份独立的 LilyPond 录入（github madrisan/open-scores，Busoni 校订版，只用于比较）逐小节比较音名集合（对方低音常作八度重叠、琶音写法不同，八度和节奏没有比）",
+    "只对照 Bach-Gesellschaft 全集第 36 卷（Badische Landesbibliothek 扫描）第 71-75 页核对了比较出的差别和几处可疑位置，没有逐小节通读",
+]
+changes = [
+    "第 46 小节和弦的左手 G 应为 G#，来源漏了升号",
+    "第 54 小节第四拍漏写十六分时值，整小节多出附点四分音符、之后左右手错开一直到结尾（全曲应为 79 小节），已改正",
+    "第 59 小节左手一个十六分音符应为 D，来源误作 E",
+    "速度取四分音符 = 60（来源未给出；幻想曲节奏自由，按常见演奏取近似值）",
+]
+issues = [
+    "没有对照印刷谱逐小节通读，可能还有来源的错音",
+    "琶音段按来源录入者的写法展开，印刷谱只写和弦和 arpeggio",
+    "颤音、波音、回音只显示记号，应用不展开",
+]
