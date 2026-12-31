@@ -1,0 +1,191 @@
+# 工具说明：把一首 Humdrum 乐谱（NIFC 肖邦初版）转成 .mxl 并核对
+
+LilyPond（Mutopia）来源见 [ly-README.md](ly-README.md)。收录规则见 [CONTRIBUTING.md](../CONTRIBUTING.md)，先读那份。
+
+| 文件 | 用途 |
+|---|---|
+| `krn2mxl.py` | 转换；用法在文件开头 |
+| `fixes/<krn 名>.toml` | 每首的曲目信息和修正。成品的 .mxl 和 .toml 都由它生成，不要手改成品 |
+| `check.py` | 检查一份 .mxl，或逐音比较同一首的几个版本；.mxl 来自哪里都行 |
+| `mid2mxl.py` | MIDI → 只供比较用的 .mxl |
+| `index.py` | 生成 `index.tsv` |
+
+都只用标准库，Python 3.11+。下面的命令在仓库根目录运行。
+
+## 准备
+
+`work/` 不入库，中间产物放在 `work/<自己的名字>/`，用完删掉。仓库旁边的 `score-library-work/src/` 放来源：
+
+```sh
+L=../score-library-work/src; K=$L/nifc/kern; W=work/waltz; mkdir -p $W
+# 没有 $L/nifc 时：git clone --depth 1 https://github.com/pl-wnifc/humdrum-chopin-first-editions $L/nifc
+```
+
+`work/bin/staveflow`、`work/bin/snapshot` 是编译好的 Staveflow 和截图程序。`check.py` 会自己设好临时的 `STAVEFLOW_HOME`；手动运行这两个程序时一定要设，不然会写进用户真正的曲库：`export STAVEFLOW_HOME=$PWD/$W/home`。
+
+### 来源的文件名
+
+`028-1-BH-004.krn` = Op. 28，出版社 BH，文件里第 4 首。常见出版社：BH 德国（莱比锡），KI Kistner，Sm / BR / TR / MEI 法国（巴黎），W Wessel（伦敦）。同一首的几个版本号码段写法不同，如 `064-1a-BH-001` 和 `064_1-1-BR-001`；`010_1-6-…` 是 1–6 首。看 `!!!OTL`、`!!!OPS`、`!!!PPR`（出版社）、`!!!OMD`（速度文字）确认是哪首。三行以上谱表的（协奏曲、歌曲、室内乐）不支持。
+
+### 现代版从哪里拿（只用来核对，不收录、不抄进成品）
+
+1. Mutopia，在 `$L/mutopia/ftp/ChopinFF/O<作品号>/`，已克隆。有 O28 全套和部分练习曲、圆舞曲、玛祖卡。
+2. Knute Snortum 的 LilyPond，CC BY-SA 4.0，质量最好：`git clone --depth 1 https://github.com/ksnortum/chopin-opus-64 $L/snortum/chopin-opus-64`。有 Op. 12 17 18 19 20 23–31 34 37 38 40 42 47 48 52 54 55 57 58 60 62 64 66 69 70 和 `chopin-b130`。
+3. MIDI：`https://huggingface.co/datasets/drengskapur/midi-classical-music/resolve/main/data/chopin-<名>.mid`，如 `chopin-etude_op10_n01`、`chopin-prelude_n04_op28_suffocation`、`chopin-waltz_op64_n1`；文件列表在 `https://huggingface.co/api/datasets/drengskapur/midi-classical-music`。放到 `$L/hfmidi/`。人工录入，偶有错音，只作旁证。
+
+IMSLP 的下载会出人机验证，不要绕；许可证不清楚的文件不要用来凑成品。
+
+```sh
+python3 -I tools/ly2mxl.py -o $W $PWD/$L/snortum/chopin-opus-64/waltz-op64-no1.ly   # → $W/waltz-op64-no1-1.mxl
+python3 -I tools/ly2mxl.py -o $W ftp/ChopinFF/O28/Chop-28-4/Chop-28-4.ly            # Mutopia 用相对路径
+python3 -I tools/mid2mxl.py $L/hfmidi/x.mid $W/x-midi.mxl
+```
+
+一个 .ly 里有几个 `\score` 就出几份（`-1`、`-2`…），后面的常是只为 MIDI 展开反复的，失败了也不要紧，用 `-1`。书本版（`-book`）失败就换单曲版，反过来也行。
+
+## 转一首
+
+1. **每个版本都试转**，看来源有多少问题：
+
+   ```sh
+   for x in 064-1a-BH-001 064_1-1-BR-001; do python3 -I tools/krn2mxl.py $K/$x.krn $W/$x.mxl --raw; done
+   ```
+
+2. **选底本**：把各版本分别放在第一个，和现代版（放最后，MIDI 再往后）比，选 ★ 行最少的，★ 表示只有第一个和别的都不同。差不多就选转换问题少的。
+
+   ```sh
+   python3 -I tools/check.py $W/064-1a-BH-001.mxl --quiet --brief --against $W/064_1-1-BR-001.mxl $W/waltz-op64-no1-1.mxl $W/x-midi.mxl
+   ```
+
+   `--brief` 只列底本和现代版不同的行。去掉它能看到全部差异；收尾时要看一遍全部的 ★ 行。小节数不同会自动对齐，只要不是大段缺失就没关系（现代版常把反复写开）。
+3. **逐条给结论**，写 `tools/fixes/<底本 krn 名>.toml`（格式见下）。看原文用 `--bar`，会列出行号和拍位；看别的版本用 `check.py x.mxl --bars 12 13`。
+
+   ```sh
+   python3 -I tools/krn2mxl.py $K/064-1a-BH-001.krn --bar 51 52
+   ```
+
+4. **曲内互查**：`python3 -I tools/check.py x.mxl --twins` 列出只差一两个音的小节。同一段落别处都有升降号、只有一处没有，多半是漏了。
+5. **生成成品并检查**，要做到 0 个问题、0 处错误；"留意"逐条看过。再和各版本比一遍：
+
+   ```sh
+   python3 -I tools/krn2mxl.py $K/064-1a-BH-001.krn && python3 -I tools/check.py scores/chopin/waltzes/op-64-no-1.mxl
+   ```
+
+6. **看演奏顺序**：检查输出里的"演奏顺序 1–36 21–35 37–125"要和谱面的反复、房子、D.C.、Fine 对得上。
+7. **看渲染**：开头、最密处、改过的地方、换谱号处、结尾。参数是第几秒，`--bars` 会告诉你某小节从第几秒起。输出 PNG（和一个 .wav），直接打开图看，看完都删。
+
+   ```sh
+   W=1800 H=600 SECS=0.1 STAVEFLOW_HOME=$PWD/work/home work/bin/snapshot 成品.mxl $W/s 0 12.5 40
+   ```
+
+8. 写好 `checks`，只写真的做过的事，重新生成，提交。还有没解决的疑点就标 `draft` 并写进 `issues`。
+
+### 怎么判断
+
+| 情况 | 处理 |
+|---|---|
+| 只有底本不同，别的版本都一致 | 改成一致的，`why` 写"德国初版、现代版和 MIDI 都是…" |
+| 几种初版互不相同 | 取和现代版一致的那个 |
+| 初版都一致，只有现代版不同 | 照初版，写进 `checks`。但初版明显漏了升降号时要改，至少有两样依据：相同段落、和声、另一只手同时响的音、两份现代版 |
+| 只有时值写法不同（长音写成附点还是另加声部，听起来几乎一样） | 不改 |
+| 只有一种初版 | 用现代版和 MIDI；都没有就靠 `--twins` 和和声，如实写，有疑点标 `draft` |
+
+速度：来源有节拍器数值（`!!!OMD` 或 `*MM`）就照用，注意附点四分 = 50 要写成 75，录入的 `*MM` 有写错的。没有数值按常见演奏取，在 `changes` 里说明。曲中有 Più lento、Agitato、Tempo primo 也要各给一个速度。
+
+## 修正文件
+
+真实例子（`fixes/037-1a-TR-002.toml`，有删节）：
+
+```toml
+out = "nocturnes/op-37-no-2"             # scores/chopin/ 下的路径，不带后缀；新作品集先在 collections.tsv 加一行
+title = "Nocturne in G major, Op. 37 No. 2"
+title_zh = "G大调夜曲 Op. 37 No. 2"
+aliases = []                             # 可省
+level = 5
+edition = "Troupenas, Paris 1840（法国初版）"
+status = "checked"
+tempo = { 1 = 108 }                      # 小节号 = 每分钟四分音符数；小节中间写 "48+1.5" = 40；弱起小节是 0。来源有正确的 *MM 时可省
+changes = ["速度：来源只有 Andantino，按常见演奏取 ♩=108（附点四分音符 72）"]   # 修正条目会自动列进去，这里只写其余的
+fix = [
+  { bar = 12, hand = "RH", at = 0.5, note = "F#6", to = "F6", why = "@v" },
+  { bar = 22, hand = "RH", at = 2, add = "D4", grace = true, why = "@g" },
+  { bar = 40, hand = "LH", at = 0, note = "E3", tie = true, why = "@t" },
+  { bar = 91, hand = "RH", at = 2.5, note = "G#3", staff = "LH", why = "这个音连到下一小节左手的 G#3，放在同一行谱表才能接上，不会重弹" },
+  { line = 256, find = "8e])", replace = "8e)", note = "右手 @0 E4 前面没有延音线", why = "录入时把弧线当成了延音线" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "用 Staveflow 渲染看过第 20–22、46–49 小节",
+]
+issues = []                              # 可省
+[allow]
+473 = "两个音的时值本来就不同"            # krn 行号 = 为什么这条转换问题无害
+[why]                                    # 几条共用的依据，用 why = "@v" 引用
+v = "德国初版、现代版和 MIDI 都是这样"
+g = "倚音 D4、E4 漏录：德国初版、现代版和 MIDI 都有"
+t = "德国初版和现代版都连着；同类的长低音都是两小节一条"
+```
+
+每条修正都必须有 `why`。`bar` 是成品的小节号，`at` 是从小节开头数的四分音符数（从 0 起，6/8 的第二个八分是 0.5，三连音写 0.333），`hand` 是谱表（RH 上行，LH 下行），音名 C4 = 中央 C，如 `F#5`、`Bb3`、`Abb2`。
+
+| 写法 | 作用 |
+|---|---|
+| `note = "A4", to = "Ab4"` | 换音，延音线后面的同音一起换 |
+| `note = "A4", to = ""` | 删掉；加 `hide = true` 连休止符也不留 |
+| `add = "E4", dur = 2` | 补音，`dur` 是拍数 |
+| `note = "A4", dur = 1.5` | 改时值 |
+| `note = "A4", tie = true` / `false` | 和后面的同音连 / 不连 |
+| `note = "A4", staff = "LH"` | 移到另一行谱表 |
+| `grace = true` | 上面几种用在倚音上；补倚音默认排在最后，`first = true` 排在最前 |
+| `nth = 2` | 同一处有两个同名音时选第几个（写了 `dur` 时按时值从长到短数） |
+| `spread = 1` | 把 `at` 处的一串倚音写成匀速的音，占 `at` 前面 1 拍，同声部的长音相应缩短；`before = 0.5` 再提前半拍结束；`keep = true` 长音不动 |
+| `line = 256, find = …, replace = …, note = "改了什么"` | 改原文的一行，`find` 要正好出现一次。`line = [a, b]` 是一段，`regex = true` 用正则 |
+
+草稿：`check.py 底本.mxl --against 别版.mxl 现代版.mxl --draft` 会把"别的版本一致、只有底本不同"的地方写成条目，每条都要自己看过、补上 `why`。
+
+## 来源里常见的问题
+
+- **漏升降号**，最多。临时记号带 `y`（`4F-y`）的意思是初版没有印、录入者推的，常按别的八度推，和现代版不一致时按谱面读；`X` 是初版印出来的。
+- **该还原没还原**：初版在一小节里换了和声却没印还原号，录入照规则管到小节末。
+- **弧线录成延音线，或反过来**：检查报"没有接上的音"。
+- **延音线跨谱表**：Staveflow 只在同一行谱表里接，另一行会重弹，用 `staff` 移过去。
+- **长音后接一串用延音线连着的倚音**，实际是琶音。整串都连进和弦时自动改成琶音记号；只有一部分连着时要手工改行，见 `037-1a-TR-002` 第 119 小节。
+- **华彩写成倚音**：Staveflow 一处最多响 12 个，两只手的倚音会同时响，用 `spread`，见 `027-1e-W-002`、`037-1-BH-001`。
+- **漏附点、漏三连音记号**：报"小节长 5.5 拍"，用 `line = [a, b]` 加正则改时值，如把 `(?<![\d.])16(?!\d)` 换成 `24`（十六分三连音）。
+- **漏音名**：报"看不懂的音“4”"，对照别的版本补，或改用另一个底本。
+- **某行列数不对**：多半是 `*v *v` 合错了声部，如 `*v *v * *` 应为 `* *v *v *`（中间是制表符）。
+- **演奏顺序和来源的 `*>[…]` 不同**：来源的顺序表或反复记号有一处错。看谱面决定，用按行修正改 `*>[…]` 那行或小节线。D.C. / D.S. 之后 Staveflow 不再反复，直接走第二个房子，顺序表要写成 `…,B,C,C2`。
+- 八度记号里的音在原文中已经是实际音高，不用再移。
+
+Staveflow 不显示也不播放：连线、渐强渐弱、文字；颤音记号只显示不展开。这些不用管。
+
+## 谱号
+
+换在小节开头的谱号必须写在**前一小节末尾**，写在小节开头 Staveflow 不画。`krn2mxl.py` 已经这样输出（反复、房子、D.C. 交界处除外），`check.py` 会把写在开头的列进"留意"。
+
+## 提交
+
+```sh
+git add tools/fixes/<自己的>.toml scores/chopin/waltzes/<自己的>.*
+git commit -m "Chopin waltzes: Op. 64 No. 1" -- 上面这些路径
+```
+
+- 只 add、只 commit 自己的路径；遇到 `index.lock` 等几秒重试。不要 push。
+- 内容里不能有本机路径、用户名、邮箱。
+- 单独工作时先运行 `python3 -I tools/index.py` 并一起提交 `index.tsv`。**几个人同时工作时不要动 `index.tsv`**，由协调的人最后统一生成；别人写了一半的曲子会让它报错。
+- `collections.tsv` 只加自己的行。
+
+### 要改 krn2mxl.py 或 check.py 时
+
+1. 先确认不是来源的问题。能用修正文件解决的，不改工具。
+2. 改之前看 `git status`：文件有别人没提交的改动就等一下再改。只改必要的几行，不整理、不改名、不改默认行为；改完马上验证、马上提交，不要留在工作区。
+3. 提交前把已收录的全部重转，成品必须没有变化：
+
+   ```sh
+   for t in tools/fixes/*.toml; do python3 -I tools/krn2mxl.py $K/$(basename $t .toml).krn | tail -1; done
+   git status --short scores        # 除了自己正在做的，不应该有别的
+   python3 -I tools/check.py scores/chopin/*/*.mxl --quiet | grep 处错误
+   ```
+
+   有变化就看是不是本来就该变（比如修了一个真正的错）：用 `git show HEAD:<路径> > 旧.mxl`，再 `check.py 新.mxl --against 旧.mxl`。说不清就撤回。
+4. 提交信息写明改了什么、为什么。

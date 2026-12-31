@@ -2,9 +2,10 @@
 
 python3 -I tools/check.py 甲.mxl [乙.mxl …]               # 逐个检查；有错误时退出码为 1
 python3 -I tools/check.py 甲.mxl --against 乙.mxl [丙.mxl]  # 再逐音比较，列出每处差异
+python3 -I tools/check.py 甲.mxl --brief --against 乙.mxl 现代版.mxl  # 只列甲和最后一份不同的地方，先看这个
 python3 -I tools/check.py 甲.mxl --against 乙.mxl 丙.mxl --draft  # 把"只有甲不同"的地方起草成修正文件的条目
 python3 -I tools/check.py 甲.mxl --twins                  # 列出曲中"几乎一样"的小节之间的差别，找录入错误用
-python3 -I tools/check.py 甲.mxl --bars 12 13             # 按时刻列出这些小节的音
+python3 -I tools/check.py 甲.mxl --bars 12 13             # 按时刻列出这些小节的音和它在第几秒
 
 "错误"必须处理；"留意"是可能正常的地方，要看过。位置写成 @拍（小节内从 0 起的四分音符数），RH/LH 是上/下行谱表。
 读法照 Staveflow 的 src/import_xml.rs 和 score.rs，所以查到的就是应用里会听到的。
@@ -31,7 +32,7 @@ class N:
 class M:
     def __init__(self):
         self.number, self.implicit, self.len, self.time, self.key = '', False, 0, (4, 4), 0
-        self.notes, self.spans, self.tempos, self.pedals, self.dyns = [], [], [], [], 0
+        self.notes, self.spans, self.tempos, self.pedals, self.clefs, self.dyns = [], [], [], [], [], 0
         self.fwd, self.back, self.endings, self.flags = False, None, set(), set()
 
 
@@ -47,7 +48,7 @@ def read(path):
         e.tag = e.tag.split('}')[-1]
     bars, base = [], 0
     for pi, part in enumerate(root.findall('part')):
-        div, ends = 1, set()
+        div, ends, clefs = 1, set(), {}
         key, time = 0, (4, 4)
         for mi, me in enumerate(part.findall('measure')):
             if mi == len(bars):
@@ -61,6 +62,12 @@ def read(path):
                 if e.tag == 'attributes':
                     div = int(float(e.findtext('divisions') or div))
                     key = int(e.findtext('key/fifths') or key)
+                    for c in e.findall('clef'):
+                        st = min(2, int(c.get('number', '1')) + base)
+                        v = c.findtext('sign') + (c.findtext('line') or '')
+                        if cur == 0 and mi and clefs.get(st, v) != v:
+                            m.clefs.append(st)
+                        clefs[st] = v
                     if e.find('time/beats') is not None:
                         time = (sum(int(x) for x in e.findtext('time/beats').split('+')), int(e.findtext('time/beat-type')))
                 elif e.tag == 'backup':
@@ -344,6 +351,8 @@ def check(path, bars, quiet=False):
         err(0, f'Staveflow 读到 {count[0]} 小节 {count[1]} 音，这里算出 {len(order)} 小节 {heads} 音')
     down, last = None, 0
     for i, m in enumerate(ms):
+        if m.clefs and not (m.endings or ms[i - 1].back or ms[i - 1].flags & {'dacapo', 'dalsegno'}):
+            see(i, '谱号写在小节开头，Staveflow 不画，要写在前一小节末尾')
         for t, k in m.pedals:
             if k == 'start' and down is not None:
                 see(i, f'{at(t)} 踏板还没放开又踩下')
@@ -532,7 +541,7 @@ def differences(cols, staves=False, loose=()):
     return sorted(out, key=lambda x: x[0])
 
 
-def compare(paths, loaded, staves=False, draft=False):
+def compare(paths, loaded, staves=False, draft=False, brief=False):
     print('比较：' + ' / '.join(Path(p).name for p in paths) + '　（每行按这个顺序列；— 表示没有，括号里是时值；★ 只有第一个和别的都不同）')
     vs = [joined(ms) for _, ms in loaded]
     loose = {w for w, (_, ms) in enumerate(loaded) if id(ms) in LOOSE}
@@ -566,6 +575,10 @@ def compare(paths, loaded, staves=False, draft=False):
                     say = lambda es: '+'.join(e[3] for e in es) or '—'
                     ops = [f'{say(seq[0][a:b])} → {say(seq[w][c:d])}' for tag, a, b, c, d in difflib.SequenceMatcher(None, [e[2] for e in seq[0]], [e[2] for e in seq[w]], False).get_opcodes() if tag != 'equal']
                     lines.append(f'{hand(st)} 只看音的先后，第 1 份 → 第 {w + 1} 份：' + ('；'.join(ops[:12]) + (f' ……共 {len(ops)} 处' if len(ops) > 12 else '') or '相同'))
+        if brief:  # 只留第一份和最后一份（现代版）不同的行；MIDI 不算，它独有或缺少的音也不列
+            k = max((w for w in range(1, len(cols)) if w not in loose), default=0)
+            split = lambda x: re.sub(r'^.*?：', '', x).split(' / ')
+            lines = [x for x in lines if not x.startswith('只有 MIDI') and not (k and '，MIDI 是' in x) and not (' / ' in x and k and split(x)[0] == split(x)[k].split('，')[0])]
         out += lines
         total += 1
         same += not out
@@ -653,15 +666,22 @@ def main():
     ap.add_argument('--bars', nargs='+')
     ap.add_argument('--staves', action='store_true', help='比较时也列出音放在哪行谱表的不同')
     ap.add_argument('--draft', action='store_true', help='配合 --against：起草修正文件里的 fix')
+    ap.add_argument('--brief', action='store_true', help='配合 --against（现代版放最后，MIDI 不算）：只列第一份和现代版不同的地方')
     ap.add_argument('--quiet', action='store_true', help='不列"留意"')
     a = ap.parse_args()
     ok = True
     loaded = [read(p) for p in a.files]
     for p, d in zip(a.files, loaded):
         if a.bars:
+            begin, sec, bpm = {}, 0, 100
+            for i in playback(d[1]):
+                begin.setdefault(d[1][i].number, sec)
+                c = 0
+                for t, v in [*sorted(d[1][i].tempos), (d[1][i].len, 0)]:
+                    sec, bpm, c = sec + (t - c) / Q * 60 / bpm, v or bpm, t
             for num, ln, evs in joined(d[1]):
                 if num in a.bars:
-                    print(f'第 {num} 小节（{ln / Q:g} 拍）')
+                    print(f'第 {num} 小节（{ln / Q:g} 拍，第 {begin.get(num, 0):.1f} 秒起）')
                     lines = defaultdict(lambda: {1: [], 2: []})
                     for e in evs:
                         lines[e[0]][e[4]].append(('~' if e[5] else '') + e[3] + ('' if e[5] else f'({round(e[1] / Q, 3):g})'))
@@ -676,7 +696,7 @@ def main():
             twins(d[1])
     if a.against:
         for p, d in zip(a.files, loaded):
-            compare([p, *a.against], [d, *[read(x) for x in a.against]], a.staves, a.draft)
+            compare([p, *a.against], [d, *[read(x) for x in a.against]], a.staves, a.draft, a.brief)
     sys.exit(not ok)
 
 

@@ -759,16 +759,23 @@ def xml(k, fix, name):
     o.append('<part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1">')
     pedal = False
     time = None
+    # 换在小节开头的谱号按惯例写在前一小节末尾，写在开头 Staveflow 不画。后面不一定接着下一小节时（反复、房子、D.C.）不能这样写
+    early = {i + 1 for i, (a, b) in enumerate(zip(k.bars, k.bars[1:])) if not (a.back or a.sound & {'dacapo', 'dalsegno'} or b.endings)}
     for bi, b in enumerate(k.bars):
         tick = lambda t: round((t - b.start) * DIV)
         end = tick(b.end)
         head, later = {}, []
+        if bi + 1 in early:
+            follow = k.bars[bi + 1]
+            later += [(end, i, kind, v, st) for i, (t, kind, v, st) in enumerate(follow.marks) if kind == 'clef' and t == follow.start]
         for i, (t, kind, v, st) in enumerate(b.marks):
             if kind in ('key', 'time') and tick(t) > 0:
                 if kind == 'key' and bi + 1 < len(k.bars):  # 调号只能从小节开头生效；临时记号由音高决定，不受影响
                     if st == 1:
                         k.info.append((b.line, '小节中途换调号，推到下一小节'))
                     k.bars[bi + 1].marks.insert(0, (k.bars[bi + 1].start, kind, v, st))
+                continue
+            if tick(t) == 0 and kind == 'clef' and bi in early:
                 continue
             if tick(t) == 0 and kind in ('clef', 'key', 'time'):
                 head[kind, st] = v
