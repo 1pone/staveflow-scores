@@ -46,6 +46,7 @@ fix = [
   { bar = 70, hand = "LH", at = 1, note = "Bb3", to = "", why = "德国初版、现代版和 MIDI 都没有，右手同时有这个音" },
   { bar = 70, hand = "LH", at = 1.3333, note = "Bb3", to = "", why = "德国初版、现代版和 MIDI 都没有，右手同时有这个音" },
   { bar = 72, hand = "RH", at = 3, note = "D5", to = "Db5", why = "@v" },
+  { bar = 56, hand = "RH", at = 1, note = "G4", tie = false, why = "德国初版、现代版和 MIDI 在 @3 都重弹 G4；底本的新乐句圆滑线也从这个音开始" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）的录入逐音比较，差异逐条看过",
