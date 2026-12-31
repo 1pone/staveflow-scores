@@ -1,0 +1,161 @@
+out = "polonaises/op-44"
+title = "Polonaise in F-sharp minor, Op. 44"
+title_zh = "升f小调波兰舞曲 Op. 44"
+aliases = ["Polonaise F-sharp minor", "升f小调波罗乃兹"]
+level = 5
+edition = "Pietro Mechetti, Vienna（德奥初版）"
+status = "checked"
+tempo = { 1 = 88, 127 = 120, 261 = 88 }
+changes = ["速度：来源没有数值，按常见演奏取近似值；第 127 小节起的玛祖卡段（Doppio movimento）取较快的速度", "颤音没有展开，按本音演奏"]
+checks = [
+  "和法国初版（Schlesinger）的录入逐音比较，差异逐处看过",
+  "对照公版的 Universal Edition 版（Raoul Pugno 校订）扫描从头到尾逐小节通读；再现部另和呈示部逐小节比对",
+  "和 MAESTRO 的 1 份演奏录音对齐比较（只作旁证）",
+  "第 18、44、70、277、303 小节：法国初版和普尼奥版多一个内声部 C#3，德国初版和演奏没有（第 70 小节只有普尼奥版有），照德国初版",
+  "第 311、313 小节普尼奥版有的和弦是 D#，两种初版是 D，照初版",
+  "用 Staveflow 渲染看过开头、第 89–96、142–143、217–220、262–264、314–315 小节和结尾",
+]
+issues = []
+fix = [
+  { bar = 34, hand = "RH", at = 2, note = "D#4", to = "", grace = true, hide = true, why = "@g34" },
+  { bar = 34, hand = "RH", at = 2, note = "D#5", to = "", grace = true, hide = true, why = "@g34" },
+  { bar = 60, hand = "RH", at = 2, note = "D#4", to = "", grace = true, hide = true, why = "@g34" },
+  { bar = 60, hand = "RH", at = 2, note = "D#5", to = "", grace = true, hide = true, why = "@g34" },
+  { bar = 293, hand = "RH", at = 2, note = "D#4", to = "", grace = true, hide = true, why = "@g34" },
+  { bar = 293, hand = "RH", at = 2, note = "D#5", to = "", grace = true, hide = true, why = "@g34" },
+  { line = 927, find = "16cc#J 6a", replace = "16cc#J 16a", note = "右手 @0.75 和弦里的 A4 改为十六分音符", why = "@d61" },
+  { line = 953, find = "16cc#J 6a", replace = "16cc#J 16a", note = "右手 @0.75 和弦里的 A4 改为十六分音符", why = "@d61" },
+  { line = 3460, find = "16cc#J 6a", replace = "16cc#J 16a", note = "右手 @0.75 和弦里的 A4 改为十六分音符", why = "@d61" },
+  { line = 3484, find = "16cc#J 6a", replace = "16cc#J 16a", note = "右手 @0.75 和弦里的 A4 改为十六分音符", why = "@d61" },
+  { line = 966, find = "8D#y", replace = "8Dn", note = "左手 @2 D#3 改为还原 D3", why = "@d62" },
+  { line = 992, find = "8D#y", replace = "8Dn", note = "左手 @2 D#3 改为还原 D3", why = "@d62" },
+  { bar = 89, hand = "RH", at = 2.5, note = "E3", to = "F#3", why = "@f89" },
+  { bar = 92, hand = "RH", at = 2.5, note = "F3", to = "D3", why = "@oct" },
+  { bar = 94, hand = "RH", at = 2.5, note = "E3", to = "C3", why = "@oct" },
+  { bar = 94, hand = "LH", at = 2.5, note = "E2", to = "C2", why = "@oct" },
+  { bar = 96, hand = "RH", at = 2.5, note = "F3", to = "D3", why = "@oct" },
+  { bar = 96, hand = "LH", at = 2.5, note = "F2", to = "D2", why = "@oct" },
+  { bar = 118, hand = "RH", at = 2.5, note = "E3", to = "C3", why = "@oct" },
+  { bar = 118, hand = "LH", at = 2.5, note = "E2", to = "C2", why = "@oct" },
+  { bar = 120, hand = "RH", at = 2.5, note = "F3", to = "D3", why = "@oct" },
+  { bar = 120, hand = "LH", at = 2.5, note = "F2", to = "D2", why = "@oct" },
+  { bar = 123, hand = "RH", at = 2.5, note = "C#3", to = "C3", why = "@c123" },
+  { bar = 107, hand = "LH", at = 0.5, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 107, hand = "LH", at = 0.75, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 107, hand = "LH", at = 1, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 107, hand = "LH", at = 1.5, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 108, hand = "RH", at = 0, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 108, hand = "RH", at = 0, note = "D5", to = "D#5", why = "@ds" },
+  { bar = 108, hand = "LH", at = 1, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 108, hand = "LH", at = 1.5, note = "D4", to = "D#4", why = "@ds" },
+  { bar = 122, hand = "RH", at = 0.875, note = "C5", to = "Cb5", why = "@cb" },
+  { bar = 122, hand = "LH", at = 0.875, note = "C3", to = "Cb3", why = "@cb" },
+  { bar = 142, hand = "RH", at = 2, note = "D5", dur = 1.5, why = "@d142" },
+  { bar = 143, hand = "RH", at = 0, note = "C#5", to = "", hide = true, why = "@d142" },
+  { bar = 169, hand = "LH", at = 1, add = "F#4", dur = 1, why = "@f169" },
+  { bar = 217, hand = "RH", at = 2.5, note = "B3", to = "F#4", why = "@m218" },
+  { line = 2625, find = ".\t.\t16qqd#XLL/ 16qqB\t.\t.", replace = ".\t.\t16qqd#XLL/ 16qqf#\t.\t.", note = "第 218–220 小节右手内声部按法国初版重写：装饰音 D#4、F#4、A#4", why = "@m218" },
+  { line = 2626, find = ".\t.\t16qqf#/JJ\t.\t.", replace = ".\t.\t16qqa#X/JJ\t.\t.", note = "和弦装饰音第三个音", why = "@m218" },
+  { line = 2628, find = "4BBB\\\t4ryy\t.\t8.eL 8.G#<\t4ryy\t.\t.", replace = "4BBB\\\t4ryy\t.\t8g#L 8e\t4ryy\t.\t.", note = "@0 为 E4+G#4", why = "@m218" },
+  { line = 2629, find = ".\t.\t.\t16d#XJ 16F#<\t.\t.\t.", replace = ".\t.\t.\t8f#J 8d#X\t.\t.\t.", note = "@0.5 为 D#4+F#4", why = "@m218" },
+  { line = 2630, find = "4.F#^>\t[2BB\t.\t[2d# [<2B\t4.ryy\t.\t.", replace = "4.F#^>\t[2BB\t.\t[2f#)\t4.d#X\t.\t.", note = "F#4 保持，内声部 D#4", why = "@m218" },
+  { line = 2633, find = "8G#\t.\t.\t.\t8ryy\t.\t.", replace = "8G#\t.\t.\t.\t8e\t.\t.", note = "内声部 E4", why = "@m218" },
+  { line = 2634, find = "*\t*\t*\t*v\t*v\t*\t*", replace = "*\t*\t*\t*\t*\t*\t*", note = "右手两个声部延续到下一小节", why = "@m218" },
+  { line = 2635, find = "=219\t=219\t=219\t=219\t=219\t=219", replace = "=219\t=219\t=219\t=219\t=219\t=219\t=219", note = "声部数随上一小节调整", why = "@m218" },
+  { line = 2636, find = "8F#L\t2.BB_\t.\t2.d#_ 2.B_)\t.\t.", replace = "8F#L\t2.BB_\t.\t2.f#]\t8d#XL\t.\t.", note = "第 219 小节内声部 D#4–E4–D#4–E4", why = "@m218" },
+  { line = 2637, find = "8G#J\t.\t.\t.\t.\t.", replace = "8G#J\t.\t.\t.\t8eJ\t.\t.", note = "内声部 E4", why = "@m218" },
+  { line = 2638, find = "4F#\t.\t.\t.\t.\t.", replace = "4F#\t.\t.\t.\t4d#X\t.\t.", note = "内声部 D#4", why = "@m218" },
+  { line = 2639, find = "4G#\t.\t.\t.\t.\t.", replace = "4G#\t.\t.\t.\t4e\t.\t.", note = "内声部 E4", why = "@m218" },
+  { line = 2640, find = "*v\t*v\t*\t*\t*\t*", replace = "*v\t*v\t*\t*\t*\t*\t*\n*\t*\t*v\t*v\t*\t*", note = "声部合并", why = "@m218" },
+  { line = 2642, find = "8F# 8BB]\t.\t(>8d#y] 8B]\t.\t.", replace = "8F# 8BB]\t.\t(>8f# 8d#X\t.\t.", note = "第 220 小节 @0 为 D#4+F#4", why = "@m218" },
+  { line = 2951, find = "24fef##X", replace = "24fff##X", note = "右手补上漏掉的重升 F6", why = "@g259" },
+  { line = 3784, find = "104%3DD#L/", replace = "20DD#L/", note = "第 314–315 小节左手长装饰句重新排时值：录入漏了一条小节线的时值，第 315 小节多出 1.4 拍", why = "@run" },
+  { line = 3785, find = "104%3", replace = "20", note = "同上", why = "@run" },
+  { line = 3786, find = "104%3EE#\t.\t.\t.\t.\t.", replace = "20EE#\t.\t.\t.\t.\t.\n.\t.\t.\t8bb# 8dd#J\t.\t.", note = "同上", why = "@run" },
+  { line = 3789, find = ".\t.\t.\t8bb# 8dd#J\t.\t.", replace = "!\t!\t!\t!\t!\t!", note = "同上", why = "@run" },
+  { line = 3787, find = "104%3", replace = "20", note = "同上", why = "@run" },
+  { line = 3788, find = "104%3", replace = "20", note = "同上", why = "@run" },
+  { line = 3793, find = "104%3GG#L\t.\t.\t.\t.\t.", replace = "44GG#L\t.\t4dddn\t8bbn 8ddnL\t.\t.\n44AA\t.\t.\t.\t.\t.\n44AA#\t.\t.\t.\t.\t.\n44BB\t.\t.\t.\t.\t.\n44BB#\t.\t.\t.\t.\t.\n44C#\t.\t.\t.\t.\t.\n.\t.\t.\t8bbny 8ddnyJ\t.\t.\n44D\t.\t.\t.\t.\t.\n44D#\t.\t.\t.\t.\t.\n44E\t.\t.\t.\t.\t.\n44E#\t.\t.\t.\t.\t.\n44F#\t.\t.\t.\t.\t.\n40F##\t.\t4ccc#\t8aa 8cc#L\t.\t.\n40G#\t.\t.\t.\t.\t.\n40An\t.\t.\t.\t.\t.\n40A#\t.\t.\t.\t.\t.\n40B\t.\t.\t.\t.\t.\n40B#\t.\t.\t8aa 8cc#J\t.\t.\n40c#\t.\t.\t.\t.\t.\n40dn\t.\t.\t.\t.\t.\n40d#\t.\t.\t.\t.\t.\n40eJ\t.\t.\t.\t.\t.", note = "第 315 小节的右手回到拍点上", why = "@run" },
+  { line = [3794, 3815], find = "(?s).+", replace = "", regex = true, note = "删去原来的行", why = "@run" },
+  { line = 3817, find = "104%3d#\t.\t.\t.\t.\t.", replace = "!\t!\t!\t!\t!\t!", note = "删去原来的行", why = "@run" },
+  { line = 3818, find = "104%3eJ\t.\t.\t.\t.\t.", replace = "!\t!\t!\t!\t!\t!", note = "删去原来的行", why = "@run" },
+  { bar = 312, hand = "RH", at = 2, note = "B#4", to = "B4", why = "@b312" },
+  { bar = 261, hand = "LH", at = 2.5, add = "D1", dur = 0.5, why = "@oc" },
+  { bar = 262, hand = "LH", at = 0, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 262, hand = "LH", at = 0.25, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 262, hand = "LH", at = 0.5, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 262, hand = "LH", at = 0.75, add = "F#2", dur = 0.25, why = "@oc" },
+  { bar = 262, hand = "LH", at = 1, add = "E#2", dur = 1, why = "@oc" },
+  { bar = 262, hand = "LH", at = 2.75, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 263, hand = "LH", at = 0, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 263, hand = "LH", at = 0.25, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 263, hand = "LH", at = 0.5, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 263, hand = "LH", at = 0.75, add = "A2", dur = 0.25, why = "@oc" },
+  { bar = 263, hand = "LH", at = 1, add = "G#2", dur = 1, why = "@oc" },
+  { bar = 263, hand = "LH", at = 2.75, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 0.0, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 0.25, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 0.5, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 0.75, add = "F#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 1.0, add = "F#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 1.25, add = "E#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 1.5, add = "E#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 1.75, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 2.0, add = "D2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 2.25, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 2.5, add = "C#2", dur = 0.25, why = "@oc" },
+  { bar = 264, hand = "LH", at = 2.75, add = "A2", dur = 0.25, why = "@oc" },
+  { line = 1921, find = ".\t.\t[<8qcc#/\t.\t.", replace = ".\t.\t<8qcc#/\t.\t.", note = "延音线改正", why = "@g129" },
+  { line = 1923, find = "4AAA'<\t.\t(>[>2.ee [<2.cc#]\t.\t.", replace = "4AAA'<\t.\t(>[>2.ee [<2.cc#\t.\t.", note = "延音线改正", why = "@g129" },
+  { line = 2187, find = ".\t4BB\t.\t.\t[>4aa/ 4dd#\t.\t.", replace = ".\t4BB\t.\t.\t>4aa/ 4dd#\t.\t.", note = "延音线改正", why = "@d162" },
+  { line = 2203, find = "4BB\\\t.\t.\t[>4aa/ 4dd#\t.\t.\t.", replace = "4BB\\\t.\t.\t>4aa/ 4dd#\t.\t.\t.", note = "延音线改正", why = "@s164" },
+  { bar = 162, hand = "RH", at = 2, note = "A5", dur = 1.5, why = "@d162" },
+  { bar = 163, hand = "RH", at = 0, note = "G#5", to = "", hide = true, why = "@d162" },
+  { bar = 41, hand = "LH", at = 2.5, note = "D3", to = "D#3", why = "@ds41" },
+  { bar = 67, hand = "LH", at = 2.5, note = "D3", to = "D#3", why = "@ds41" },
+  { bar = 274, hand = "LH", at = 2.5, note = "D3", to = "D#3", why = "@ds41" },
+  { bar = 300, hand = "LH", at = 2.5, note = "D3", to = "D#3", why = "@ds41" },
+  { bar = 23, hand = "LH", at = 0, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 49, hand = "LH", at = 0, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 49, hand = "LH", at = 2, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 75, hand = "LH", at = 0, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 75, hand = "LH", at = 2, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 282, hand = "LH", at = 0, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 282, hand = "LH", at = 2, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 308, hand = "LH", at = 0, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 308, hand = "LH", at = 2, add = "D3", dur = 0.5, why = "@d3" },
+  { bar = 24, hand = "LH", at = 0.5, add = "D3", dur = 0.167, why = "@d3" },
+  { bar = 24, hand = "RH", at = 0.5, add = "D5", dur = 0.167, why = "@d3" },
+  { bar = 50, hand = "LH", at = 0, add = "D3", dur = 0.375, why = "@d3" },
+  { bar = 50, hand = "LH", at = 0.5, add = "D3", dur = 0.167, why = "@d3" },
+  { bar = 50, hand = "RH", at = 0.5, add = "D5", dur = 0.167, why = "@d3" },
+  { bar = 283, hand = "LH", at = 0, add = "D3", dur = 0.375, why = "@d3" },
+  { bar = 283, hand = "LH", at = 0.5, add = "D3", dur = 0.167, why = "@d3" },
+  { bar = 283, hand = "RH", at = 0.5, add = "D5", dur = 0.167, why = "@d3" },
+  { bar = 76, hand = "LH", at = 0, add = "D3", dur = 0.167, why = "@d3" },
+  { bar = 309, hand = "LH", at = 0, add = "D3", dur = 0.167, why = "@d3" },
+]
+[allow]
+3739 = "和弦里两个音的时值本来就不同"
+
+[why]
+ds41 = "德国初版漏了升号：法国初版、普尼奥版和演奏是 D#"
+d3 = "德国初版漏了和弦里的内声部 D：法国初版、普尼奥版和演奏都有"
+g129 = "倚音和主音之间的连线应用接不上，主音照常连到下一小节"
+d162 = "A5 从上一小节连过来，不重弹（和第 142–143 小节同一写法）：法国初版和演奏都是 A5 保持"
+s164 = "这里到下一小节 G#5 是连线不是延音线：普尼奥版如此，演奏弹了 G#5"
+g34 = "这两个倚音在全集式样的普尼奥版（Universal Edition）和演奏里都没有：颤音前只有一个倚音"
+d61 = "来源笔误（6a 应为 16a）"
+d62 = "录入者推测的升号（记号 y）：本曲调号里没有 D#，普尼奥版印还原号，演奏是还原 D；再现部相同小节是还原 D"
+f89 = "普尼奥版是 F#3，和左手 F#2 成八度（同一音型别处右手末音都与左手成八度），演奏也是"
+oct = "同一音型别处右手末音都与左手成八度；普尼奥版和演奏是这里改后的音（第 94、96、118、120 小节法国初版也一样）"
+c123 = "本小节前面的还原号延续到同一个 C3；第 99 小节相同处是还原 C，演奏也是"
+ds = "德国初版漏了升号：法国初版、普尼奥版和演奏是 D#"
+cb = "法国初版、普尼奥版和演奏是降 C（第 98 小节相同处也是）"
+d142 = "D5 从上一小节连过来，不重弹：德国初版录入在这里多出一个 C#5；法国初版、普尼奥版和演奏都是 D5 保持"
+f169 = "德国初版漏了 F#4：法国初版、普尼奥版和演奏都有"
+m218 = "德国初版录入的这几小节内声部和其他版本不同（低了三度）：法国初版、普尼奥版和演奏一致"
+g259 = "来源笔误（fef## 应为 fff##）；法国初版同样写错，按音阶和普尼奥版、演奏补上"
+run = "来源笔误：长装饰句按音数平均分配到两小节的拍子里，音高不变"
+b312 = "属七和弦应为还原 B：普尼奥版和演奏是还原（两种初版录入是 B#）"
+oc = "德国初版左手这里只录了单音：法国初版、普尼奥版和演奏是八度"
