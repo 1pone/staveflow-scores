@@ -1,0 +1,30 @@
+title = "Grande valse brillante in E-flat major, Op. 18"
+title_zh = "降E大调华丽大圆舞曲 Op. 18"
+aliases = ["Grande Valse Brillante", "Waltz No. 1", "华丽大圆舞曲", "华丽的大圆舞曲"]
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/018-1a-Sm-001.krn"
+edition = "M. Schlesinger, Paris 1834（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）的录入、Knute Snortum 的 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较；差异逐条看过",
+    "现代版和 MIDI 在第 23、31、55、63、210 小节右手是 D5，三种初版都是 C5，照初版",
+    "现代版和 MIDI 在第 94、101、173、179、181 小节有两个倚音，三种初版的录入都没有，照初版",
+    "结尾前的一小节休止：德国、英国初版没有，法国初版、现代版和 MIDI 有，保留",
+    "演奏顺序展开后共 387 小节，和现代版写开反复的版本、MIDI 的小节数一致",
+    "用 Staveflow 渲染看过开头、第 52–53、82–83 小节和结尾",
+]
+changes = [
+    "第 52 小节左手 @2 Bb3 连到下一个同音：漏录延音线：德国、英国初版和现代版都连着",
+    "第 73 小节右手 @0 A5 改为 Ab5：漏降号：德国初版、现代版和 MIDI 都是降 A",
+    "第 82 小节右手 @0 A5 改为 Ab5：漏降号：德国初版、现代版和 MIDI 都是降 A",
+    "第 82 小节右手 @2 Eb5 连到下一个同音；右手 @2 Gb5 连到下一个同音：漏录延音线：德国、英国初版和现代版都是长音，不重弹",
+    "第 83 小节右手 @2 F5 连到下一个同音；右手 @2 Db5 连到下一个同音：漏录延音线：德国、英国初版和现代版都是长音，不重弹",
+    "第 127 小节去掉第 127 小节的踏板记号：录入里这个踏板 8 个小节没有放开（中间换了几次和声），照着播放会糊在一起",
+    "第 161 小节右手 @1.5 G5 改为 Gb5：漏降号：德国初版、现代版和 MIDI 都是降 G",
+    "第 308 小节结尾前的一小节休止补上时值：法国初版这里标着“1”（休止一小节），现代版和 MIDI 也空一小节",
+    "速度：来源只有 Vivo，按常见演奏取附点二分音符 72（♩=216）",
+]
+issues = []
