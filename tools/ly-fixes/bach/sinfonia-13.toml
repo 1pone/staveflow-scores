@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV799/bwv799/bwv799.ly"
+out = "scores/bach/sinfonias/no-13-bwv-799.mxl"
+title = "Sinfonia No. 13 in A minor, BWV 799"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Olivier Vermersch for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 60
