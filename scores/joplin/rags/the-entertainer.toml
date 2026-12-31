@@ -1,0 +1,19 @@
+title = "The Entertainer"
+title_zh = "演艺人"
+aliases = ["The Entertainer", "演艺人", "娱乐者", "艺人"]
+level = 3
+license = "Public Domain"
+credit = "Chris Sawer, Mutopia Project (Mutopia-2016/11/25-263)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/entertainer/entertainer.ly"
+edition = "Reproduction of original edition (1902)"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 Joplin 的 humdrum 独立录入本（只用来比较）按小节对齐比较起音：只有第 30、86 小节延音线写法、第 70 小节一个 B4（对方 B♭4）、第 80 小节一个低音 B2（对方 D3）、末小节不同，保留本谱",
+    "演奏顺序 1–20、5–19、21–37、22–36、38–70、55–69、71–91、76–90、92：和原版的反复、房子一致",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 72",
+]
+issues = []

@@ -1,0 +1,10 @@
+source = "ftp/JoplinS/entertainer/entertainer.ly"
+score = 1
+out = "scores/joplin/rags/the-entertainer.mxl"
+title = "The Entertainer"
+composer = "Scott Joplin"
+rights = "Typeset by Chris Sawer for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72

@@ -1,0 +1,18 @@
+source = "ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/Dans_l_antre_du_roi_de_la_montagne.ly"
+out = "scores/grieg/peer-gynt/in-the-hall-of-the-mountain-king.mxl"
+title = "In the Hall of the Mountain King, Op. 46 No. 4"
+composer = "Edvard Grieg"
+rights = "Typeset by Coyau for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 138
+
+[[edit]]
+old = '''  \pageBreak
+  fis8-. <fis g>-. <fis ais>-. <fis b>-. <cis fis cis'>8-> <cis fis ais>-. <cis fis cis'>4->
+  <d fis d'>8-> <d fis ais>-. <d fis d'>4-> <cis fis cis'>2->'''
+new = '''  \pageBreak
+  fis8-. <fis g>-. <fis ais>-. <fis b>-. <cis fis cis'>8-> <cis fis ais>-. <cis fis cis'>4->
+  <dis fis dis'>8-> <dis fis ais>-. <dis fis dis'>4-> <cis fis cis'>2->'''
+why = "第 65 小节右手 D 改为 D#（左手同时是 D#，独立 MIDI 也是 D#）"

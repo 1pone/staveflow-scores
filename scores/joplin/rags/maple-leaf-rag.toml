@@ -1,0 +1,19 @@
+title = "Maple Leaf Rag"
+title_zh = "枫叶拉格"
+aliases = ["Maple Leaf Rag", "枫叶拉格"]
+level = 4
+license = "Public Domain"
+credit = "Chris Sawer, Mutopia Project (Mutopia-2011/11/13-23)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/JoplinS/maple/maple.ly"
+edition = "Reproduction of original edition (1899)"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "和 Joplin 的 humdrum 独立录入本（只用来比较）按小节对齐比较起音：只有第 45、47 小节各一个延音线/和弦内音和末尾房子的写法不同，保留本谱",
+    "演奏顺序 0–16、1–15、17–33、18–32、34–66、51–65、67–83、68–82、84：和原版的反复、房子一致",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 92",
+]
+issues = []

@@ -1,0 +1,9 @@
+source = "ftp/JoplinS/maple/maple.ly"
+out = "scores/joplin/rags/maple-leaf-rag.mxl"
+title = "Maple Leaf Rag"
+composer = "Scott Joplin"
+rights = "Typeset by Chris Sawer for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 92

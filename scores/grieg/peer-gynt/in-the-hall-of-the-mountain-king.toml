@@ -1,0 +1,22 @@
+title = "In the Hall of the Mountain King, Op. 46 No. 4"
+title_zh = "在山魔王的宫殿里"
+aliases = ["In the Hall of the Mountain King", "Peer Gynt", "培尔·金特", "山魔王的宫殿"]
+level = 4
+license = "Public Domain"
+credit = "Coyau, Mutopia Project (Mutopia-2013/12/07-1888)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/Dans_l_antre_du_roi_de_la_montagne.ly"
+edition = "The University Society, 1918"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "只和一份独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：主体一致，仍有下列不同",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 65 小节右手 D 改为 D#（左手同时是 D#，独立 MIDI 也是 D#）",
+    "速度取四分音符 = 138",
+]
+issues = [
+    "和独立 MIDI 不同而没法判定、未改的地方：第 11、13、15、17 小节左手 B♭（对方 A），第 27、31、43–47 小节个别内声部音，尾声第 57–65 小节若干和弦音",
+    "只有一份独立资料，没有对到印刷谱",
+]
