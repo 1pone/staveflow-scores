@@ -1,0 +1,19 @@
+title = "Prelude in C major, BWV 846 (The Well-Tempered Clavier, Book I)"
+title_zh = "C大调前奏曲 BWV 846（平均律钢琴曲集第一册）"
+aliases = ["Prelude in C", "WTC I No. 1", "C大调前奏曲", "平均律第一首"]
+level = 3
+license = "Public Domain"
+credit = "Tobias Erbsland, Mutopia Project (Mutopia-2011/09/12-5)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.ly"
+edition = "来源未注明"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：549 个音的起点、音高、时值全部一致",
+    "和另一人录入的 LilyPond 乐谱（madrisan/open-scores，只用于比较）逐小节比较：35 小节完全一致",
+    "和 drengskapur/midi-classical-music 的 MIDI 比较：起点和音高全部对上（时值不同是 MIDI 的演奏时值）",
+    "和 ASAP 数据集的乐谱及 MIDI 比较：只有第 34 小节左手第二个音不同（ASAP 是 C3，这里是 B2）；另两份独立资料都是 B2",
+    "演奏顺序：1–35，没有反复",
+    "用 Staveflow 渲染看过开头、中段和结尾",
+]
+changes = []
+issues = []

@@ -1,0 +1,20 @@
+title = "Fugue in C major, BWV 846 (The Well-Tempered Clavier, Book I)"
+title_zh = "C大调赋格 BWV 846（平均律钢琴曲集第一册）"
+aliases = ["Fugue in C", "WTC I No. 1", "C大调赋格"]
+level = 4
+license = "Public Domain"
+credit = "Shay Rojansky and Andreas Scherer, Mutopia Project (Mutopia-2013/03/22-4)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV846/wtk1-fugue1/wtk1-fugue1.ly"
+edition = "来源未注明"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：727 个音的起点、音高全部一致；只有第 24 小节 @0.5 的 C3 时值不同（两个声部弹同一个键，MIDI 并成了一个音）",
+    "和 humdrum-tools/bach-wtc-fugues 的录入（依据 Bach-Gesellschaft 1866 年版，只用于比较）逐音比较：727 个音全部对上（多出的是它另记的 ossia 小音符）",
+    "和 ASAP 数据集的乐谱、另一人的 LilyPond 录入（madrisan/open-scores）及一份公开 MIDI 比较：不同之处（第 9 小节的节奏写法，第 12、16 小节和升降号）都是只有其中一份不同，其余资料和这里一致",
+    "演奏顺序：1–27，没有反复",
+    "用 Staveflow 渲染看过开头和结尾",
+]
+changes = [
+    "速度取四分音符 = 66（来源 MIDI 段里的数值）",
+]
+issues = []

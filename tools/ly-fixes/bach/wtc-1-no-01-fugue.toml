@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV846/wtk1-fugue1/wtk1-fugue1.ly"
+out = "scores/bach/well-tempered-clavier-1/no-01-bwv-846-fugue.mxl"
+title = "Fugue in C major, BWV 846 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Andreas Scherer for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 66

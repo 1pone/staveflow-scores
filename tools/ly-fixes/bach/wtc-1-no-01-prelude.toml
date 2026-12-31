@@ -1,0 +1,5 @@
+source = "ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.ly"
+out = "scores/bach/well-tempered-clavier-1/no-01-bwv-846-prelude.mxl"
+title = "Prelude in C major, BWV 846 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Tobias Erbsland for the Mutopia Project. Public Domain"

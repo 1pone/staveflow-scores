@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWV847/fuga2/fuga2.ly"
+out = "scores/bach/well-tempered-clavier-1/no-02-bwv-847-fugue.mxl"
+title = "Fugue in C minor, BWV 847 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Urs Metzger for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 76

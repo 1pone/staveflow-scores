@@ -1,0 +1,26 @@
+source = "ftp/BachJS/BWV847/bwv847a/bwv847a.ly"
+out = "scores/bach/well-tempered-clavier-1/no-02-bwv-847-prelude.mxl"
+title = "Prelude in C minor, BWV 847 (The Well-Tempered Clavier, Book I)"
+composer = "Johann Sebastian Bach"
+rights = "Typeset by Davide Castellone for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 120
+
+[[tempo]]
+measure = 28
+quarter = 160
+
+[[tempo]]
+measure = 34
+quarter = 40
+
+[[tempo]]
+measure = 35
+quarter = 96
+
+[[edit]]
+old = '''sol si la si do lab sol la fa'''
+new = '''sol si la si do lab sol lab fa'''
+why = "第 30 小节左手第 2 拍最后一个十六分音符是 Ab3（同一小节前面的降号仍有效）：两份独立录入都是 Ab3"

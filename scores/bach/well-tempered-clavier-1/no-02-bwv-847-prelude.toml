@@ -1,0 +1,20 @@
+title = "Prelude in C minor, BWV 847 (The Well-Tempered Clavier, Book I)"
+title_zh = "c小调前奏曲 BWV 847（平均律钢琴曲集第一册）"
+aliases = ["Prelude in C minor", "WTC I No. 2", "c小调前奏曲"]
+level = 4
+license = "Public Domain"
+credit = "Davide Castellone, Mutopia Project (Mutopia-2006/07/02-550)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWV847/bwv847a/bwv847a.ly"
+edition = "Breitkopf & Härtel, 1866"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI 逐音比较：改第 30 小节之前 1091 个音的起点、音高全部一致，改后重做仍一致；只有第 34 小节 @0.625 的 C4 时值不同（两个声部同音）",
+    "和另一人的 LilyPond 录入（madrisan/open-scores，只用于比较）及一份公开 MIDI 逐音比较。第 30 小节两份都和来源不同，已改；第 18 小节 @2 左手这里是 Bb2（MIDI 同；madrisan 为 C3，源文件注明依 Urtext 版取 Bb）；第 31 小节 @3.5 只有 MIDI 是 Bb4，未改；第 34、37、38 小节其余差异是装饰音和延长音的奏法",
+    "演奏顺序：1–38，没有反复",
+    "用 Staveflow 渲染看过开头和第 34 小节",
+]
+changes = [
+    "第 30 小节左手第 2 拍最后一个十六分音符由 A3 改为 Ab3：两份独立录入都是 Ab3，同小节前面的降号仍有效",
+    "速度：开头取来源 MIDI 段的四分音符 = 120，Presto 160、Adagio 40、Allegro 96 照源文件",
+]
+issues = []
