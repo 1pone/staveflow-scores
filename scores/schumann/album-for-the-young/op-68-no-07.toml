@@ -9,7 +9,7 @@ edition = "Peters（来源所写）"
 status = "checked"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：一致",
-    "和独立 MIDI（drengskapur/midi-classical-music schumann-album_fur_die_jugend_op68_n07）逐音比较 和 unknown_artist op_68_07：第 8 小节两份都是 F4（已按初版改）；其余差别是弱起记法、另一份在第 18、20 小节少倚音 A4（初版有）",
+    "和独立 MIDI（drengskapur/midi-classical-music schumann-album_fur_die_jugend_op68_n07 和 unknown_artist op_68_07）逐音比较：第 8 小节两份都是 F4（已按初版改）；其余差别是弱起记法、另一份在第 18、20 小节少倚音 A4（初版有）",
     "和初版（Schuberth 1848，版号 1232，巴伐利亚州立图书馆扫描件 bsb11108083）逐小节通读了全曲的音、时值、延音线、反复和力度：只有第 8 小节一处不同，已改",
     "用 Staveflow 渲染看过开头",
 ]
