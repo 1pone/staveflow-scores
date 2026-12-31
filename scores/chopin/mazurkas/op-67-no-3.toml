@@ -12,6 +12,7 @@ checks = [
     "和法国初版（Gérard）的录入、Mikuli 版（G. Schirmer，Craig Sapp 的 Humdrum 录入）逐小节比对，差异逐条看过；后两者只用来核对",
     "第 53 小节第 3 拍左手 Mikuli 版多一个和弦，两种初版都没有，同样的第 13、29 小节各版也没有，照初版",
     "没有可用的 MIDI；用 check.py 查过 0 处错误",
+    "第二次复查：和其他初版、Mikuli 版逐音比较，每处差异都看过并有结论",
 ]
 changes = []
 issues = []
