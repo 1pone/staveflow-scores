@@ -6,6 +6,7 @@ python3 -I tools/check.py 甲.mxl --brief --against 乙.mxl 现代版.mxl  # 只
 python3 -I tools/check.py 甲.mxl --against 乙.mxl 丙.mxl --draft  # 把"只有甲不同"的地方起草成修正文件的条目
 python3 -I tools/check.py 甲.mxl --twins                  # 列出曲中"几乎一样"的小节之间的差别，找录入错误用
 python3 -I tools/check.py 甲.mxl --bars 12 13             # 按时刻列出这些小节的音和它在第几秒
+python3 -I tools/check.py 甲.mxl --krn 甲.krn             # 甲是 --raw 转出的：直接数 krn 里的音来对照，查转换有没有丢音、错音
 
 "错误"必须处理；"留意"是可能正常的地方，要看过。位置写成 @拍（小节内从 0 起的四分音符数），RH/LH 是上/下行谱表。
 读法照 Staveflow 的 src/import_xml.rs 和 score.rs，所以查到的就是应用里会听到的。
@@ -18,6 +19,7 @@ import xml.etree.ElementTree as ET
 
 Q = 10080
 BIN = Path(__file__).resolve().parent.parent / 'work' / 'bin'
+SHARP = 'C C# D D# E F F# G G# A A# B'.split()
 STEP = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 
 
@@ -659,6 +661,59 @@ def twins(ms):
                 print(f'  {hand(st)} 第 {num} 小节 {fmt(miss, a)}　对　第 {n2} 小节 {fmt(extra, b)}' + (f'　（第 {num} 小节同 {" ".join(exact)}）' if exact else ''))
 
 
+def against_krn(path, src):
+    """不经过 krn2mxl，直接数 krn 里每个音高有几个，和 --raw 转出的对照。只数音，不管时值。"""
+    want, dots, kinds, bar = defaultdict(Counter), [], [], '0'
+    for ln, l in enumerate(Path(src).read_text(encoding='utf8').splitlines(), 1):
+        t = l.split('\t')
+        if not l or l[0] == '!':
+            continue
+        if l.startswith('**'):
+            kinds = [x == '**kern' for x in t]
+        elif l[0] == '*':
+            new, i = [], 0
+            while i < len(t):
+                if t[i] == '*v':
+                    k = kinds[i]
+                    while i + 1 < len(t) and t[i + 1] == '*v' and kinds[i + 1] == k:
+                        i += 1
+                    new.append(k)
+                elif t[i] != '*-':
+                    new += [kinds[i]] * (2 if t[i] == '*^' else 1)
+                i += 1
+            kinds = new
+        elif l[0] == '=':
+            m = re.match(r'=+(\d+)', l)
+            bar = m[1] if m else bar
+        else:
+            for tok in (y for x, k in zip(t, kinds) if k and x != '.' for y in x.split()):
+                if re.search(r'\d[a-gA-Gr][^.]*\.', tok):
+                    dots.append(f'{ln} 行（第 {bar} 小节）{tok}')
+                m = re.search(r'([a-g]+|[A-G]+)(#+|-+)?', tok)
+                if m and 'r' not in tok:
+                    o = 4 + len(m[1]) if m[1].islower() else 5 - len(m[1])
+                    alter = (m[2] or '').count('#') - (m[2] or '').count('-')
+                    want[bar][12 * o + STEP[m[1][0].upper()] + alter] += 1
+    # 直接读 <pitch>：read() 会合并、丢掉应用里不响的音
+    with zipfile.ZipFile(path) as z:
+        root = ET.fromstring(z.read(next(n for n in z.namelist() if n.endswith(('.xml', '.musicxml')) and 'META' not in n)))
+    have = defaultdict(Counter)
+    for m in root.iter('measure'):
+        for e in m.iter('pitch'):
+            have[m.get('number')][12 * (int(e.findtext('octave')) + 1) + STEP[e.findtext('step')] + int(float(e.findtext('alter') or 0))] += 1
+    a, b = sum(have.values(), Counter()), sum(want.values(), Counter())
+    print(f'和 {Path(src).name} 对照音数：{sum(a.values())} / {sum(b.values())}' + ('，每个音高都一样多' if a == b else ''))
+    name = lambda c: ' '.join(f'{SHARP[k % 12]}{k // 12 - 1}' + (f'×{v}' if v > 1 else '') for k, v in sorted(c.items())) or '—'
+    if a != b:
+        print(f'  转换后多出 {name(a - b)}；少了 {name(b - a)}（来源的 !LO:SIC 更正、并进和弦的琶音倚音、来源写坏的记号（如 32c#n）会这样，其余是转换出错）')
+        odd = set(a - b) | set(b - a)
+        bars = [n for n in want if any(want[n][k] != have[n][k] for k in odd)]
+        if set(want) <= set(have) | {'0'}:
+            print('  在第', ' '.join(bars), '小节')
+    for x in dots:
+        print(f'  附点写错了位置，会被读成没有附点：{x}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+')
@@ -668,6 +723,7 @@ def main():
     ap.add_argument('--staves', action='store_true', help='比较时也列出音放在哪行谱表的不同')
     ap.add_argument('--draft', action='store_true', help='配合 --against：起草修正文件里的 fix')
     ap.add_argument('--brief', action='store_true', help='配合 --against（现代版放最后，MIDI 不算）：只列第一份和现代版不同的地方')
+    ap.add_argument('--krn', help='这份 .mxl 是从哪个 krn 用 --raw 转出的：对照音数')
     ap.add_argument('--quiet', action='store_true', help='不列"留意"')
     a = ap.parse_args()
     ok = True
@@ -695,6 +751,8 @@ def main():
         if a.twins:
             print('  曲中相近的小节（左右手分开比，@ 后是位置）：')
             twins(d[1])
+    if a.krn:
+        against_krn(a.files[0], a.krn)
     if a.against:
         for p, d in zip(a.files, loaded):
             compare([p, *a.against], [d, *[read(x) for x in a.against]], a.staves, a.draft, a.brief)
