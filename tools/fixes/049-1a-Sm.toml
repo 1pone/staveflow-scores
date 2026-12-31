@@ -4,15 +4,14 @@ title_zh = "F小调幻想曲 Op. 49"
 aliases = ["Fantaisie", "Fantasy", "幻想曲"]
 level = 5
 edition = "M. Schlesinger, Paris（法国初版）"
-status = "draft"
+status = "checked"
 checks = [
-  "只和德国初版（Breitkopf）的录入逐音比较过（没有可用的现代版和 MIDI），两版不同处对照曲中重复的段落看过",
-  "转换前音数核对过；渲染看过开头",
+  "两版初版（法国、德国）的录入逐音比较过，两版不同处对照曲中重复的段落看过",
+  "又对照公版印刷谱 d’Albert 版（Forberg 1912，Commons 上的法国国图扫描）逐页看过，和两份演奏录音的 MIDI（MAESTRO 2009、2017，只比较不抄）对齐过；据此改了音，并撤掉了上一版三处订正（第 148、239、258 小节）",
+  "只有一份资料不同、初版各处一致的地方保留初版：第 110 小节左手（d’Albert 版多一个 Bb）、第 175 小节末音（照德国初版和 d’Albert 版作 F3，法国初版和两份演奏是 Db3）、第 269 小节末左手和弦上声部 B3（d’Albert 版是 A3，和呈示部第 102 小节移调一致；演奏是 Bb3）、第 331 小节左手八度（d’Albert 版是四音和弦）",
+  "转换前音数核对过；渲染看过开头和第 220 小节",
 ]
-issues = [
-  "还没有和任何现代版对照，两版初版共同的错误可能没发现",
-  "两版初版不同、没有旁证而照法国初版的地方：第 26、34 小节第四拍左手和弦的排列；第 28、36 小节第二拍左手没有 G3；第 73 小节末左手 Ab3；第 195 小节左手 Gb3；第 220 小节没有另弹 G4；第 234 小节末两个音的时值；第 266、294 小节和弦少一个音",
-]
+issues = []
 tempo = { 1 = 72, 43 = 144, 199 = 66, 223 = 144, 320 = 56, 322 = 144 }
 changes = [
   "速度：来源只有 Tempo di marcia、doppio movimento、Lento sostenuto 等文字，数值按常见演奏取近似值",
@@ -60,11 +59,29 @@ fix = [
   { bar = 122, hand = "LH", at = 3, note = "Eb3", to = "E3", why = "@n" },
   { bar = 122, hand = "LH", at = 3.5, note = "Eb3", to = "E3", why = "@n" },
   { bar = 147, hand = "RH", at = 2.3333, note = "D4", to = "Db4", why = "德国初版和第 149 小节同一音型（两版）都是 Db4" },
-  { bar = 148, hand = "LH", at = 3.5, note = "Ab5", to = "A5", why = "同一组琶音下面两个八度都是 A 本位音，这里漏了本位号" },
   { bar = 160, hand = "LH", at = 3.6667, note = "F3", to = "Gb3", why = "德国初版和第 161 小节同一处（两版）都是 Gb3" },
   { bar = 175, hand = "RH", at = 3.6667, note = "Db3", to = "F3", why = "德国初版作 F3，下行琶音每个八度都是 Db–Ab–F" },
-  { bar = 239, hand = "LH", at = 3.6667, note = "Db3", to = "C3", why = "德国初版作 C3，和本小节前半的对称音型一致" },
-  { bar = 258, hand = "RH", at = 3.6667, note = "E7", to = "E6", why = "德国初版作 E6；每组第三个音都是第二个音高八度" },
+  { bar = 26, hand = "LH", at = 3, note = "Eb4", to = "Ab2", why = "@v" },
+  { bar = 34, hand = "LH", at = 3, note = "Eb4", to = "Ab2", why = "@v" },
+  { bar = 28, hand = "LH", at = 1, add = "G3", dur = 1, why = "@g3" },
+  { bar = 36, hand = "LH", at = 1, add = "G3", dur = 1, why = "@g3" },
+  { bar = 122, hand = "RH", at = 0, add = "E4", dur = 1, why = "德国初版和 d’Albert 版是 E3+E4 八度，一份演奏录音也弹了 E4" },
+  { bar = 158, hand = "LH", at = 0.6667, note = "G3", to = "Gb3", why = "@f" },
+  { bar = 158, hand = "LH", at = 1.3333, note = "G3", to = "Gb3", why = "@f" },
+  { bar = 158, hand = "LH", at = 2.6667, note = "G3", to = "Gb3", why = "@f" },
+  { bar = 158, hand = "LH", at = 3.3333, note = "G3", to = "Gb3", why = "@f" },
+  { bar = 161, hand = "RH", at = 0, note = "B4", to = "Bb4", why = "d’Albert 版这里只给 D 标了本位号，两份演奏都弹 Bb，和呈示部第 74 小节同一处（移调后）一致" },
+  { bar = 244, hand = "LH", at = 1.3333, note = "Ab4", to = "F4", why = "d’Albert 版和两份演奏都是 F4，和本小节第一组、呈示部同一音型一致" },
+  { bar = 254, hand = "LH", at = 0, add = "F2", dur = 1, why = "d’Albert 版和一份演奏有 F2，和第 87、178 小节同一写法的三音和弦一致" },
+  { bar = 266, hand = "RH", at = 0, add = "Ab5", dur = 1, why = "德国初版、d’Albert 版和两份演奏都有 Ab5" },
+  { bar = 294, hand = "RH", at = 0, add = "C4", dur = 1, why = "德国初版、d’Albert 版和两份演奏都有 C4" },
+  { bar = 322, hand = "RH", at = 2.3333, note = "Bb3", to = "Ab3", why = "d’Albert 版和两份演奏是 Ab3（下行分解和弦 C–Ab–Eb，和下一小节同型）；两版初版作 Bb3" },
+  { line = 1969, find = "4.AA-\\] 4.AAA-\\]\t4.a-] 4.A-<]\t.\t.", replace = "4..AA-\\] 4..AAA-\\]\t4..a-] 4..A-<]\t.\t.", note = "长音改双附点", why = "@r" },
+  { line = 3076, find = "4.GG-\\ 4.GGG-\\]\t4.g-] 4.G-<]\t.\t]", replace = "4..GG-\\] 4..GGG-\\]\t4..g-] 4..G-<]\t.\t]", note = "长音改双附点", why = "@r" },
+  { line = 1972, find = "8GG\\ 8GGG\\\t8g 8G<\t.\t]]", replace = "16GG\\ 16GGG\\\t16g 16G<\t.\t]]", note = "末音改十六分音符", why = "@r" },
+  { line = 3079, find = "8FF\\ 8FFF\\\t8f 8F<)\t.\t.", replace = "16FF\\ 16FFF\\\t16f 16F<)\t.\t.", note = "末音改十六分音符", why = "@r" },
+  { line = 3075, find = "2GG-X\\ [2GGG-X\\\t(>[2g-X [>2G-X<\t.\t>", replace = "[2GG-X\\ [2GGG-X\\\t(>[2g-X [>2G-X<\t.\t>", note = "左手两个八度音都延住", why = "@r" },
+  { line = 2870, find = "2ryy\t2A# 2D#\t4g#)\t2d#\t.\t.", replace = "2ryy\t2A# 2D#\t8g#L\t2d#\t.\t.\n.\t.\t8gnJ)\t.\t.\t.", note = "补上 G 本位音", why = "德国初版、d’Albert 版和两份演奏在 G# 后面都有一个 G 本位八分音符；第 204 小节同一乐句没有" },
 ]
 
 [why]
@@ -72,3 +89,7 @@ g = "初版把倚音和主音用弧线连着，应用里倚音不能延续"
 p = "分解和弦里按住的音要留到小节末，来源的时值录短了，延音线接不上"
 e = "第 44 小节等同一写法的和弦有根音，德国初版这里也有 Eb3"
 n = "这是 E 属七和弦（右手 G#–B–E），E 应是本位音，两版都漏了本位号"
+v = "德国初版、d’Albert 版和第 25、33 小节同一处的排列都是 Ab2–Eb3–Ab3"
+g3 = "德国初版和 d’Albert 版有 G3，第 20–21 小节一类的同型和弦也是三个音"
+f = "d’Albert 版有降号（降 E 小和弦，和右手的 Gb 一致），两份演奏也弹 Gb"
+r = "德国初版和 d’Albert 版是双附点加十六分"
