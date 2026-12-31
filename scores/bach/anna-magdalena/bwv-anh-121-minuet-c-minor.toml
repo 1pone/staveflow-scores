@@ -1,0 +1,19 @@
+title = "Minuet in C minor, BWV Anh. 121"
+title_zh = "c小调小步舞曲 BWV Anh. 121（佚名，安娜·玛格达莱娜笔记本）"
+aliases = ["Minuet in C minor", "c小调小步舞曲"]
+level = 2
+license = "Public Domain"
+credit = "Steven McDougall, Mutopia Project (Mutopia-2011/06/15-1613)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh121/BWV-121/BWV-121.ly"
+edition = "Bach-Gesellschaft Ausgabe 第 43 卷，1894"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较：起点、音高、时值全部一致",
+    "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）按小节比较（那份 MIDI 把反复写开了）：24 小节的音高、时值全部一致",
+    "演奏顺序：两段各反复一次（1–8 1–24 9–24）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "速度取四分音符 = 104（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

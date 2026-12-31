@@ -1,0 +1,20 @@
+title = "Musette in D major, BWV Anh. 126"
+title_zh = "D大调风笛舞曲 BWV Anh. 126（佚名，安娜·玛格达莱娜笔记本）"
+aliases = ["Musette in D", "Musette", "风笛舞曲", "缪塞特舞曲"]
+level = 2
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2013/01/06-79)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh126/anna-magdalena-22/anna-magdalena-22.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较：起点、音高、时值全部一致（加返始之前）",
+    "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）按小节比较：20 小节里 18 小节一致；第 12 小节 @0（这里 D5，MIDI 是 E5）和第 17 小节 @1.75（这里 D#5，MIDI 是 D5）按来源保留：前者是下行音型 D C# B A 的开头，后者在同一小节前面的升号之下",
+    "演奏顺序：1–8 1–20 9–20 1–8（那份 MIDI 没有做返始）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "补上返始（D.C. al Fine，Fine 在第 8 小节）：第一段末有延长记号，第二段停在属音上，不能在那里结束",
+    "速度取四分音符 = 84（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

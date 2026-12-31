@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWVAnh116/anna-magdalena-07/anna-magdalena-07.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-116-minuet-g-major.mxl"
+title = "Minuet in G major, BWV Anh. 116"
+composer = "Anonymous"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 116

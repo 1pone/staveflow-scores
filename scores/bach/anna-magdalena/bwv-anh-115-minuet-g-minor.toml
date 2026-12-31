@@ -1,0 +1,20 @@
+title = "Minuet in G minor, BWV Anh. 115"
+title_zh = "g小调小步舞曲 BWV Anh. 115（佩措尔德，原传为巴赫作）"
+aliases = ["Minuet in G minor", "G小调小步舞曲", "巴赫小步舞曲"]
+level = 2
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2015/08/21-76)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh115/anna-magdalena-05/anna-magdalena-05.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较：起点、音高、时值全部一致",
+    "和 Mutopia 上另一人（Moulun Stephane）录入的同曲二重奏改编版逐小节比较：旋律相同；低声部在改编版里移高了八度，音名一致",
+    "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）比较：起点和音高一致，差异只在波音、颤音的奏法",
+    "演奏顺序：两段各反复一次（1–16 1–32 17–32）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "速度取四分音符 = 108（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []

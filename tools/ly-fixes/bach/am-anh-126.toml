@@ -1,0 +1,17 @@
+source = "ftp/BachJS/BWVAnh126/anna-magdalena-22/anna-magdalena-22.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-126-musette-d-major.mxl"
+title = "Musette in D major, BWV Anh. 126"
+composer = "Anonymous"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 84
+
+[[jump]]
+measure = 8
+kind = "fine"
+
+[[jump]]
+measure = 20
+kind = "dacapo"

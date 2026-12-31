@@ -1,0 +1,9 @@
+source = "ftp/BachJS/BWVAnh114/anna-magdalena-04/anna-magdalena-04.ly"
+out = "scores/bach/anna-magdalena/bwv-anh-114-minuet-g-major.mxl"
+title = "Minuet in G major, BWV Anh. 114"
+composer = "Christian Petzold"
+rights = "Typeset by Allen Garvin for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 116

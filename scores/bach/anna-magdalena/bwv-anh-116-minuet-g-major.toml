@@ -1,0 +1,20 @@
+title = "Minuet in G major, BWV Anh. 116"
+title_zh = "G大调小步舞曲 BWV Anh. 116（佚名，安娜·玛格达莱娜笔记本）"
+aliases = ["Minuet in G", "G大调小步舞曲"]
+level = 2
+license = "Public Domain"
+credit = "Allen Garvin, Mutopia Project (Mutopia-2013/01/06-77)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BachJS/BWVAnh116/anna-magdalena-07/anna-magdalena-07.ly"
+edition = "Bach-Gesellschaft 版"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和反复展开两份）逐音比较：起点、音高、时值全部一致",
+    "和 Mutopia 上另一人（Moulun Stephane）录入的同曲二重奏改编版逐小节比较：旋律相同；低声部在改编版里移高了八度，音名一致",
+    "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）比较：620 个音的起点和音高全部一致",
+    "演奏顺序：两段各反复一次（1–16 1–40 17–40）",
+    "用 Staveflow 渲染看过开头和中段",
+]
+changes = [
+    "速度取四分音符 = 116（来源未给出可用的演奏速度，按常见演奏取近似值）",
+]
+issues = []
