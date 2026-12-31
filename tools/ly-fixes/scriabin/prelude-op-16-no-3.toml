@@ -4,13 +4,3 @@ out = "scores/scriabin/preludes/op-16-no-3.mxl"
 title = "Prelude Op. 16 No. 3"
 composer = "Alexander Scriabin"
 rights = "Typeset by Philippe Hézaine for the Mutopia Project. CC BY-SA 2.5"
-
-[[edit]]
-old = '''<bes des ges bes>2\arpeggio^\fermata\) s2'''
-new = '''<bes des ges bes>1\arpeggio^\fermata\)'''
-why = "末小节和弦印刷谱是全音符，来源写成二分音符加空拍（独立 kern 也是全音符）"
-
-[[edit]]
-old = '''<ges, ges' des'>\arpeggio_\fermata s2'''
-new = '''<ges, ges' des'>1\arpeggio_\fermata'''
-why = "同上，左手"

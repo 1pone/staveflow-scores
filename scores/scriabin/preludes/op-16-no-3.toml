@@ -6,14 +6,14 @@ license = "CC BY-SA 2.5"
 credit = "Philippe Hézaine, Mutopia Project (Mutopia-2007/02/17-761)"
 source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/ScriabinA/O16/scriabine-op16-no3/scriabine-op16-no3.ly"
 edition = "M.P. Belaieff (1897)（来源所写）"
-status = "draft"
+status = "checked"
 checks = [
     "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较，一致",
-    "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：只有末小节时值不同，印刷谱是全音符，已改",
-    "和 Peters 版（Günter Philipp 编，E.P. 12422，Mysterium 仓库附的参考谱；不是 1897 年 Belaieff 初版）逐小节通读全曲：除末小节（已改）外一致",
+    "和独立的 humdrum kern 录入（bel28kent/Mysterium，只用来比较）逐音比较：只有末小节时值不同，初版支持来源",
+    "和 M.P. Belaieff 1897 年初版（Gallica btv1b10074628w，Wikimedia Commons 公版扫描）逐小节通读全曲：音和时值一致",
     "用 Staveflow 渲染看过第 34–35 小节",
 ]
-changes = [
-    "第 35 小节末和弦由二分音符改为全音符",
+changes = []
+issues = [
+    "末小节：初版和来源都是带延长号的二分音符和弦（小节不满），Peters 版和 kern 作全音符，照初版和来源",
 ]
-issues = []
