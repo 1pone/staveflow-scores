@@ -1,0 +1,53 @@
+out = "polonaises/g-sharp-minor-posth"
+title = "Polonaise in G-sharp minor, Op. posth. (B. 6)"
+title_zh = "升g小调波兰舞曲（遗作）"
+aliases = ["Polonaise in G-sharp minor", "升G小调波罗乃兹", "升g小调波兰舞曲"]
+level = 4
+edition = "J. Kaufmann, Warsaw（遗作初版）"
+status = "checked"
+tempo = { 1 = 96 }
+changes = ["速度：来源只标 Moderato，取 Kullak 版所标的四分音符 = 96", "演奏顺序：第 5 小节起加反复起点（据 Universal Edition 版），开头四小节引子只弹一次"]
+checks = [
+  "对照公版扫描（Kullak 注释版，G. Schirmer 1881）从第 1 小节到第 61 小节逐小节通读",
+  "再用 Universal Edition No. 343a（Pugno 校订，波兰国家图书馆 Polona 藏本）核对了反复记号和改过的八度处",
+  "渲染看过开头和第 34 小节一带",
+]
+issues = [
+  "第 51 小节第一组三连音：华沙初版和 Universal Edition 是低八度 B4 D#5 E#4，Kullak 版是 B5 D#6 E#5；保留来源（相同的第 29 小节来源是高八度，也照来源保留）",
+  "Kullak 版和 Universal Edition 版在三声中部之后印有 da capo al Fine（回到开头弹到第 27 小节），这里没有做：末小节本身带反复记号，转换器没法在这里接 D.C.；华沙初版的录入里也没有 da capo",
+  "装饰颤音（tr）照来源记号输出，各版的指法和颤音写法略有不同",
+]
+
+fix = [
+  { line = 71, find = "=5\t=5\t=5", replace = "=5!|:\t=5!|:\t=5!|:", note = "第 5 小节加反复起点", why = "@rep" },
+  { line = 762, find = "8ddf#", replace = "8ddd#", note = "第 38 小节第四个和弦的 D#6（录入写成了不存在的音名）", why = "@typo" },
+  { bar = 16, hand = "RH", at = 0.25, note = "D#5", to = "D#6", why = "@o16" },
+  { bar = 16, hand = "RH", at = 0.5, note = "D#6", to = "D#7", why = "@o16" },
+  { bar = 32, hand = "RH", at = 1.75, note = "B#5", to = "B#6", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2, note = "C#6", to = "C#7", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.167, note = "E6", to = "E7", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.333, note = "F##5", to = "F##6", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.5, note = "G#5", to = "G#6", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.583, note = "C#6", to = "C#7", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.667, note = "D#5", to = "D#6", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.75, note = "E5", to = "E6", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.833, note = "G#5", to = "G#6", why = "@o32" },
+  { bar = 32, hand = "RH", at = 2.917, note = "B#4", to = "B#5", why = "@o32" },
+  { bar = 50, hand = "RH", at = 1.75, note = "A#5", to = "A#6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2, note = "B5", to = "B6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.167, note = "D#6", to = "D#7", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.333, note = "E#5", to = "E#6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.5, note = "F#5", to = "F#6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.583, note = "B5", to = "B6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.667, note = "C##5", to = "C##6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.75, note = "D#5", to = "D#6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.833, note = "F#5", to = "F#6", why = "@o50" },
+  { bar = 50, hand = "RH", at = 2.917, note = "A#4", to = "A#5", why = "@o50" },
+]
+
+[why]
+rep = "Universal Edition 版第 5 小节印有反复起点（与第 12 小节末的反复记号配对）"
+typo = "同一段再现的第 60 小节和 Kullak 版都是 D#"
+o16 = "Kullak 版和 Universal Edition 版的 8va 从这一对音开始；录入者自己给华沙初版补的 8va 从下一对才开始"
+o32 = "Kullak 版和 Universal Edition 版这里有 8va，和相同的第 54 小节一致；来源漏印"
+o50 = "Kullak 版和 Universal Edition 版这里有 8va，和相同的第 28 小节一致；来源漏印"

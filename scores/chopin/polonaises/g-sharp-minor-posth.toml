@@ -1,0 +1,29 @@
+title = "Polonaise in G-sharp minor, Op. posth. (B. 6)"
+title_zh = "升g小调波兰舞曲（遗作）"
+aliases = ["Polonaise in G-sharp minor", "升G小调波罗乃兹", "升g小调波兰舞曲"]
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/PolGsharpm-1-K.krn"
+edition = "J. Kaufmann, Warsaw（遗作初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "对照公版扫描（Kullak 注释版，G. Schirmer 1881）从第 1 小节到第 61 小节逐小节通读",
+    "再用 Universal Edition No. 343a（Pugno 校订，波兰国家图书馆 Polona 藏本）核对了反复记号和改过的八度处",
+    "渲染看过开头和第 34 小节一带",
+]
+changes = [
+    "第 5 小节加反复起点：Universal Edition 版第 5 小节印有反复起点（与第 12 小节末的反复记号配对）",
+    "第 16 小节右手 @0.25 D#5 改为 D#6；右手 @0.5 D#6 改为 D#7：Kullak 版和 Universal Edition 版的 8va 从这一对音开始；录入者自己给华沙初版补的 8va 从下一对才开始",
+    "第 32 小节右手 @1.75 B#5 改为 B#6；右手 @2 C#6 改为 C#7；右手 @2.167 E6 改为 E7；右手 @2.333 F##5 改为 F##6；右手 @2.5 G#5 改为 G#6；右手 @2.583 C#6 改为 C#7；右手 @2.667 D#5 改为 D#6；右手 @2.75 E5 改为 E6；右手 @2.833 G#5 改为 G#6；右手 @2.917 B#4 改为 B#5：Kullak 版和 Universal Edition 版这里有 8va，和相同的第 54 小节一致；来源漏印",
+    "第 38 小节第四个和弦的 D#6（录入写成了不存在的音名）：同一段再现的第 60 小节和 Kullak 版都是 D#",
+    "第 50 小节右手 @1.75 A#5 改为 A#6；右手 @2 B5 改为 B6；右手 @2.167 D#6 改为 D#7；右手 @2.333 E#5 改为 E#6；右手 @2.5 F#5 改为 F#6；右手 @2.583 B5 改为 B6；右手 @2.667 C##5 改为 C##6；右手 @2.75 D#5 改为 D#6；右手 @2.833 F#5 改为 F#6；右手 @2.917 A#4 改为 A#5：Kullak 版和 Universal Edition 版这里有 8va，和相同的第 28 小节一致；来源漏印",
+    "速度：来源只标 Moderato，取 Kullak 版所标的四分音符 = 96",
+    "演奏顺序：第 5 小节起加反复起点（据 Universal Edition 版），开头四小节引子只弹一次",
+]
+issues = [
+    "第 51 小节第一组三连音：华沙初版和 Universal Edition 是低八度 B4 D#5 E#4，Kullak 版是 B5 D#6 E#5；保留来源（相同的第 29 小节来源是高八度，也照来源保留）",
+    "Kullak 版和 Universal Edition 版在三声中部之后印有 da capo al Fine（回到开头弹到第 27 小节），这里没有做：末小节本身带反复记号，转换器没法在这里接 D.C.；华沙初版的录入里也没有 da capo",
+    "装饰颤音（tr）照来源记号输出，各版的指法和颤音写法略有不同",
+]
