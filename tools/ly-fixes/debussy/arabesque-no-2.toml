@@ -4,10 +4,6 @@ title = "Arabesque No. 2"
 composer = "Claude Debussy"
 rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
 
-[[tempo]]
-measure = 1
-quarter = 120
-
 [[edit]]
 old = '''  | <d, g b d>8 r r4 r4 \clef bass <d, g a cs>8 \arpeggio r'''
 new = '''  | <d, g b d>8 r r4 r4 \clef bass <d, g a c>8 \arpeggio r'''
@@ -57,3 +53,61 @@ why = "第 101 小节首和弦 D4 改为 C4"
 old = '''  | <c a g d>2 \tieNeutral <fs e a>'''
 new = '''  | <c a g d>2 \tieNeutral <fs e c>'''
 why = "第 103 小节后半和弦 A4 改为 C4"
+
+[[edit]]
+old = '''      | f''2. f4
+      | f4 f2 f4 ~'''
+new = '''      | f''2. f4 ~
+      | f4 f2 f4 ~'''
+why = "第 38→39 小节左手 F3 有延音线（杜朗版），来源漏写"
+
+[[edit]]
+old = '''{ f,2 ( | f2 b4_> ) }'''
+new = '''{ f,2 ~ | f2 ( b4_> ) }'''
+why = "第 72→73 小节左手 F3 是延音线（杜朗版），不是连线"
+
+[[edit]]
+old = '''{ f,2 ( | f2 b4 ) }'''
+new = '''{ f,2 ~ | f2 ( b4 ) }'''
+why = "第 74→75 小节左手 F3 是延音线（杜朗版），不是连线"
+
+[[tempo]]
+measure = 1
+quarter = 120
+
+[[tempo]]
+measure = 82
+quarter = 104      # Meno mosso
+
+[[tempo]]
+measure = 90
+quarter = 120      # a Tempo
+
+[[tempo]]
+measure = 99
+at = 1
+quarter = 108      # Rit.
+
+[[tempo]]
+measure = 100
+quarter = 120      # a Tempo
+
+[[dynamic]]
+measure = 62
+value = "pp"      # 杜朗版有，来源漏写
+
+[[dynamic]]
+measure = 66
+value = "pp"      # 同上
+
+[[dynamic]]
+measure = 70
+value = "mf"      # 同上
+
+[[dynamic]]
+measure = 71
+value = "p"      # 同上
+
+[[dynamic]]
+measure = 82
+value = "pp"      # pp armonioso，来源写成了文字
