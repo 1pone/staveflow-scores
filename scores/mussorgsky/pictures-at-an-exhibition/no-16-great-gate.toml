@@ -1,0 +1,29 @@
+title = "Pictures at an Exhibition: The Great Gate of Kiev"
+title_zh = "图画展览会：基辅大门"
+aliases = ["The Great Gate of Kiev", "The Bogatyr Gates", "La grande porte de Kiev", "基辅大门", "基辅的大城门", "勇士之门", "Богатырские ворота", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高只差 issues 里那种倚音连到主音的重弹（9 处）和一处同音时值",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）按起音顺序比较：它加低八度低音、起音不齐，759 个和弦位置里 177 处不同，没有逐条裁定，以逐小节对照印刷谱为准；第 30、97、145 小节单独核过",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读全曲：第 97 小节来源笔误，已改；其余除 issues 所列外音高一致",
+    "用 Staveflow 渲染看过第 107–110 小节：声音正确，但同一行两个声部只有一个在 8va 里，应用画出的 8va 虚线每小节末尾断开一下",
+]
+changes = [
+    "第 97 小节后半的和弦补上低八度（来源笔误，Bessel 版和独立 MIDI 都支持），第 98 小节音高不变",
+    "踏板：第 81–84 小节踩下后来源没写放开，在第 85 小节放开",
+    "第 22、23、26、28、162–164、166 小节：倚音用延音线连到主和弦里的 E♭，应用里倚音和主音各弹一次",
+    "速度：开头二分音符 = 72（四分 144），Meno mosso 四分 120，Grave 四分 80（按常见演奏；来源 MIDI 是二分 66）",
+    "来源把 Meno mosso 写成 Meno messo（只是文字）",
+]
+issues = [
+    "第 11 小节末拍右手：初版是 G4–E♭5，来源是 G4–G5（和第 3 小节一致），照来源",
+    "第 26、28 小节左手二分和弦：初版是 G2–B♭2–G3（第 28 小节独立 MIDI 也有 B♭2），来源没有 B♭2，两小节一致，照来源",
+    "第 30 小节右手：初版和独立 MIDI 在 C♭4–E♭4 上面还有 A♭4，来源没有；后面移调的同一句（第 64 小节）两版都只有两个音，照来源",
+    "第 107–110 小节右手：来源比初版高八度（初版这里没有 8va），独立 MIDI 和来源一致，照来源",
+    "第 145 小节右手：来源是 A𝄫–D♭–A𝄫，初版这一小节一个临时记号也没印（即 A♭–D–A♭，疑似漏印），独立 MIDI 是 A♭–D♭–A♭，照来源",
+]

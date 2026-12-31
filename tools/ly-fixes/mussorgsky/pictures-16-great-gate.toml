@@ -1,0 +1,44 @@
+# 用 tools/ly-fixes/patch.py 转（要改的是 \include 进来的文件）
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly"
+score = 1
+staves = { up = 1, down = 2, "#44" = 1 }
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-16-great-gate.mxl"
+title = "Pictures at an Exhibition: The Great Gate of Kiev"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 144
+
+[[tempo]]
+measure = 114
+quarter = 120
+
+[[tempo]]
+measure = 162
+quarter = 80
+
+[[edit]]
+old = """(make-music 'MarkEvent"""
+new = """(make-music 'AdHocMarkEvent"""
+count = 2
+why = "新版 lilypond 里这个记号事件改了名（只画延长号，不影响音）"
+
+[[edit]]
+old = '''      \tag #'midi   { cf2 \sf }
+    }
+  >>
+  | << { <f' cf' ef>1 } \\ { r2 af,2 } >>'''
+new = '''      \tag #'midi   { cf2 \sf }
+    }
+  >>
+  | << { <f' cf' ef>1\sustainOff } \\ { r2 af,2 } >>'''
+why = "第 81–84 小节四次踩踏板后来源没写放开；Bessel 版只在 81、82 印了 Ped.，也没有放开记号。在第 85 小节（三连音开始处）放开"
+
+[[edit]]
+old = '''| <g c>8 \f ef <g c> ef <f' bf> d <f, bf> d
+  | <bf' ef>8 g'''
+new = '''| <g c>8 \f ef <g, c> ef <f' bf> d <f, bf> d
+  | <bf'' ef>8 g'''
+why = "来源笔误：第 97 小节后半和弦少写了低八度记号，使该小节第 3 个和弦起与 Bessel 版差一个八度，也不合第 98–101 小节每半小节降一个八度的写法；第 98 小节相对补回原音高"
