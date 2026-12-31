@@ -48,15 +48,25 @@ fix = [
   { bar = 1, hand = "LH", at = 0, note = "G1", tie = true, why = "@tie1" },
   { bar = 1, hand = "LH", at = 0, note = "G2", tie = true, why = "@tie1" },
   { bar = 3, hand = "RH", at = 1.5, note = "F4", to = "F#4", why = "@acc" },
+  { bar = 1, hand = "RH", at = 0.5, add = "A3", dur = 1, why = "@inner" },
+  { bar = 1, hand = "RH", at = 0.5, note = "A3", longest = true, tie = true, why = "@inner" },
+  { bar = 9, hand = "RH", at = 0.5, add = "A4", dur = 1, why = "@inner" },
+  { bar = 9, hand = "RH", at = 0.5, note = "A4", longest = true, tie = true, why = "@inner" },
+  { bar = 11, hand = "RH", at = 0.5, add = "C5", dur = 1, why = "@inner" },
+  { bar = 11, hand = "RH", at = 0.5, note = "C5", longest = true, tie = true, why = "@inner" },
+  { bar = 35, hand = "RH", at = 0.5, add = "A3", dur = 1, why = "@inner" },
+  { bar = 35, hand = "RH", at = 0.5, note = "A3", longest = true, tie = true, why = "@inner" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
   "曲内相近小节互查过",
+  "和 2 份全套演奏录制对齐比较，第 1、9、11、35 小节右手内声部改为延音",
   "用 Staveflow 渲染看过开头、第 13–15 小节和结尾",
 ]
 
 [why]
+inner = "这个内声部的音按住到后半小节，不重弹：Snortum 版和 2 份演奏录制都如此，德国初版第 9、11 小节也有延音线。原谱只写了八分音符的符干，另补一个四分音符来接延音线"
 t = "法国初版把这一拍记成三连音，左手节奏和后面全部错位；德国初版、两份 LilyPond 版都是八分音符"
 acc = "法国初版漏印升降号；德国初版、两份 LilyPond 版和 MIDI 一致"
 c35 = "这个音应持续到下一拍（第 1 小节同样的音型是一个长音）；录入的延音线两头接不上"
