@@ -28,7 +28,7 @@ def dump(path):
     q = float(d["score"][0][1])
     d["bars"] = [(int(a) / q, int(b) / q, n) for a, b, n, *_ in d["measure"]]
     # 发声的音按起点和音高合并（两手同音算一个）；倚音单列
-    grace = collections.Counter((int(n[0]) - int(n[7]) * q / 8, int(n[2]), n[5]) for n in d["note"] if n[7] != "0")
+    grace = collections.Counter((max(0, int(n[0]) - int(n[7]) * q / 8), int(n[2]), n[5]) for n in d["note"] if n[7] != "0")
     main, gr = {}, []
     for a, b, m, h, v in d["play"]:
         a, b, m = int(a), int(b), int(m)

@@ -393,6 +393,7 @@ def build(sc, cfg):
             dur[a] = max(dur[a], end - by[a].t)
     staff_of = {n.id: staff[n.staff] for n in visible}
     t_start, t_stop = set(), {n.id for n in visible if n.rtie}
+    nxt, prv = {}, {}
     for a, b in sorted(ties, key=lambda p: by[p[0]].t if p[0] in by else 0):
         if a not in by or b not in by:
             continue
@@ -411,6 +412,47 @@ def build(sc, cfg):
             staff_of[b] = staff_of[a]
         t_start.add(a)
         t_stop.add(b)
+        nxt[a], prv[b] = b, a
+
+    # 两个声部同时按着同一个键、都用延音线往下连：Staveflow 只接得上一个，另一个会多弹一次。去掉被盖住的那个后续音
+    pitch = lambda n: (staff_of[n.id], n.oct * 12 + [0, 2, 4, 5, 7, 9, 11][n.step] + n.alter)
+    key_of = collections.defaultdict(list)
+    for n in visible:
+        if not n.g:
+            key_of[pitch(n)].append(n.id)
+    end = lambda i: by[i].t + dur[i]
+
+    def chain(i):
+        c = [i]
+        while nxt.get(c[-1]) in by:
+            c.append(nxt[c[-1]])
+        return c
+
+    rank = lambda i: (end(chain(i)[-1]), end(i), -i)
+    gone2 = []
+    for k in sorted(prv, key=lambda i: (by[i].t, -end(i), i)):
+        t = by[k].t
+        over = [o for o in key_of[pitch(by[k])] if o in by and o != k
+                and (by[o].t < t < end(o) and end(chain(o)[-1]) >= end(k) or by[o].t == t and o in prv and rank(o) > rank(k))]
+        if not over:
+            continue
+        c = chain(max(over, key=rank))
+        if (a := prv.pop(k)) in nxt:
+            del nxt[a]
+            t_start.discard(a)
+        if (b := nxt.pop(k, None)) is not None:
+            prv[b] = None
+            if e := next((e for e in c if end(e) == by[b].t and e not in nxt), None):
+                nxt[e], prv[b] = b, e
+                t_start.add(e)
+        gone2.append(f"{STEPS[by[k].step]}{by[k].oct}（{pos(t)}，源文件 {by[k].pos}）")
+        del by[k]
+        t_start.discard(k)
+        t_stop.discard(k)
+    if gone2:
+        warn.append(f"去掉 {len(gone2)} 个和另一声部重复的延音线后续音，否则应用里会多弹一次：" + "、".join(gone2[:12]) + ("……" if len(gone2) > 12 else ""))
+        visible = [n for n in visible if n.id in by]
+        sc.notes = visible
 
     # Staveflow 把同时同音的几个声部合成一次发声，只看声部号最小的那个有没有延音线：让带延音线的长音排在前面
     same = collections.defaultdict(list)
@@ -429,16 +471,17 @@ def build(sc, cfg):
                     warn.append(f"{STEPS[by[i].step]}{by[i].oct} 和另一声部用延音线连下去的同一个音重叠，时值减短（{pos(t)}）")
             far = max(dur[i] for i in g)
             if lead := next((i for i in g if i in t_start and dur[i] == far), None):
+                stop = next((i for i in g if i in t_stop), None) if lead not in t_stop else None  # 先接上前面的，再弹新的
                 b4 = before[at_measure(t)]
-                reach = {by[lead].voice}
-                while more := {a for a, b in b4 if b in reach} - reach:
-                    reach |= more
-                for i in set(g) - t_start:
-                    if by[i].voice in reach:  # 排不开，只好给短的也标上
+                for a, i in ([(stop, lead)] if stop else []) + [(lead, i) for i in sorted(set(g) - {lead, stop})]:
+                    reach = {by[a].voice}
+                    while more := {x for x, y in b4 if y in reach} - reach:
+                        reach |= more
+                    if by[i].voice not in reach:
+                        b4.append((by[a].voice, by[i].voice))
+                        leads[at_measure(t)].append((a, i))
+                    elif a == lead:  # 排不开，只好给短的也标上
                         t_start.add(i)
-                    else:
-                        b4.append((by[lead].voice, by[i].voice))
-                        leads[at_measure(t)].append((lead, i))
 
     stems = {}
     for d, ids in sc.rec["stem"]:
