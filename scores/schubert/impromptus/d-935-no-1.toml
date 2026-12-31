@@ -1,0 +1,30 @@
+title = "Impromptu in F minor, D. 935 No. 1"
+title_zh = "即兴曲 f小调 Op. 142 No. 1"
+aliases = ["Impromptu Op. 142 No. 1", "即兴曲"]
+level = 4
+license = "Public Domain"
+credit = "Ph. Raynaud, Mutopia Project (Mutopia-2007/12/29-1194)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D935/SchubertF-D935-1-Impromptu/SchubertF-D935-1-Impromptu.ly"
+edition = "Breitkopf & Härtel, 1888"
+status = "checked"
+checks = [
+    "和 lilypond 由改后的同一源文件生成的 MIDI 逐音比较（lycheck）：只有 8 处倚音到和弦的连线不同（见 issues）",
+    "和独立录入的 MIDI（piano-midi.de）逐音比较（改音前对上 93.7%，改后 94.0%），不同处对过印刷谱：查出第 44、76、91、108、157、206 小节的来源错音和几处漏掉的延音；其余保留，多是长延音和连续重复音的处理不同，第 2、8 小节一类是 MIDI 和印刷谱不符",
+    "全曲 249 小节逐小节对过 Breitkopf 全集版第 11 辑（1888，F.S.110，巴伐利亚州立图书馆扫描 bsb00044978，第 58–68 页）",
+    "用 Staveflow 渲染看过第 1–3、44–47 小节",
+]
+changes = [
+    "第 44 小节左手第 1 个音 F3 改为降F3",
+    "第 76、91 小节最后一拍下声部 G♭3 改为 B♭3",
+    "第 108 小节后半 E♭4 改为 F4",
+    "第 157 小节左手和弦 G3、B♭3 改为 B♭3、D4",
+    "第 206 小节第 3 拍末音 A♭4 改为 B♭4",
+    "补上印刷谱的延音线（来源排成连线或漏掉，会重新弹下）：第 1–3、6、7–9、29、130–132、135、137–138、158、241–243 小节",
+    "以上都依据全集版印刷谱",
+    "速度取四分音符 = 108（来源没有速度记号）",
+]
+issues = [
+    "第 48、54、60、62、177、183、189、191 小节：印刷谱从倚音连到和弦里的同音，这里和弦里的那个音会再弹一次",
+    "回音记号（第 7–8、242 小节等）不展开弹",
+    "左右手按来源的声部分配，交叉手和内声部的地方有些和弦超过一只手的跨度",
+]

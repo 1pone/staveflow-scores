@@ -1,0 +1,123 @@
+# 源文件里同一段文字可能出现两次，改音要用 tools/ly-fixes/patch.py 跑
+source = "ftp/SchubertF/D935/SchubertF-D935-1-Impromptu/SchubertF-D935-1-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-935-no-1.mxl"
+title = "Impromptu in F minor, D. 935 No. 1"
+composer = "Franz Schubert"
+rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''fa1(
+  \NOTEHSHIFT #-0.5 fa1) (
+  \NOTEHSHIFT #-0.5 fa2) s2'''
+new = '''fa1~
+  \NOTEHSHIFT #-0.5 fa1~
+  \NOTEHSHIFT #-0.5 fa2 s2'''
+why = "第 1–3 小节低音 F2 是延音，来源排成了连线"
+
+[[edit]]
+old = '''fa,1(
+  \NOTEHSHIFT #-0.5 fa1) (
+  %9-12
+  <fa reb'>8)['''
+new = '''fa,1~
+  \NOTEHSHIFT #-0.5 fa1~
+  %9-12
+  <fa reb'>8['''
+why = "第 7–9 小节低音 F2 延音，同上"
+
+[[edit]]
+old = '''\NOTEHSHIFT #-0.5 fa1(
+  %9-12
+  fa8)['''
+new = '''\NOTEHSHIFT #-0.5 fa1~
+  %9-12
+  fa8['''
+why = "第 8–9 小节左手 F3 延音，同上"
+
+[[edit]]
+old = '''\stemDown fa1(
+  %131-136
+  \NOTEHSHIFT #-0.5 fa1) (
+  fa2)'''
+new = '''\stemDown fa1~
+  %131-136
+  \NOTEHSHIFT #-0.5 fa1~
+  fa2'''
+why = "再现部第 130–132 小节低音 F2 延音"
+
+[[edit]]
+old = '''<fa, fa'>1( \set doubleSlurs = ##f
+  <fa reb' fa>8)['''
+new = '''<fa, fa'>1~ \set doubleSlurs = ##f
+  <fa reb' fa>8['''
+why = "第 137–138 小节低音 F2、F3 延音"
+
+[[edit]]
+old = '''<fa, do'>1(
+  \NOTEHSHIFT #-0.5 \set doubleSlurs = ##t <fa fa'>1) ( \set doubleSlurs = ##f
+  <fa reb' fa>8)['''
+new = '''<fa,~ do'>1
+  \NOTEHSHIFT #-0.5 \set doubleSlurs = ##t <fa fa'>1~ \set doubleSlurs = ##f
+  <fa reb' fa>8['''
+why = "第 241–243 小节低音 F2（及 F3）延音"
+
+[[edit]]
+old = '''do'2( do8) s8 s4'''
+new = '''do'2~ do8 s8 s4'''
+why = "第 6 小节低音 C3 延音"
+
+[[edit]]
+old = '''do2( do8) s8 s4'''
+new = '''do2~ do8 s8 s4'''
+why = "第 135 小节同第 6 小节"
+
+[[edit]]
+old = '''<reb mib~>4.('''
+new = '''<reb mib>4.~'''
+why = "第 29 小节和弦两个音都延音，来源只连了 E♭4"
+
+[[edit]]
+old = '''\STEMTR <reb mib>8)'''
+new = '''\STEMTR <reb mib>8'''
+why = "同上，去掉另一半连线记号"
+
+[[edit]]
+old = '''<sib' do>4.( <sib do>8)'''
+new = '''<sib' do>4.~ <sib do>8'''
+why = "第 158 小节和弦 B♭3、C4 延音，来源排成了连线"
+
+[[edit]]
+old = '''fa'8[( mib) mib-.( mib-.]  mib-.['''
+new = '''fab'8[( mib) mib-.( mib-.]  mib-.['''
+why = "第 44 小节左手第 1 个音应为降F3：印刷谱有降号，来源漏了"
+
+[[edit]]
+old = '''<dob mib>[ solb' <solb, fab'> solb']'''
+new = '''<dob mib>[ solb' <sib, fab'> solb']'''
+count = 2
+why = "第 76、91 小节最后一拍下声部应为降B3，来源作降G3"
+
+[[edit]]
+old = '''<sol' sib>4 <sol sib>8 do,8'''
+new = '''<sib' re>4 <sib re>8 do,8'''
+why = "第 157 小节左手和弦应为 B♭3、D4，来源作 G3、B♭3"
+
+[[edit]]
+old = '''mib16[ lab lab, do] mib[ lab lab, do] mib[ lab lab, do] mib[ lab lab, do]'''
+new = '''mib16[ lab lab, do] mib[ lab lab, do] fa[ lab lab, do] fa[ lab lab, do]'''
+why = "第 108 小节后半应为 F4，来源整小节作 E♭4"
+
+[[edit]]
+old = '''reb16[ lab fa lab] reb[ fa fa, lab] reb[ fa fa, lab] reb[ fa fa, sib]'''
+new = '''reb16[ lab fa lab] reb[ fa fa, lab] reb[ fa fa, sib] reb[ fa fa, sib]'''
+why = "第 206 小节第 3 拍末音应为 B♭4，来源作 A♭4"
+
+[[edit]]
+old = '''mib8 sol4( lab8) <sib reb mib>8^.'''
+new = '''mib8 sol4( lab8) sib8^.'''
+why = "第 29 小节第 3 拍的 D♭4、E♭4 是上一和弦的延音，另一声部又写了一遍"
+
+[[tempo]]
+measure = 1
+quarter = 108
