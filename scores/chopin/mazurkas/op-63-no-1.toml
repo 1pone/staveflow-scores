@@ -1,0 +1,28 @@
+title = "Mazurka in B major, Op. 63 No. 1"
+title_zh = "B大调玛祖卡 Op. 63 No. 1"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/063-1-BR-001.krn"
+edition = "Brandus, Paris（法国版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入及其扫描页核对，它们只用来核对",
+    "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 65–67 小节",
+]
+changes = [
+    "第 66 小节原文“2.f#\\N_<”改为“2.f#\\N]<”：跨行的延音线",
+    "第 67 小节原文“8f#>N]L 8F#”改为“8F#>NL”：跨行的延音线",
+    "第 73 小节第 73 小节第 2 拍低音只有升 F2：德国初版和 Mikuli 版没有高八度的重复",
+    "第 86 小节第 86 小节第 1 拍的十六分音符是升 G4，不带倚音：德国初版和 Mikuli 版是升 G",
+    "第 86 小节原文“.	8qg#	.”改为“!	!	!”：配合上一条",
+    "第 93 小节第 93–94 小节左手的 B3 是连音线：德国初版和 Mikuli 版连到第 94 小节",
+    "第 94 小节原文“2B	”改为“2B]	”：配合上一条",
+    "第 102 小节倒数第二个和弦右手是 B4、升 D5、B5：法国版录入高了一个八度；德国初版和 Mikuli 版一致",
+    "速度：来源只有 Vivace，按常见演奏取 ♩=160",
+    "第 65–67 小节的长音升 F4 只保持到第 66 小节末（原谱跨到另一行谱表上多连半拍，程序接不上）",
+]
+issues = []

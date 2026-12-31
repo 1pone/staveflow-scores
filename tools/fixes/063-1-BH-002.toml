@@ -1,0 +1,25 @@
+out = "mazurkas/op-63-no-2"
+title = "Mazurka in F minor, Op. 63 No. 2"
+title_zh = "f小调玛祖卡 Op. 63 No. 2"
+level = 3
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+tempo = { 1 = 100 }
+changes = ["速度：来源只有 Lento，按常见演奏取 ♩=100"]
+fix = [
+  { bar = 14, hand = "RH", at = 1.5, note = "F4", to = "G4", why = "法国版和 Mikuli 版是 G" },
+  { line = 201, find = "4c]", replace = "4.c]", note = "第 23 小节下声部是附点四分音符 C4、八分音符 B3、四分音符 G3", why = "@a" },
+  { line = 202, find = "8Bn", replace = ".", why = "@a" },
+  { line = 203, find = "8An", replace = "8Bn", why = "@a" },
+  { bar = 38, hand = "LH", at = 1, add = "G3", dur = 1, why = "@g" },
+  { bar = 38, hand = "LH", at = 2, add = "G3", dur = 1, why = "@g" },
+]
+checks = [
+  "和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+  "全曲没有反复记号",
+  "用 Staveflow 渲染看过第 22–23 小节",
+]
+
+[why]
+a = "法国版和 Mikuli 版都没有这个 A3"
+g = "法国版和 Mikuli 版这两拍左手和弦里有 G3"

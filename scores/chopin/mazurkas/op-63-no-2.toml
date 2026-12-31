@@ -1,0 +1,22 @@
+title = "Mazurka in F minor, Op. 63 No. 2"
+title_zh = "f小调玛祖卡 Op. 63 No. 2"
+aliases = []
+level = 3
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/063-1-BH-002.krn"
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",
+    "全曲没有反复记号",
+    "用 Staveflow 渲染看过第 22–23 小节",
+]
+changes = [
+    "第 14 小节右手 @1.5 F4 改为 G4：法国版和 Mikuli 版是 G",
+    "第 23 小节第 23 小节下声部是附点四分音符 C4、八分音符 B3、四分音符 G3；原文“8Bn”改为“.”；原文“8An”改为“8Bn”：法国版和 Mikuli 版都没有这个 A3",
+    "第 38 小节左手 @1 补上 G3（1 拍）；左手 @2 补上 G3（1 拍）：法国版和 Mikuli 版这两拍左手和弦里有 G3",
+    "速度：来源只有 Lento，按常见演奏取 ♩=100",
+]
+issues = []
