@@ -1,0 +1,17 @@
+out = "preludes/op-28-no-10"
+title = "Prelude in C-sharp minor, Op. 28 No. 10"
+title_zh = "升c小调前奏曲 Op. 28 No. 10"
+level = 4
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 3, hand = "RH", at = 0, note = "G#3", tie = true, why = "漏连线：三份现代版都不在第 4 小节重弹" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 18 小节 @0.75 右手 F#3：法国初版、Mutopia 和 MIDI 是 F#3，德国初版和 Snortum 版是 G#3，照法国初版",
+  "各小节颤音的写法不同（Staveflow 只显示不展开），照初版",
+  "用 Staveflow 渲染看过开头、第 6–8 小节附近",
+]
