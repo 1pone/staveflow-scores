@@ -1,0 +1,84 @@
+out = "other-works/barcarolle-op-60"
+title = "Barcarolle in F-sharp major, Op. 60"
+title_zh = "升F大调船歌 Op. 60"
+aliases = ["Barcarolle", "船歌"]
+level = 5
+edition = "Breitkopf & Härtel, Leipzig（德国初版）"
+status = "checked"
+checks = [
+  "和法国初版（Brandus）的录入、Knute Snortum 的 LilyPond 版、ASAP 数据集的 MusicXML 逐音比较，三者一致而德国初版不同的地方按三者改",
+  "转换前音数与来源逐音一致；渲染看过改动较多的段落",
+]
+issues = []
+tempo = { 1 = 90, 35 = 96, 72 = 90, 93 = 99 }
+changes = [
+  "速度：来源只有 Allegretto、poco più mosso 等文字，数值按常见演奏取近似值；ritenuto 不另外表示",
+  "和现代版不同而照两种初版保留：两种初版一致的延音、重弹和装饰音写法（如第 17、19、42、46、51、55、97、98 小节）",
+]
+fix = [
+  { line = 723, find = ".\t[<8qee#X 8qg#/\t.\t.", replace = ".\t<8qee#X 8qg#/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 724, find = "(8CC#L\t(>4.bb^< 4.ee#]\t.\t.", replace = "(8CC#L\t(>4.bb^< 4.ee#\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 729, find = ".\t[<8qeen 8qg#/\t.\t.", replace = ".\t<8qeen 8qg#/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 731, find = "(8CC##XL\t4.bb^< 4.ee]\t.\t.", replace = "(8CC##XL\t4.bb^< 4.ee\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 735, find = ".\t[<8qdd# 8qg#/\t.\t>", replace = ".\t<8qdd# 8qg#/\t.\t>", note = "倚音和主音不连", why = "@g" },
+  { line = 737, find = "(8DD#L<\t8bbL 8dd#]\t.\t.", replace = "(8DD#L<\t8bbL 8dd#\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 745, find = ".\t8qbb [>8qdd#/\t.\t.", replace = ".\t8qbb >8qdd#/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 746, find = "8D#\t8aa# 8dd#] 8cc#\t.\t.", replace = "8D#\t8aa# 8dd# 8cc#\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 801, find = ".\t(<[8qcc# 8qb/\t.\t.\t.", replace = ".\t(<8qcc# 8qb/\t.\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 802, find = "(<8FF#L 8FFF#\t4.ff# 4.cc#] 4.a# 4.f#))\t.\t.\t[ f", replace = "(<8FF#L 8FFF#\t4.ff# 4.cc# 4.a# 4.f#))\t.\t.\t[ f", note = "倚音和主音不连", why = "@g" },
+  { line = 1533, find = ".\t[>16qqee/JJ\t.\t.", replace = ".\t>16qqee/JJ\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 1534, find = "8EL\t([4.eee [4.ccc# [4.ee])\t.\t.", replace = "8EL\t([4.eee [4.ccc# [4.ee)\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 1993, find = ".\t8qbb [>8qdd#/\t.\t.", replace = ".\t8qbb >8qdd#/\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { line = 1994, find = "8c# 8F##X 8D#\t8aa# 8dd#] 8cc#\t.\t.", replace = "8c# 8F##X 8D#\t8aa# 8dd# 8cc#\t.\t.", note = "倚音和主音不连", why = "@g" },
+  { bar = 8, hand = "RH", at = 4.5, add = "A#5", grace = true, why = "@m" },
+  { bar = 19, hand = "LH", at = 1, note = "F#3", tie = true, why = "@t" },
+  { bar = 31, hand = "RH", at = 1.5, note = "D#5", tie = false, why = "@r" },
+  { bar = 31, hand = "RH", at = 5.5, add = "G#4", dur = 0.5, why = "@m" },
+  { bar = 37, hand = "RH", at = 1, note = "E#4", to = "E4", why = "@m" },
+  { bar = 37, hand = "RH", at = 2, note = "E#4", to = "E4", why = "@m" },
+  { bar = 37, hand = "RH", at = 3, note = "E#4", to = "E4", why = "@m" },
+  { bar = 39, hand = "RH", at = 0, note = "A4", tie = true, why = "@t" },
+  { bar = 45, hand = "RH", at = 4.5, note = "B4", tie = true, why = "@t" },
+  { bar = 45, hand = "RH", at = 0, note = "A4", to = "A#4", grace = true, why = "@m" },
+  { bar = 46, hand = "LH", at = 0, add = "F#2", dur = 0.5, why = "@m" },
+  { bar = 50, hand = "RH", at = 3.5, note = "D4", to = "D#4", why = "@m" },
+  { bar = 54, hand = "RH", at = 0.9375, note = "B#4", to = "G#4", why = "@m" },
+  { bar = 59, hand = "LH", at = 3.5, note = "E3", to = "E#3", why = "@m" },
+  { bar = 59, hand = "LH", at = 5.5, note = "C#3", to = "", why = "@m" },
+  { bar = 59, hand = "LH", at = 4.5, add = "F#2", dur = 1, why = "@m" },
+  { bar = 66, hand = "RH", at = 4.5, note = "E4", tie = true, why = "@t" },
+  { bar = 66, hand = "RH", at = 4.5, note = "E5", tie = true, why = "@t" },
+  { bar = 75, hand = "RH", at = 0, note = "F4", tie = true, why = "@t" },
+  { bar = 76, hand = "LH", at = 0, note = "C#2", to = "D2", why = "@m" },
+  { bar = 76, hand = "LH", at = 0, note = "C#3", to = "D3", why = "@m" },
+  { bar = 76, hand = "LH", at = 5.5, note = "D3", to = "D#3", why = "@m" },
+  { bar = 78, hand = "RH", at = 0, note = "G#3", to = "E#3", why = "@m" },
+  { bar = 78, hand = "RH", at = 4.8, note = "F##5", to = "F#5", why = "@m" },
+  { bar = 78, hand = "LH", at = 1.2857, note = "E3", to = "E#3", why = "@m" },
+  { bar = 83, hand = "LH", at = 2, add = "C#4", dur = 0.5, why = "@m" },
+  { bar = 84, hand = "RH", at = 0, note = "A#4", tie = true, why = "@t" },
+  { bar = 84, hand = "RH", at = 0, note = "C#5", tie = true, why = "@t" },
+  { bar = 86, hand = "RH", at = 1.5, note = "F#4", tie = true, why = "@t" },
+  { bar = 86, hand = "RH", at = 1.5, note = "D#5", tie = true, why = "@t" },
+  { bar = 86, hand = "RH", at = 1.5, note = "F#5", tie = true, why = "@t" },
+  { bar = 92, hand = "LH", at = 3.5, add = "A#4", dur = 0.5, why = "@m" },
+  { bar = 98, hand = "RH", at = 2.5, note = "F#5", tie = true, why = "@t" },
+  { bar = 98, hand = "RH", at = 2.5, note = "F#6", tie = true, why = "@t" },
+  { bar = 100, hand = "RH", at = 4.5, note = "C#5", tie = true, why = "@t" },
+  { bar = 100, hand = "RH", at = 4.5, note = "F##5", tie = true, why = "@t" },
+  { bar = 100, hand = "RH", at = 4.5, note = "C#6", tie = true, why = "@t" },
+  { bar = 102, hand = "LH", at = 5, note = "B#3", to = "B3", why = "@m" },
+  { bar = 102, hand = "LH", at = 5, note = "G#4", to = "A#4", why = "@m" },
+  { bar = 104, hand = "RH", at = 4.5, add = "F#4", dur = 1.5, why = "@m" },
+  { bar = 105, hand = "RH", at = 5, note = "A#3", to = "A3", why = "@m" },
+  { bar = 109, hand = "LH", at = 1.5, note = "A#3", to = "B3", why = "@m" },
+  { bar = 110, hand = "RH", at = 2.25, note = "E5", to = "E#5", why = "@m" },
+  { bar = 85, hand = "LH", at = 1, note = "E#2", to = "G#2", why = "两份现代版都是 G#，和本小节第 4 拍起的同一音型一致" },
+  { bar = 85, hand = "LH", at = 1, note = "E#3", to = "G#3", why = "两份现代版都是 G#，和本小节第 4 拍起的同一音型一致" },
+]
+
+[why]
+g = "德国初版把倚音和主音用弧线连着，应用里倚音不能延续"
+t = "其他三个版本都连，德国初版漏了延音线"
+r = "其他三个版本都在第三拍重弹 D#5"
+m = "法国初版和两份现代版一致"
