@@ -1,0 +1,29 @@
+title = "The Seasons, Op. 37a No. 1: January (At the Fireside)"
+title_zh = "四季 一月《炉边》Op. 37a No. 1"
+aliases = ["January", "At the Fireside", "By the Fireside", "The Seasons January", "一月", "炉边", "在壁炉旁", "四季 一月"]
+level = 4
+license = "CC0 1.0"
+credit = "Till Rettig, Mutopia Project (Mutopia-2007/11/26-1171)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O37/Tschaikowsky-op37.1/Tschaikowsky-op37.1.ly"
+edition = "来源依据 Rob. Forberg（莱比锡）版；本谱对照该版扫描件通读"
+status = "draft"
+checks = [
+    "和 DCMLab tchaikovsky_seasons 的独立音符表（NC，只用来比较）逐小节比较起音和音高，差异看印刷谱定",
+    "对照 Forberg 版扫描件（巴伐利亚国立图书馆 bsb11794603）逐小节通读了全部小节的音和延音线",
+    "修正后的版本和原转换逐小节比较：只有下面列出的改动",
+    "演奏顺序 1–102，没有反复",
+]
+changes = [
+    "左手跨小节的 E3 补上延音线（第 1–2、5–6、22–23、26–27、62–63、66–67、82–83、86–87 小节）",
+    "第 39 小节右手和弦 D4 改为 Db4（降号在同小节内延续）",
+    "第 41 小节左手琶音 Fb4 改为 Eb4",
+    "第 53、55、57、58 小节左手琶音里的 G3 改为 F#3（共 7 处）",
+    "再现部删掉一个重复的 f 小节（原第 79 小节；该处印刷谱只有一个）",
+    "第 94 小节右手两个八分 A3+C#4 补延音线",
+    "第 97 小节左手和弦 C3+F3 改为 F3+C4",
+    "速度取四分音符 = 80，Meno mosso 处 66，Tempo I 回到 80（印刷谱无节拍器数字）",
+]
+issues = [
+    "小节结构各版不一，只核对了 Forberg 版一种印刷谱。呈示部第 17、18 小节是两个相同的 f 小节（Forberg 版正好跨页，DCMLab 录入只有一个，可能是刻版重复），照印刷谱保留",
+    "第 47–52 小节：DCMLab 录入在这一段比本谱和 Forberg 版多两小节（和中段第一次陈述的 8 小节对称），照 Forberg 版保留",
+]

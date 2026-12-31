@@ -1,0 +1,130 @@
+# 同一段文字出现多次，用 tools/ly-fixes/patch.py 生成
+source = "ftp/TchaikovskyPI/O37/Tschaikowsky-op37.1/Tschaikowsky-op37.1.ly"
+out = "scores/tchaikovsky/seasons/op-37a-no-01.mxl"
+title = "The Seasons, Op. 37a No. 1: January (At the Fireside)"
+composer = "Pyotr Ilyich Tchaikovsky"
+rights = "Typeset by Till Rettig for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = 'e2\(\n(\s*)e4\) e2'
+new = 'e2~\n\1e4 e2'
+count = 5
+regex = true
+why = "左手 E3 跨小节是延音线，来源漏了"
+
+# 再现部（原编号第 79 小节）印刷谱只有一个 f 小节，呈示部印了两个：给第二个打标签，再现部里去掉
+[[edit]]
+old = '''  %Seite 4
+  d16( f e8) d16( f e8) c4
+'''
+new = '''  %Seite 4
+  \tag #'zwei { d16( f e8) d16( f e8) c4 }
+'''
+why = "再现部少一个 f 小节：右手上声部"
+
+[[edit]]
+old = '''  %Seite 2
+  as( <c g>) as( <c g>) <dis, fis>( <e g!>)
+'''
+new = '''  %Seite 2
+  \tag #'zwei { as( <c g>) as( <c g>) <dis, fis>( <e g!>) }
+'''
+why = "同上，右手下声部"
+
+[[edit]]
+old = '''  %Seite 4
+  <<
+    {
+      c2 s4
+    }\\{'''
+new = '''  %Seite 4
+  \tag #'zwei <<
+    {
+      c2 s4
+    }\\{'''
+why = "同上，左手"
+
+[[edit]]
+old = '''  %Seite 4
+  s
+  s\mf
+'''
+new = '''  %Seite 4
+  \tag #'zwei s
+  s\mf
+'''
+why = "同上，力度行"
+
+[[edit]]
+old = '''\upperab \uppera  \upperd'''
+new = '''\upperab \removeWithTag #'zwei \uppera  \upperd'''
+why = "再现部去掉打标签的小节"
+
+[[edit]]
+old = '''\middleab \middlea \middled'''
+new = '''\middleab \removeWithTag #'zwei \middlea \middled'''
+why = "同上"
+
+[[edit]]
+old = '''\lowerab \lowera  \lowerd'''
+new = '''\lowerab \removeWithTag #'zwei \lowera  \lowerd'''
+why = "同上"
+
+[[edit]]
+old = '''\dynamica \dynamicc'''
+new = '''\removeWithTag #'zwei \dynamica \dynamicc'''
+why = "同上"
+
+[[edit]]
+old = '''s4 r <d es>'''
+new = '''s4 r <des es>'''
+why = "右手和弦应为 Db4+Eb4（同小节的降号延续），来源写成还原 D"
+
+[[edit]]
+old = '''r es,,\( g fes' \u g c\)'''
+new = '''r es,,\( g es' \u g c\)'''
+why = "琶音应为 Eb4，来源写成 Fb4"
+
+[[edit]]
+old = '''r16 b\( g' dis' \u fis b\)'''
+new = '''r16 b\( fis' dis' \u fis b\)'''
+why = "左手应为 F#3，来源写成 G3"
+
+[[edit]]
+old = '''r16 b,,\( g' dis' \u fis b\)'''
+new = '''r16 b,,\( fis' dis' \u fis b\)'''
+count = 2
+why = "同上"
+
+[[edit]]
+old = '''r16 b,,\( g' b \u dis fis\)'''
+new = '''r16 b,,\( fis' b \u dis fis\)'''
+count = 3
+why = "同上"
+
+[[edit]]
+old = '''r16 b,[\( g' b \u cisis dis]\)'''
+new = '''r16 b,[\( fis' b \u cisis dis]\)'''
+why = "同上"
+
+[[edit]]
+old = '''r8 r <cis a>[ <a cis>]'''
+new = '''r8 r <cis a>~[ <a cis>]'''
+why = "右手两个八分 A3+C#4 之间是延音线"
+
+[[edit]]
+old = '''\stemDown <f, c>2.->'''
+new = '''\stemDown <f, c'>2.->'''
+why = "左手和弦应为 F3+C4，来源写成 C3+F3"
+
+[[tempo]]
+measure = 1
+quarter = 80
+
+[[tempo]]
+measure = 30
+quarter = 66
+
+[[tempo]]
+measure = 62
+quarter = 80
