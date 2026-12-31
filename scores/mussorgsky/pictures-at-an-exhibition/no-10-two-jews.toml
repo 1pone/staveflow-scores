@@ -1,0 +1,24 @@
+title = "Pictures at an Exhibition: Samuel Goldenberg and Schmuÿle"
+title_zh = "图画展览会：两个犹太人（一富一穷）"
+aliases = ["Samuel Goldenberg und Schmuyle", "Two Polish Jews", "两个犹太人", "Два еврея, богатый и бедный", "图画展览会", "Pictures at an Exhibition", "Картинки с выставки"]
+level = 4
+license = "CC BY-SA 4.0"
+credit = "Knute Snortum, Mutopia Project (Mutopia-2016/12/31-475)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly"
+edition = "Pavel Lamm 版（来源所写）"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高全部一致",
+    "和独立 MIDI（drengskapur/midi-classical-music mussorgski-the_complete_piano_version_of_pictures_at_an_exhibition）比较：第 1–18 小节按起音顺序对音名，只有个别装饰音和长音记法不同（第 9、11 小节的倚音它记 A♭，初版和来源是 B𝄫♭ 体系的 A𝄫）；第 19–29 小节它在重音处另加了装饰邻音（初版没有），此外没有别的差异；它支持第 7、28、29 小节修正后的音",
+    "和 Bessel 1886 年初版（里姆斯基-科萨科夫校订，Wikimedia Commons 扫描件）逐小节通读了全曲的音：第 7、28、29 小节来源笔误，已改；其余一致（初版用反复记号的两处，来源写开了）",
+    "用 Staveflow 渲染看过第 5–6 小节",
+]
+changes = [
+    "第 7 小节最后一个音（两手）A♭ 改为还原 A（同一小节前面的还原号仍有效）",
+    "第 28 小节末的三连音和第 29 小节和弦的左手整体降低八度（C2–C3、D♭2–D♭3、B♭1–B♭2）",
+    "踏板：按来源 MIDI 版的位置放开（排版版一直踩着）",
+    "速度：第 1 小节四分音符 = 48，Andantino 54，Andante grave 46，con dolore 40",
+]
+issues = [
+    "第 9–16 小节三连音下面的和弦，来源排在下行谱表（初版排在上行），照来源",
+]

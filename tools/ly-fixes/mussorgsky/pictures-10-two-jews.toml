@@ -1,0 +1,47 @@
+# 用 tools/ly-fixes/patch.py 转（同一段文字出现不止一次）
+source = "ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly"
+score = 1
+out = "scores/mussorgsky/pictures-at-an-exhibition/no-10-two-jews.mxl"
+title = "Pictures at an Exhibition: Samuel Goldenberg and Schmuÿle"
+composer = "Modest Mussorgsky"
+rights = "Typeset by Knute Snortum for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 48
+[[tempo]]
+measure = 9
+quarter = 54
+[[tempo]]
+measure = 19
+quarter = 46
+[[tempo]]
+measure = 26
+quarter = 40
+[[tempo]]
+measure = 28
+quarter = 46
+
+[[edit]]
+old = "\\appoggiatura { c32 df } \\tuplet 3/2 { c64 ( bf af ) ] }"
+new = "\\appoggiatura { c32 df } \\tuplet 3/2 { c64 ( bf a ) ] }"
+count = 2
+why = "第 7 小节最后一个音（两手）：同一小节前面印了还原 A，初版这里不再印记号，应是还原 A；独立 MIDI 也是"
+
+[[edit]]
+old = "r8. \\tuplet 3/2 { e'32 ( f e ) } df4 ~ df8 r r \\tuplet 3/2 { <c c'>16"
+new = "r8. \\tuplet 3/2 { e'32 ( f e ) } df4 ~ df8 r r \\tuplet 3/2 { <c, c'>16"
+why = "第 28、29 小节左手三连音和最后的和弦：初版和独立 MIDI 是 C2–C3、D♭2–D♭3、B♭1–B♭2，来源整组高了八度"
+
+[[edit]]
+old = """\\tag #'layout { r }
+  \\tag #'midi { r \\sustainOff }"""
+new = "r \\sustainOff"
+count = 3
+why = "踏板：来源只在 MIDI 版里放开，排版版一直踩着"
+
+[[edit]]
+old = """\\tag #'layout { s }
+  \\tag #'midi { s \\sustainOff }"""
+new = "s \\sustainOff"
+why = "踏板：同上"
