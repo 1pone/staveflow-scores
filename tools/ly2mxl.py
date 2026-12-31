@@ -285,8 +285,8 @@ def measures(sc):
     cuts, rep = set(), collections.defaultdict(dict)
     for t, g in ((F(t), g) for t, g in sc.rec["bar"]):
         if ":" in g:
-            left = bool(re.search(r":[|.\[;S]*[|.]|^:", g)) if g not in (".|:", "|:", "[|:", "|.:", "S.|:") else False
-            right = bool(re.search(r"[|.]:$|^:\.\.:$|^:\|\|:$|:$", g))
+            base = g.split("-")[0]  # ".|:-|"：连字符后面是换行时的画法
+            left, right = base.startswith(":"), base.endswith(":")
             if left:
                 rep[t]["end"] = rep[t].get("end", 2)
             if right:
@@ -628,7 +628,8 @@ def build(sc, cfg):
             warn.append(f"房子的编号看不懂：{x!r}（{pos(a)}）")
             continue
         nxt = vs[k + 1][0] if k + 1 < len(vs) else sc.end
-        back = [t for t in rep if "end" in rep[t] and b < t <= nxt and nxt == t]  # 括线画短了，房子其实到反复记号为止
+        back = [t for t in rep if "end" in rep[t] and b < t == nxt  # 括线画短了，房子其实到反复记号为止
+                and not any("start" in rep[u] and b <= u < t for u in rep)]  # 后面另起一段反复的不算
         b = max([b] + back)
         i, j = at_measure(a), min(bisect.bisect_left(ts, b), len(ts)) - 1
         left[i] += f'<ending number="{",".join(nums)}" type="start"/>'
@@ -652,11 +653,16 @@ def build(sc, cfg):
     if "jump" in cfg:
         jumps = [(place(e), e["kind"], "配置") for e in cfg["jump"]]
     done = set()
+    special = {F(t) for t, g in sc.rec["bar"] if g not in ("|", "", "'", ",", "!", ";", "-span|")} | set(rep) | {sc.end}  # 段落线
     for t, k, why in jumps:
         # 结束类的写在小节线上时属于前一小节
         i = at_measure(t) if t < sc.end else len(ts) - 1
         if k in ("fine", "dacapo", "dalsegno", "tocoda") and t in ts and i > 0 and why != "配置":
-            i -= 1
+            # 写在一小节的第一个音上：这小节末尾才是段落线的，算这一小节的；否则算前一小节末尾的
+            if t in special or ends[i] not in special:
+                if ends[i] in special:
+                    why += f"，也可能属于 {names[i]} 小节，要核对"
+                i -= 1
         if (i, k) in done:
             continue
         done.add((i, k))
