@@ -1,0 +1,33 @@
+out = "preludes/op-28-no-23"
+title = "Prelude in F major, Op. 28 No. 23"
+title_zh = "F大调前奏曲 Op. 28 No. 23"
+level = 4
+edition = "Breitkopf & Härtel, Leipzig 1839（德国初版）"
+status = "checked"
+changes = []
+fix = [
+  { line = 55, find = "16qqBB/LL", replace = "16qqBB/", note = "左手倚音 B2 单独成组", why = "@g" },
+  { line = 56, find = "[<16qqC/JJ", replace = ".", note = "左手 @2 去掉倚音 C3", why = "@g" },
+  { line = 57, find = "2C]", replace = "2C", note = "左手 @2 的长音 C3 照常弹", why = "@g" },
+  { line = 140, find = "16qqF#/LL", replace = "16qqF#/", note = "左手倚音 F#3 单独成组", why = "@g" },
+  { line = 141, find = "[<16qqG/JJ", replace = ".", note = "左手 @2 去掉倚音 G3", why = "@g" },
+  { line = 142, find = "2G]", replace = "2G", note = "左手 @2 的长音 G3 照常弹", why = "@g" },
+  { line = 234, find = "/LL", replace = "/", note = "左手倚音 B3 单独成组", why = "@g" },
+  { line = 235, find = "16qqc/JJ", replace = ".", note = "左手 @2 去掉倚音 C4", why = "@g" },
+  { line = 426, find = "/LL", replace = "/", note = "左手倚音 B3 单独成组", why = "@g" },
+  { line = 427, find = "16qqc/JJ", replace = ".", note = "左手 @2 去掉倚音 C4", why = "@g" },
+  { line = 336, find = "16bgb", replace = "16bbb", note = "右手 @3.5 补上 B6", why = "录入笔误；三份现代版都是 B6" },
+  { line = 384, find = "16gaLL", replace = "16ggLL", note = "右手 @3 补上 G5", why = "录入笔误；三份现代版都是 G5" },
+  { line = 399, find = "16ccdLL", replace = "16cccLL", note = "右手 @1 补上 C6", why = "录入笔误；三份现代版都是 C6" },
+  { line = 406, find = "16ddfJJ", replace = "16dddJJ", note = "右手 @2.75 补上 D6", why = "录入笔误；三份现代版都是 D6" },
+  { line = 424, find = "16fcff", replace = "16ffff", note = "右手 @1.5 补上 F7", why = "录入笔误；三份现代版都是 F7" },
+  { bar = 16, hand = "LH", at = 0, add = "F5", dur = 1, why = "漏音（录入成隐藏的休止）：法国初版和三份现代版都有" },
+]
+checks = [
+  "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "用 tools/check.py --twins 看过曲内相近小节",
+  "用 Staveflow 渲染看过开头、第 15–17 小节",
+]
+[why]
+g = "颤音前的倚音和它后面的长音是同一个键、用连线相连，只该响一次（两份现代版如此）；Staveflow 不接倚音的延音线"

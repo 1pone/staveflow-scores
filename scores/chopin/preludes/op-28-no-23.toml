@@ -1,0 +1,29 @@
+title = "Prelude in F major, Op. 28 No. 23"
+title_zh = "F大调前奏曲 Op. 28 No. 23"
+aliases = []
+level = 4
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028-1-BH-023.krn"
+edition = "Breitkopf & Härtel, Leipzig 1839（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "用 tools/check.py --twins 看过曲内相近小节",
+    "用 Staveflow 渲染看过开头、第 15–17 小节",
+]
+changes = [
+    "第 2 小节左手倚音 B2 单独成组；左手 @2 去掉倚音 C3；左手 @2 的长音 C3 照常弹：颤音前的倚音和它后面的长音是同一个键、用连线相连，只该响一次（两份现代版如此）；Staveflow 不接倚音的延音线",
+    "第 6 小节左手倚音 F#3 单独成组；左手 @2 去掉倚音 G3；左手 @2 的长音 G3 照常弹：颤音前的倚音和它后面的长音是同一个键、用连线相连，只该响一次（两份现代版如此）；Staveflow 不接倚音的延音线",
+    "第 10 小节左手倚音 B3 单独成组；左手 @2 去掉倚音 C4：颤音前的倚音和它后面的长音是同一个键、用连线相连，只该响一次（两份现代版如此）；Staveflow 不接倚音的延音线",
+    "第 14 小节右手 @3.5 补上 B6：录入笔误；三份现代版都是 B6",
+    "第 16 小节右手 @3 补上 G5：录入笔误；三份现代版都是 G5",
+    "第 16 小节左手 @0 补上 F5（1 拍）：漏音（录入成隐藏的休止）：法国初版和三份现代版都有",
+    "第 17 小节右手 @1 补上 C6：录入笔误；三份现代版都是 C6",
+    "第 17 小节右手 @2.75 补上 D6：录入笔误；三份现代版都是 D6",
+    "第 18 小节左手倚音 B3 单独成组；左手 @2 去掉倚音 C4：颤音前的倚音和它后面的长音是同一个键、用连线相连，只该响一次（两份现代版如此）；Staveflow 不接倚音的延音线",
+    "第 18 小节右手 @1.5 补上 F7：录入笔误；三份现代版都是 F7",
+]
+issues = []

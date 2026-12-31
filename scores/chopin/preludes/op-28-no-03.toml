@@ -1,0 +1,21 @@
+title = "Prelude in G major, Op. 28 No. 3"
+title_zh = "G大调前奏曲 Op. 28 No. 3"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028-1-BH-003.krn"
+edition = "Breitkopf & Härtel, Leipzig 1839（德国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和法国初版（Catelin）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "第 22–23 小节的和弦两种初版都重弹，两份现代版用延音线连着，照初版",
+    "用 tools/check.py --twins 看过曲内相近小节",
+    "用 Staveflow 渲染看过开头、第 22–23 小节",
+]
+changes = [
+    "第 33 小节末小节的和弦由二分音符改为全音符：法国初版和两份现代版都占满这一小节",
+]
+issues = []
