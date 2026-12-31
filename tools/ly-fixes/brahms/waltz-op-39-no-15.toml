@@ -4,6 +4,47 @@ title = "Waltz in A-flat major, Op. 39 No. 15"
 composer = "Johannes Brahms"
 rights = "Typeset by Brian D. Rude for the Mutopia Project. CC0 1.0"
 
+[[edit]]
+old = '''  %3t
+  <<{des' ees16 des c4 bes}'''
+new = '''  %3t
+  <<{des'4 \grace { ees16( des } c4) bes}'''
+why = "第 3 小节 E♭–D♭ 是第二拍前的两个小音符，来源写成了占时值的十六分音符"
+
+[[edit]]
+old = '''  %11t
+  <<{des' ees16 des c4 bes}'''
+new = '''  %11t
+  <<{des'4 \grace { ees16( des } c4) bes}'''
+why = "第 11 小节 E♭–D♭ 是第二拍前的两个小音符，来源写成了占时值的十六分音符"
+
+[[edit]]
+old = '''  %25t
+  <<{des' ees16 des c4 bes}'''
+new = '''  %25t
+  <<{des'4 \grace { ees16( des } c4) bes}'''
+why = "第 25 小节 E♭–D♭ 是第二拍前的两个小音符，来源写成了占时值的十六分音符"
+
+[[edit]]
+old = '''  %39t
+  <<{des'8 ees16 des c4 bes}'''
+new = '''  %39t
+  <<{des'4 \grace { ees16( des } c4) bes}'''
+why = "第 39 小节 E♭–D♭ 是第二拍前的两个小音符，来源写成了占时值的十六分音符"
+
 [[tempo]]
 measure = 1
 quarter = 100
+
+[[dynamic]]
+measure = 1
+value = "p"      # p dolce
+
+[[dynamic]]
+measure = 23
+value = "p"
+
+[[dynamic]]
+measure = 30
+at = 1.5
+value = "p"

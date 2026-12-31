@@ -9,10 +9,13 @@ edition = "Ed. R. Joseffy"
 status = "checked"
 checks = [
     "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
-    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 5、6、13、14、27、28 小节第三拍的内声部 C4 对方没有，保留本谱；没有对到印刷谱",
-    "用 Staveflow 渲染看过一处",
+    "和独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：只有第 5、6、13、14、27、28 小节第三拍的内声部 C4 对方没有，印刷谱有",
+    "和印刷谱（Gebethner & Wolff，版号 G 5363 W，约 1908 年后，波兰国家图书馆扫描件，降 A 大调原版）44 小节逐小节对过：音高、延音线全部一致",
+    "用 Staveflow 渲染看过改动的小节",
 ]
 changes = [
     "速度取四分音符 = 100",
+    "第 3、11、25、39 小节的 E♭–D♭ 改写成小音符（来源写成占时值的十六分音符）",
+    "补力度：第 1、23、30 小节 p（来源没有任何力度记号）",
 ]
 issues = []
