@@ -1,0 +1,9 @@
+source = "ftp/RachmaninoffS/O3/rach-prelude-op3-no2/rach-prelude-op3-no2.ly"
+out = "scores/rachmaninoff/preludes/op-3-no-2.mxl"
+title = "Prelude in C-sharp minor, Op. 3 No. 2"
+composer = "Sergei Rachmaninoff"
+rights = "Typeset by Petro Kostandy for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 52

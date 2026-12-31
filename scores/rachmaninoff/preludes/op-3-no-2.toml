@@ -1,0 +1,21 @@
+title = "Prelude in C-sharp minor, Op. 3 No. 2"
+title_zh = "前奏曲 升c小调 Op. 3 No. 2"
+aliases = ["Prelude in C-sharp minor", "The Bells of Moscow", "钟声", "拉赫玛尼诺夫前奏曲"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Petro Kostandy, Mutopia Project (Mutopia-2015/07/09-2033)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O3/rach-prelude-op3-no2/rach-prelude-op3-no2.ly"
+edition = "Bosworth & Co. 1896; Universal Edition 1910"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "只和一份独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：大体一致，仍有不同（见 issues）",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 52",
+]
+issues = [
+    "和独立 MIDI 不同、没法判定、未改的地方：第 4、5、48 小节几个低音和内声部音，第 10–12、24、45–47、51–53、59 小节个别音",
+    "只有一份独立资料，没有对到印刷谱",
+]

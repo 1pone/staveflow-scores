@@ -1,0 +1,20 @@
+title = "Song without Words in E major, Op. 19 No. 1"
+title_zh = "无词歌 E大调 Op. 19 No. 1"
+aliases = ["Song without Words Op. 19 No. 1", "Lieder ohne Worte", "甜蜜的回忆", "无词歌"]
+level = 4
+license = "CC0 1.0"
+credit = "Nora Widdecke, Mutopia Project (None)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Op19-No1/Lieder-ohne-Worte-Op19-No1.ly"
+edition = "Felix Mendelssohn Bartholdy's Werke, Serie 11, Band 4, ed. Julius Rietz, Leipzig: Breitkopf & Härtel, 1874-82 (Plate M.B. 75)"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 80",
+]
+issues = [
+    "未经独立资料校对",
+]

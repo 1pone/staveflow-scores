@@ -1,0 +1,21 @@
+title = "Prelude in G minor, Op. 23 No. 5"
+title_zh = "前奏曲 g小调 Op. 23 No. 5"
+aliases = ["Prelude in G minor", "拉赫玛尼诺夫前奏曲"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Joram Berger, Mutopia Project (Mutopia-2015/09/28-2001)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly"
+edition = "IMSLP - Muzyka and Gutheil editions"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "只和一份独立 MIDI（drengskapur/midi-classical-music）比较音的先后和音高：大体一致，仍有不同（见 issues）",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "速度取四分音符 = 108",
+]
+issues = [
+    "和独立 MIDI 不同、没法判定、未改的地方：第 6、8、13、21、32、36、40、48–49、68、74、79、83 小节个别音",
+    "只有一份独立资料，没有对到印刷谱",
+]

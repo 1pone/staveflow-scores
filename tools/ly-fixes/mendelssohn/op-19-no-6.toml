@@ -1,0 +1,14 @@
+source = "ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly"
+out = "scores/mendelssohn/songs-without-words/op-19-no-6.mxl"
+title = "Venetian Gondola Song, Op. 19 No. 6"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Ryan Prince for the Mutopia Project. CC BY 3.0"
+
+[[tempo]]
+measure = 1
+quarter = 60
+
+[[edit]]
+old = '''        g,[ <bes' d>^( g)] g,[ <bis' c>^( g)]							| % 14'''
+new = '''        g,[ <bes' d>^( g)] g,[ <c'>^( g)]							| % 14'''
+why = "第 14 小节左手和弦去掉和 C4 同音的 B#3（来源写法有误，原谱应是什么未核实）"

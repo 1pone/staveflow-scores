@@ -1,0 +1,9 @@
+source = "ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly"
+out = "scores/rachmaninoff/preludes/op-23-no-5.mxl"
+title = "Prelude in G minor, Op. 23 No. 5"
+composer = "Sergei Rachmaninoff"
+rights = "Typeset by Joram Berger for the Mutopia Project. CC BY-SA 4.0"
+
+[[tempo]]
+measure = 1
+quarter = 108

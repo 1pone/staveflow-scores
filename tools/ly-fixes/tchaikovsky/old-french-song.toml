@@ -1,0 +1,9 @@
+source = "ftp/TchaikovskyPI/O39/16OldFrenchSong/16OldFrenchSong.ly"
+out = "scores/tchaikovsky/album-for-the-young/op-39-old-french-song.mxl"
+title = "Old French Song, Op. 39 No. 16"
+composer = "Pyotr Ilyich Tchaikovsky"
+rights = "Typeset by David McNamara for the Mutopia Project. Public Domain"
+
+[[tempo]]
+measure = 1
+quarter = 72

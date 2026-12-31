@@ -1,0 +1,9 @@
+source = "ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Op19-No1/Lieder-ohne-Worte-Op19-No1.ly"
+out = "scores/mendelssohn/songs-without-words/op-19-no-1.mxl"
+title = "Song without Words in E major, Op. 19 No. 1"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Nora Widdecke for the Mutopia Project. CC0 1.0"
+
+[[tempo]]
+measure = 1
+quarter = 80

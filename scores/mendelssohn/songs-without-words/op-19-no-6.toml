@@ -1,0 +1,21 @@
+title = "Venetian Gondola Song, Op. 19 No. 6"
+title_zh = "无词歌 威尼斯船歌 Op. 19 No. 6"
+aliases = ["Venetian Gondola Song", "Venetianisches Gondellied", "威尼斯船歌", "无词歌"]
+level = 4
+license = "CC BY 3.0"
+credit = "Ryan Prince, Mutopia Project (Mutopia-2009/06/12-1679)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly"
+edition = "Breitkopf & Härtel, 1874-77"
+status = "draft"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较（改音之前的部分一致）",
+    "没有找到可以逐音比较的独立资料，也没有对到印刷谱；只确认了和 lilypond 的结果一致",
+    "用 Staveflow 渲染看过一处",
+]
+changes = [
+    "第 14 小节左手和弦去掉和 C4 同音的 B#3（来源写法有误，原谱应是什么未核实）",
+    "速度取四分音符 = 60",
+]
+issues = [
+    "未经独立资料校对",
+]
