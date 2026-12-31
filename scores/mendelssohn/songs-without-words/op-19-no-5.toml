@@ -1,0 +1,22 @@
+title = "Song Without Words in F-sharp minor, Op. 19 No. 5"
+title_zh = "无词歌 升F小调 Op. 19 No. 5"
+aliases = ["Songs Without Words Op. 19 No. 5", "Piano agitato", "无词歌"]
+level = 4
+license = "Public Domain"
+credit = "Neil Puttock, Mutopia Project (Mutopia-2007/06/19-989)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly"
+edition = "Novello, Ewer & Co., ca. 1880"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：只有下面 4 处改动不同",
+    "和独立 MIDI（piano-midi.de，只用来比较）逐音比较，音高起点不同处都对过 Peters 版（6420）印刷谱：改了第 50、83 小节；其余保留（第 14、24、45、51 小节印刷谱和本文件一致，第 56 小节重升记号在本小节内持续有效，第 65、78 小节是装饰音写法差别）",
+    "演奏顺序 0–33、0–86，和 Peters 版的反复记号一致",
+    "用 Staveflow 渲染看过开头、第 28–29、84–86 小节",
+]
+changes = [
+    "第 28、30 小节第 4 拍左手的 A 不再重弹（Peters 版是连音线）",
+    "第 50 小节左手升F3 加连音线（Peters 版）",
+    "第 83 小节第 4 个八分音符 升B4 改为 B4（Peters 版）",
+    "速度取四分音符 = 176",
+]
+issues = []

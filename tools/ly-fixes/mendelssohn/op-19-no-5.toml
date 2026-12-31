@@ -1,0 +1,36 @@
+source = "ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly"
+score = 1
+out = "scores/mendelssohn/songs-without-words/op-19-no-5.mxl"
+title = "Song Without Words in F-sharp minor, Op. 19 No. 5"
+composer = "Felix Mendelssohn"
+rights = "Typeset by Neil Puttock for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''a8([ cis d e fis d] <a e'>[ fis' gis e fis gis]) |
+      \oneVoice a r fis' r'''
+new = '''a8([ cis d e fis d] e[ fis gis e fis gis]) |
+      \oneVoice a r fis' r'''
+why = "第 28 小节第 4 拍的低音 A 是从前半小节连过来的（Peters 版有延音线），来源的跑动声部又弹了一次"
+
+[[edit]]
+old = '''a8([ cis d e fis d] <a e'>[ fis' gis e fis gis]) |
+
+      %31-35'''
+new = '''a8([ cis d e fis d] e[ fis gis e fis gis]) |
+
+      %31-35'''
+why = "第 30 小节第 4 拍，同第 28 小节"
+
+[[edit]]
+old = '''<d fis>2.)( <cis fis a!>4)'''
+new = '''<d fis~>2.)( <cis fis a!>4)'''
+why = "第 50 小节左手升F 应连到第 4 拍（Peters 版有延音线，独立 MIDI 同）"
+
+[[edit]]
+old = '''ais'\( fis cis bis cis ais'''
+new = '''ais'\( fis cis b cis ais'''
+why = "第 83 小节第 4 个八分音符应为还原B：Peters 版没有升号（升F大调里 B 本是还原的），独立 MIDI 同"
+
+[[tempo]]
+measure = 0
+quarter = 176
