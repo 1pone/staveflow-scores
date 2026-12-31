@@ -1,0 +1,19 @@
+source = "ftp/TchaikovskyPI/O39/05MarchOfTheWoodenSoldiers/05MarchOfTheWoodenSoldiers.ly"
+out = "scores/tchaikovsky/album-for-the-young/op-39-march-of-the-wooden-soldiers.mxl"
+title = "March of the Wooden Soldiers, Op. 39 No. 5"
+composer = "Pyotr Ilyich Tchaikovsky"
+rights = "Typeset for the Mutopia Project. CC0 1.0"
+
+[[edit]]
+old = '''(d8) r d r'''
+new = '''(<a d>8) r d r'''
+why = "bar 43: A4+D5 in print, like the same phrase elsewhere"
+
+[[edit]]
+old = '''dynamics = {}'''
+new = '''dynamics = { s2\pp s2*15 s2\p s2*15 s2\pp }'''
+why = "the source has no dynamics; pp (bar 1), p (bar 17), pp (bar 33) as printed"
+
+[[tempo]]
+measure = 1
+quarter = 108

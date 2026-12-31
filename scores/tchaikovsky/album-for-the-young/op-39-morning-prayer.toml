@@ -1,0 +1,23 @@
+title = "Morning Prayer, Op. 39 No. 1"
+title_zh = "晨祷 Op. 39 No. 1"
+aliases = ["Morning Prayer", "儿童曲集", "晨间祈祷"]
+level = 2
+license = "CC0 1.0"
+credit = "Rem Zolotykh, Mutopia Project (Mutopia-2015/07/09-2032)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O39/01MorningPrayer/01MorningPrayer.ly"
+edition = "Schirmer, 1904"
+status = "draft"
+checks = [
+    "24 小节全部对照印刷谱图像（Leipzig: D. Rahter，E. v. Sauer 校订版）逐小节看过音符和延音",
+    "没有用独立的电子录入比较过；没有用 Staveflow 渲染看过",
+]
+changes = [
+    "第 12 小节右手上声部第三拍 F#5 改为 E5：印刷谱如此",
+    "第 22–24 小节的 B3、D3、G2 改为延音连接（来源写成连线，会重新弹下）",
+    "去掉第 5 小节来源里不显示的 mp",
+    "速度取四分音符 = 66",
+]
+issues = [
+    "来源标 Lento（Schirmer 版），对照用的 Rahter 版标 Andantino，保留来源写法",
+    "第 16 小节第三拍的 f、第 18 小节的 mf 按来源，Rahter 版只在第 16 小节开头印 mf",
+]

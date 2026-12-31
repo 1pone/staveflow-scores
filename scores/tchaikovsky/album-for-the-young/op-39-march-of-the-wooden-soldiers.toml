@@ -1,0 +1,22 @@
+title = "March of the Wooden Soldiers, Op. 39 No. 5"
+title_zh = "木头士兵进行曲 Op. 39 No. 5"
+aliases = ["March of the Wooden Soldiers", "The Toy Soldiers' March", "儿童曲集", "玩具兵进行曲", "木偶兵进行曲"]
+level = 2
+license = "CC0 1.0"
+credit = "Mutopia Project 匿名录入者 (Mutopia-2015/01/17-1806)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/TchaikovskyPI/O39/05MarchOfTheWoodenSoldiers/05MarchOfTheWoodenSoldiers.ly"
+edition = "Schirmer, 1904"
+status = "draft"
+checks = [
+    "48 小节全部对照印刷谱图像（Leipzig: D. Rahter，E. v. Sauer 校订版）逐小节看过音高和时值",
+    "没有用独立的电子录入比较过；没有用 Staveflow 渲染看过",
+]
+changes = [
+    "第 43 小节右手第一个和弦补上 A4：印刷谱如此",
+    "按印刷谱补上 pp（第 1 小节）、p（第 17 小节）、pp（第 33 小节），来源没有力度记号",
+    "速度取四分音符 = 108（来源为 140）",
+]
+issues = [
+    "来源的速度标语是 Tempo di Marcia，对照用的 Rahter 版是 Moderato",
+    "重音和顿音记号按来源，没有按对照版补齐",
+]
