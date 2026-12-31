@@ -1,0 +1,32 @@
+source = "ftp/SchubertF/D899/SchubertF-D899-1-Impromptu/SchubertF-D899-1-Impromptu.ly"
+score = 1
+out = "scores/schubert/impromptus/d-899-no-1.mxl"
+title = "Impromptu in C minor, D. 899 No. 1"
+composer = "Franz Schubert"
+rights = "Typeset by Ph. Raynaud for the Mutopia Project. Public Domain"
+
+[[edit]]
+old = '''\tuplet 3/2 { <reb fa la>[ <reb fa sib> <reb fa sib>] }'''
+new = '''\tuplet 3/2 { <reb fa la>[ <reb fa la> <reb fa sib>] }'''
+why = "第 81 小节左手第 2 组三连音：Peters（Niemann）版和独立 MIDI 都是 A、A、降B"
+
+[[edit]]
+old = '''r8 mib' r do r re r fa,'''
+new = '''r8 mib' r do r fa r fa,'''
+why = "第 133 小节左手第 3 拍 D2 应为 F2：Peters 版，ASAP 和独立 MIDI 同"
+
+[[edit]]
+old = '''  \tuplet 6/4 { \repeat tremolo 6 <do mi si'>8 }
+  \tuplet 3/2 { si,8[ <si' re la'> <si re la'>] }'''
+new = '''  \tuplet 6/4 { \repeat tremolo 6 <do mi la>8 }
+  \tuplet 3/2 { si,8[ <si' re la'> <si re la'>] }'''
+why = "第 157 小节左手第 3、4 拍和弦最高音应为 A3（来源写成 B3）：Peters 版、ASAP、独立 MIDI 都是，和第 153 小节相同"
+
+[[edit]]
+old = '''\tuplet 3/2 { si,8[ <re' sol> <re sol>] } \tuplet 3/2 { si,8[ <re' fad la> <re fad la>] }'''
+new = '''\tuplet 3/2 { re,8[ <re' sol> <re sol>] } \tuplet 3/2 { re,8[ <re' fad la> <re fad la>] }'''
+why = "第 159 小节左手第 3、4 拍低音应为 D2（来源写成 B1）：Peters 版、ASAP、独立 MIDI 都是"
+
+[[tempo]]
+measure = 1
+quarter = 88

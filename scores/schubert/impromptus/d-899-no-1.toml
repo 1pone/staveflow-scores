@@ -1,0 +1,24 @@
+title = "Impromptu in C minor, D. 899 No. 1"
+title_zh = "即兴曲 c小调 Op. 90 No. 1"
+aliases = ["Impromptu Op. 90 No. 1", "即兴曲"]
+level = 4
+license = "Public Domain"
+credit = "Ph. Raynaud, Mutopia Project (Mutopia-2007/12/29-1192)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/SchubertF/D899/SchubertF-D899-1-Impromptu/SchubertF-D899-1-Impromptu.ly"
+edition = "Breitkopf & Härtel, 1888"
+status = "checked"
+checks = [
+    "和 lilypond 由同一源文件生成的 MIDI 逐音比较：只有下面 4 处改动不同",
+    "和独立 MIDI（drengskapur/midi-classical-music）逐音比较，不同处都对过 Peters（Niemann 校订，10463）印刷谱：改了第 81、133、157、159 小节；其余保留（第 49、64、167、178、187 小节是 MIDI 漏了临时记号，别处是同音合并、倚音和波音展开）",
+    "和 ASAP 数据集里的 MusicXML（独立录入）比较：它把大段反复和弦写成长音；两边都有音而音高不同的地方对过 Peters 版，除第 81、133、157、159 小节外都是本谱对",
+    "演奏顺序 1–204，没有反复记号",
+    "用 Staveflow 渲染看过开头、第 81、157 小节和结尾",
+]
+changes = [
+    "第 81 小节左手第 2 组三连音的第 2 个和弦：高音降B 改为 A（Peters 版、独立 MIDI）",
+    "第 133 小节左手第 3 拍 D2 改为 F2（Peters 版、ASAP、独立 MIDI）",
+    "第 157 小节左手第 3、4 拍和弦高音 B3 改为 A3（Peters 版、ASAP、独立 MIDI，同第 153 小节）",
+    "第 159 小节左手第 3、4 拍低音 B1 改为 D2（Peters 版、ASAP、独立 MIDI）",
+    "速度取四分音符 = 88（来源 MIDI 部分的数值）",
+]
+issues = []
