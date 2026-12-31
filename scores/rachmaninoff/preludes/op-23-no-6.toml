@@ -1,0 +1,23 @@
+title = "Prelude in E-flat major, Op. 23 No. 6"
+title_zh = "前奏曲 降E大调 Op. 23 No. 6"
+aliases = ["Prelude in E-flat major", "拉赫玛尼诺夫前奏曲"]
+level = 5
+license = "CC BY-SA 4.0"
+credit = "Abel Cheung, Mutopia Project (Mutopia-2014/12/14-1996)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly"
+edition = "A. Gutheil, Moscou（版号 A. 8343 G.）/ Muzyka"
+status = "checked"
+checks = [
+    "43 小节全部对照 Gutheil 版扫描件（罗切斯特大学 Sibley 图书馆，A. 8343 G.）逐行逐小节看过音高、临时记号、时值、延音线（力度、连线没有逐个核对）：只有第 9 小节一处不同",
+    "和独立录入的 MusicXML（ASAP 数据集，只用来比较）逐音比较：第 1、4、5、9、11、13、20、35–38、40 小节不同，逐处查印刷谱：第 9 小节是本来源有误，第 11 小节见 issues，其余是本谱和印刷谱一致或只是声部记法不同",
+    "没有和演奏转写对齐",
+    "演奏顺序 1–43，没有反复",
+    "用 Staveflow 渲染看过第 9–10 小节",
+]
+changes = [
+    "第 9 小节左手最后一个音 A♮4 改为 A♭4（印刷谱没有还原号）",
+    "速度：谱上印的四分音符 = 72；第 42 小节 rit. 取 60（原文件为 MIDI 另加的几处渐慢没有采用）",
+]
+issues = [
+    "第 11 小节第四拍左手第一个音：前面同小节有 C♯4（换谱号之前），印刷谱这里没有再印还原号；按和声和前一拍写的 D♭4 取 C♮4（同本来源），独立 MusicXML 取 C♯4",
+]
