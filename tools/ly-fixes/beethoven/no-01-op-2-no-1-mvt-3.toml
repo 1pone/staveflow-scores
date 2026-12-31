@@ -1,0 +1,33 @@
+source = "ftp/BeethovenLv/O2/LVB_Sonate_02no1_3/LVB_Sonate_02no1_3.ly"
+out = "scores/beethoven/piano-sonatas/no-01-op-2-no-1-mvt-3.mxl"
+title = "Piano Sonata No. 1, Op. 2 No. 1 – III. Menuetto. Allegretto"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
+
+# 照旧全集版扫描件（bsb00042362 第 12–13 页）
+[[edit]]
+old = "\\afterGrace aes''4^\\trill { bes''16[ c'''] }"
+new = "\\afterGrace aes''4^\\trill { g''16[ aes''] }"
+why = "第 32 小节颤音的结束音是 G5、降 A5"
+
+[[edit]]
+old = '''r4 s4
+      } \bar "|."'''
+new = '''r4
+      } \bar "|."'''
+why = "三声中部最后一小节只有 2 拍（返始时接小步舞曲的弱起），源文件多了一拍空白"
+
+[[edit]]
+old = '''f,4 f s4
+      } \bar "|."'''
+new = '''f,4 f
+      } \bar "|."'''
+why = "同上，左手"
+
+[[jump]]
+measure = 40
+kind = "fine"
+
+[[jump]]
+measure = 73
+kind = "dacapo"

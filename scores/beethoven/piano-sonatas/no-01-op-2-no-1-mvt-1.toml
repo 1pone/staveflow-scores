@@ -1,0 +1,17 @@
+title = "Piano Sonata No. 1, Op. 2 No. 1 – I. Allegro"
+title_zh = "第1号钢琴奏鸣曲 Op. 2 No. 1 第一乐章"
+aliases = []
+level = 4
+license = "CC0 1.0"
+credit = "Stelios Samelis, Mutopia Project (Mutopia-2008/01/07-1211)"
+source = "https://github.com/MutopiaProject/MutopiaProject/blob/0aa3694357e5ff0b18b5de7ba5e8d1506d1f6731/ftp/BeethovenLv/O2/LVB_Sonate_02no1_1/LVB_Sonate_02no1_1.ly"
+edition = "Breitkopf & Härtel (1862-1865)"
+status = "checked"
+checks = [
+    "和 LilyPond 由同一源文件生成的 MIDI（书写顺序和展开反复）比较：一致",
+    "和 craigsapp/beethoven-piano-sonatas（杜兰版录入，仅用于比较）全曲逐音比较：153 个对齐的小节中 147 小节一致；第 18、85、140、142 小节对照全集版扫描件（巴伐利亚州立图书馆 bsb00042362），来源和扫描件一致，其余是倚音位置记法",
+    "演奏顺序 0–48、0–152（只反复呈示部）",
+    "用 Staveflow 渲染看过片段",
+]
+changes = []
+issues = []

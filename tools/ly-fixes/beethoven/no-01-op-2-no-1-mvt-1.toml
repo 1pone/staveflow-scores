@@ -1,0 +1,5 @@
+source = "ftp/BeethovenLv/O2/LVB_Sonate_02no1_1/LVB_Sonate_02no1_1.ly"
+out = "scores/beethoven/piano-sonatas/no-01-op-2-no-1-mvt-1.mxl"
+title = "Piano Sonata No. 1, Op. 2 No. 1 – I. Allegro"
+composer = "Ludwig van Beethoven"
+rights = "Typeset by Stelios Samelis for the Mutopia Project. CC0 1.0"
