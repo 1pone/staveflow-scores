@@ -1,0 +1,22 @@
+out = "preludes/op-28-no-14"
+title = "Prelude in E-flat minor, Op. 28 No. 14"
+title_zh = "降E小调前奏曲 Op. 28 No. 14"
+level = 4
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 4, hand = "LH", at = 1, note = "Db3", to = "Eb3", why = "两手齐奏八度，右手是 Eb4；录入者也注明应为 Eb；德国初版、两份 LilyPond 版和 MIDI 都是 Eb" },
+  { bar = 6, hand = "LH", at = 3.333, note = "C3", to = "Cb3", why = "@b6" },
+  { bar = 6, hand = "RH", at = 3.333, note = "C4", to = "Cb4", why = "@b6" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 14 小节第 7 个三连音：两种初版是重降 E（小节内临时记号延续），三份现代版是降 E，照初版",
+  "第 3 小节只有德国初版有两个音不同，照法国初版",
+  "用 Staveflow 渲染看过第 4–5、14–15 小节",
+]
+
+[why]
+b6 = "这一拍没有印临时记号，按调号（六个降号）就是降 C；两种初版的录入记成不显示的还原号，三份现代版都是降 C"

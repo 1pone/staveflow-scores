@@ -1,0 +1,22 @@
+title = "Prelude in F minor, Op. 28 No. 18"
+title_zh = "F小调前奏曲 Op. 28 No. 18"
+aliases = []
+level = 5
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_13-24-1a-C-018.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "第 8 小节倒数第二个音：两种初版是还原 E（同小节还原号延续），两份 LilyPond 版是降 E，照初版",
+    "第 18 小节的颤音只记颤音记号，Staveflow 不展开",
+    "用 Staveflow 渲染看过开头、第 8、19–21 小节",
+]
+changes = [
+    "第 1 小节左手 @2.5 G3 移到上行谱表；左手 @2.5 Bb3 移到上行谱表；左手 @3 G3 移到上行谱表；左手 @3 Bb3 移到上行谱表：初版印在下行谱表，实际左手够不到（低音 C2 上方跨 22 个半音），由右手弹；照 Snortum 版分到右手",
+    "第 2 小节左手 @2.5 G3 移到上行谱表；左手 @2.5 Bb3 移到上行谱表；左手 @3 G3 移到上行谱表；左手 @3 Bb3 移到上行谱表：初版印在下行谱表，实际左手够不到（低音 C2 上方跨 22 个半音），由右手弹；照 Snortum 版分到右手",
+]
+issues = []

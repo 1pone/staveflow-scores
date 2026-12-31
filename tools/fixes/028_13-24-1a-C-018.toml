@@ -1,0 +1,27 @@
+out = "preludes/op-28-no-18"
+title = "Prelude in F minor, Op. 28 No. 18"
+title_zh = "F小调前奏曲 Op. 28 No. 18"
+level = 5
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 1, hand = "LH", at = 2.5, note = "G3", staff = "RH", why = "@h" },
+  { bar = 1, hand = "LH", at = 2.5, note = "Bb3", staff = "RH", why = "@h" },
+  { bar = 1, hand = "LH", at = 3, note = "G3", staff = "RH", why = "@h" },
+  { bar = 1, hand = "LH", at = 3, note = "Bb3", staff = "RH", why = "@h" },
+  { bar = 2, hand = "LH", at = 2.5, note = "G3", staff = "RH", why = "@h" },
+  { bar = 2, hand = "LH", at = 2.5, note = "Bb3", staff = "RH", why = "@h" },
+  { bar = 2, hand = "LH", at = 3, note = "G3", staff = "RH", why = "@h" },
+  { bar = 2, hand = "LH", at = 3, note = "Bb3", staff = "RH", why = "@h" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 8 小节倒数第二个音：两种初版是还原 E（同小节还原号延续），两份 LilyPond 版是降 E，照初版",
+  "第 18 小节的颤音只记颤音记号，Staveflow 不展开",
+  "用 Staveflow 渲染看过开头、第 8、19–21 小节",
+]
+
+[why]
+h = "初版印在下行谱表，实际左手够不到（低音 C2 上方跨 22 个半音），由右手弹；照 Snortum 版分到右手"
