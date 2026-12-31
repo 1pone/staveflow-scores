@@ -1,0 +1,27 @@
+title = "Prelude in C minor, Op. 28 No. 20"
+title_zh = "c小调前奏曲 Op. 28 No. 20"
+aliases = []
+level = 2
+license = "CC BY 4.0"
+credit = "The Fryderyk Chopin Institute, chopinscores.org"
+source = "https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/028_13-24-1a-C-020.krn"
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+    "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+    "第 3 小节最后一个和弦的 E 是还原 E，初版和几份现代版一致（另有作降 E 的读法，没有核对手稿）",
+    "左右手分配和 Snortum 版逐音一致",
+    "用 Staveflow 渲染看过开头",
+]
+changes = [
+    "第 1 小节左手 @2 G3 移到上行谱表；左手 @2 B3 移到上行谱表：初版为排版印在下行谱表，左手同时弹低八度、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+    "第 2 小节左手 @2 Db3 移到上行谱表；左手 @2 Eb3 移到上行谱表；左手 @2 G3 移到上行谱表：初版为排版印在下行谱表，左手同时弹低八度、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+    "第 3 小节左手 @2 Ab3 移到上行谱表；左手 @2 C4 移到上行谱表：初版为排版印在下行谱表，左手同时弹低八度、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+    "第 8 小节右手 @2.75 Db4 改为 D4：德国初版和三份现代版都是还原 D；和声是 G7",
+    "第 8 小节左手 @2 F3 移到上行谱表；左手 @2 G3 移到上行谱表；左手 @2 B3 移到上行谱表：初版为排版印在下行谱表，左手同时弹低八度、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+    "第 12 小节右手 @2.75 Db4 改为 D4：德国初版和三份现代版都是还原 D；和声是 G7",
+    "第 12 小节左手 @2 F3 移到上行谱表；左手 @2 G3 移到上行谱表；左手 @2 B3 移到上行谱表：初版为排版印在下行谱表，左手同时弹低八度、够不到，实际由右手弹；两份 LilyPond 版都写在上行",
+]
+issues = []

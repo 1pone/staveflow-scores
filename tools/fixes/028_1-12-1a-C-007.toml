@@ -1,0 +1,18 @@
+out = "preludes/op-28-no-07"
+title = "Prelude in A major, Op. 28 No. 7"
+title_zh = "A大调前奏曲 Op. 28 No. 7"
+level = 2
+edition = "Catelin, Paris 1839（法国初版）"
+status = "checked"
+changes = []
+fix = [
+  { bar = 13, hand = "RH", at = 2, note = "A#4", to = "A4", why = "德国初版、三份现代版都是还原 A；和声是 B 小七和弦，上一小节的 A# 管不到这一小节" },
+  { line = 112, find = "[<8qqa/", replace = ".", note = "右手 @1 去掉倚音 A4", why = "倚音和同时起的长音 A4 用连线相连，只该响一次；Staveflow 不接倚音的延音线，照录会连弹两次" },
+  { line = 113, find = "2a_<", replace = "2a[<", note = "右手 @1 的长音 A4 改为延音线起点", why = "倚音去掉后由它连到下一小节" },
+]
+checks = [
+  "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
+  "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
+  "第 8、11 小节的长音两种初版都不重弹（Snortum 版重弹），照初版",
+  "用 Staveflow 渲染看过第 14–16 小节",
+]
