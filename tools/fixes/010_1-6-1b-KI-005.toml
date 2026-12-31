@@ -1,0 +1,31 @@
+out = "etudes/op-10-no-5"
+title = "Etude in G-flat major, Op. 10 No. 5"
+title_zh = "降G大调练习曲 Op. 10 No. 5"
+aliases = ["Black Keys", "Black Key Etude", "黑键", "黑键练习曲"]
+level = 5
+edition = "Kistner, Leipzig 1833（德国初版）"
+status = "checked"
+fix = [
+  { line = 91, find = "24dad-", replace = "24ddd-", note = "第 4 小节右手录入笔误 dad- 改为 D♭6", why = "音型和两份现代版都是 D♭6" },
+  { line = 786, find = "24ede-", replace = "24eee-", note = "第 47 小节右手录入笔误 ede- 改为 E♭6", why = "音型和现代版都是 E♭6" },
+  { line = 1356, find = "24gbg-'", replace = "24ggg-'", note = "第 83 小节右手录入笔误 gbg- 改为 G♭6", why = "八度齐奏，左手是 G♭4" },
+  { line = 1379, find = "1GG-;< 1GGG-\t1G-<;>", replace = "2GG-;< 2GGG-\t2G-<;>", note = "末小节的全音符改为二分音符", why = "拍号 2/4，现代版是二分音符" },
+  { line = 936, find = "24bbb-\t", replace = "24bb-\t", note = "第 56 小节右手 @1.667 改为 B♭5", why = "@o" },
+  { line = 934, find = "24bb-LL", replace = "24bbb-LL", note = "第 56 小节右手 @1.5 改为 B♭6", why = "@o" },
+  { line = 937, find = "24bb-JJ", replace = "24bbb-JJ", note = "第 56 小节右手 @1.833 改为 B♭6", why = "@o" },
+  { line = 962, find = "24dd^<-LL", replace = "24dd-^<LL", note = "第 58 小节右手 @0 D5 改为 D♭5", why = "录入把降号写在了重音记号后面，转换器读不到；右手只弹黑键，现代版是 D♭5" },
+  { bar = 12, hand = "RH", at = 1.333, note = "Eb6", to = "Db6", why = "@p" },
+  { bar = 52, hand = "RH", at = 1.333, note = "Eb6", to = "Db6", why = "@p" },
+  { bar = 31, hand = "LH", at = 1.5, note = "Fb4", to = "F4", why = "漏还原号：同小节前面的 F♭ 一直管到这里，现代版和 MIDI 都是还原 F（和声是降 D 大调四六和弦）" },
+  { bar = 45, hand = "LH", at = 1.5, note = "Gb4", to = "G4", why = "法国初版、现代版和 MIDI 都是还原 G" },
+  { bar = 65, hand = "RH", at = 0.833, note = "Eb5", to = "Eb6", why = "这一串下行音阶式音型里应是 E♭6；法国初版、现代版和 MIDI 都是" },
+]
+checks = [
+  "和法国初版（M. Schlesinger）的录入逐音比较，差异逐条看过",
+  "和 ASAP 数据集里的 MusicXML（源自 MuseScore 社区谱）逐音比较，并和一份 MIDI 按音高序列对齐比较；差异逐条看过（Mutopia 的 LilyPond 版没能转出来，没有用）",
+  "第 31 小节右手 @0.667 两种初版都是 B♭5（现代版是 D♭6），第 31 小节左手 @0.5 两种初版是还原 G（现代版是 G♭），第 59 小节左手 @1.5 两种初版的和弦多一个 B♭4，都照初版",
+  "用 Staveflow 渲染看过开头和第 31、56–57、65 小节附近",
+]
+[why]
+o = "法国初版、现代版和 MIDI 都是这样，德国初版这三个音的八度错位"
+p = "第 12、52 小节和第 4 小节是同一小节，第 4 小节两种初版都是 D♭6；现代版和 MIDI 这里也是 D♭6"
