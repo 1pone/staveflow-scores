@@ -8,8 +8,6 @@ status = "checked"
 tempo = { 1 = 138 }
 changes = ["速度：原谱记二分音符 69，即四分音符 138（来源文件里记成了四分音符 69）"]
 fix = [
-  { bar = 4, hand = "RH", at = 2.25, note = "C#5", to = "C##5", why = "@c" },
-  { bar = 4, hand = "RH", at = 3.25, note = "C#5", to = "C##5", why = "@c" },
   { bar = 5, hand = "RH", at = 3.5, note = "F#6", to = "C##6", why = "@l" },
   { bar = 5, hand = "RH", at = 3.5, note = "A6", to = "E#6", why = "@l" },
   { bar = 5, hand = "RH", at = 3.75, note = "F##6", to = "D#6", why = "@l" },
@@ -38,20 +36,53 @@ fix = [
   { bar = 42, hand = "RH", at = 0, note = "G#6", to = "F#6", why = "法国初版和 MIDI 都是 F♯6" },
   { bar = 55, hand = "RH", at = 2.75, note = "C##6", to = "C#6", why = "前面的重升号管到了这里：半音阶这一步应是 C♯，否则和相邻的 D 同音；MIDI 是 C♯6" },
   { bar = 55, hand = "RH", at = 3.75, note = "C##6", to = "C#6", why = "前面的重升号管到了这里：半音阶这一步应是 C♯，否则和相邻的 D 同音；MIDI 是 C♯6" },
+  { bar = 4, hand = "RH", at = 1.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 7, hand = "RH", at = 0.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 0.75, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 1.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 1.75, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 2.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 2.75, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 3.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 7, hand = "RH", at = 3.75, note = "A#5", to = "A5", why = "@i" },
+  { bar = 8, hand = "RH", at = 0.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 8, hand = "RH", at = 1.25, note = "F##5", to = "F#5", why = "@i" },
+  { bar = 8, hand = "RH", at = 1.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 8, hand = "RH", at = 2.25, note = "F##5", to = "F#5", why = "@i" },
+  { bar = 8, hand = "RH", at = 2.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 8, hand = "RH", at = 3.25, note = "F##5", to = "F#5", why = "@i" },
+  { bar = 8, hand = "RH", at = 3.25, note = "A#5", to = "A5", why = "@i" },
+  { bar = 12, hand = "RH", at = 1, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 12, hand = "RH", at = 1.5, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 17, hand = "RH", at = 3.75, note = "C##5", to = "C#5", why = "@m" },
+  { bar = 18, hand = "RH", at = 3.75, note = "C##5", to = "C#5", why = "@m" },
+  { bar = 20, hand = "RH", at = 1.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 20, hand = "RH", at = 2.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 20, hand = "RH", at = 3.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 36, hand = "RH", at = 1.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 36, hand = "RH", at = 2.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 36, hand = "RH", at = 3.25, note = "C##5", to = "C#5", why = "@t" },
+  { bar = 47, hand = "LH", at = 1, note = "A#3", to = "A3", why = "@j" },
+  { bar = 51, hand = "RH", at = 0, note = "A#5", to = "A5", why = "@m" },
+  { bar = 51, hand = "RH", at = 2.75, note = "C##5", to = "C#5", why = "@m" },
+  { bar = 49, hand = "LH", at = 0, note = "B1", to = "G#1", why = "再现处的主和弦低音：相同段落第 3、19、35 小节开头低音都是 G♯，6 份演奏录制也都弹 G♯1；两种初版的 B1 应是误印" },
 ]
 checks = [
-  "和法国初版（Lemoine）的录入逐音比较，并和一份人工录入的 MIDI 逐小节比较音高（这份 MIDI 把重升音普遍记成了单升）；差异逐条看过",
+  "和法国初版（Lemoine）的录入逐音比较，并和一份人工录入的 MIDI 逐小节比较音高；差异逐条看过",
   "没有找到可用的现代版数字乐谱（ASAP、Mutopia、Snortum 都没有这首）；右手半音三度按“两个声部同为半音进行”逐处查过",
-  "第 7–8、51 小节的 A♯ 只有 MIDI 记成还原 A，照两种初版（和声是 F𝄪 减七和弦）",
+  "和 MAESTRO 数据集里的 6 份钢琴家演奏录制对齐比较，差异逐条看过",
   "用 Staveflow 渲染看过开头、第 5、34 小节和结尾",
 ]
 [why]
+j = "漏了还原号：右手同时是还原 A，6 份演奏录制都是还原 A"
+m = "漏记了临时记号：这一串是连续的半音小三度，MIDI 和 6 份演奏录制都是改后的音"
+i = "漏了还原号：这里是升 C 小调和弦，颤音的上邻音应是 F♯–A；MIDI 和 6 份演奏录制全是还原 A"
+t = "漏了把重升还原成单升的记号：颤音的上邻音应是 C♯–E（小三度），C𝄪–E 不成三度；本小节开头和相邻小节都是 C♯，MIDI 和 6 份演奏录制全是 C♯"
 l = "德国初版这半拍不在半音阶上；法国初版和 MIDI 是连续的半音三度"
 n = "漏了还原号：右手半音三度应是 F♯–A、F𝄪–A♯、G♯–B；MIDI 一致"
 s = "漏了还原号：半音三度上行，法国初版和 MIDI 一致"
 a = "法国初版记 G♯（即 A♭），MIDI 一致；这一串下行和弦里 A♭ 保持不动"
 v = "漏了升号：这半小节是 F𝄪–A♯–C♯–D♯（通向 G♯ 小调的属和弦）；MIDI 是 C♯、D♯"
-c = "本小节前面印了重升号，应管到小节末；相同段落第 20、36 小节两种初版都是 C𝄪"
 [allow]
 334 = "两个音的时值本来就不同"
 1313 = "两个音的时值本来就不同"
