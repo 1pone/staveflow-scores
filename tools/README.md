@@ -11,7 +11,7 @@ LilyPond（Mutopia）来源见 [ly-README.md](ly-README.md)。收录规则见 [C
 | `index.py` | 生成 `index.tsv` |
 | `align.py` | 把演奏录音的 MIDI 和 .mxl 对齐，找两边不一样的音 |
 | `test_krn2mxl.py` | `krn2mxl.py` 的最小例子检查，改了它就跑一遍 |
-| `samenotes.py` | 确认 `scores/chopin` 里的 .mxl 和 git 里的版本只差记号，音符一个没变；`--marks` 列出原有记号的变化 |
+| `samenotes.py` | 确认 .mxl 和 git 里的版本只差记号，音符一个没变；原来就有的记号少了会列出来 |
 | `countmarks.py` | 数来源和成品里各种记号，对不上的列出来：`python3 -I tools/countmarks.py $K` |
 
 Python 3.11+；除 `align.py` 要 numpy 外都只用标准库。下面的命令在仓库根目录运行。

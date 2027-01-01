@@ -25,6 +25,23 @@ DANGER = re.compile(r"\((?:system\*?|primitive-\w+|open-\w+|open|call-with-outpu
                     r"execlp?|execle|spawn|ly:system|ly:spawn|load|load-from-path|eval-string|dynamic-link|dynamic-func|connect|socket|chdir|mkdir|rmdir|copy-file|symlink|kill)[\s)]"
                     r"|use-modules[^)]*\((?:ice-9 (?:popen|ftw|rdelim)|web|system)")
 
+# 奏法和装饰音的名字 → (<notations> 里的哪一类, MusicXML)。巴洛克的长颤写法没有一一对应的名字，取最接近的：
+# 没有竖线的归 inverted-mordent，有竖线的归 mordent，long 是波纹多，approach / departure 是起头、收尾的小钩在哪边
+SCRIPTS = {
+    "staccato": ("articulations", "<staccato/>"), "staccatissimo": ("articulations", "<staccatissimo/>"), "accent": ("articulations", "<accent/>"),
+    "marcato": ("articulations", "<strong-accent/>"), "tenuto": ("articulations", "<tenuto/>"), "portato": ("articulations", "<detached-legato/>"),
+    "trill": ("ornaments", "<trill-mark/>"), "turn": ("ornaments", "<turn/>"), "reverseturn": ("ornaments", "<inverted-turn/>"),
+    "prall": ("ornaments", "<inverted-mordent/>"), "mordent": ("ornaments", "<mordent/>"),
+    "prallprall": ("ornaments", '<inverted-mordent long="yes"/>'), "lineprall": ("ornaments", '<inverted-mordent long="yes"/>'),
+    "upprall": ("ornaments", '<inverted-mordent long="yes" approach="below"/>'), "downprall": ("ornaments", '<inverted-mordent long="yes" approach="above"/>'),
+    "prallup": ("ornaments", '<inverted-mordent long="yes" departure="above"/>'), "pralldown": ("ornaments", '<inverted-mordent long="yes" departure="below"/>'),
+    "prallmordent": ("ornaments", '<mordent long="yes"/>'),
+    "upmordent": ("ornaments", '<mordent long="yes" approach="below"/>'), "downmordent": ("ornaments", '<mordent long="yes" approach="above"/>'),
+    "fermata": ("fermata", "<fermata/>"),
+}
+# 写成 \musicglyph 的字形名，和个别来源自己定义的奏法（rach-prelude23 的 tenutoalt 就是换了位置的 tenuto）
+SCRIPT_ALIAS = {"ufermata": "fermata", "dfermata": "fermata", "sforzato": "accent", "tenutoalt": "tenuto"}
+
 
 class Fail(Exception):
     pass
@@ -179,6 +196,9 @@ def export(src, tmp, edits=(), version=None, timeout=120):
 
 # ---------------------------------------------------------------- 读导出的数据
 
+# 记号的记录里哪几列是时刻（后一列是倚音部分）
+MARK_TIMES = {"finger": (0,), "suggest": (0,), "trillpitch": (0,), "script": (0,), "textmark": (0,), "headtext": (0,), "arpeggio": (0,),
+              "slur": (1, 5, 8), "trillspan": (0, 4, 7), "hairpin": (0, 4, 7), "textspan": (0,)}
 Note = collections.namedtuple("Note", "id t g dur log dots scale oct step alter staff voice ott hidden pos")
 
 
@@ -226,6 +246,14 @@ class Score:
                     for i in (0, 1) if k == "volta" else (0,):
                         if r[i] and F(r[i]) >= t:
                             r[i] = str(F(r[i]) + size)
+            for k, pairs in MARK_TIMES.items():
+                for r in self.rec[k]:
+                    for i in pairs:
+                        if r[i] and F(r[i]) >= t:
+                            inside = F(r[i]) == t and F(r[i + 1])
+                            r[i] = str(t + (F(r[i + 1]) - g0) * scale if inside else F(r[i]) + size)
+                            if inside:
+                                r[i + 1] = "0"
             self.end += size
             self.warn.append(f"一串 {len({n.id for n in new if t <= n.t < t + size})} 个倚音写成占 {float(size * 4):g} 拍的音，后面顺延")
 
@@ -336,6 +364,380 @@ def measures(sc):
     return ts, names, sigs, rep, tempos
 
 
+class Marks:
+    """连线、指法、装饰音、奏法、琶音、渐强渐弱 → 挂到看得见的音上。
+
+    note[音] 是 <notations> 里的各类内容，rest[(时刻, 谱表)] 是休止符上的延长号，wedge 是 (起, 止, 谱表, 类型, 号)。
+    连线、波浪线、渐强渐弱的 number 先写成 @类:序号@，整份写完后由 number_spans 按时间和文件里的先后分配。"""
+
+    def __init__(self, sc, by, dur, staff_of, sid, lost, pos):
+        """by：写出来的音；lost：没写出来的音 → 顶替它的音或 None；sid：谱表上下文 → 1 / 2。"""
+        self.sc, self.by, self.dur, self.staff_of, self.sid, self.lost, self.pos = sc, by, dur, staff_of, sid, lost, pos
+        self.note, self.rest, self.wedge, self.spans = collections.defaultdict(lambda: collections.defaultdict(list)), {}, [], 0
+        self.count, self.dropped, self.moved = collections.defaultdict(collections.Counter), collections.defaultdict(list), []
+        self.voice, self.staff = collections.defaultdict(list), collections.defaultdict(list)
+        self.pitch = lambda i: by[i].oct * 7 + by[i].step
+        for n in sorted(by.values(), key=lambda n: (n.oct * 7 + n.step, n.id)):
+            self.voice[(n.voice, n.t, n.g)].append(n.id)
+            self.staff[(staff_of[n.id], n.t, n.g)].append(n.id)
+        self.rests = {(F(r[0]), int(r[7])) for r in sc.rec["rest"] if not F(r[1])} | {(F(r[0]), int(r[2])) for r in sc.rec["mmrest"]}
+        self.ornament = {}  # (时刻, 倚音, 声部或谱表) → (音, 装饰音)，旁边的升降号挂给它
+        self.trills()
+        self.scripts()
+        self.fingers()
+        self.slurs()
+        self.arpeggios()
+        self.hairpins()
+
+    def drop(self, kind, t, why, origin=""):
+        self.count[kind][why] += 1
+        self.dropped[why].append(f"{kind}（{self.pos(t)}" + (f"，源文件 {origin}）" if origin else "）"))
+
+    def put(self, i, group, xml, kind):
+        """同一个音上一模一样的记号只写一次。"""
+        if xml in self.note[i][group] and group != "technical":
+            self.count[kind]["重复"] += 1
+        else:
+            self.note[i][group].append(xml)
+            self.count[kind]["写出"] += 1
+
+    def find(self, kind, t, g, staff, voice, side=0, heads=(), held=False):
+        """一个记号属于哪些音：先看同一声部，再看同一行谱表同一时刻。held：找不到时找正响着的音。"""
+        if self.sc.ctx.get(voice, ("",))[0] == "CueVoice":
+            return []
+        near = [j for i in heads for j in [i if i in self.by else self.lost.get(i)] if j] or self.voice.get((voice, t, g), [])
+        if near:
+            return near
+        st = self.sid.get(staff)
+        here = [i for s in ([st] if st else [1, 2]) for i in self.staff.get((s, t, g), [])][: None if st else 1 << 30]
+        gone = [n for n in self.sc.gone if n.voice == voice and (n.t, n.g) == (t, g)]
+        if same := [i for i in here for n in gone if (self.by[i].oct, self.by[i].step) == (n.oct, n.step)]:
+            here = same
+        elif not here and held:
+            here = [n.id for n in self.by.values() if not n.g and (not st or self.staff_of[n.id] == st) and n.t < t < n.t + self.dur[n.id]]
+        if here:
+            lead = (min if side < 0 else max)(here, key=self.pitch)
+            here = [i for i in here if self.by[i].voice == self.by[lead].voice]
+            self.moved.append(f"{kind}（{self.pos(t)}）")
+        return here
+
+    def first(self, ids):
+        """和弦里写在最前面的那个 <note>。"""
+        return min(ids, key=lambda i: (-self.dur[i], self.pitch(i), i))
+
+    def fingers(self):
+        loose = collections.defaultdict(list)
+        rows = [r + [0] for r in self.sc.rec["finger"]]
+        finger = lambda s: "\\finger{" in s or re.fullmatch(r"(\\line\{)?[1-5] ?[-–] ?[1-5]\}?", s)
+        rows += [r + [r[9], -1] for r in self.sc.rec["textmark"] if finger(r[9])]  # \markup \finger "4-3"，^"4 - 3"
+        rows += [[t, g, s, v, head, way, way, "0", "", x, x, 0] for t, g, s, v, head, way, x in self.sc.rec["headtext"] if finger(x)]
+        line = lambda r: tuple(map(int, r[8].split(":"))) if r[8] else (0, 0)
+        for r in sorted(rows, key=line):
+            t, g, staff, voice, head, side, own, hidden, origin, text, markup, low = r
+            t, g, head, own = F(t), F(g), int(head), int(own)
+            if hidden == "1":
+                self.drop("指法", t, "来源里不显示")
+                continue
+            rows_of = self.digits(markup or text)
+            if not rows_of:
+                self.drop("指法", t, f"看不懂的指法 {text!r}", origin)
+                continue
+            own = own or (-1 if not head and side == "-1" and not low else 0)
+            if head:
+                i = head if head in self.by else self.lost.get(head)
+                if i:
+                    for digits, swap in rows_of:
+                        self.finger(i, digits, own, swap)
+                else:
+                    self.drop("指法", t, "所属的音没有写出来", origin)
+            else:
+                for digits, swap in rows_of if (own or low) < 0 else rows_of[::-1]:
+                    loose[(t, g, int(staff), int(voice))].append((own, digits, origin, own or low, swap))
+        for (t, g, staff, voice), fs in loose.items():
+            turn = self.ornament.get((str(t), str(g), str(voice)))  # 写在音与音之间的回音，指法跟着它
+            ids = self.find("指法", t, g, staff, voice, fs[0][3]) or ([turn[0]] if turn else [])
+            if not ids:
+                for _, _, origin, *_ in fs:
+                    self.drop("指法", t, "那里没有音", origin)
+                continue
+            # 写在和弦外面的几个数字由近到远叠起来：上方的从最高音往下分，下方的从最低音往上分
+            ids = sorted(ids, key=self.pitch)
+            for group, notes in ([f for f in fs if f[3] >= 0][::-1], ids[::-1]), ([f for f in fs if f[3] < 0][::-1], ids):
+                out = [(notes[min(k, len(notes) - 1)], f) for k, f in enumerate(group)]
+                for i, (own, digits, _, _, swap) in out[::-1]:
+                    self.finger(i, digits, own, swap)
+
+    @staticmethod
+    def digits(s):
+        """→ [(数字, 是不是换指)]，从上到下一行一项，看不懂时是 []。
+        5-4、5~4、两个数字之间留空隙的是换指；4323 是装饰音里依次用的手指；\\column 里的各行是和弦里从高到低几个音的。"""
+        if (k := s.find("\\finger{")) >= 0:  # 只看 \finger{…} 里面
+            depth = 0
+            for m in re.finditer(r"[{}]", s[k:]):
+                depth += 1 if m[0] == "{" else -1
+                if not depth:
+                    s = s[k + 8:k + m.start()]
+                    break
+        out = []
+        for x in s.split("|") if "column{" in s else [s]:
+            x = re.sub(r"\\hspace\{[^{}]*\}|\\char\{\d+\}|[‿⁀~–—_]", "-", x)
+            x = re.sub(r"\\(?:raise|lower|rotate|fontsize|scale|halign|vspace)\{-?[\d.]+", " ", x)
+            x = re.sub(r"\\[a-z-]+\{|[{}|]", " ", x).strip(" -")
+            if not re.fullmatch(r"[1-5]+([\s-]+[1-5]+)*", x):
+                return []
+            out.append(([int(c) for c in x if c.isdigit()], bool(re.search(r"\d[\s-]+\d", x))))
+        return out
+
+    def finger(self, i, digits, own, swap):
+        place = f' placement="{"above" if own > 0 else "below"}"' if own else ""
+        for k, d in enumerate(digits):
+            self.put(i, "technical", f"<fingering{place}{' substitution=' + chr(34) + 'yes' + chr(34) if k and swap else ''}>{d}</fingering>", "换指" if k and swap else "指法")
+
+    def scripts(self):
+        signs = collections.defaultdict(list)  # 写成文字的装饰音和它上下的升降号
+        rows = []
+        for r in self.sc.rec["textmark"]:
+            s = re.sub(r"\\finger\{[^{}]*\}", "", r[9])
+            x = re.findall(r"scripts\.[a-z]+|accidentals\.(?:sharp|flat|natural)\b|\\(?:sharp|flat|natural)\b", s)
+            if not x or re.sub(r"\\musicglyph\{[a-z.]+\}|\\[a-z-]+\{|[{}|\s.\d-]", "", s):
+                continue  # 没有这类字形，或者还有别的文字
+            seen = False
+            for k in (re.split(r"[.\\]", y)[-1] for y in x):
+                if k in ("sharp", "flat", "natural"):
+                    # 和装饰音写在同一个 \markup 里时，先写的在上面；单写的看它自己在音的哪一边
+                    signs[(r[0], r[1], r[3])].append((k, r, (-1 if seen else 1) if len(x) > 1 else int(float(r[5]))))
+                else:
+                    seen = True
+                    rows.append(r[:9] + [k])
+        for r in self.sc.rec["script"] + rows:
+            t, g, staff, voice, head, side, own, hidden, origin, kind = r
+            if kind in ("segno", "coda", "varcoda"):
+                continue
+            t, g, side = F(t), F(g), -1 if kind == "dfermata" else 1 if kind == "ufermata" else int(float(side))
+            kind = SCRIPT_ALIAS.get(kind, kind)
+            if hidden == "1":
+                self.drop(kind, t, "来源里不显示")
+                continue
+            if kind not in SCRIPTS:
+                self.drop(kind, t, "没有对应的写法", origin)
+                continue
+            group, xml = SCRIPTS[kind]
+            if kind == "fermata" and side < 0:
+                xml = '<fermata type="inverted"/>'
+            ids = self.find(kind, t, g, int(staff), int(voice), side, [int(head)] if head != "0" else (), held=kind == "turn") if (
+                kind != "fermata" or (t, int(voice)) not in self.rests) else []
+            if not ids and kind == "fermata":
+                st = self.sid.get(int(staff))
+                if at := [(t0, s) for s in ([st] if st else [1, 2]) if (t0 := self.rest_at(t, s)) is not None]:
+                    self.rest[at[0]] = xml
+                    self.count[kind]["写出"] += 1
+                    continue
+                ids = self.find(kind, t, g, int(staff), int(voice), side, held=True)
+            if not ids:
+                self.drop(kind, t, "那里没有音", origin)
+                continue
+            i = self.first(ids)
+            if kind == "turn" and (self.by[i].t, self.by[i].g) != (t, g):
+                xml = "<delayed-turn/>"
+            self.put(i, group, xml, kind)
+            if group == "ornaments":
+                self.ornament[(r[0], r[1], r[3])] = (i, xml)
+                self.ornament.setdefault((r[0], r[1], self.sid.get(int(staff))), (i, xml))
+        for (t, g, voice), ss in signs.items():
+            for k, r, side in ss:
+                to = self.ornament.get((t, g, voice)) or self.ornament.get((t, g, self.sid.get(int(r[2]))))
+                if not to:
+                    self.drop("升降号", F(t), "旁边没有装饰音", r[8])
+                    continue
+                place = f' placement="{"above" if side > 0 else "below"}"' if side else ""
+                at = self.note[to[0]]["ornaments"]
+                at.insert(at.index(to[1]) + 1, f"<accidental-mark{place}>{k}</accidental-mark>")
+                self.count["装饰音的升降号"]["写出"] += 1
+        for r in self.sc.rec["suggest"]:
+            self.drop("音符上方的升降号", F(r[0]), "没有对应的写法", r[8])
+
+    def rest_at(self, t, staff):
+        """这行谱表上从 t 开始的休止符；没有时，画在休止符中间的延长号（休止符拆成两半写）算它的。→ 休止符的时刻"""
+        at = [F(r[0]) for r in self.sc.rec["rest"] if not F(r[1]) and self.sid.get(int(r[6])) == staff
+              and F(r[0]) <= t < F(r[0]) + F(1, 2 ** int(r[3])) * (2 - F(1, 2 ** int(r[4])))]
+        at += [F(r[0]) for r in self.sc.rec["mmrest"] if F(r[0]) == t and self.sid.get(int(r[1])) == staff]
+        return max(at, default=None)
+
+    def ends(self, kind, r, k):
+        """跨度记号一端的音。r[k:k+3] 是时刻、倚音、音头。"""
+        t, g, heads = r[k:k + 3]
+        heads = [int(i) for i in heads.split(",") if i]
+        if t == "":
+            return None
+        return self.find(kind, F(t), F(g), *self.at, heads) or None
+
+    def slurs(self):
+        seen = {}
+        rows = sorted(self.sc.rec["slur"], key=lambda r: (F(r[1]), F(r[2]), r[0] != "Slur"))
+        for r in rows:
+            kind, t, g, staff, voice, lt, lg, lh, rt, rg, rh, side, hidden, origin = r
+            t, side = F(t), float(side)
+            if hidden == "1":
+                self.drop("连线", t, "来源里不显示")
+                continue
+            self.at = (int(staff), int(voice), side)
+            a, b = self.ends("连线", r, 5), self.ends("连线", r, 8)
+            if not a or not b:
+                near = [n for n in self.by.values() if n.voice == int(voice) and rt != "" and lt != "" and (F(lt), F(lg)) <= (n.t, n.g) <= (F(rt), F(rg))]
+                if near and lt != "" and rt != "":  # 一端写在休止符或空白上：连到这个声部在弧线下面的第一个、最后一个音
+                    when = lambda n: (n.t, n.g)
+                    a = a or [n.id for n in near if when(n) == min(map(when, near))]
+                    b = b or [n.id for n in near if when(n) == max(map(when, near))]
+                if not a or not b:
+                    self.drop("连线", t, "一端没有音", origin)
+                    continue
+                self.count["连线"]["（一端在休止符上，改到相邻的音）"] += 1
+            a, b = self.first(a), self.first(b)
+            if (self.by[a].t, self.by[a].g) >= (self.by[b].t, self.by[b].g):
+                self.drop("连线", t, "两端是同一个音" if a == b else "两端时间不对", origin)
+                continue
+            if (a, b) in seen:
+                self.count["连线"]["重复"] += 1
+                continue
+            seen[(a, b)] = 1
+            place = f' placement="{"above" if side > 0 else "below"}"' if side else ""
+            self.span("S", a, b, "slur", "slur", place)
+            self.count["连线"]["写出"] += 1
+
+    def span(self, k, a, b, group, tag, place=""):
+        self.spans += 1
+        self.note[b][group].insert(0, f'<{tag} type="stop" number="@{k}:{self.spans}@"/>')
+        self.note[a][group].append(f'<{tag} type="start" number="@{k}:{self.spans}@"{place}/>')
+
+    def arpeggios(self):
+        at = collections.defaultdict(list)
+        for r in self.sc.rec["arpeggio"]:
+            t, g, staff, voice, ctx, heads, way, gone, clear, shape, origin = r
+            ids = {int(i) for i in heads.split(",") if i}
+            at[(F(t), F(g))].append([ids, float(way), gone == "1", clear == "1", shape, ctx, origin])
+        for (t, g), rows in sorted(at.items()):
+            big = [r for r in rows if r[5] != "Voice" and not r[2] and not r[3]]
+            used, k = set(), 0
+            for r in sorted(rows, key=lambda r: r[5] == "Voice"):
+                ids, way, gone, clear, shape, ctx, origin = r
+                if ctx == "Voice" and any(ids <= b[0] for b in big):
+                    self.count["琶音"]["并进跨声部、跨谱表的一条"] += 1
+                    continue
+                if gone or clear or shape:
+                    self.drop("琶音", t, "来源里不显示" if gone or clear else "方括号或弧线，不是琶音", origin)
+                    continue
+                own = [m[1] for m in rows if m[5] == "Voice" and m[0] <= ids]
+                way = way or (own[0] if ctx != "Voice" and own and len(set(own)) == 1 else 0)
+                out = {j for i in ids for j in [i if i in self.by else self.lost.get(i)] if j} - used
+                if not out:
+                    self.drop("琶音", t, "那里没有音", origin)
+                    continue
+                used |= out
+                k += 1
+                way = f' direction="{"up" if way > 0 else "down"}"' if way else ""
+                for i in out:
+                    self.note[i]["arpeggiate"].append(f'<arpeggiate number="{k}"{way}/>')
+                self.count["琶音"]["写出"] += 1
+                self.count["琶音"]["（其中跨两行谱表）"] += len({self.staff_of[i] for i in out}) > 1
+
+    def trills(self):
+        for r in self.sc.rec["trillspan"]:
+            t, g, staff, voice, lt, lg, lh, rt, rg, rh, side, hidden, origin = r
+            t, rt = F(t), F(rt) if rt else self.sc.end
+            if hidden == "1":
+                self.drop("波浪线", t, "来源里不显示")
+                continue
+            self.at = (int(staff), int(voice), float(side))
+            if not (a := self.ends("波浪线", r, 4)):
+                self.drop("波浪线", t, "那里没有音", origin)
+                continue
+            a = self.first(a)
+            x = self.by[a]
+            # 波浪线画到结束的那个音前面为止，所以终点是它之前的最后一个音；后倚音不算
+            run = [n for n in self.by.values() if n.voice == x.voice and (x.t, x.g) <= (n.t, n.g) < (rt, F(rg or 0)) and (x.g or not n.g)]
+            last = max((n.t, n.g) for n in run) if run else (x.t, x.g)
+            b = self.first([n.id for n in run if (n.t, n.g) == last]) if run else a
+            if "<trill-mark/>" not in self.note[a]["ornaments"]:
+                self.note[a]["ornaments"].append("<trill-mark/>")
+            self.spans += 1
+            self.note[a]["ornaments"].append(f'<wavy-line type="start" number="@T:{self.spans}@"/>')
+            self.note[b]["ornaments"].append(f'<wavy-line type="stop" number="@T:{self.spans}@"/>')
+            self.count["波浪线"]["写出"] += 1
+            self.ornament[(r[0], r[1], voice)] = (a, "<trill-mark/>")
+            for q in self.sc.rec["trillpitch"]:
+                if (q[0], q[1], q[3], q[7]) == (r[0], r[1], voice, "0"):
+                    k = {"1/2": "sharp", "-1/2": "flat", "0": "natural", "1": "double-sharp", "-1": "flat-flat"}.get(q[9])
+                    at = self.note[a]["ornaments"]
+                    if k:
+                        at.insert(at.index("<trill-mark/>") + 1, f"<accidental-mark>{k}</accidental-mark>")
+                        self.count["装饰音的升降号"]["写出"] += 1
+
+    def hairpins(self):
+        seen = set()
+        for r in self.sc.rec["textspan"]:
+            self.count["渐强渐弱"]["写成文字（cresc. – – –），没有录"] += 1
+        for r in self.sc.rec["hairpin"]:
+            t, g, staff, voice, lt, lg, lh, rt, rg, rh, way, hidden, origin = r
+            t, b = F(t), F(rt) if rt else self.sc.end
+            if hidden == "1":
+                self.drop("渐强渐弱", t, "来源里不显示")
+                continue
+            if b <= t:
+                self.drop("渐强渐弱", t, "起止在同一时刻", origin)
+                continue
+            x = (t, min(b, self.sc.end), self.sid.get(int(staff), 1), "crescendo" if float(way) > 0 else "diminuendo")
+            if x in seen:
+                self.count["渐强渐弱"]["重复"] += 1
+                continue
+            seen.add(x)
+            self.spans += 1
+            self.wedge.append(x + (self.spans,))
+            self.count["渐强渐弱"]["写出"] += 1
+
+    def when(self):
+        """序号 → 起止时刻，编号用。"""
+        out = {k: ((a, F(0)), (b, F(0))) for a, b, _, _, k in self.wedge}
+        ends = collections.defaultdict(list)
+        for i, groups in self.note.items():
+            for k in {int(k) for xs in groups.values() for x in xs for k in re.findall(r"@[ST]:(\d+)@", x)}:
+                ends[k].append((self.by[i].t, self.by[i].g))
+        return out | {k: (min(v), max(v)) for k, v in ends.items()}
+
+    def report(self):
+        """→ 打印用的几行：每类数量，丢掉的逐个列出。"""
+        out = ["记号：" + "；".join(f"{k} " + "，".join(f"{w} {n}" for w, n in c.items() if n) for k, c in sorted(self.count.items()))] if self.count else []
+        out += [f"记号丢掉 {len(v)} 个，{k}：" + "、".join(v) for k, v in self.dropped.items() if k != "来源里不显示"]
+        if self.moved:
+            out.append(f"{len(self.moved)} 处记号写在没有音的声部里，挂到同一行谱表同一时刻的音上：" + "、".join(self.moved[:12]) + ("……" if len(self.moved) > 12 else ""))
+        return out
+
+    def xml(self, i, tie_stop, tie_start, whole=True):
+        out = '<tied type="stop"/>' * tie_stop + '<tied type="start"/>' * tie_start
+        if whole and i in self.note:
+            for group, xs in sorted(self.note[i].items(), key=lambda g: ["slur", "ornaments", "technical", "articulations", "fermata", "arpeggiate"].index(g[0])):
+                if xs:
+                    out += "".join(xs) if group in ("slur", "fermata", "arpeggiate") else f"<{group}>{''.join(xs)}</{group}>"
+        return f"<notations>{out}</notations>" if out else ""
+
+
+def number_spans(xml, when):
+    """给连线、波浪线、渐强渐弱编号：同一个号在时间上不重叠，在文件里的先后上也不交错。when[序号] = (起, 止)。"""
+    spot = collections.defaultdict(list)
+    for m in re.finditer(r"@([STW]):(\d+)@", xml):
+        spot[(m[1], int(m[2]))].append(m.start())
+    used, num = collections.defaultdict(list), {}
+    for k, at in sorted(spot.items(), key=lambda s: (when[s[0][1]], s[1])):
+        if len(at) != 2:
+            raise Fail(f"记号 {k} 在文件里出现 {len(at)} 次")
+        (a, b), (c, d) = when[k[1]], sorted(at)
+        n = 1
+        while any(a <= b2 and a2 <= b or c <= d2 and c2 <= d for a2, b2, c2, d2 in used[(k[0], n)]):
+            n += 1
+        used[(k[0], n)].append((a, b, c, d))
+        num[k] = n
+    return re.sub(r"@([STW]):(\d+)@", lambda m: str(num[(m[1], int(m[2]))]), xml), max(num.values(), default=0)
+
+
 JUMPS = [("fine", r"\s*[(\[]?\s*fine\s*[.)\]]*\s*"), ("dacapo", r".*(\bD\.?\s*C\.?(?![a-z])|\bda\s*capo\b).*"),
          ("dalsegno", r".*(\bD\.?\s*S\.?(?![a-z])|\bdal\s*segno\b).*"), ("tocoda", r".*\bto\s+coda\b.*"), ("segno", r"\s*segno\s*")]
 
@@ -360,10 +762,17 @@ def build(sc, cfg):
             held[b] = (a0, gone[b].t + gone[b].dur)
     ties = [(held.get(a, (a,))[0], b) for a, b in ties if b not in gone]
     drop = [n for n in drop if n.id not in held and n.id not in alias]
+    written = sc.notes
     sc.notes = visible
     if not visible:
         raise Fail("没有音")
     staff = sc.staves(cfg.get("staves"))
+    sid = {}
+    for c, s in staff.items():
+        sid[c] = s
+        for c2, v in sc.ctx.items():
+            if v[0] == sc.ctx[c][0] and v[1] and v[1] == sc.ctx[c][1]:
+                sid[c2] = s
     ts, names, sigs, rep, tempos = measures(sc)
     ends = ts[1:] + [sc.end]
     at_measure = lambda t: max(0, bisect.bisect_right(ts, t) - 1)
@@ -492,6 +901,9 @@ def build(sc, cfg):
         visible = [n for n in visible if n.id in by]
         sc.notes = visible
 
+    sc.gone = [n for n in written if n.id not in by]
+    signs = Marks(sc, by, dur, staff_of, sid, alias, pos)
+
     # Staveflow 把同时同音的几个声部合成一次发声，只看声部号最小的那个有没有延音线：让带延音线的长音排在前面
     same = collections.defaultdict(list)
     for n in visible:
@@ -595,6 +1007,11 @@ def build(sc, cfg):
             warn.append(f"踏板{'重复踩下' if down else '没踩就放'}（{pos(t)}）")
         down = kind != "stop"
         mark(t, 3, direction(f'<pedal type="{kind}" line="no"/>', 2))
+    for a, b, st, kind, k in signs.wedge:
+        mark(a, 2, direction(f'<wedge type="{kind}" number="@W:{k}@"/>', st))
+        m = len(ts) - 1 if b >= sc.end else at_measure(b)
+        m -= b == ts[m] and m > 0  # 到小节线为止的写在前一小节末尾
+        marks[m].append((b, 1.5, direction(f'<wedge type="stop" number="@W:{k}@"/>', st)))
     if cfg.get("tempo"):
         tempos = [(place(e), F(str(e["quarter"]))) for e in cfg["tempo"]]
     for t, q in tempos:
@@ -613,12 +1030,6 @@ def build(sc, cfg):
             warn.append(f"调号在小节中途变化（{pos(t)}），推到下一小节")
     clefs = {}
     now = {1: ("G", 2), 2: ("F", 4)}
-    sid = {}
-    for c, s in staff.items():
-        sid[c] = s
-        for c2, v in sc.ctx.items():
-            if v[0] == sc.ctx[c][0] and v[1] and v[1] == sc.ctx[c][1]:
-                sid[c2] = s
     for t, s, g, p in sorted(sc.rec["clef"], key=lambda r: F(r[0])):
         s = sid.get(int(s))
         if not s:
@@ -733,6 +1144,7 @@ def build(sc, cfg):
             if not any(staff_of[x[3].id] == s for x in out[m]):
                 rests[m].append((t, ends[m] - t, None, 0, F(1), s, int(v)))
     key, sig, count = None, None, 0
+    noted = set()
     klist = sorted(keys)
     def plain(m):
         return m + 1 < len(ts) and not right[m] and not sound[m] and "<ending" not in left[m + 1]
@@ -823,7 +1235,7 @@ def build(sc, cfg):
                     goto(tick(t))
                     n = tick(t + d) - tick(t)
                     shape = "" if lg is None else f"<type>{TYPES[lg]}</type>" + "<dot/>" * dots
-                    xml.append(f'<note><rest{" measure=" + quoteattr("yes") if lg is None else ""}/><duration>{n}</duration><voice>{number[v]}</voice>{shape}<staff>{st}</staff></note>')
+                    xml.append(f'<note><rest{" measure=" + quoteattr("yes") if lg is None else ""}/><duration>{n}</duration><voice>{number[v]}</voice>{shape}<staff>{st}</staff>{"<notations>" + f + "</notations>" if (f := signs.rest.pop((t, st), "")) else ""}</note>')
                     cur += n
                     high = max(high, cur)
                     last = None
@@ -857,8 +1269,8 @@ def build(sc, cfg):
                 e += f"<staff>{staff_of[n.id]}</staff>"
                 if bm and (n.log > 2 or own is None):
                     e += f'<beam number="1">{bm}</beam>'
-                if ta or tb:
-                    e += "<notations>" + '<tied type="stop"/>' * tb + '<tied type="start"/>' * ta + "</notations>"
+                e += signs.xml(n.id, tb, ta, n.id not in noted)  # 切成几段的音，记号写在第一段
+                noted.add(n.id)
                 xml.append(e + "</note>")
                 count += 1
                 if not chord and not g:
@@ -882,7 +1294,13 @@ def build(sc, cfg):
     xml.append("</part></score-partwise>\n")
     if not tempos:
         warn.append("没有速度")
-    return "".join(xml), {"title": title, "measures": len(ts), "notes": count, "warn": warn, "tempo": [(pos(t), float(q)) for t, q in tempos]}
+    for t, _ in signs.rest:
+        signs.drop("fermata", t, "那里的休止符没有写出来")
+    xml, most = number_spans("".join(xml), signs.when())
+    if most > 16:
+        warn.append(f"同时存在的连线多到 {most} 条，MusicXML 的编号只到 16")
+    warn += signs.report()
+    return xml, {"title": title, "measures": len(ts), "notes": count, "warn": warn, "tempo": [(pos(t), float(q)) for t, q in tempos]}
 
 
 def shape_of(d):

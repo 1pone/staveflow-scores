@@ -20,4 +20,4 @@ changes = [
     "来源里 \\ottava #0 后缺一个空格，新版 LilyPond 报错；只补了空格",
     "速度：印刷谱只写 Presto，取 ♩=200",
 ]
-issues = ["第 38–39 小节的琶音记号没有带进 mxl"]
+issues = []

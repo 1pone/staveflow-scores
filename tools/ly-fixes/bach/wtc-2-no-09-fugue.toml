@@ -1,4 +1,5 @@
 source = "ftp/BachJS/BWV878/f9/f9.ly"
+score = 2
 out = "scores/bach/well-tempered-clavier-2/no-09-bwv-878-fugue.mxl"
 title = "Fugue in E major, BWV 878 (The Well-Tempered Clavier, Book II)"
 composer = "Johann Sebastian Bach"

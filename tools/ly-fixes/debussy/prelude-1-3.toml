@@ -12,7 +12,7 @@ why = "shapeII.ily (slur shapes only) does not run in current LilyPond and shift
 
 [[edit]]
 old = '''ges8.. ees32( des2) bes4_-\)_('''
-new = '''ges8.. ees32( des2) s4\)'''
+new = '''ges8.. ees32( des2) \hideNotes bes4\) \unHideNotes'''
 why = "bars 4-5: the B flat is tied over the bar line, first edition (Durand 1910); kept in the lower voice so that it is not struck again"
 
 [[edit]]
@@ -23,8 +23,8 @@ why = "bars 4-5: the B flat is tied over the bar line, first edition (Durand 191
 [[edit]]
 old = '''\voiceOne bes4)-\shape #'((0.0 . 0.0) (0.0 . 1.0) (0 . 1.0) (0 . 0.0)) (
       \acciaccatura{ ges'16[ ees]} des4)'''
-new = '''\voiceOne s4
-      \acciaccatura{ ges'16[ ees]} des4'''
+new = '''\voiceOne \hideNotes bes4( \unHideNotes
+      \acciaccatura{ ges'16[ ees]} des4)'''
 why = "bars 4-5: the B flat is tied over the bar line, first edition (Durand 1910); kept in the lower voice so that it is not struck again"
 
 [[edit]]
