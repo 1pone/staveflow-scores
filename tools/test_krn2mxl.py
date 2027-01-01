@@ -1,5 +1,6 @@
 """krn2mxl.py 的最小例子检查：python3 -I tools/test_krn2mxl.py"""
 import importlib.util, tempfile, tomllib, unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('krn2mxl', Path(__file__).with_name('krn2mxl.py'))
@@ -57,6 +58,162 @@ class Changes(unittest.TestCase):
         k = convert(['4c', '4d', '4e', '4f'], fix)
         got = tomllib.loads(krn2mxl.meta_toml(k, fix, 'x'))['changes']
         self.assertEqual(got, ['第 1 小节原文“4c”改为“4c（换行）!! 段落”：a', '第 2 小节是 E4：b', '第 3–4 小节是 F4：c'])
+
+
+FIX = {'title': 'T', 'title_zh': 'T', 'level': 1, 'edition': 'E', 'status': 'draft'}
+
+
+def marks(*rows, head='**kern **kern', key='*k[]', top=(), fix=()):
+    """一小节 4/4，每个参数一行（空格分列，和弦里的音用 | 隔开）：成品里各音（休止是 r）的记号、力度符号外的方向记号、没转的记号。"""
+    cols = head.split(' ')
+    same = lambda f: '\t'.join(f(c) for c in cols)
+    staff = iter((2, 1))
+    staves = [next(staff) if c == '**kern' else None for c in cols]
+    for i, c in enumerate(cols):
+        staves[i] = staves[i] or staves[i - 1]  # 力度列、指法列跟着左边那列的谱表
+    lines = ['\t'.join(cols), '\t'.join(f'*staff{x}' for x in staves), same(lambda c: key if c == '**kern' else '*'), same(lambda c: '*M4/4' if c == '**kern' else '*'), same(lambda c: '=1')]
+    lines += [r.replace(' ', '\t').replace('|', ' ') for r in rows] + [same(lambda c: '=='), same(lambda c: '*-'), *top]
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d, 'x.krn')
+        p.write_text('\n'.join(lines) + '\n', 'utf-8')
+        k = krn2mxl.Krn(p, FIX | {'fix': list(fix)})
+    krn2mxl.tuplets(k)
+    root = ET.fromstring(krn2mxl.xml(k, {}, 'x'))
+    notes, wedges = [], []
+    for e in root.iter('measure'):
+        t = 0
+        for x in e:
+            if x.tag in ('note', 'backup', 'forward') and x.find('chord') is None:
+                t += int(x.findtext('duration', '0')) * (-1 if x.tag == 'backup' else 1)
+            if x.tag == 'note':
+                s, a, o = (x.findtext(f'pitch/{t}') for t in ('step', 'alter', 'octave'))
+                got = []
+                for g in x.iterfind('notations/*'):
+                    for m in [g] if g.tag in ('slur', 'arpeggiate', 'fermata') else g if g.tag in ('ornaments', 'technical', 'articulations') else ():
+                        got.append(' '.join([m.tag, *m.attrib.values(), *([m.text] if m.text else [])]))
+                notes.append((s + {None: '', '1': '#', '-1': 'b'}[a] + o if s else 'r', got))
+            elif x.tag == 'direction':
+                at = (t + int(x.findtext('offset', '0'))) / krn2mxl.DIV
+                wedges += [' '.join([*w.attrib.values(), x.get('placement', '-'), x.findtext('staff'), f'@{at:g}']) for w in x.iter('wedge')]
+    return {n: g for n, g in notes if g}, wedges, [(kind, msg) for _, kind, msg in k.lost]
+
+
+class Slurs(unittest.TestCase):
+    def test_nested(self):
+        got, _, lost = marks('1r ((4c', '. 4d)', '. (4e', '. 4f))')
+        self.assertEqual(sorted(got['C4']), ['slur start 1', 'slur start 2'])
+        self.assertEqual(len(got['F4']), 2)
+        self.assertEqual(len(got['D4'] + got['E4']), 2)
+        self.assertEqual(lost, [])
+
+    def test_elided_and_numbers_are_free_again(self):
+        got, _, lost = marks('1r (4c', '. &(4d', '. 4e)', '. 4f&)')  # & 的那条和外面的交叉，各自配对
+        self.assertEqual((got['C4'], got['D4'], got['E4'], got['F4'], lost), (['slur start 1'], ['slur start 2'], ['slur stop 1'], ['slur stop 2'], []))
+        got, _, _ = marks('1r (4c', '. 4d)', '. (4e', '. 4f)')
+        self.assertEqual((got['C4'], got['E4']), (['slur start 1'], ['slur start 1']))
+
+    def test_side_only_from_the_source(self):
+        for tok, want in {'(2c': 'slur start 1', '(>2c': 'slur start 1 above', '(<2c': 'slur start 1 below'}.items():
+            with self.subTest(tok):
+                got, *_ = marks(f'1r {tok}', '. 2d)', top=['!!!RDF**kern: > = above', '!!!RDF**kern: < = below'])
+                self.assertEqual(got, {'C4': [want], 'D4': ['slur stop 1']})
+
+    def test_to_the_other_staff(self):
+        got, _, lost = marks('N(2C 1r', '2r .')
+        self.assertEqual((got, len(lost)), ({}, 1))
+        got, _, lost = marks('N(2C 2r', '2r 2c N)'.replace(' N)', 'N)'))
+        self.assertEqual((got, lost), ({'C3': ['slur start 1'], 'C4': ['slur stop 1']}, []))
+
+    def test_from_a_grace_note_and_on_chords(self):
+        got, _, lost = marks('. (qd', '1r 2e|2g)', '. 2r')
+        self.assertEqual((got, lost), ({'D4': ['slur start 1'], 'E4': ['slur stop 1']}, []))
+
+    def test_end_on_a_rest_moves_inside(self):
+        got, _, _ = marks('1r (4c', '. 4d', '. 4r)', '. 4e')
+        self.assertEqual(got, {'C4': ['slur start 1'], 'D4': ['slur stop 1']})
+
+    def test_unpaired_is_dropped_and_reported(self):
+        got, _, lost = marks('1r 2c)', '. (2d')
+        self.assertEqual((got, [k for k, _ in lost]), ({}, ['连线', '连线']))
+
+
+class Ornaments(unittest.TestCase):
+    def test_kinds(self):
+        for tok, want in {'1cc#T': 'trill-mark', '1ccW': 'mordent', '1ccM': 'inverted-mordent', '1ccS': 'turn', '1cc$': 'inverted-turn'}.items():
+            with self.subTest(tok):
+                self.assertEqual([m.split()[0] for m in next(iter(marks(f'1r {tok}')[0].values()))][0], want)
+
+    def test_accidental_only_when_the_key_says_otherwise(self):
+        for key, tok, want in (('*k[]', '1ddT', []), ('*k[]', '1ddt', ['flat']), ('*k[]', '1eet', []), ('*k[]', '1eeT', ['sharp']), ('*k[b-]', '1aaT', ['natural']), ('*k[b-]', '1aat', []), ('*k[]', '1ddm', ['flat'])):
+            with self.subTest(key + tok):
+                got = next(iter(marks(f'1r {tok}', key=key)[0].values()))
+                self.assertEqual([m.split()[-1] for m in got if m.startswith('accidental-mark')], want)
+
+    def test_accidental_earlier_in_the_bar(self):
+        got, *_ = marks('1r 2ee-', '. 2ddT')
+        self.assertEqual(got['D5'], ['trill-mark', 'accidental-mark above natural'])
+
+    def test_long_trill(self):
+        got, _, lost = marks('1r 2ddTT', '. 4eeTTT', '. 4ff')  # TTT 接着前面的颤音，不是新的
+        self.assertEqual((got, lost), ({'D5': ['trill-mark', 'wavy-line start 1'], 'E5': ['wavy-line stop 1']}, []))
+
+
+class Arpeggios(unittest.TestCase):
+    def test_one_or_two_staves(self):
+        for m, same in (':', False), ('::', True):
+            with self.subTest(m):
+                got, *_ = marks(f'1C{m}|1G{m} 1c{m}|1e{m}')
+                self.assertEqual(len({*got['C3'], *got['G3']}), 1)
+                self.assertEqual(len({*got['C4'], *got['E4']}), 1)
+                self.assertEqual(got['C3'] == got['C4'], same)
+
+
+class Fingering(unittest.TestCase):
+    HEAD = '**kern **fing **kern **fing'
+
+    def test_chords_follow_the_hand(self):
+        got, *_ = marks('1C|1G 1|5 1c|1e|1g 1|3|5', head=self.HEAD)
+        self.assertEqual(got, {'C3': ['fingering 5'], 'G3': ['fingering 1'], 'C4': ['fingering 1'], 'E4': ['fingering 3'], 'G4': ['fingering 5']})
+
+    def test_substitution(self):
+        got, *_ = marks('1r . 1c 45', head=self.HEAD)
+        self.assertEqual(got, {'C4': ['fingering 4', 'fingering yes 5']})
+
+
+class Wedges(unittest.TestCase):
+    HEAD = '**kern **kern **dynam'
+
+    def test_ends(self):
+        # [ 在那一行开始时收住，[[ 到那一行结束才收住
+        self.assertEqual(marks('1r 2c <', '. 2d [', head=self.HEAD)[1:], (['crescendo 1 - 1 @0', 'stop 1 - 1 @2'], []))
+        self.assertEqual(marks('1r 2c >', '. 2d ]]', head=self.HEAD)[1:], (['diminuendo 1 - 1 @0', 'stop 1 - 1 @4'], []))
+
+    def test_words_are_not_hairpins(self):
+        got = marks('1r 2c <', '. 2d .', head=self.HEAD)
+        self.assertEqual((got[1], [k for k, _ in got[2]]), ([], ['文字渐强渐弱']))
+
+
+class Others(unittest.TestCase):
+    def test_fermata_and_articulations(self):
+        got, *_ = marks("1r 4c;", '. 4d;<', ". 4e'^", '. 4r;')
+        self.assertEqual(got, {'C4': ['fermata'], 'D4': ['fermata inverted'], 'E4': ['staccato', 'accent'], 'r': ['fermata']})
+
+    def test_marks_of_a_removed_note(self):
+        rows = '1r 2c|2e^T', '. 2d'
+        self.assertIn('accent', marks(*rows)[0]['C4'] + marks(*rows)[0].get('E4', []))
+        got, _, lost = marks(*rows, fix=[{'bar': 1, 'hand': 'RH', 'at': 0, 'note': 'E4', 'to': '', 'why': 'a'}])
+        self.assertNotIn('trill-mark', [m for g in got.values() for m in g])
+        self.assertIn('装饰音', [k for k, _ in lost])
+
+    def test_marks_stay_on_a_changed_note(self):
+        got, *_ = marks('1r (2eT', '. 2d)', fix=[{'bar': 1, 'hand': 'RH', 'at': 0, 'note': 'E4', 'to': 'Eb4', 'why': 'a'}])
+        self.assertEqual(got['Eb4'][0], 'slur start 1')
+        self.assertIn('trill-mark', got['Eb4'])
+
+    def test_trill_after_a_changed_accidental(self):
+        # 来源是 A 和 Bb 的颤音；A 改成 Ab，辅助音仍是 Bb，和调号一样，不用写
+        got, *_ = marks('1r 1at', key='*k[b-e-a-]', fix=[{'bar': 1, 'hand': 'RH', 'at': 0, 'note': 'A4', 'to': 'Ab4', 'why': 'a'}])
+        self.assertEqual(got, {'Ab4': ['trill-mark']})
 
 
 if __name__ == '__main__':

@@ -5,8 +5,10 @@ python3 -I tools/krn2mxl.py 输入.krn 输出.mxl --raw      # 不用修正文�
 python3 -I tools/krn2mxl.py 输入.krn --bar 43 [44 …]     # 列出这些小节的原文、行号和拍位，写修正时用
 
 有问题的地方打印成"第 N 小节（krn 第 L 行）…"，结束时退出码为 1；修好或确认无害（写进 allow）才算转完。
+没能照搬的记号（挂在被修正删掉的音上、来源里没配上对的连线等）另外列成"记号没转"，不算问题。
 """
 import argparse, re, sys, tomllib, zipfile
+from collections import Counter
 from fractions import Fraction as F
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -14,6 +16,7 @@ from xml.sax.saxutils import escape
 DIV = 10080  # 每个四分音符的 divisions，和 Staveflow 内部一致；11 连音等除不尽的取整到最近一格，误差不累积
 TYPES = {0: 'breve', 1: 'whole', 2: 'half', 4: 'quarter', 8: 'eighth', 16: '16th', 32: '32nd', 64: '64th', 128: '128th', 256: '256th'}
 DYN = re.compile(r'(?<![a-z])(pppp|ppp|pp|p|mp|mf|ffff|fff|ff|f|sfz|sf|fz|fp|rf|rfz)(?![a-z])')
+# Humdrum：T/M/S 的辅助音在上方，W 在下方；大写全音，小写半音。kern 的 mordent（M）就是没有竖线的短颤，MusicXML 叫 inverted-mordent
 ORNAMENTS = {'T': 'trill-mark', 't': 'trill-mark', 'S': 'turn', '$': 'inverted-turn', 'M': 'inverted-mordent', 'm': 'inverted-mordent', 'W': 'mordent', 'w': 'mordent'}
 ARTICULATIONS = {"'": 'staccato', '^': 'accent', '~': 'tenuto', '`': 'staccatissimo'}
 
@@ -24,14 +27,35 @@ class Sub:
         self.kind, self.staff, self.voice, self.nt = kind, staff, voice, nt
         self.beam = 0        # 正在进行的符杠层数
         self.vis = {}        # 下一个音的显示时值（!LO:N:vis=）
+        self.track = 0       # 来源里的第几列（分裂后不变）
+        self.trills = []     # 上一个音的颤音，后面可能有 TTT 接着
+        self.hint = None     # 力度列、指法列：下一个记号的 !LO:HP 参数
+        self.place = None, 0  # 力度列、指法列的 *above、*below:2 之类：(方向, 往下挪几行谱表)；a=2、b=2 都是指下面那行谱表的上方、下方
         self.scaled = 0      # *rscale 的倍数（*cue 里至少为 1）：显示时值看符杠层数，没有符杠时乘这个倍数
 
 
 class Note:
-    __slots__ = 'start dur pitches rest full hidden grace slash type dots tm beam stem marks staff voice line order cross'.split()
+    __slots__ = 'start dur pitches rest full hidden grace slash type dots tm beam stem marks staff voice line order cross home arpeggio'.split()
 
     def __init__(self):
-        self.cross = False
+        self.cross, self.home, self.arpeggio = False, None, None  # home：录在哪行谱表，移到另一行也不变
+
+
+class Slur:
+    def __init__(self, a, b, place, line):
+        self.a, self.b, self.place, self.line = a, b, place, line
+
+
+class Sign:
+    """挂在某个音上的装饰音或指法。装饰音：kind 是 kern 的字母，end 是波浪线盖到的最后一个音；指法：kind 是数字。"""
+    def __init__(self, note, q, kind, line, end=None, place=None, swap=False):
+        self.note, self.q, self.kind, self.line, self.end, self.place, self.swap = note, q, kind, line, end, place, swap
+        self.was = q  # 来源里的音，修正以后不变
+
+
+class Wedge:
+    def __init__(self, t, kind, staff, place, line):
+        self.t, self.kind, self.staff, self.place, self.line, self.end = t, kind, staff, place, line, None
 
 
 class Bar:
@@ -105,6 +129,9 @@ class Krn:
         self.where = {}
         self.fix = fix
         self.changes = []  # (小节, 说明)，写进成品旁边的 .toml
+        self.lost = []  # (行, 种类, 说明)：没转的记号
+        self.slurs, self.ornaments, self.fingers, self.wedges = [], [], [], []
+        self.gone = {}  # 修正整个删掉的音
         self.sic()
         todo = fix.get('fix', []) if use_fixes else []
         for x in todo:
@@ -114,6 +141,8 @@ class Krn:
                 x['why'] = fix['why'][x['why'][1:]]
         self.apply([x for x in todo if 'line' in x])
         self.parse()
+        self.link_slurs()
+        self.link_wedges()
         self.number()
         self.rolled()
         for first, last, why in fix.get('cross', []) if use_fixes else []:
@@ -124,7 +153,11 @@ class Krn:
                 self.changes.append((self.bar_of(a), x.get('note') or f'原文“{x["find"]}”改为“{x["replace"]}”'.replace('\n', '（换行）'), x['why']))
             else:
                 self.edit(x)
+        self.settle()
         self.structure()
+
+    def drop(self, line, kind, msg):
+        self.lost.append((line, kind, msg))
 
     def bad(self, line, msg):
         self.problems.append((line, msg))
@@ -160,7 +193,7 @@ class Krn:
                 elif len(parts) > 1 and ' ' not in new and len(same) == 1:  # 没写第几个，只给了和弦里的一个音：别的音不动
                     parts[same[0]] = new
                     new = ' '.join(parts)
-                c[col] = new
+                c[col] = keep_marks(old, new)
                 self.text[j] = '\t'.join(c)
                 self.sics.append((j + 1, old, new))
 
@@ -237,6 +270,9 @@ class Krn:
                 n.rest = n.hidden = n.full = False
                 n.pitches, n.marks, n.stem, n.beam, n.order = [(q, None, None, dur)], [], None, None, 0
                 bar.notes.append(n)
+            if old := self.gone.pop((bar.number, st, q), None):  # 先删再补同一个音，是挪位置：记号跟着走
+                self.resign(old, q, n, q)
+                self.resign(old, None, n, None)
             return say(f'补上 {x["add"]}（{float(dur):g} 拍）')
         q = pitch_name(x['note'])
         hit = [(n, k) for n in here for k, p in enumerate(n.pitches) if p[0] == q]
@@ -252,6 +288,7 @@ class Krn:
                 nxt = follow(n, k) if tie in ('[', '_') else None
                 del n.pitches[k]
                 if not n.pitches:
+                    self.gone[bar.number, st, q] = n
                     n.rest = True
                     n.hidden = bool(x.get('hide'))
                     if n.grace:
@@ -264,6 +301,7 @@ class Krn:
             new = pitch_name(x['to'])
             while True:
                 nxt = follow(n, k) if tie in ('[', '_') and not n.grace else None
+                self.resign(n, n.pitches[k][0], n, new)
                 n.pitches[k] = (new, *n.pitches[k][1:])
                 if not nxt or nxt[0].pitches[nxt[1]][1] not in (']', '_'):
                     break
@@ -310,8 +348,13 @@ class Krn:
                 join.pitches = sorted(join.pitches + m.pitches, key=lambda p: p[0][2] * 7 + 'CDEFGAB'.index(p[0][0]))
             else:
                 bar.notes.append(m)
+            self.resign(n, q, join or m, q)
             if not n.pitches:
+                self.resign(n, None, join or m, None)
+                if join:
+                    join.marks += [c for c in m.marks if c not in join.marks]
                 n.rest = n.hidden = True
+                n.marks = []
             return say(f'{x["note"]} 移到{"上" if other == 1 else "下"}行谱表')
         sys.exit(f'看不懂的修正：{x}')
 
@@ -328,6 +371,10 @@ class Krn:
                 qs = [p for n in run for p in n.pitches]
                 if len(qs) < 2 or any(p[1] not in ('[', '_') or p[0] not in ends for p in qs):
                     continue
+                for g in run:
+                    for p in g.pitches:
+                        self.resign(g, p[0], ends[p[0]][0], p[0])
+                    self.resign(g, None, ends[g.pitches[0][0]][0], None)
                 for p in qs:
                     n, k = ends[p[0]]
                     n.pitches[k] = (p[0], {'_': '['}.get(n.pitches[k][1]), *n.pitches[k][2:])
@@ -401,6 +448,9 @@ class Krn:
         last = F(0)
         endings = None
         self.expansion = []
+        self.rows = []   # 每个数据行、小节线：[时刻, 行号]，只有记号没有音的行时刻先空着
+        self.hairs = []  # 力度列里的 < > [ ]：(rows 里第几行, 谱表, 分裂后的第几条, 原文, !LO:HP 参数, 位置, 左边的音, 这列分成了几条)
+        self.lanes = {}  # 每列谱表的音：[(第几个声部, 音, 原文)]
         nominal = None
         order = 0
         stops = set()
@@ -432,10 +482,15 @@ class Krn:
             c = raw.split('\t')
             if raw.startswith('**'):
                 subs = [Sub(k) for k in c]
+                for i, s in enumerate(subs):
+                    s.track = i
                 kerns = [s for s in subs if s.kind == '**kern']
                 if len(kerns) != 2:
                     sys.exit(f'{len(kerns)} 行谱表，只支持两行的钢琴谱')
                 kerns[0].staff, kerns[1].staff = 2, 1  # Humdrum 从最低的谱表写起
+                for i, s in enumerate(subs):  # 力度、指法列属于左边最近的谱表
+                    if s.kind != '**kern':
+                        s.staff = next((x.staff for x in reversed(subs[:i]) if x.kind == '**kern'), 2)
                 bar = Bar(F(0), ln)
                 self.bars.append(bar)
                 continue
@@ -448,6 +503,8 @@ class Krn:
                         if v:
                             k = re.search(r':n=(\d+)', t)
                             s.vis[int(k[1]) if k else 0] = v[1]
+                    elif s.kind == '**dynam' and t.startswith('!LO:HP'):
+                        s.hint = t
                 continue
             if raw.startswith('*'):
                 if any(t in ('*^', '*v', '*x', '*+', '*-') for t in c):
@@ -456,7 +513,7 @@ class Krn:
                         s, t = subs[i], c[i]
                         if t == '*^':
                             n = Sub(s.kind, s.staff, 0, s.nt)
-                            n.scaled = s.scaled
+                            n.scaled, n.track, n.place, n.trills, n.hint = s.scaled, s.track, s.place, s.trills, s.hint
                             out += [s, n]
                         elif t == '*v':
                             j = i
@@ -497,6 +554,8 @@ class Krn:
                             pending.append(('label', t[2:], 0))
                         continue
                     if s.kind != '**kern':
+                        if m := re.fullmatch(r'\*(above|below)(?::(\d))?', t):  # *below 是回到平常的位置，不算写明方向
+                            s.place = (m[1] if t != '*below' or s.kind == '**fing' else None), int(m[2] or 1) - 1
                         continue
                     if m := re.fullmatch(r'\*clef([GFC])(v?)(\d)', t):
                         pending.append(('clef', (m[1], int(m[3])), s.staff))
@@ -534,6 +593,7 @@ class Krn:
                 empty = got == 0
                 if not empty and '-' in t and '==' not in t and not re.search(r'[:|]', t) and (nominal and got < nominal or not re.search(r'\d', t)):
                     continue  # 换行处隐藏的小节线，不是真正的小节；没有编号的多在自由节奏的长小节里
+                self.rows.append([end, 0])
                 for s in kerns:
                     if s.nt is not None and s.nt != end and not empty:
                         self.bad(ln, f'第 {s.staff} 行谱表第 {s.voice} 声部到小节末少 {float(end - s.nt):g} 拍')
@@ -568,13 +628,34 @@ class Krn:
             kern = [(s, t) for s, t in zip(subs, c) if s.kind == '**kern' and t != '.']
             t0 = now()
             dyns = [m for s, t in zip(subs, c) if s.kind == '**dynam' and t != '.' for m in DYN.findall(t)]
+            self.rows.append([t0 if kern else None, ln])
+            sub = Counter()
+            for i, (s, t) in enumerate(zip(subs, c)):
+                wide = sum(x.track == s.track for x in subs)
+                if s.kind in ('**dynam', '**fing') and re.search(r'[<>\[\]]', t):
+                    left = next((x for x, v in zip(reversed(subs[:i]), reversed(c[:i])) if x.kind == '**kern'), None)
+                    hint = s.hint or next((x.hint for x in subs if x.kind == '**dynam' and x.hint and s.kind == '**fing'), None)
+                    self.hairs.append((len(self.rows) - 1, s.staff, sub[s.track], t, hint or '', s.place if s.kind == '**dynam' else (None, 0), left, wide))
+                elif s.kind == '**dynam' and re.search('[a-z]', t):
+                    self.hairs.append((len(self.rows) - 1, s.staff, sub[s.track], t, '', s.place, None, wide))
+                if t != '.' and s.hint:
+                    for x in subs:
+                        x.hint = None if x.track == s.track else x.hint
+                sub[s.track] += 1
             if not kern:
                 nulls += dyns
+                self.fingering(subs, c, [], bar, last, ln)
                 continue
             flush(t0)
             for d in dyns:
                 bar.marks.append((t0, 'dyn', d, 0))
             timed = False
+            fresh = []
+            layer = Counter()
+            for s, t in zip(subs, c):
+                if s.kind == '**kern':
+                    s.layer = layer[s.track]
+                    layer[s.track] += 1
             for s, tok in kern:
                 order += 1
                 n = self.note(s, tok, t0, ln, subs)
@@ -585,6 +666,10 @@ class Krn:
                         self.bad(ln, f'“{tok}”提前了 {float(s.nt - t0):g} 拍，上一个音还没结束')
                     s.nt = t0 + n.dur
                 bar.notes.append(n)
+                self.lanes.setdefault(s.track, []).append((s.layer, n, tok))
+                self.ornament(s, n, tok, ln)
+                fresh.append(n)
+            self.fingering(subs, c, fresh, bar, t0, ln)
             if timed:
                 last = t0
                 for s in subs:
@@ -603,7 +688,7 @@ class Krn:
     def note(self, s, tok, t0, ln, subs):
         n = Note()
         parts = tok.split(' ')
-        n.start, n.line, n.staff, n.voice = t0, ln, s.staff, s.voice
+        n.start, n.line, n.staff, n.voice, n.home = t0, ln, s.staff, s.voice, s.staff
         marked = [bool(re.search(r'[a-gA-G][#n-]*[Xy]*' + '<>'[s.staff - 1], p)) for p in parts]  # 原文 RDF：> 印在上行谱表，< 印在下行
         n.cross = all(marked)  # 整个和弦都印在另一行谱表
         n.grace = 'q' in tok
@@ -669,9 +754,263 @@ class Krn:
         elif not n.rest:
             n.hidden = False
         n.stem = 'up' if '/' in tok else 'down' if '\\' in tok else None
-        n.marks = [ch for ch in tok if ch in ORNAMENTS or ch in ARTICULATIONS or ch in ';:']
+        n.marks = re.findall(r"['^~`]|;<?|::?", tok)
         n.full = False
         return n
+
+    def ornament(self, s, n, tok, ln):
+        """颤音、波音、回音。TT 带波浪线，TTT 是前一个颤音的波浪线接着盖住这个音（verovio 的约定，来源用它校看）。"""
+        if n.rest:
+            return
+        before, here = s.trills, []
+        for p in tok.split(' '):
+            for m in re.finditer(r'[Tt]+|[MmWw]+|[sS$]+', p):
+                q = pitch(p)
+                if 'yy' in p or q is None:
+                    self.drop(ln, '装饰音', f'“{p}”是隐藏的音')
+                elif len(m[0]) > 2 and m[0][0] in 'Tt' and (old := next((o for o in before if o.q == q), before[0] if before else None)):
+                    if not n.grace:  # 写在收尾小音符上的 TTT 只是说波浪线画到这里
+                        old.end = n
+                    old.end = old.end or old.note
+                    here.append(old)
+                else:
+                    o = Sign(n, q, 'S' if m[0].strip('s') in ('', 'S') and m[0][0] in 'sS' else m[0][-1], ln)
+                    self.ornaments.append(o)
+                    if o.kind in 'Tt':
+                        here.append(o)
+                        if len(m[0]) > 1:
+                            o.end = n
+        if not n.grace or here:
+            s.trills = here
+
+    def fingering(self, subs, c, fresh, bar, t0, ln):
+        """指法列只说是哪一刻、哪行谱表的，落到哪个音按手的自然位置定：右手从高到低、左手从低到高依次是小指到拇指；
+        数字比音少时，拇指归最里面的音，别的从外侧往里分。“45”连着写是同一个音换指。"""
+        for st in (1, 2):
+            cols = [(s, re.sub(r'[\s\xa0.]+', ' ', t).strip()) for s, t in zip(subs, c) if s.staff == st and s.kind in ('**fing', '**dynam') and re.search('[0-9]', t)]
+            if not cols:
+                continue
+            digits = [d for _, t in cols for d in t.split(' ')]
+            places = {s.place[0] for s, _ in cols}
+            place = places.pop() if len(places) == 1 else None
+            ns = [n for n in fresh if n.staff == st and n.pitches]
+            ns = [n for n in ns if not n.grace and any(p[1] not in (']', '_') for p in n.pitches)] or ns
+            if not ns:  # 这一刻没有新的音：是还按着的音的第二组指法（颤音）
+                old = [n for n in bar.notes if n.staff == st and n.pitches and not n.grace and n.start <= t0 < n.start + n.dur]
+                ns = [n for n in old if n.line == max(x.line for x in old)]
+            if not ns or not all(re.fullmatch('[1-5]+', d) for d in digits):
+                self.drop(ln, '指法', f'“{" ".join(digits)}”' + ('看不懂' if ns else '没有对应的音'))
+                continue
+            if len(digits) <= len(ns[0].pitches):
+                ns = ns[:1]
+            tones = sorted(((p[0], n) for n in ns for p in n.pitches), key=lambda x: height(x[0]), reverse=st == 1)  # 从小指一侧到拇指一侧
+            put = lambda i, d, swap=False: self.fingers.append(Sign(tones[i][1], tones[i][0], d, ln, place=place, swap=swap))
+            if len(tones) == 1:
+                for d in (Counter(digits) - Counter(set(digits))).elements():
+                    self.drop(ln, '指法', f'一个音上写了两遍“{d}”，只留一个')
+                for d in dict.fromkeys(digits):
+                    for j, x in enumerate(d):
+                        put(0, x, j > 0)
+                continue
+            digits.sort(reverse=True)
+            thumbs = digits.count('1')
+            for i, d in enumerate(digits):
+                if i >= len(tones):
+                    self.drop(ln, '指法', f'“{d}”多出来，比音多')
+                    continue
+                for j, x in enumerate(d):
+                    put(i if i < len(digits) - thumbs else i - len(digits), x, j > 0)
+
+    def link_slurs(self):
+        """( ) 配对。规则同 Humdrum 官方的 analyzeKernSlurs：先收后起，同一声部、同一级 & 里后起的先收，本声部没有就找同谱表别的声部；N( N) 是跨谱表的，按时间配。"""
+        starts, ends = [], []
+        for track, lane in self.lanes.items():
+            open_ = {}
+            for layer, n, tok in lane:
+                for m in re.finditer(r'(&*)(N?)\)(N(?!\)))?', tok):
+                    if m[2] or m[3] and not any(open_.get((len(m[1]), i)) for i in range(16)):
+                        ends.append((n.line, n))
+                        continue
+                    have = next((open_[len(m[1]), i] for i in [layer, *range(16)] if open_.get((len(m[1]), i))), None)
+                    if have:
+                        a, place = have.pop()
+                        self.slurs.append(Slur(a, n, place, a.line))
+                    elif twin := next((x for x in self.slurs if x.b.line == n.line and x.b.rest and not n.rest and x.b.home == n.home), None):
+                        twin.b = n  # 同一刻的休止上也写了收尾，以真正的音为准
+                    else:
+                        self.drop(n.line, '连线', f'“{tok}”的收尾没有起点')
+                for m in re.finditer(r'(&*)(N?)\(([<>]?)', tok):
+                    it = n, {'>': 'above', '<': 'below', '': None}[m[3]]
+                    if m[2]:
+                        starts.append((n.line, *it))
+                    else:
+                        open_.setdefault((len(m[1]), layer), []).append(it)
+            for have in open_.values():
+                for a, _ in have:
+                    self.drop(a.line, '连线', '起点没有收尾')
+        starts.sort(key=lambda x: x[0])
+        for ln, n in sorted(ends, key=lambda e: e[0]):  # 先起的先收
+            have = [x for x in starts if x[0] < ln]
+            if have:
+                x = have[0]
+                starts.remove(x)
+                self.slurs.append(Slur(x[1], n, x[2], x[0]))
+            else:
+                self.drop(ln, '连线', '跨谱表的收尾没有起点')
+        for ln, *_ in starts:
+            self.drop(ln, '连线', '跨谱表的起点没有收尾')
+
+    def link_wedges(self):
+        """< 到 [ 是渐强，> 到 ] 是渐弱，[[ ]] 收在这一行的末尾。没有收尾的、或 !LO:HP 带 t= 的，原谱印的是文字 cresc. / dim.，不是开叉记号。"""
+        i = 0
+        while i < len(self.rows):  # 只有记号的行，时刻在前后两行之间平分
+            j = i
+            while j < len(self.rows) and self.rows[j][0] is None:
+                j += 1
+            if j > i:
+                a = self.rows[i - 1][0] if i else F(0)
+                b = self.rows[j][0] if j < len(self.rows) else a
+                for k in range(i, j):
+                    self.rows[k][0] = a + (b - a) * (k - i + 1) / (j - i + 1)
+            i = j + 1
+        after = lambda r: next((t for t, _ in self.rows[r:] if t > self.rows[r][0]), self.rows[r][0])
+        open_ = {}
+
+        def close(key, end, text=False):
+            w = open_.pop(key)
+            w.end = end
+            if text or w.text:
+                self.drop(w.line, '文字渐强渐弱', 'cresc.' if w.kind == 'crescendo' else 'dim.')
+            elif w.end <= w.t:
+                self.drop(w.line, '渐强渐弱', '起止在同一刻')
+            else:
+                self.wedges.append(w)
+        for r, staff, layer, tok, hint, (place, down), left, wide in self.hairs:
+            t, ln = self.rows[r]
+            marks = re.findall(r'\[\[?|\]\]?|[<>]', tok)
+            for k, w in open_.items():
+                w.gone = w.gone or k[0] == staff and k[1] >= wide  # 那条分开的列已经合并掉了
+            for i, m in enumerate(marks):
+                self_end = i and marks[i - 1] in '<>'  # “<[”：只有这一个音那么长
+                key = staff, layer
+                if m in '<>':
+                    if key in open_:
+                        close(key, t, True)
+                    a = re.search(r':([ab])(?:=(\d))?(?=:|$)', hint)
+                    if a:
+                        place, down = {'a': 'above', 'b': 'below'}[a[1]], int(a[2] or 1) - 1
+                    w = open_[key] = Wedge(t, 'crescendo' if m == '<' else 'diminuendo', min(2, max(1, staff + down)), place, ln)
+                    word = re.search(':t=(cre|dec|dim)?', hint.lower())
+                    w.text, w.passed, w.gone = bool(word) and word[1] not in (('dec', 'dim') if m == '<' else ('cre',)), False, False
+                    continue
+                kind = 'crescendo' if m[0] == '[' else 'diminuendo'
+                if key not in open_ or open_[key].kind != kind or open_[key].gone and open_[key].passed:
+                    key = next((k for k, w in open_.items() if k[0] == staff and w.kind == kind and w.line < ln and not w.passed), None)
+                if key is None:
+                    self.drop(ln, '渐强渐弱', f'“{m}”没有起点')
+                elif self_end:
+                    n = next((n for _, n, _ in self.lanes.get(left.track, []) if n.line == ln and not n.grace), None)
+                    close(key, t + n.dur if n else after(r))
+                else:
+                    close(key, after(r) if len(m) > 1 else t)
+            for k, w in open_.items():  # 分开的几条力度列合并后，收尾只认中间没有别的力度、没有另一个同类起点的
+                if k[0] == staff and w.line < ln and (re.search('[a-z]', tok) or {'crescendo': '<', 'diminuendo': '>'}[w.kind] in marks):
+                    w.passed = True
+        for key in list(open_):
+            close(key, self.rows[-1][0], True)
+
+    def resign(self, n, q, m, new):
+        """音 n 上的记号搬到 m：给了音名的只搬那个音的装饰音、指法，没给的搬连线和波浪线的终点。"""
+        for x in self.ornaments + self.fingers:
+            if q and x.note is n and x.q == q:
+                x.note, x.q = m, new
+            if not q and x.end is n:
+                x.end = m
+        for x in self.slurs if not q else []:
+            x.a, x.b = m if x.a is n else x.a, m if x.b is n else x.b
+
+    def settle(self):
+        """修正都做完以后：丢掉挂在不存在的音上的记号，落在休止上的连线挪到里面最近的音，给同时存在的记号编号。"""
+        place = {}
+        for i, b in enumerate(self.bars):
+            for n in b.notes:
+                if n.pitches and not n.rest:
+                    place[id(n)] = i, n.staff, n.voice, n.start, not n.grace, n.order  # 在文件里的先后
+        when = lambda n: (n.start, not n.grace, n.order if n.grace else 0)
+        lane = {id(n): (track, i) for track, ns in self.lanes.items() for i, (_, n, _) in enumerate(ns)}
+        rests = {id(n) for ns in self.lanes.values() for _, n, tok in ns if 'r' in tok or not re.search('[a-gA-G]', tok) or 'yy' in tok}
+
+        def sounding(n, step, other):
+            if id(n) in place or id(n) not in rests:
+                return n
+            track, i = lane[id(n)]
+            ns = [(l, m) for l, m, _ in self.lanes[track][i::step] if (m.line - other.line) * step < 0 and id(m) in place]
+            return next((m for l, m in ns if l == self.lanes[track][i][0]), ns[0][1] if ns else n)
+        for n in (n for ns in self.lanes.values() for _, n, _ in ns if id(n) not in place):
+            for m in dict.fromkeys(n.marks):
+                if m[0] != ';' or n.hidden:
+                    self.drop(n.line, {';': '延长号', ':': '琶音'}.get(m[0]) or ARTICULATIONS[m[0]], '写在休止上或被修正去掉的音上')
+        keep = []
+        for x in self.slurs:
+            a, b = sounding(x.a, 1, x.b), sounding(x.b, -1, x.a)
+            if id(a) not in place or id(b) not in place:
+                self.drop(x.line, '连线', '端点的音不在成品里')
+            elif when(a) >= when(b):
+                self.drop(x.line, '连线', '竖的弧线，两端同时响' if a.start == b.start and a is not b else '两端是同一个音')
+            else:
+                if a is not x.a or b is not x.b:
+                    self.info.append((x.line, '连线的一端在休止上，挪到里面最近的音'))
+                x.a, x.b = a, b
+                keep.append(x)
+        self.slurs = keep
+        number([(x, when(x.a), when(x.b), *sorted((place[id(x.a)], place[id(x.b)]))) for x in self.slurs])
+        for name in ('ornaments', 'fingers'):
+            keep = []
+            for x in getattr(self, name):
+                if id(x.note) not in place or all(p[0] != x.q for p in x.note.pitches):
+                    self.drop(x.line, '装饰音' if name == 'ornaments' else '指法', f'挂在被修正去掉的 {show(x.q)} 上')
+                else:
+                    if x.end and id(x.end) not in place:
+                        x.end = x.note
+                    keep.append(x)
+            setattr(self, name, keep)
+        number([(x, when(x.note), when(x.end), *sorted((place[id(x.note)], place[id(x.end)]))) for x in self.ornaments if x.end])
+        number([(x, x.t, x.end, x.t, x.end) for x in self.wedges])
+        self.accidentals()
+        for b in self.bars:  # 琶音编号：同一行谱表（或 :: 两行谱表）同一行原文的是一条，同一刻的各条号码不同
+            groups = {}
+            for n in sorted(b.notes, key=lambda n: (n.staff, n.order)):
+                n.arpeggio = None
+                if id(n) in place and any(m[0] == ':' for m in n.marks):
+                    at = groups.setdefault(n.start, {})
+                    n.arpeggio = at.setdefault((n.line, 0 if '::' in n.marks else n.home), len(at) + 1)
+
+    def accidentals(self):
+        """来源用大小写写明了辅助音是全音还是半音；和调号推出来的、或这一小节前面出现过的不一样时，写出升降号。"""
+        on = {}
+        for o in self.ornaments:
+            on.setdefault(id(o.note), []).append(o)
+            o.accidental = None
+        fifths = 0
+        for b in self.bars:
+            for t, kind, v, _ in b.marks:
+                if kind == 'key' and t == b.start:
+                    fifths = v
+            seen = {}
+            for n in sorted((n for n in b.notes if n.pitches), key=lambda n: (n.start, not n.grace, n.order)):
+                for q, *_ in n.pitches:
+                    seen[n.staff, q[0], q[2]] = q[1]
+                for o in on.get(id(n), []):
+                    if o.kind in 'S$' or (o.was[0], o.was[2]) != (o.q[0], o.q[2]):  # 修正把音挪了位置，来源的辅助音就不作数了
+                        continue
+                    up = 1 if o.kind in 'TtMm' else -1
+                    i = o.q[2] * 7 + 'CDEFGAB'.index(o.q[0]) + up
+                    step, octave = 'CDEFGAB'[i % 7], i // 7
+                    alter = midi(o.was) + up * (2 if o.kind.isupper() else 1) - midi((step, 0, octave))  # 修正只改升降号时，辅助音仍是来源那个
+                    signature = (step in 'FCGDAEB'[:max(fifths, 0)]) - (step in 'BEADGCF'[:max(-fifths, 0)])
+                    if alter != signature or seen.get((n.staff, step, octave), alter) != alter:
+                        o.accidental = {0: 'natural', 1: 'sharp', -1: 'flat', 2: 'double-sharp', -2: 'flat-flat'}.get(alter), 'above' if up > 0 else 'below'
+                        o.why = alter, signature, seen.get((n.staff, step, octave))
 
     def number(self):
         """小节编号：弱起为 0，之后连续数；被复纵线、反复记号断开的后半小节沿用前半的号码。"""
@@ -743,6 +1082,26 @@ class Krn:
         if got != want:
             tail = [w for w in want]
             self.bad(1, f'演奏顺序和来源的 *>[{",".join(self.expansion)}] 不同：来源 {ranges(self.bars, tail)}；成品 {ranges(self.bars, got)}')
+
+
+def number(items):
+    """(记号, 起, 止, 文件里的起, 止)：时间上或文件里的先后上重叠的，号码不同。"""
+    used = []
+    for x, a, b, c, d in sorted(items, key=lambda i: i[1:3]):
+        taken = {n for n, a2, b2, c2, d2 in used if a <= b2 and a2 <= b or c <= d2 and c2 <= d}
+        x.number = next(n for n in range(1, 99) if n not in taken)
+        used.append((x.number, a, b, c, d))
+
+
+def keep_marks(old, new):
+    """!LO:SIC 的更正有时只写音，没抄上面的连线、奏法、装饰音：补回来。"""
+    if not re.search('[a-gA-G]', new):
+        return new
+    first, _, rest = new.partition(' ')
+    if not re.search('[()]', new):
+        first = ''.join(re.findall(r'N?&*\([<>]?', old)) + first + ''.join(re.findall(r'&*N?\)', old))
+    first += ''.join(m for m in re.findall(r"[\'^`~;:][<>]?", old) if m[0] not in new)
+    return first + (' ' + rest if rest else '')
 
 
 def ranges(bars, order):
@@ -824,6 +1183,21 @@ def xml(k, fix, name):
     o.append(f'<work><work-title>{escape(title)}</work-title></work><identification><creator type="composer">{escape(fix.get("composer", "Frédéric Chopin"))}</creator>'
              f'<rights>{escape(credit)}</rights><source>https://github.com/pl-wnifc/humdrum-chopin-first-editions ({escape(name)})</source></identification>')
     o.append('<part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1">')
+    on = {}  # 音 → {音名或 None（整个和弦）: [连线 装饰音 指法 的 XML]}
+    def put(n, q, kind, text):
+        on.setdefault(id(n), {}).setdefault(q, {'slur': '', 'ornaments': '', 'technical': ''})[kind] += text
+    side = lambda p: f' placement="{p}"' if p else ''
+    for x in sorted(k.slurs, key=lambda x: x.b.start):  # 同一个音上先写收尾再写起点
+        put(x.b, None, 'slur', f'<slur type="stop" number="{x.number}"/>')
+    for x in k.slurs:
+        put(x.a, None, 'slur', f'<slur type="start" number="{x.number}"{side(x.place)}/>')
+    for x in k.ornaments:
+        put(x.note, x.q, 'ornaments', f'<{ORNAMENTS[x.kind]}/>' + (f'<accidental-mark{side(x.accidental[1])}>{x.accidental[0]}</accidental-mark>' if x.accidental else ''))
+        if x.end:
+            put(x.note, x.q, 'ornaments', f'<wavy-line type="start" number="{x.number}"/>')
+            put(x.end, x.q if any(p[0] == x.q for p in x.end.pitches) else x.end.pitches[0][0], 'ornaments', f'<wavy-line type="stop" number="{x.number}"/>')
+    for x in k.fingers:
+        put(x.note, x.q, 'technical', f'<fingering{" substitution=" + chr(34) + "yes" + chr(34) if x.swap else ""}{side(x.place)}>{x.kind}</fingering>')
     pedal = False
     time = None
     # 换在小节开头的谱号按惯例写在前一小节末尾，写在开头 Staveflow 不画。后面不一定接着下一小节时（反复、房子、D.C.）不能这样写
@@ -835,6 +1209,8 @@ def xml(k, fix, name):
         if bi + 1 in early:
             follow = k.bars[bi + 1]
             later += [(end, i, kind, v, st) for i, (t, kind, v, st) in enumerate(follow.marks) if kind == 'clef' and t == follow.start]
+        later += [(tick(x.t), -1, 'wedge', (x, x.kind), x.staff) for x in k.wedges if b.start <= x.t < b.end]
+        later += [(tick(x.end), -2, 'wedge', (x, 'stop'), x.staff) for x in k.wedges if b.start < x.end <= b.end]
         for i, (t, kind, v, st) in enumerate(b.marks):
             if kind in ('key', 'time') and tick(t) > 0:
                 if kind == 'key' and bi + 1 < len(k.bars):  # 调号只能从小节开头生效；临时记号由音高决定，不受影响
@@ -881,6 +1257,9 @@ def xml(k, fix, name):
             if kind == 'dyn':
                 tag = f'<{v}/>' if v not in ('rfz',) else '<rfz/>'
                 o.append(direction(f'<dynamics>{tag}</dynamics>', 1))
+            elif kind == 'wedge':
+                x, what = v
+                o.append(direction(f'<wedge type="{what}" number="{x.number}"/>', st).replace('<direction>', f'<direction{side(x.place)}>'))
             elif kind == 'ped':
                 if v:
                     o.append(direction(f'<pedal type="{"change" if pedal else "start"}"/>', 2))
@@ -917,7 +1296,7 @@ def xml(k, fix, name):
                     if not stem and len(vs) > 1 and not n.grace and any(
                             m.voice != vi and m.staff == st and not m.rest and m.start < n.start + n.dur and n.start < m.start + m.dur for m in b.notes):
                         stem = 'up' if vi == vs[0] else 'down' if vi == vs[-1] else None
-                    o += note_xml(n, st, xv, z - a, stem, end)
+                    o += note_xml(n, st, xv, z - a, stem, end, on.get(id(n), {}))
                     pos = z
         if pos != end:
             o.append(f'<{"forward" if end > pos else "backup"}><duration>{abs(end - pos)}</duration></{"forward" if end > pos else "backup"}>')
@@ -947,26 +1326,30 @@ def height(q):
     return q[2], 'CDEFGAB'.index(q[0]), q[1]
 
 
-def note_xml(n, st, voice, dur, stem, end):
+def note_xml(n, st, voice, dur, stem, end, signs):
     out = []
     pre = '<grace' + (' slash="yes"' if n.slash else '') + '/>' if n.grace else ''
     length = '' if n.grace else f'<duration>{dur}</duration>'
+    fermata = ''.join('<fermata/>' if m == ';' else '<fermata type="inverted"/>' for m in dict.fromkeys(n.marks) if m[0] == ';')
     if n.rest:
         full = n.start is not None and dur == end and n.type == 1
         return [f'<note><rest{" measure=" + chr(34) + "yes" + chr(34) if full else ""}/>{length}<voice>{voice}</voice><type>{TYPES[n.type]}</type>'
-                + '<dot/>' * n.dots + time_mod(n) + f'<staff>{st}</staff></note>']
+                + '<dot/>' * n.dots + time_mod(n) + f'<staff>{st}</staff>' + (f'<notations>{fermata}</notations>' if fermata else '') + '</note>']
     low = min((p[0] for p in n.pitches), key=height)  # Staveflow 看最低音上的符杠
     for i, ((step, alter, octave), tie, vis, own) in enumerate(sorted(n.pitches, key=lambda p: (p[3] != n.dur, *height(p[0])))):  # 第一个音决定后面的位置，时值要是整个和弦的
         length = '' if n.grace else f'<duration>{dur if own == n.dur else round(own * DIV)}</duration>'
         ty, dots = vis or (n.type, n.dots)
         ties = {'[': ['start'], ']': ['stop'], '_': ['stop', 'start']}.get(tie, [])
         nota = ''.join(f'<tied type="{x}"/>' for x in ties)
+        mine = signs.get((step, alter, octave), {})
         if i == 0:
-            orn = ''.join(f'<{ORNAMENTS[m]}/>' for m in dict.fromkeys(n.marks) if m in ORNAMENTS)
+            nota += signs[None]['slur'] if None in signs else ''
+        for tag in ('ornaments', 'technical'):
+            nota += f'<{tag}>{mine[tag]}</{tag}>' if mine.get(tag) else ''
+        if i == 0:
             art = ''.join(f'<{ARTICULATIONS[m]}/>' for m in dict.fromkeys(n.marks) if m in ARTICULATIONS)
-            nota += (f'<ornaments>{orn}</ornaments>' if orn else '') + (f'<articulations>{art}</articulations>' if art else '')
-            nota += '<fermata/>' if ';' in n.marks else ''
-        nota += '<arpeggiate/>' if ':' in n.marks else ''
+            nota += (f'<articulations>{art}</articulations>' if art else '') + fermata
+        nota += f'<arpeggiate number="{n.arpeggio}"/>' if n.arpeggio else ''
         out.append('<note>' + pre + ('<chord/>' if i else '')
                    + f'<pitch><step>{step}</step>' + (f'<alter>{alter}</alter>' if alter else '') + f'<octave>{octave}</octave></pitch>'
                    + length + ''.join(f'<tie type="{x}"/>' for x in ties) + f'<voice>{voice}</voice><type>{TYPES.get(ty, "256th")}</type>' + '<dot/>' * dots
@@ -1092,6 +1475,11 @@ def main():
         with zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED) as z:
             for fn, body in (('META-INF/container.xml', '<?xml version="1.0"?><container><rootfiles><rootfile full-path="score.xml"/></rootfiles></container>'), ('score.xml', text)):
                 z.writestr(zipfile.ZipInfo(fn, (2020, 1, 1, 0, 0, 0)), body, zipfile.ZIP_DEFLATED)
+    for (kind, msg), num in Counter((kind, msg) for _, kind, msg in k.lost).items():
+        if kind == '文字渐强渐弱' and not a.v:
+            continue
+        where = '、'.join(str(number(ln)) for ln, *x in k.lost if x == [kind, msg])
+        print(f'记号没转：{kind}（第 {where} 小节）：{msg}')
     allow = fix.get('allow', {})
     left = 0
     for ln, msg in sorted(k.problems):
