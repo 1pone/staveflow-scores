@@ -7,3 +7,8 @@ rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
 [[tempo]]
 measure = 1
 quarter = 52
+
+[[edit]]
+old = '''fis32 [ e fis g a16 b_~ ] \appoggiatura  c32 b16 [ a g fis ] | % 17'''
+new = '''fis32 [ e fis g a16 b ] \appoggiatura  c32 b16 [ a g fis ] | % 17'''
+why = "第 17 小节第 3 拍的 B5 来源接了延音线；Bach-Gesellschaft 第 3 卷第 278 页只有倚音 C6 到 B5 的连线（和第 1、2、18 小节同样写法），B5 要重新弹"

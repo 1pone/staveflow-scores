@@ -7,3 +7,13 @@ rights = "Typeset by Hajo Dezelski for the Mutopia Project. CC BY-SA 3.0"
 [[tempo]]
 measure = 1
 quarter = 100
+
+[[edit]]
+old = '''\clef "treble" a'32 [g ] | % 25'''
+new = '''\clef "treble" a'32 [gis ] | % 25'''
+why = "第 25 小节右手最后一个音来源漏掉升号，Bach-Gesellschaft 第 3 卷第 281 页印升G4"
+
+[[edit]]
+old = '''g8 r16 g'32 [ fis g16 ] r16 r16 cis,32 [ b cis16 ] r16 r16 fis,32 [e ] | % 9'''
+new = '''g16 r16 r16 g'32 [ fis g16 ] r16 r16 cis,32 [ b cis16 ] r16 r16 fis,32 [e ] | % 9'''
+why = "第 9 小节左手第一个音来源作八分音符，Bach-Gesellschaft 第 3 卷第 280 页印十六分音符加两个十六分休止，和后面各小节一致"
