@@ -64,7 +64,7 @@ FIX = {'title': 'T', 'title_zh': 'T', 'level': 1, 'edition': 'E', 'status': 'dra
 
 
 def marks(*rows, head='**kern **kern', key='*k[]', top=(), fix=()):
-    """一小节 4/4，每个参数一行（空格分列，和弦里的音用 | 隔开）：成品里各音（休止是 r）的记号、力度符号外的方向记号、没转的记号。"""
+    """一小节 4/4，每个参数一行（空格分列，和弦里的音用 | 隔开）：成品里各音（休止是 r）的记号、方向记号（力度、文字、楔形）、没转的记号。"""
     cols = head.split(' ')
     same = lambda f: '\t'.join(f(c) for c in cols)
     staff = iter((2, 1))
@@ -94,6 +94,10 @@ def marks(*rows, head='**kern **kern', key='*k[]', top=(), fix=()):
                 notes.append((s + {None: '', '1': '#', '-1': 'b'}[a] + o if s else 'r', got))
             elif x.tag == 'direction':
                 at = (t + int(x.findtext('offset', '0'))) / krn2mxl.DIV
+                for kind in x.iterfind('direction-type/*'):
+                    if x.find('sound') is None and kind.tag in ('words', 'dashes', 'dynamics'):
+                        said = {'words': kind.text, 'dashes': f'虚线 {kind.get("type")} {kind.get("number")}', 'dynamics': kind[0].tag if len(kind) else ''}[kind.tag]
+                        wedges.append(f'{said} {x.get("placement", "-")} {x.findtext("staff")} @{at:g}')
                 wedges += [' '.join([*w.attrib.values(), x.get('placement', '-'), x.findtext('staff'), f'@{at:g}']) for w in x.iter('wedge')]
     return {n: g for n, g in notes if g}, wedges, [(kind, msg) for _, kind, msg in k.lost]
 
@@ -189,8 +193,34 @@ class Wedges(unittest.TestCase):
         self.assertEqual(marks('1r 2c >', '. 2d ]]', head=self.HEAD)[1:], (['diminuendo 1 - 1 @0', 'stop 1 - 1 @4'], []))
 
     def test_words_are_not_hairpins(self):
-        got = marks('1r 2c <', '. 2d .', head=self.HEAD)
-        self.assertEqual((got[1], [k for k, _ in got[2]]), ([], ['文字渐强渐弱']))
+        self.assertEqual(self.said('1r 2c <', '. 2d .'), ['cresc. - 1 @0'])  # 没有收尾：只有字
+        self.assertEqual(self.said('1r 2c >', '. 2d .', top=['!!!RDF**dynam: > = "dimin.", fontstyle="italic"']), ['dimin. - 1 @0'])
+        self.assertEqual(self.said('! ! !LO:HP:b:t=cres-cen-do.:ext=ud', '1r 2c <', '. 2d ['), ['crescendo. below 1 @0', '虚线 start 1 below 1 @0', '虚线 stop 1 - 1 @2'])
+
+    def said(self, *rows, **k):
+        _, got, lost = marks(*rows, head=self.HEAD, **k)
+        self.assertEqual(lost, [])
+        return got
+
+    def test_text_comments(self):
+        self.assertEqual(self.said('! !LO:TX:a:i:t=smorz. !', '1r 1c .'), ['smorz. above 1 @0'])
+        self.assertEqual(self.said('!LO:TX:t=sotto|voce. ! !', '1C 1c .'), ['sotto voce. - 2 @0'])
+        self.assertEqual(self.said('! !LO:TX:b:t=calan-do.:dur=qe:ext=ud:problem:text !', '1r 1c .'), ['calando. below 1 @0', '虚线 start 1 below 1 @0', '虚线 stop 1 - 1 @1.5'])
+        for t in ('dolce', 'ritenuto.', 'P:cresc.:problem'):
+            self.assertEqual(self.said(f'! !LO:TX:t={t} !', '1r 1c .'), [])
+
+    def test_note_about_lines_is_not_a_second_text(self):
+        note = '! !LO:TX:t=cresc._:problem:dynamics|with|extention|lines !'
+        got = marks(note, '! ! !LO:HP:t=cresc.', '1r 2c <', '. 2d [', head=self.HEAD)
+        self.assertEqual(got[1], ['cresc. - 1 @0', '虚线 start 1 - 1 @0', '虚线 stop 1 - 1 @2'])
+        # 力度列没写明是字，说明里写了：不再画成开叉
+        self.assertEqual(marks(note, '1r 2c <', '. 2d [', head=self.HEAD)[1], got[1])
+
+    def test_half_sentences(self):
+        self.assertEqual(self.said('! !LO:TX:t=sempre !', '1r 2c .', '. 2d ff'), ['sempre - 1 @0', 'ff - 1 @2'])
+        self.assertEqual(self.said('! !LO:TX:t=sempre !', '1r 2c .', '! !LO:TX:t=legato !', '. 2d .'), [])
+        self.assertEqual(self.said('! !LO:TX:t=sempre|pp !', '1r 1c .'), ['sempre - 1 @0', 'pp - 1 @0'])
+        self.assertEqual(self.said('! !LO:TX:t=sempre|pp !', '1r 1c pp'), ['sempre - 1 @0', 'pp - 1 @0'])
 
 
 class Others(unittest.TestCase):

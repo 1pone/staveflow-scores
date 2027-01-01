@@ -18,6 +18,12 @@ TYPES = {0: 'breve', 1: 'whole', 2: 'half', 4: 'quarter', 8: 'eighth', 16: '16th
 DYN = re.compile(r'(?<![a-z])(pppp|ppp|pp|p|mp|mf|ffff|fff|ff|f|sfz|sf|fz|fp|rf|rfz)(?![a-z])')
 # Humdrum：T/M/S 的辅助音在上方，W 在下方；大写全音，小写半音。kern 的 mordent（M）就是没有竖线的短颤，MusicXML 叫 inverted-mordent
 ORNAMENTS = {'T': 'trill-mark', 't': 'trill-mark', 'S': 'turn', '$': 'inverted-turn', 'M': 'inverted-mordent', 'm': 'inverted-mordent', 'W': 'mordent', 'w': 'mordent'}
+# 说强弱的文字；后面的是 cresc. 和 dim. 的各种写法，印成一个个音节的先拼回去
+LOUDNESS = re.compile(r'(?i)cres|dim|smorz|moren|calan|perden|mancan|voce|\b[ms]\. ?v\.|rinf|dilu|estin|forte|fortis|pian(?:o|is)|^sotto\.?$')
+KINDS = {'crescendo': re.compile(r'(?i)(?<!de)cre'), 'diminuendo': re.compile(r'(?i)decr|dim')}
+SYLLABLES = {'crescendo', 'decrescendo', 'diminuendo', 'diminnuendo', 'smorzando', 'calando', 'perdendosi', 'mancando', 'ritenuto', 'rallentando', 'accelerando'}
+JOINERS = re.compile(r'(?i)(sempre|pi[uù]|poco|a|e|ed|molto|poco a poco)\.?')  # 单独写成一条的半句话，后面接着强弱才收
+LETTERS = re.compile(r'(?<!\w)(p{1,4}|m[pf]|f{1,4}|sfz?|fz|rfz?)(?!\w)\.?')
 ARTICULATIONS = {"'": 'staccato', '^': 'accent', '~': 'tenuto', '`': 'staccatissimo'}
 
 
@@ -56,6 +62,12 @@ class Sign:
 class Wedge:
     def __init__(self, t, kind, staff, place, line):
         self.t, self.kind, self.staff, self.place, self.line, self.end = t, kind, staff, place, line, None
+
+
+class Word:
+    """说强弱的文字。end：来源写了虚线画到哪里时才有。"""
+    def __init__(self, t, staff, place, text, line, end=None):
+        self.t, self.staff, self.place, self.text, self.line, self.end = t, staff, place, text, line, end if end and end > t else None
 
 
 class Bar:
@@ -130,7 +142,7 @@ class Krn:
         self.fix = fix
         self.changes = []  # (小节, 说明)，写进成品旁边的 .toml
         self.lost = []  # (行, 种类, 说明)：没转的记号
-        self.slurs, self.ornaments, self.fingers, self.wedges = [], [], [], []
+        self.slurs, self.ornaments, self.fingers, self.wedges, self.words = [], [], [], [], []
         self.gone = {}  # 修正整个删掉的音
         self.sic()
         todo = fix.get('fix', []) if use_fixes else []
@@ -143,6 +155,7 @@ class Krn:
         self.parse()
         self.link_slurs()
         self.link_wedges()
+        self.link_words()
         self.number()
         self.rolled()
         for first, last, why in fix.get('cross', []) if use_fixes else []:
@@ -450,6 +463,8 @@ class Krn:
         self.expansion = []
         self.rows = []   # 每个数据行、小节线：[时刻, 行号]，只有记号没有音的行时刻先空着
         self.hairs = []  # 力度列里的 < > [ ]：(rows 里第几行, 谱表, 分裂后的第几条, 原文, !LO:HP 参数, 位置, 左边的音, 这列分成了几条)
+        self.texts = []  # !LO:TX 和 !LO:DY 的文字：(rows 里第几行, 谱表, 原文, 行号)
+        waiting = []     # 还没等到数据行的文字
         self.lanes = {}  # 每列谱表的音：[(第几个声部, 音, 原文)]
         nominal = None
         order = 0
@@ -505,6 +520,8 @@ class Krn:
                             s.vis[int(k[1]) if k else 0] = v[1]
                     elif s.kind == '**dynam' and t.startswith('!LO:HP'):
                         s.hint = t
+                    if re.match(r'!LO:(TX|DY):.*?\bt=', t):
+                        waiting.append((s.staff, t, ln))
                 continue
             if raw.startswith('*'):
                 if any(t in ('*^', '*v', '*x', '*+', '*-') for t in c):
@@ -594,6 +611,8 @@ class Krn:
                 if not empty and '-' in t and '==' not in t and not re.search(r'[:|]', t) and (nominal and got < nominal or not re.search(r'\d', t)):
                     continue  # 换行处隐藏的小节线，不是真正的小节；没有编号的多在自由节奏的长小节里
                 self.rows.append([end, 0])
+                self.texts += [(len(self.rows) - 1, *x) for x in waiting]
+                waiting.clear()
                 for s in kerns:
                     if s.nt is not None and s.nt != end and not empty:
                         self.bad(ln, f'第 {s.staff} 行谱表第 {s.voice} 声部到小节末少 {float(end - s.nt):g} 拍')
@@ -629,6 +648,8 @@ class Krn:
             t0 = now()
             dyns = [m for s, t in zip(subs, c) if s.kind == '**dynam' and t != '.' for m in DYN.findall(t)]
             self.rows.append([t0 if kern else None, ln])
+            self.texts += [(len(self.rows) - 1, *x) for x in waiting]
+            waiting.clear()
             sub = Counter()
             for i, (s, t) in enumerate(zip(subs, c)):
                 wide = sum(x.track == s.track for x in subs)
@@ -873,14 +894,20 @@ class Krn:
                 for k in range(i, j):
                     self.rows[k][0] = a + (b - a) * (k - i + 1) / (j - i + 1)
             i = j + 1
+        words = {'<': 'cresc.', '>': 'decresc.'}  # 来源没写就是 verovio 的缺省写法，录入者照它校看
+        words |= {m[1]: m[2] or m[3] for v in self.meta.get('RDF**dynam', []) if (m := re.match(r'([<>])\s*=\s*(?:"\s*([^"]+?)\s*"|([^\s,]+))', v))}
         after = lambda r: next((t for t, _ in self.rows[r:] if t > self.rows[r][0]), self.rows[r][0])
         open_ = {}
 
         def close(key, end, text=False):
             w = open_.pop(key)
             w.end = end
-            if text or w.text:
-                self.drop(w.line, '文字渐强渐弱', 'cresc.' if w.kind == 'crescendo' else 'dim.')
+            if text or w.text:  # 印的是什么字：!LO:HP 的 t=，没有就看文件末尾的 !!!RDF**dynam
+                plain = words['<' if w.kind == 'crescendo' else '>']
+                said = re.search(r':t=([^:]*)', w.hint)
+                said = said[1].replace('%s', plain) if said else plain
+                self.words.append(Word(w.t, w.staff, w.place, tidy(said), w.line, None if text else end))
+                self.words[-1].hair = w.kind, w.row
             elif w.end <= w.t:
                 self.drop(w.line, '渐强渐弱', '起止在同一刻')
             else:
@@ -900,6 +927,7 @@ class Krn:
                     if a:
                         place, down = {'a': 'above', 'b': 'below'}[a[1]], int(a[2] or 1) - 1
                     w = open_[key] = Wedge(t, 'crescendo' if m == '<' else 'diminuendo', min(2, max(1, staff + down)), place, ln)
+                    w.hint, w.row = hint, r
                     word = re.search(':t=(cre|dec|dim)?', hint.lower())
                     w.text, w.passed, w.gone = bool(word) and word[1] not in (('dec', 'dim') if m == '<' else ('cre',)), False, False
                     continue
@@ -918,6 +946,53 @@ class Krn:
                     w.passed = True
         for key in list(open_):
             close(key, self.rows[-1][0], True)
+
+    def link_words(self):
+        """!LO:TX 里说强弱的文字。录入者在力度列的 cresc. 旁边写的“dynamics with extention lines”是说明，字已经收了，不重复收；
+        来源有时把 cresc. 连同虚线录成开叉记号，只在说明里、或用一样长的文字写明是字，这时照文字写，去掉开叉。"""
+        hairs = [(*w.hair, w) for w in self.words]
+        events = [(r, 'dyn', tok) for r, _, _, tok, *_ in self.hairs if DYN.search(tok)] + [(r, 'word', w) for _, r, w in hairs]
+        for r, staff, raw, ln in self.texts:
+            opts = dict((x.split('=', 1) + [''])[:2] for x in raw.split(':')[2:])
+            text = tidy(opts.get('t', ''))
+            if text == 'P' or not text:
+                continue
+            if '%s' in text:  # “sempre %s e Legato.”：中间的力度字母在力度列里
+                text = text.split('%s')[0].strip()
+            note = bool(re.search(r':problem:dynamics? ', raw))
+            t, end = self.rows[r][0], None
+            if (d := re.search(r'dur=:?([\dwhqes]+)', raw)) and opts.get('ext') != 'none':
+                end = t + sum(int(n or 1) * {'w': F(4), 'h': F(2), 'q': F(1), 'e': F(1, 2), 's': F(1, 4)}[u] for n, u in re.findall(r'(\d*)([whqes])', d[1]))
+            w = Word(t, staff, 'above' if 'a' in opts else 'below' if 'b' in opts else None, text, ln, end)
+            kind = next((k for k, x in KINDS.items() if x.search(text)), None)
+            if note and any(k == kind and abs(at - r) <= 2 for k, at, _ in hairs):
+                continue
+            same = [x for x in self.wedges if x.row == r and (note or x.kind == kind and w.end and abs(x.end - w.end) <= 1)]
+            if same and kind:
+                x = min(same, key=lambda x: x.kind != kind)
+                self.wedges.remove(x)
+                w.end, w.staff, w.place, w.note = x.end, x.staff, x.place or w.place, note
+            if any(y.t == t and y.text.strip('.').lower() == text.strip('.').lower() and y.staff == w.staff for _, k, y in events if k != 'dyn'):
+                if LOUDNESS.search(text):
+                    self.drop(ln, '力度文字', f'“{text}”在同一处写了两遍，只留一个')
+                continue
+            events.append((r, 'text', w))
+        events.sort(key=lambda e: (e[0], 0 if e[1] == 'text' and JOINERS.fullmatch(e[2].text) else 1 if e[1] != 'text' else 2))
+        bar = lambda r: sum(b.start <= self.rows[r][0] for b in self.bars)
+        passing = re.compile(r'(?i)(loco|ten|\d|m\. ?[gd]|[fs]?fz|sf|p|f)\b')
+        loud = {}
+        for i in reversed(range(len(events))):  # “sempre”“poco”“a”“poco”单独成条的，看后面接的是不是强弱
+            r, kind, w = events[i]
+            if kind != 'text':
+                loud[i] = kind
+                continue
+            if LOUDNESS.search(w.text) or LETTERS.search(w.text) and JOINERS.match(w.text) and not LETTERS.fullmatch(w.text):
+                loud[i] = 'word'
+            elif JOINERS.fullmatch(w.text):
+                n = next((n for n in range(i + 1, len(events)) if events[n][1] != 'text' or not passing.match(events[n][2].text)), None)
+                if n and n in loud and bar(events[n][0]) - bar(r) <= 2 and (loud[n] != 'dyn' or not re.match('(?i)(ed?|a)$', w.text)):
+                    loud[i] = loud[n]
+        self.words += [e[2] for i, e in enumerate(events) if e[1] == 'text' and i in loud]
 
     def resign(self, n, q, m, new):
         """音 n 上的记号搬到 m：给了音名的只搬那个音的装饰音、指法，没给的搬连线和波浪线的终点。"""
@@ -976,6 +1051,7 @@ class Krn:
             setattr(self, name, keep)
         number([(x, when(x.note), when(x.end), *sorted((place[id(x.note)], place[id(x.end)]))) for x in self.ornaments if x.end])
         number([(x, x.t, x.end, x.t, x.end) for x in self.wedges])
+        number([(x, x.t, x.end, x.t, x.end) for x in self.words if x.end])
         self.accidentals()
         for b in self.bars:  # 琶音编号：同一行谱表（或 :: 两行谱表）同一行原文的是一条，同一刻的各条号码不同
             groups = {}
@@ -1082,6 +1158,17 @@ class Krn:
         if got != want:
             tail = [w for w in want]
             self.bad(1, f'演奏顺序和来源的 *>[{",".join(self.expansion)}] 不同：来源 {ranges(self.bars, tail)}；成品 {ranges(self.bars, got)}')
+
+
+def tidy(text):
+    """去掉排版用的横线、反斜线，把 cres-cen-do 一类拆开的音节拼回一个词，其余照原文。"""
+    parts = re.sub(r'[\\_=\s]+|-+', ' ', re.sub('&colon;?', ':', text)).split()
+    out = []
+    while parts:
+        n = next((n for n in range(min(6, len(parts)), 1, -1) if ''.join(x.strip('.') for x in parts[:n]).lower() in SYLLABLES), 1)
+        out.append(''.join(x.strip('.') for x in parts[:n - 1]) + parts[n - 1])
+        del parts[:n]
+    return re.sub(r' (?=[:.])', '', ' '.join(out))
 
 
 def number(items):
@@ -1211,6 +1298,8 @@ def xml(k, fix, name):
             later += [(end, i, kind, v, st) for i, (t, kind, v, st) in enumerate(follow.marks) if kind == 'clef' and t == follow.start]
         later += [(tick(x.t), -1, 'wedge', (x, x.kind), x.staff) for x in k.wedges if b.start <= x.t < b.end]
         later += [(tick(x.end), -2, 'wedge', (x, 'stop'), x.staff) for x in k.wedges if b.start < x.end <= b.end]
+        later += [(tick(x.t), -1, 'words', x, x.staff) for x in k.words if b.start <= x.t < b.end]
+        later += [(tick(x.end), -2, 'dashes', x, x.staff) for x in k.words if x.end and b.start < x.end <= b.end]
         for i, (t, kind, v, st) in enumerate(b.marks):
             if kind in ('key', 'time') and tick(t) > 0:
                 if kind == 'key' and bi + 1 < len(k.bars):  # 调号只能从小节开头生效；临时记号由音高决定，不受影响
@@ -1260,6 +1349,19 @@ def xml(k, fix, name):
             elif kind == 'wedge':
                 x, what = v
                 o.append(direction(f'<wedge type="{what}" number="{x.number}"/>', st).replace('<direction>', f'<direction{side(x.place)}>'))
+            elif kind == 'words':  # “sempre pp”拆成文字和力度字母；同一刻的力度列里已经有的字母不重复写
+                here = {d for at, what, d, _ in b.marks if what == 'dyn' and at == v.t}
+                kinds = []
+                for i, x in enumerate(LETTERS.split(v.text)):
+                    if i % 2 and x not in here:
+                        kinds.append(f'<dynamics><{x}/></dynamics>')
+                    elif not i % 2 and x.strip():
+                        kinds.append(f'<words font-style="italic">{escape(x.strip())}</words>')
+                if v.end:
+                    kinds.append(f'<dashes type="start" number="{v.number}"/>')
+                o.append(direction('</direction-type><direction-type>'.join(kinds), st).replace('<direction>', f'<direction{side(v.place)}>'))
+            elif kind == 'dashes':
+                o.append(direction(f'<dashes type="stop" number="{v.number}"/>', st))
             elif kind == 'ped':
                 if v:
                     o.append(direction(f'<pedal type="{"change" if pedal else "start"}"/>', 2))
@@ -1476,8 +1578,6 @@ def main():
             for fn, body in (('META-INF/container.xml', '<?xml version="1.0"?><container><rootfiles><rootfile full-path="score.xml"/></rootfiles></container>'), ('score.xml', text)):
                 z.writestr(zipfile.ZipInfo(fn, (2020, 1, 1, 0, 0, 0)), body, zipfile.ZIP_DEFLATED)
     for (kind, msg), num in Counter((kind, msg) for _, kind, msg in k.lost).items():
-        if kind == '文字渐强渐弱' and not a.v:
-            continue
         where = '、'.join(str(number(ln)) for ln, *x in k.lost if x == [kind, msg])
         print(f'记号没转：{kind}（第 {where} 小节）：{msg}')
     allow = fix.get('allow', {})
