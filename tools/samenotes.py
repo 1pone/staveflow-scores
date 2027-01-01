@@ -69,7 +69,7 @@ def read(data):
                     continue
                 here = last if e.find("chord") is not None else at
                 if e.tag == "note" and e.find("chord") is None and e.find("grace") is None:
-                    last, at = at, at + int(e.findtext("duration"))
+                    last, at = at, at + int(e.findtext("duration") or 0)
                 elif e.tag == "note" and e.find("chord") is None:
                     last = at
                 x, k = strip(e)
