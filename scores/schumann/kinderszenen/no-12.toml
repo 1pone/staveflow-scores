@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://www.digitale-sammlungen.de/en/view/bsb11145840"
 edition = "初版，Breitkopf & Härtel，莱比锡 [1839]，版号 6016（巴伐利亚州立图书馆扫描件，第 18–19 页）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是扫描件（巴伐利亚州立图书馆，版号 6016 的初版），逐小节裁图抄写",

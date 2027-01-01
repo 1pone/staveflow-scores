@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://www.digitale-sammlungen.de/en/view/bsb11794603"
 edition = "Die Jahreszeiten, Op. 37，Rob. Forberg，莱比锡（19 世纪版，第 50–54 页，版号 2728；巴伐利亚州立图书馆藏本 bsb11794603）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是 Forberg 版的扫描件，按行和按小节裁图抄写，共 83 小节，没有反复",
@@ -15,6 +15,7 @@ checks = [
     "另外放大看过第 20、24、36、42、58、61 小节",
     "用 check.py --twins 找出相近的小节互相核对；两处“同时响半音”的提示（第 58、81 小节）回到底本看过，照底本",
     "用 Staveflow 渲染看过第 2–4、12–13、29–30、39、49–50、58–59、70–71、80–81 小节",
+    "转写之后又对着底本裁图复查了第 11、20、24、78 小节",
 ]
 changes = [
     "速度底本只有 Allegro moderato，按常见演奏取四分音符 = 112；第 12、27、62、67 小节的 poco rit. 用几处速度变化近似，下一小节回到原速",

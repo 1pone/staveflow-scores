@@ -6,7 +6,7 @@ license = "Public Domain"
 credit = "Transcribed from the print by Staveflow Scores"
 source = "https://www.digitale-sammlungen.de/en/view/bsb11145840"
 edition = "初版，Breitkopf & Härtel，莱比锡 [1839]，版号 6016（巴伐利亚州立图书馆扫描件，第 14–15 页）"
-status = "draft"
+status = "checked"
 # @ 后面是从小节开头数的四分音符数，从 0 起
 checks = [
     "底本是扫描件（巴伐利亚州立图书馆，版号 6016 的初版），逐小节裁图抄写",
@@ -15,8 +15,10 @@ checks = [
     "和克拉拉·舒曼编订的带指法教学版（Instructive Ausgabe 第三卷，Breitkopf & Härtel，V. A. 619，约 1890 年印，Polona 扫描件）对过全曲音高和延音线，不同处都列在 changes 和 issues 里",
     "整曲没有反复，小节号从弱起的第 0 小节数到第 57 小节",
     "用 Staveflow 渲染看过第 1–4、18–21 小节",
+    "第 41 小节的更正另外放大对过克拉拉版的图像",
 ]
 changes = [
+    "第 41 小节左手第一个音，初版印的是 F♯3，改为 D♯3：和第 15 小节相同，克拉拉·舒曼教学版（Breitkopf，V. A. 619）也是 D♯3，当作初版误印",
     "速度取四分音符 = 42，比印的慢：初版 ♩ = 69，克拉拉版 ♪ = 104，通行弹法更慢，还有多处 ritardando 和延长记号",
     "第 14、40 小节右手第二个音，初版印的是重升 E，和后面的 F♯ 同音，当作误印，按克拉拉版和 DCMLab 改成 E♯",
     "第 26 到 27 小节右手 A♯4 的延音线初版没有印；同样的第 52 到 53 小节有，克拉拉版和 DCMLab 这里也有，补上了",
@@ -25,5 +27,4 @@ changes = [
     "只录了初版印出起止的 6 处踏板；连线、跳音、重音、渐强渐弱、延长记号和 rit. 一类文字没有录",
 ]
 issues = [
-    "第 41 小节左手第一个音，初版是 F♯3，同样的第 15 小节是 D♯3；克拉拉版和 DCMLab 两处都是 D♯3，照初版",
 ]
