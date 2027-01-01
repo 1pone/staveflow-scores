@@ -6,7 +6,7 @@ rights = "Typeset by Alejandro Sierra for the Mutopia Project. CC BY-SA 3.0"
 
 [[edit]]
 old = '''g16-3(  b-5-> a g a)'''
-new = '''g16-3(  << { b16-5-> a g a) } \\ { fis4 } >>'''
+new = '''<< g16-3 \context Voice = "1" { \hideNotes g16( \unHideNotes } >> << { b16-5-> a g a) } \\ { fis4-2 } >>'''
 why = "第 15、31、63 小节右手第 3 拍补上持续的 F#4，旧全集版和新全集版的两份录入都是这样"
 
 [[edit]]
@@ -22,23 +22,27 @@ why = "第 23 小节右手 D5 连到第 2 拍，第 3 拍下声部是 C#5 四分
 [[edit]]
 old = '''g,8.-1\p\) g16-3( <fis-2 b-5>-> a g a)
   g\(\< fis'''
-new = '''g,8.-1\p\) g16-3( << { b16-5-> a g a) } \\ { fis4 } >>
+new = '''g,8.-1\p\) << g16-3 \context Voice = "1" { \hideNotes g16( \unHideNotes } >> << { b16-5-> a g a) } \\ { fis4-2 } >>
   g16\(\< fis'''
 why = "第 67 小节右手 F#4 是四分音符，旧全集版和新全集版的两份录入都是这样"
 
 [[edit]]
-old = '''<fis b>8 a)'''
-new = '''<< { b8 a) } \\ { fis4 } >>'''
+old = '''g,4.-3\mf(  a32 g fis g  <fis b>8 a)'''
+new = '''<< { g,4.-3\mf  a32 g fis g } \context Voice = "1" { \hideNotes g2( \unHideNotes } >> << { b8 a) } \\ { fis4 } >>'''
 why = "第 71 小节右手 F#4 是四分音符，旧全集版和新全集版的两份录入都是这样"
 
 [[edit]]
-old = '''<c,-5 e-3>4( g'-1) e\)'''
-new = '''<< { e4( g2\)) } \\ \absolute { c2 e4 } >>'''
+old = '''g,\( d' b d   e,-5 b'-1 g b  b,-5 g'-1 d-3 g
+
+  <c,-5 e-3>4( g'-1) e\)'''
+new = '''<< { g, d' b d   e,-5 b'-1 g b  b,-5 g'-1 d-3 g } \context Voice = "1" { \hideNotes g2.\( \unHideNotes } >>
+
+  << { e4-3( g2-1\)) } \\ \absolute { c2-5 e4 } >>'''
 why = "第 7、55 小节左手 C3、G3 是二分音符，两版录入都是这样"
 
 [[edit]]
 old = '''<d-4 g-1>4( fis) r'''
-new = '''<< { g4( fis) r } \\ \absolute { d2 s4 } >>'''
+new = '''<< { g4-1( fis) r } \\ \absolute { d2-4 s4 } >>'''
 why = "第 8、56 小节低音是二分音符，两版录入都是这样"
 
 [[edit]]
@@ -48,7 +52,7 @@ why = "第 9、57 小节左手第 3 拍是 A3 D4 C4 D4，旧全集版和新全�
 
 [[edit]]
 old = '''<c-1 g-4>4( b) r'''
-new = '''<< { c4( b) r } \\ \absolute { g2 s4 } >>'''
+new = '''<< { c4-1( b) r } \\ \absolute { g2-4 s4 } >>'''
 why = "第 16、32、64 小节低音是二分音符，两版录入都是这样"
 
 [[edit]]

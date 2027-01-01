@@ -5,8 +5,9 @@
 | 文件 | 用途 |
 |---|---|
 | `ly2mxl.py` | 转换 |
-| `ly-export.ily` | 由 ly2mxl.py 载入 lilypond，导出音、谱号、反复、力度等 |
+| `ly-export.ily` | 由 ly2mxl.py 载入 lilypond，导出音、谱号、反复、力度、连线和各种记号 |
 | `ly-fixes/<作曲家>/<曲目>.toml` | 每首的转换配置和修正 |
+| `samenotes.py` | 重新生成之后查音符有没有变：和 git 里的旧版逐元素比，只放过连线、指法等记号 |
 | `lycheck.py` | 和 MIDI 或另一份 .mxl 逐音比较 |
 | `ly-play/` | lycheck.py 用的小程序：用 Staveflow 自己的代码读 .mxl，列出实际发声的音 |
 
@@ -90,6 +91,49 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 - 源文件常有两个 `\score`：一个排版用，一个给 MIDI 用（反复已写开、装饰音写成实际音符）。取排版用的那个。网站 MIDI 往往来自后一个，所以在颤音、琶音、反复处不一样是正常的。
 - 渲染开头、最密处、换谱号处和结尾看一遍：`W=1800 H=600 SECS=1 work/bin/snapshot x.mxl 前缀 0 60 120`。
 
+改了 `ly2mxl.py` 或 `ly-export.ily`，或者为了补记号重新生成之后，必须跑：
+
+    python3 -I tools/samenotes.py                 # 全部 .mxl 和 HEAD 比；已经提交时用 --base 提交号
+
+除了记号以外有任何不同就退出码 1。不是有意改音符就不能提交。
+
+## 记号（连线、指法、装饰音、琶音、奏法、渐强渐弱）
+
+**记号照来源，没有逐个对过印刷谱。** 有些曲子的音符后来照印刷谱改过（巴赫多数照 Bach-Gesellschaft），记号仍然是来源的；来源常常取自现代版本，里面的连线、指法、奏法，原谱上不一定有。
+
+| 来源 | .mxl |
+|---|---|
+| Slur、PhrasingSlur | `<slur>`。起止相同的重复只留一条 |
+| Fingering，以及用文字画出来的数字 | `<fingering>`；换指 `4-3` 写成两个，后一个带 `substitution="yes"`；一列数字对着和弦时从下往上分给各音 |
+| `\trill`、`\mordent`、`\prall`、`\turn`、`\reverseturn` | `trill-mark`、`mordent`、`inverted-mordent`、`turn`、`inverted-turn`。写在音后面的回音是 `delayed-turn` |
+| 带波浪线的颤音 | `trill-mark` 加 `wavy-line` 起止，止在波浪线结束前的最后一个音 |
+| 装饰音上下的升降号 | `accidental-mark` |
+| `\arpeggio` | 和弦里每个音都写 `<arpeggiate>`；几个声部或两行谱表连成一条的用同一个号 |
+| 点、楔形点、重音、`^`、保持线、点加线 | `staccato`、`staccatissimo`、`accent`、`strong-accent`、`tenuto`、`detached-legato` |
+| 延长号 | `<fermata/>`，倒着的带 `type="inverted"`；休止符上的也写 |
+| `\<` `\>` 画成的夹子 | `<wedge>` |
+
+巴洛克的几种长波音在 MusicXML 里没有单独的名字，用 `long`、`approach`、`departure` 属性区分：
+
+| LilyPond | MusicXML |
+|---|---|
+| `\prallprall`、`\lineprall` | `<inverted-mordent long="yes"/>` |
+| `\upprall` / `\downprall` | 同上，`approach="below"` / `"above"` |
+| `\prallup` / `\pralldown` | 同上，`departure="above"` / `"below"` |
+| `\prallmordent` | `<mordent long="yes"/>` |
+| `\upmordent` / `\downmordent` | 同上，`approach="below"` / `"above"` |
+
+不转的：来源里隐藏的记号、`\arpeggioBracket`（不是琶音）、"cresc. – – –" 这类文字加虚线、`\espressivo`（`<>`）、音符上方单独的升降号。
+
+记号挂在哪个音上：
+
+- 先看同一个声部同一时刻的音；那个声部没有音时（记号另写一个声部很常见），挂到同一行谱表同一时刻的音上，报告里写着有几处。
+- 隐藏的音头上的记号跟着顶替它的那个看得见的音走。
+- 连线一端在休止符或空白上时，连到弧线里面挨着的那个音。
+- `\repeat tremolo` 写开之后，记号只写一次，不每个音都写。
+- 找不到音的丢掉，"记号丢掉 N 个"那几行逐个列出位置，要看一遍：常常是 `[[edit]]` 删掉或换掉了那个音，或者 `new` 里忘了照抄原来的记号。
+- `[[edit]]` 用 `<< … \\ … >>` 把一段拆成两个声部会切断从外面连进来的弧线。在新声部里放一个同音的隐藏音开始弧线就能接上，见 `ly-fixes/mozart/no-16-k-545-mvt-2.toml`。
+
 ## 许可证
 
 - 2026 年 12 月 Mutopia 仓库把所有 .ly 里的 CC BY、CC BY-SA 批量改成了 4.0，不是录入者自己改的。版本号以作品在 Mutopia 网站上的页面为准（或者看这次批量修改之前的文件，提交 `cb1527be8168c8f264fab56994f2f3faf3141303`）。
@@ -111,7 +155,7 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 - **MIDI 合并同音**：两个声部同时弹同一个键，MIDI 里只有一个音，时值也会变。
 - **力度**：Staveflow 只认 p、f 这类记号，文字 "sempre pp" 要用 `[[dynamic]]` 补，否则按 80 播放。
 - **速度**：没有 `\tempo` 时播放是 120。源文件 `\midi` 块里的数不一定合理，按常见演奏取值，写进 `changes`。
-- **颤音、波音、琶音**：Staveflow 不弹，源文件专门给 MIDI 写开的声部也不要用。
+- **颤音、波音、琶音**：只写成记号，不写开成音符。源文件专门给 MIDI 写开的声部也不要用。
 - 源文件里有可疑的 Scheme（读写文件、执行命令）会直接拒绝。正常的也在沙箱里跑：不能上网，只能写临时目录。
 
 ## 不支持

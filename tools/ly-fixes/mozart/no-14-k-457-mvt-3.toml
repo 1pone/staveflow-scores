@@ -59,7 +59,7 @@ why = "第 205 小节右手和弦是 Eb4–G4–C5"
 old = '''  g-.-)
   \change Staff = "up"
   g'-['''
-new = '''  s8
+new = '''  s8-)
   \change Staff = "up"
   g'-['''
 why = "第 219 小节左手的 G3 是四分音符（和下一条一起改）"

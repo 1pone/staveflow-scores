@@ -96,7 +96,7 @@ why = "第 22 小节第 3 拍应为降B：全集版漏印降号，Litolff 版印
 
 [[edit]]
 old = '''ges2( ges4-.)( ges4.-.)'''
-new = '''ges2~ ges4( ges4.-.)'''
+new = '''ges2~ ges4-.( ges4.-.)'''
 why = "第 102、103 小节的 G♭4 是延音线（全集版跨行的弧线连同一个音，Litolff 版同）"
 
 [[edit]]
