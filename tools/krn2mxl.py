@@ -1168,7 +1168,7 @@ def tidy(text):
         n = next((n for n in range(min(6, len(parts)), 1, -1) if ''.join(x.strip('.') for x in parts[:n]).lower() in SYLLABLES), 1)
         out.append(''.join(x.strip('.') for x in parts[:n - 1]) + parts[n - 1])
         del parts[:n]
-    return re.sub(r' (?=[:.])', '', ' '.join(out))
+    return re.sub(r' (?=[:.])', '', ' '.join(out)).replace('minnuendo', 'minuendo')  # e 小调圆舞曲来源的笔误
 
 
 def number(items):
