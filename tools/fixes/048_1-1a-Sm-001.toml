@@ -33,6 +33,7 @@ fix = [
   { bar = 47, hand = "LH", at = 2, note = "Eb3", to = "E3", why = "@e" },
   { bar = 47, hand = "LH", at = 2.8333, note = "Bb2", to = "B2", why = "漏还原号：左手是半音下行的八度，低八度录的是还原 B；英国初版、现代版和 MIDI 都是 B" },
   { bar = 47, hand = "RH", at = 3.5, note = "G#5", to = "G5", why = "漏还原号：属七和弦；德国初版、现代版和 MIDI 都是 G" },
+  { line = 807, regex = true, find = '\.$', replace = "pp", note = "doppio movimento 开头补 pp", why = "来源在这里留了力度的位置（!LO:DY:a）却没有写；德国初版是 pp，现代版也是 pp" },
   { bar = 58, hand = "LH", at = 2.6667, note = "D4", to = "Db4", why = "漏降号：右手同时是 Db5；英国初版、现代版和 MIDI 都是 Db" },
   { bar = 58, hand = "LH", at = 3.3333, note = "D4", to = "Db4", why = "漏降号：右手同时是 Db5；英国初版、现代版和 MIDI 都是 Db" },
   { bar = 60, hand = "RH", at = 2, note = "C#5", to = "C5", why = "@v" },
