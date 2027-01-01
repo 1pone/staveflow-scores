@@ -1,0 +1,29 @@
+title = "Kinderszenen, Op. 15 No. 10: Fast zu ernst"
+title_zh = "童年情景第 10 首：过分认真"
+aliases = ["Fast zu ernst", "Almost Too Serious", "过分认真", "几乎太认真", "Kinderszenen", "童年情景", "Scenes from Childhood"]
+level = 4
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://www.digitale-sammlungen.de/en/view/bsb11145840"
+edition = "初版，Breitkopf & Härtel，莱比锡 [1839]，版号 6016（巴伐利亚州立图书馆扫描件，第 14–15 页）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是扫描件（巴伐利亚州立图书馆，版号 6016 的初版），逐小节裁图抄写",
+    "两遍互不参看、各自读图抄完再逐音比较：第一遍第 55–57 小节左手抄错，第 52 小节内声部的附点和第二遍不同（见 changes），改正后 426 个音全部一致",
+    "和 DCMLab schumann_kinderszenen 的独立录入（只用来比较）逐音比较：除 changes 和 issues 里列的几处，只差左右手同音时记几个符头",
+    "和克拉拉·舒曼编订的带指法教学版（Instructive Ausgabe 第三卷，Breitkopf & Härtel，V. A. 619，约 1890 年印，Polona 扫描件）对过全曲音高和延音线，不同处都列在 changes 和 issues 里",
+    "整曲没有反复，小节号从弱起的第 0 小节数到第 57 小节",
+    "用 Staveflow 渲染看过第 1–4、18–21 小节",
+]
+changes = [
+    "速度取四分音符 = 42，比印的慢：初版 ♩ = 69，克拉拉版 ♪ = 104，通行弹法更慢，还有多处 ritardando 和延长记号",
+    "第 14、40 小节右手第二个音，初版印的是重升 E，和后面的 F♯ 同音，当作误印，按克拉拉版和 DCMLab 改成 E♯",
+    "第 26 到 27 小节右手 A♯4 的延音线初版没有印；同样的第 52 到 53 小节有，克拉拉版和 DCMLab 这里也有，补上了",
+    "第 52 小节内声部初版印成复附点十六分音符加三十二分音符，多出八分之一拍，按第 26 小节写成附点十六分加三十二分",
+    "第 57 小节（2/8 拍里的二分音符）按印的时值录",
+    "只录了初版印出起止的 6 处踏板；连线、跳音、重音、渐强渐弱、延长记号和 rit. 一类文字没有录",
+]
+issues = [
+    "第 41 小节左手第一个音，初版是 F♯3，同样的第 15 小节是 D♯3；克拉拉版和 DCMLab 两处都是 D♯3，照初版",
+]
