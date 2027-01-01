@@ -12,3 +12,10 @@ quarter = 60
 old = '''g,16 [ b a c a d ]| % 29'''
 new = '''g,16 [ b a c b d ]| % 29'''
 why = "这一小节第五个音应是 B3（Bach-Gesellschaft 第 3 卷第 285 页），来源误作 A3"
+
+[[edit]]
+old = '''c16 [ g' fis e dis e ]  | % 21
+    b4. ^~'''
+new = '''c16 [ g' fis e dis fis ]  | % 21
+    b,4. ^~'''
+why = "第二部分（3/8）第 22 小节中声部最后一个音来源作 E5，Bach-Gesellschaft 第 3 卷第 285 页印升F5（后一个音随之补八度记号，音高不变）"

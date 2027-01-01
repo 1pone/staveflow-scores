@@ -10,9 +10,11 @@ status = "checked"
 checks = [
     "和 LilyPond 由同一源文件（含修正）生成的 MIDI 逐音比较：起点和音高一致；时值只在两个声部共用一个键的地方不同",
     "和一份公开 MIDI（drengskapur/midi-classical-music，只用于比较）逐小节比较：差别里的装饰音和倚音是对方把记号写成了实际音符",
-    "差别处对照 Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 284-285 页判断；没有逐小节通读",
+    "差别处对照 Bach-Gesellschaft 全集第 3 卷（Badische Landesbibliothek 扫描）第 284-285 页判断",
+    "Bach-Gesellschaft 第 3 卷第 284–285 页（Badische Landesbibliothek 扫描，公版）逐小节通读：音高、时值、延音线",
 ]
 changes = [
+    "第 22 小节（从头数，含两个结尾）中声部最后一个音来源作 E5，按 Bach-Gesellschaft 第 3 卷改为升F5",
     "这一小节第五个音应是 B3（Bach-Gesellschaft 第 3 卷第 285 页），来源误作 A3",
     "速度取四分音符 = 60（来源未给出，按常见演奏取近似值）",
 ]
