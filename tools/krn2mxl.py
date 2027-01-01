@@ -957,8 +957,9 @@ class Krn:
             text = tidy(opts.get('t', ''))
             if text == 'P' or not text:
                 continue
-            if '%s' in text:  # “sempre %s e Legato.”：中间的力度字母在力度列里
-                text = text.split('%s')[0].strip()
+            if '%s' in text:  # “sempre %s e Legato.”：中间的力度字母在力度列里，剩下的半句话单独写没有意思
+                self.drop(ln, '力度文字', f'“{text}”里的力度字母另有写，其余没收')
+                continue
             note = bool(re.search(r':problem:dynamics? ', raw))
             t, end = self.rows[r][0], None
             if (d := re.search(r'dur=:?([\dwhqes]+)', raw)) and opts.get('ext') != 'none':
