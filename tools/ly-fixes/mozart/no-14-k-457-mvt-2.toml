@@ -32,7 +32,7 @@ why = "第 20 小节是双附点 G 接三十二分 A♭"
 
 [[edit]]
 old = '''{ aflat,4 g_\markup { \italic cresc. } }'''
-new = '''{ aflat,4 g32 s32 s16 s8 }'''
+new = '''{ aflat,4 g32_\markup { \italic cresc. } s32 s16 s8 }'''
 why = "第 24 小节下声部的 G3 是三十二分音符"
 
 [[edit]]
@@ -42,12 +42,12 @@ why = "第 25 小节同第 24 小节"
 
 [[edit]]
 old = '''{ s2 gflat,4 f4_\markup { \italic cresc. } }'''
-new = '''{ s2 gflat,4 f32 s32 s16 s8 }'''
+new = '''{ s2 gflat,4 f32_\markup { \italic cresc. } s32 s16 s8 }'''
 why = "第 32 小节下声部的 F4 是三十二分音符"
 
 [[edit]]
 old = '''{ s2 gflat,4_\markup { \italic cresc. } f4 }'''
-new = '''{ s2 gflat,4 f32 s32 s16 s8 }'''
+new = '''{ s2 gflat,4_\markup { \italic cresc. } f32 s32 s16 s8 }'''
 why = "第 33 小节同第 32 小节"
 
 [[edit]]

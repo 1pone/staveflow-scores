@@ -7,7 +7,7 @@
 | `ly2mxl.py` | 转换 |
 | `ly-export.ily` | 由 ly2mxl.py 载入 lilypond，导出音、谱号、反复、力度、连线和各种记号 |
 | `ly-fixes/<作曲家>/<曲目>.toml` | 每首的转换配置和修正 |
-| `samenotes.py` | 重新生成之后查音符有没有变：和 git 里的旧版逐元素比，只放过连线、指法等记号 |
+| `samenotes.py` | 重新生成之后查音符有没有变：和 git 里的旧版逐元素比，只放过连线、指法、力度文字等记号 |
 | `lycheck.py` | 和 MIDI 或另一份 .mxl 逐音比较 |
 | `ly-play/` | lycheck.py 用的小程序：用 Staveflow 自己的代码读 .mxl，列出实际发声的音 |
 
@@ -97,7 +97,7 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 
 除了记号以外有任何不同就退出码 1。不是有意改音符就不能提交。
 
-## 记号（连线、指法、装饰音、琶音、奏法、渐强渐弱）
+## 记号（连线、指法、装饰音、琶音、奏法、渐强渐弱、力度文字）
 
 **记号照来源，没有逐个对过印刷谱。** 有些曲子的音符后来照印刷谱改过（巴赫多数照 Bach-Gesellschaft），记号仍然是来源的；来源常常取自现代版本，里面的连线、指法、奏法，原谱上不一定有。
 
@@ -112,6 +112,9 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 | 点、楔形点、重音、`^`、保持线、点加线 | `staccato`、`staccatissimo`、`accent`、`strong-accent`、`tenuto`、`detached-legato` |
 | 延长号 | `<fermata/>`，倒着的带 `type="inverted"`；休止符上的也写 |
 | `\<` `\>` 画成的夹子 | `<wedge>` |
+| `\cresc`、`\dim` 一类，`\startTextSpan` 前面的文字 | `<words>` 加 `<dashes>` 起止 |
+| `\markup` 写的力度文字 | `<words>` |
+| 文字里夹着力度（`sempre pp`、`più f`、`p dolce`） | 同一个 `<direction>` 里的 `<words>` 和 `<dynamics>` |
 
 巴洛克的几种长波音在 MusicXML 里没有单独的名字，用 `long`、`approach`、`departure` 属性区分：
 
@@ -123,7 +126,14 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 | `\prallmordent` | `<mordent long="yes"/>` |
 | `\upmordent` / `\downmordent` | 同上，`approach="below"` / `"above"` |
 
-不转的：来源里隐藏的记号、`\arpeggioBracket`（不是琶音）、"cresc. – – –" 这类文字加虚线、`\espressivo`（`<>`）、音符上方单独的升降号。
+不转的：来源里隐藏的记号、`\arpeggioBracket`（不是琶音）、`\espressivo`（`<>`）、音符上方单独的升降号。
+
+力度文字：
+
+- 只收说强弱的，见 `ly2mxl.py` 的 `LOUD`；一句话里同时说速度的整句收，只说速度、表情的不收，报告里有计数。
+- "cresc." 后面另写的 "poco a poco"、`f` 前面另写的 "più"，旁边有力度文字或力度时才收（`LOUD_PART`）。
+- 有 `<dashes>` 的都是来源写了终点的：`\cresc … \!`，或到下一个力度为止。来源把虚线关掉的（`style = #'none`）终点照写。
+- 力度字母已经在同一时刻写过，或者 `[[dynamic]]` 在前后一小节内补过同一个，就只写文字。
 
 记号挂在哪个音上：
 
@@ -153,7 +163,7 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 - **长串倚音**：Staveflow 每个倚音只给 1/8 拍，超过 12 个会叠在一起，默认超过 8 个就写成占时值的音。这一处之后 MIDI 会整体错开；要比较就先用 `cadenza = false` 转一份。
 - **"Going back in MIDI time"**：有倚音时 lilypond 的 MIDI 会从某处起整体晚一点，lycheck 会找出来并写明。
 - **MIDI 合并同音**：两个声部同时弹同一个键，MIDI 里只有一个音，时值也会变。
-- **力度**：Staveflow 只认 p、f 这类记号，文字 "sempre pp" 要用 `[[dynamic]]` 补，否则按 80 播放。
+- **力度**：Staveflow 只认 p、f 这类记号，"sempre pp" 这类夹着字母的文字会自动拆开；"sempre pianissimo"、"dolce" 这类要用 `[[dynamic]]` 补，否则按 80 播放。
 - **速度**：没有 `\tempo` 时播放是 120。源文件 `\midi` 块里的数不一定合理，按常见演奏取值，写进 `changes`。
 - **颤音、波音、琶音**：只写成记号，不写开成音符。源文件专门给 MIDI 写开的声部也不要用。
 - 源文件里有可疑的 Scheme（读写文件、执行命令）会直接拒绝。正常的也在沙箱里跑：不能上网，只能写临时目录。

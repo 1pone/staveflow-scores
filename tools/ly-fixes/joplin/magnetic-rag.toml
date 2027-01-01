@@ -7,10 +7,11 @@ composer = "Scott Joplin"
 rights = "Typeset by Kurt Holtrop for the Mutopia Project. Public Domain"
 
 [[edit]]
-old = '''\cresc <f bes d>2. \endcresc '''
-new = '''<f bes d>2. '''
+old = '''\\cresc <f bes d>2\. \\endcresc (\\stemDown )?<bes d f>4'''
+new = '''<f bes d>2.-#(make-music (quote CrescendoEvent) (quote span-direction) START (quote span-type) (quote text) (quote span-text) "cresc.") \1<bes d f>4\\!'''
 count = 2
-why = "当前版本 LilyPond 不认这个旧写法（只是渐强文字），不去掉会让右手错位"
+regex = true
+why = "当前版本 LilyPond 不认这个旧写法（写在音前面），会让右手错位，改成新写法"
 
 [[edit]]
 old = '''{c8 g8 a8 bes8 ~ bes4 }
