@@ -6,6 +6,8 @@ level = 4
 edition = "Kistner, Leipzig 1832（初版）"
 status = "checked"
 fix = [
+  { line = 57, find = "8cc$", replace = "8ccS", note = "第 2 小节右手 C5 上的回音按普通回音（先上后下）", why = "德、法初版的录入都是反写的字形；Schirmer 1881（Mutopia 转录）是普通回音" },
+  { line = 591, find = "(8ee-$", replace = "(8ee-S", note = "第 26 小节右手 Eb5 上的回音按普通回音（先上后下）", why = "同第 2 小节" },
   { bar = 7, hand = "RH", at = 1.5, note = "Eb5", to = "E5", grace = true, why = "颤音的收尾音，三种初版都漏印还原号；两份现代版都是 E 还原" },
   { bar = 11, hand = "LH", at = 4, note = "F4", to = "A4", why = "法、英初版和现代版 MIDI 都是 A，第 19 小节相同段落也是 A" },
   { bar = 15, hand = "RH", at = 1.5, note = "Eb5", to = "E5", grace = true, why = "同第 7 小节" },

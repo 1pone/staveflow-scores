@@ -6,7 +6,7 @@ level = 5
 edition = "Prilipp, Paris（法国初版）"
 status = "checked"
 tempo = { 1 = 88, 34 = 52, 88 = 88 }
-changes = ["速度：按原版标记，引子 ♩=88，Più lento ♪=104，Allegro vivace ♩=88", "颤音和波音没有展开，按本音演奏"]
+changes = ["速度：按原版标记，引子 ♩=88，Più lento ♪=104，Allegro vivace ♩=88", "颤音和波音照来源写成记号，没有展开成音符"]
 checks = [
   "对照公版扫描（Breitkopf 全集版，1879）从头到尾逐小节通读",
   "和德国初版（Peters）、ksnortum 的现代版（CC BY-SA 4.0，只用来核对）逐音比较，不同处看扫描",

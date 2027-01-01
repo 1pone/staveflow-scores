@@ -12,6 +12,6 @@ checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
   "第 18 小节 @0.75 右手 F#3：法国初版、Mutopia 和 MIDI 是 F#3，德国初版和 Snortum 版是 G#3，照法国初版",
-  "各小节颤音的写法不同（Staveflow 只显示不展开），照初版",
+  "各小节颤音的写法不同，照初版",
   "用 Staveflow 渲染看过开头、第 6–8 小节附近",
 ]
