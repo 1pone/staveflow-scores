@@ -14,3 +14,8 @@ new = '''\1\2\3~\4\1\5\6'''
 regex = true
 count = 1
 why = "来源用圆滑线记号 ( ) 连接同一个音，Bach-Gesellschaft 第 3 卷印的是延音线；按延音线处理，免得同音重弹"
+
+[[edit]]
+old = '''    a4 d b g | % 26'''
+new = '''    a4 d b g~ | % 26'''
+why = "第 26 小节第 4 拍中声部 G4 与第 27 小节第 1 拍之间，Bach-Gesellschaft 第 3 卷第 274 页印有延音线，来源漏掉"
