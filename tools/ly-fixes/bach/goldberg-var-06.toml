@@ -19,3 +19,8 @@ why = "来源用圆滑线记号 ( ) 连接同一个音，Bach-Gesellschaft 第 3
 old = '''g4. ( | % 1'''
 new = '''g4.~ | % 1'''
 why = "开头到第 2 小节同样是延音线（同上）"
+
+[[edit]]
+old = '''d8_[ g b ] | % 16'''
+new = '''d8_[ fis a ] | % 16'''
+why = "第一部分第二结尾第 1 小节左手低音来源作 D2–G2–B2，Bach-Gesellschaft 第 3 卷第 270 页印 D2–升F2–A2"

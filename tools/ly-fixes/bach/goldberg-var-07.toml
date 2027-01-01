@@ -14,3 +14,8 @@ new = '''\1\2~\3\4\1\5\6'''
 regex = true
 count = 2
 why = "来源用圆滑线记号 ( ) 连接同一个音，Bach-Gesellschaft 第 3 卷印的是延音线；按延音线处理，免得同音重弹"
+
+[[edit]]
+old = '''b8. [ gis16 a8 ] d8 [ e16 d c b ] | % 25'''
+new = '''a8. [ gis16 a8 ] d8 [ e16 d c b ] | % 25'''
+why = "第 25 小节右手第一个音来源作 B4，Bach-Gesellschaft 第 3 卷第 271 页印 A4"
