@@ -1,0 +1,25 @@
+title = "Kinderszenen, Op. 15 No. 9: Ritter vom Steckenpferd"
+title_zh = "童年情景第 9 首：木马骑士"
+aliases = ["Ritter vom Steckenpferd", "Knight of the Hobbyhorse", "Knight of the Rocking Horse", "木马骑士", "竹马骑士", "Kinderszenen", "童年情景", "Scenes from Childhood"]
+level = 3
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://www.digitale-sammlungen.de/en/view/bsb11145840"
+edition = "初版，Breitkopf & Härtel，莱比锡 [1839]，版号 6016（巴伐利亚州立图书馆扫描件，第 13 页）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是扫描件（巴伐利亚州立图书馆，版号 6016 的初版），逐小节裁图抄写",
+    "两遍互不参看、各自读图抄完再逐音比较：只有第 7、19 小节第三拍右手两个符头叠在一起的 G4，第一遍只写了一个，其余全部一致",
+    "和 DCMLab schumann_kinderszenen 的独立录入（只用来比较）逐音比较：292 个音全部一致",
+    "和克拉拉·舒曼编订的带指法教学版（Instructive Ausgabe 第三卷，Breitkopf & Härtel，V. A. 619，约 1890 年印，Polona 扫描件）对过全曲，音高、延音线相同",
+    "演奏顺序 1–8、1–24、9–24",
+    "用 Staveflow 渲染看过第 1–4、9–10、24 小节",
+]
+changes = [
+    "速度取附点二分音符 = 76（克拉拉版印的数值，和通行弹法相近）；初版印的是二分音符 = 80，和 3/4 拍对不上",
+    "连线、跳音、重音、渐强渐弱、延长记号和 rit. 一类文字没有录",
+]
+issues = [
+    "第 7、19 小节第三拍右手的 G4 印了两个并排的符头（两个声部同音），录成两个声部各一个，应用里只听到一个音",
+]
