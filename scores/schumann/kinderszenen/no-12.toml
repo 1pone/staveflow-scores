@@ -1,0 +1,27 @@
+title = "Kinderszenen, Op. 15 No. 12: Kind im Einschlummern"
+title_zh = "童年情景第 12 首：孩子入睡"
+aliases = ["Kind im Einschlummern", "Child Falling Asleep", "孩子入睡", "孩子睡着了", "入睡的孩子", "Kinderszenen", "童年情景", "Scenes from Childhood"]
+level = 3
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://www.digitale-sammlungen.de/en/view/bsb11145840"
+edition = "初版，Breitkopf & Härtel，莱比锡 [1839]，版号 6016（巴伐利亚州立图书馆扫描件，第 18–19 页）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是扫描件（巴伐利亚州立图书馆，版号 6016 的初版），逐小节裁图抄写",
+    "两遍互不参看、各自读图抄完再逐音比较：只有第 17、18 小节同音的 B3 写成几个声部，和第 25 小节第一拍的 G3 是否兼作四分音符不同，都是同音，不影响弹奏",
+    "和 DCMLab schumann_kinderszenen 的独立录入（只用来比较）逐音比较：音高和起点只差第 25 小节第二拍的 F♯3（它没有，初版和克拉拉版都有），其余是同音符头的个数和第 20 小节 G♯4 的延音线（初版没有）",
+    "和克拉拉·舒曼编订的带指法教学版（Instructive Ausgabe 第三卷，Breitkopf & Härtel，V. A. 619，约 1890 年印，Polona 扫描件）对过全曲音高和延音线，没有发现不同",
+    "没有反复，演奏顺序 1–32",
+    "用 Staveflow 渲染看过第 9–11、19–21 小节",
+]
+changes = [
+    "速度取八分音符 = 80（克拉拉版印的数值）；初版印的是 ♪ = 92",
+    "第 1 小节的 Ped. 只有一个、没有松开记号，当作全曲提示，没有录",
+    "连线、跳音、重音、渐强渐弱、延长记号和 rit. 一类文字没有录",
+]
+issues = [
+    "第 25 小节左手第一拍没有 B3，第 1 小节有；初版和克拉拉版都这样印，照录",
+    "第 32 小节左手和弦 A2–E4 一只手够不到，初版没有印琶音记号，要靠踏板或滚着弹",
+]
