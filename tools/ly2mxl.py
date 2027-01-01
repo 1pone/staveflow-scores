@@ -43,6 +43,14 @@ SCRIPTS = {
 SCRIPT_ALIAS = {"ufermata": "fermata", "dfermata": "fermata", "sforzato": "accent", "tenutoalt": "tenuto"}
 
 
+# 力度文字：只收说强弱的，一句话里同时说速度的整句收
+LOUD = re.compile(r"cresc|\bcres\b|decresc|descresc|\bdim(\b|in)|\bdi - mi - nu|\bsmorz|morendo|calando|perdendo|mancando|diluendo|estinto|(sotto|mezza) voce"
+                  r"|rinf|rinforz|reinforz|(pi[uùú]|meno|sempre|poco|mezzo) (piano|forte|pianissimo|fortissimo)\b|con (tutta )?forza", re.I)
+# 拆开写的一句话里单独的词："cresc." 后面另写的 "poco a poco"，"f" 前面的 "più"。旁边有力度文字或力度记号才收
+LOUD_PART = re.compile(r"(pi[uùú]|poco|a|a poco|molto|assai|sempre|cen|scen|do)", re.I)
+LETTERS = re.compile(r"(?:p{1,5}|f{1,5}|mp|mf|[sr]?f{1,4}z?|sfp{1,2}|fp|fsf|ffsf)")
+
+
 class Fail(Exception):
     pass
 
@@ -198,7 +206,7 @@ def export(src, tmp, edits=(), version=None, timeout=120):
 
 # 记号的记录里哪几列是时刻（后一列是倚音部分）
 MARK_TIMES = {"finger": (0,), "suggest": (0,), "trillpitch": (0,), "script": (0,), "textmark": (0,), "headtext": (0,), "arpeggio": (0,),
-              "slur": (1, 5, 8), "trillspan": (0, 4, 7), "hairpin": (0, 4, 7), "textspan": (0,)}
+              "slur": (1, 5, 8), "trillspan": (0, 4, 7), "hairpin": (0, 4, 7), "textspan": (0, 4, 7), "word": (0,)}
 Note = collections.namedtuple("Note", "id t g dur log dots scale oct step alter staff voice ott hidden pos")
 
 
@@ -364,6 +372,34 @@ def measures(sc):
     return ts, names, sigs, rep, tempos
 
 
+def phrase(markup):
+    """导出的 \\命令{…} → [("w", 文字) 或 ("d", 力度字母)]，按先后。去掉排版指令和图形。"""
+    out, stack = [], []
+    for m in re.finditer(r"\\([\w-]+)\{|(\})|([^\\{}]+)", markup):
+        if m[1]:
+            stack.append(m[1])
+            continue
+        if m[2]:
+            stack and stack.pop()
+            continue
+        if {"hspace", "vspace", "musicglyph", "postscript", "path", "filled-box", "note-by-number"} & set(stack):
+            continue
+        x = m[3]
+        if stack and re.match(r"-?[\d.]", x) and stack[-1] in ("fontsize", "abs-fontsize", "magnify", "halign", "raise", "lower", "pad-markup", "general-align", "with-color", "scale", "rotate"):
+            x = re.sub(r"^[-\d.| ]+", "", x)
+        last = next((k for k in reversed(stack) if k in ("dynamic", "normal-text", "concat")), "")
+        for w in re.split(r"[\s|]+", x):
+            if w:
+                out.append(("d" if last == "dynamic" or re.fullmatch(r"[mprs]?[pf]{1,4}z?", w) and LETTERS.fullmatch(w) else "w", w))
+    join = []
+    for k, w in out:  # 连着的词合成一段
+        if join and join[-1][0] == k == "w":
+            join[-1] = (k, join[-1][1] + ("" if w == "." else " ") + w)
+        else:
+            join.append((k, w))
+    return [("d", "rf")] if join == [("w", "r"), ("d", "f")] else join
+
+
 class Marks:
     """连线、指法、装饰音、奏法、琶音、渐强渐弱 → 挂到看得见的音上。
 
@@ -388,6 +424,8 @@ class Marks:
         self.slurs()
         self.arpeggios()
         self.hairpins()
+        self.words, self.then = [], {}  # then：虚线终点上的力度字母
+        self.sayings()
 
     def drop(self, kind, t, why, origin=""):
         self.count[kind][why] += 1
@@ -674,8 +712,6 @@ class Marks:
 
     def hairpins(self):
         seen = set()
-        for r in self.sc.rec["textspan"]:
-            self.count["渐强渐弱"]["写成文字（cresc. – – –），没有录"] += 1
         for r in self.sc.rec["hairpin"]:
             t, g, staff, voice, lt, lg, lh, rt, rg, rh, way, hidden, origin = r
             t, b = F(t), F(rt) if rt else self.sc.end
@@ -694,9 +730,63 @@ class Marks:
             self.wedge.append(x + (self.spans,))
             self.count["渐强渐弱"]["写出"] += 1
 
+    def sayings(self):
+        """力度文字 → words[(时刻, 谱表, 各段, 方向, 终点或 None, 号)]。"""
+        rows, other = [], collections.Counter()
+        for r in self.sc.rec["textmark"] + self.sc.rec["word"]:
+            t, g, staff, voice, head, side, own, hidden, origin, *x = r
+            if x[0] != "DynamicText":  # 力度记号里带文字的由 build 拆开
+                rows.append((F(t), self.sid.get(int(staff), 1), phrase(x[-1]), int(side), None, hidden == "1", origin, x[0] if len(x) > 1 else "TextScript"))
+        for r in self.sc.rec["textspan"]:
+            t, g, staff, voice, lt, lg, lh, rt, rg, rh, side, hidden, origin, name, line, style, x, after = r
+            end = min(F(rt), self.sc.end) if rt else None
+            way = int(line) if name == "DynamicTextSpanner" else int(side)
+            ps, after = phrase(x), phrase(after)  # 虚线后面的文字："cal – – – ando" 连成一个词，"cresc. – – – f" 的 f 和终点写在一起
+            if ps and after and after[0][0] == "w":
+                ps = ps[:-1] + [(ps[-1][0], ps[-1][1] + after[0][1])]
+            elif ps and after and end is not None:
+                self.then[end, self.sid.get(int(staff), 1)] = after
+            rows.append((F(t), self.sid.get(int(staff), 1), ps, way, end, hidden == "1", origin, None))
+        text = lambda ps: " ".join(w for _, w in ps)
+        loud = lambda ps: any(k == "w" for k, _ in ps) and (any(k == "d" for k, _ in ps) or bool(LOUD.search(text(ps))))
+        keep = [loud(r[2]) for r in rows]
+        now = {F(r[0]) for r in self.sc.rec["dynamic"]}
+        grow = {F(r[0]) for r in self.sc.rec["hairpin"]}
+        more = True
+        while more:
+            more = False
+            for i, r in enumerate(rows):
+                if not keep[i] and r[7] in (None, "TextScript") and LOUD_PART.fullmatch(text(r[2])) and (
+                        r[0] in grow or any(0 < t - r[0] <= F(1, 4) for t in now)
+                        or any(k and q[1] == r[1] and abs((q[0] if q[4] is None or r[0] < q[0] else max(q[0], min(q[4], r[0]))) - r[0]) <= 1 for k, q in zip(keep, rows))):
+                    keep[i] = more = True
+        seen = set()
+        for k, (t, st, ps, way, end, hidden, origin, kind) in sorted(zip(keep, rows), key=lambda x: (x[1][0], x[1][1], x[1][4] is None)):
+            if not ps:
+                continue
+            if not k:
+                if not re.fullmatch(r"[\d\s().–-]*", text(ps)):
+                    self.count["文字"]["没有录（只说速度、表情等）" if any(a == "w" for a, _ in ps) else "只有力度字母"] += 1
+                    if kind in (None, "TextScript") and LOUD_PART.fullmatch(text(ps)):
+                        self.drop("力度文字", t, f"单独的 {text(ps)!r}，旁边没有力度文字", origin)
+            elif hidden:
+                self.drop("力度文字", t, "来源里不显示")
+            elif sum(a == "d" for a, _ in ps) > 1:
+                self.drop("力度文字", t, f"一条里有几个力度：{text(ps)!r}", origin)
+            elif (t, st, text(ps)) in seen:
+                self.count["力度文字"]["重复"] += 1
+            else:
+                seen.add((t, st, text(ps)))
+                self.spans += 1
+                end = end if end is not None and end > t else None
+                self.words.append((t, st, ps, way, end, self.spans))
+                self.count["力度文字"]["写出"] += 1
+                if end is not None:
+                    self.count["力度文字"]["（其中有终点）"] += 1
+
     def when(self):
         """序号 → 起止时刻，编号用。"""
-        out = {k: ((a, F(0)), (b, F(0))) for a, b, _, _, k in self.wedge}
+        out = {k: ((a, F(0)), (b, F(0))) for a, b, _, _, k in self.wedge} | {k: ((a, F(0)), (b, F(0))) for a, _, _, _, b, k in self.words if b is not None}
         ends = collections.defaultdict(list)
         for i, groups in self.note.items():
             for k in {int(k) for xs in groups.values() for x in xs for k in re.findall(r"@[ST]:(\d+)@", x)}:
@@ -723,7 +813,7 @@ class Marks:
 def number_spans(xml, when):
     """给连线、波浪线、渐强渐弱编号：同一个号在时间上不重叠，在文件里的先后上也不交错。when[序号] = (起, 止)。"""
     spot = collections.defaultdict(list)
-    for m in re.finditer(r"@([STW]):(\d+)@", xml):
+    for m in re.finditer(r"@([STWD]):(\d+)@", xml):
         spot[(m[1], int(m[2]))].append(m.start())
     used, num = collections.defaultdict(list), {}
     for k, at in sorted(spot.items(), key=lambda s: (when[s[0][1]], s[1])):
@@ -735,7 +825,7 @@ def number_spans(xml, when):
             n += 1
         used[(k[0], n)].append((a, b, c, d))
         num[k] = n
-    return re.sub(r"@([STW]):(\d+)@", lambda m: str(num[(m[1], int(m[2]))]), xml), max(num.values(), default=0)
+    return re.sub(r"@([STWD]):(\d+)@", lambda m: str(num[(m[1], int(m[2]))]), xml), max(num.values(), default=0)
 
 
 JUMPS = [("fine", r"\s*[(\[]?\s*fine\s*[.)\]]*\s*"), ("dacapo", r".*(\bD\.?\s*C\.?(?![a-z])|\bda\s*capo\b).*"),
@@ -984,6 +1074,15 @@ def build(sc, cfg):
         m = len(ts) - 1 if t >= sc.end else at_measure(t)
         marks[m].append((min(t, sc.end), rank, xml))
 
+    def piece(p):
+        if p[0] == "w":
+            return f'<words font-style="italic">{escape(p[1])}</words>'
+        return f"<dynamics><{p[1]}/></dynamics>" if p[1] in DYN else f"<dynamics><other-dynamics>{escape(p[1])}</other-dynamics></dynamics>"
+
+    spelled = {}
+    for r in sc.rec["word"]:
+        if r[9] == "DynamicText" and len(ps := phrase(r[10])) > 1:
+            spelled[" ".join(w for _, w in ps)] = ps
     dyn = {}
     for t, x in sc.rec["dynamic"]:
         dyn[(F(t), x)] = 1
@@ -994,7 +1093,27 @@ def build(sc, cfg):
         dyn[(place(e), e["value"])] = 1
     for t, x in sorted(dyn):
         x = x.strip()
-        mark(t, 2, direction(f"<dynamics><{x}/></dynamics>" if x in DYN else f"<dynamics><other-dynamics>{escape(x)}</other-dynamics></dynamics>"))
+        if ps := spelled.get(" ".join(x.split())):  # 力度记号里夹着文字的拆开写
+            mark(t, 2, direction("</direction-type><direction-type>".join(map(piece, ps))))
+        else:
+            mark(t, 2, direction(piece(("d", x))))
+    for t, st, ps, way, end, k in signs.words:
+        # 同一时刻已经写了的力度不重复；配置里照这句文字补过的（差不到一小节）也不重复
+        ps = [p for p in ps if p[0] == "w" or (t, p[1]) not in dyn and not any(e["value"] == p[1] and abs(place(e) - t) < 1 for e in cfg.get("dynamic", []))]
+        dyn |= {(t, x): 1 for kind, x in ps if kind == "d"}
+        body = "</direction-type><direction-type>".join(map(piece, ps))
+        if end is not None:
+            body += f'</direction-type><direction-type><dashes type="start" number="@D:{k}@"/>'
+            m = len(ts) - 1 if end >= sc.end else at_measure(end)
+            m -= end == ts[m] and m > 0
+            stop = f'<dashes type="stop" number="@D:{k}@"/>'
+            if f := [p for p in signs.then.get((end, st), []) if (end, p[1]) not in dyn]:
+                dyn[end, f[0][1]] = 1
+                mark(end, 1.5, direction("</direction-type><direction-type>".join([stop] + list(map(piece, f))), st))
+            else:
+                marks[m].append((end, 1.5, direction(stop, st)))
+        x = direction(body, st)
+        mark(t, 2, x.replace("<direction>", f'<direction placement="{"above" if way > 0 else "below"}">', 1) if way else x)
     if not any(t == 0 for t, _ in dyn):
         warn.append("开头没有力度")
     ped = collections.defaultdict(set)

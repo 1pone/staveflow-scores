@@ -88,6 +88,13 @@
      (define (where* p) (list (cid (car p)) (cid (cdr p))))
      (define (mark! kind g src . xs)
        (set! marks (cons (list kind g (t) (ly:moment-grace (now)) (place src) (origin g) xs) marks)))
+     ;; 文字加虚线：TextSpanner 的文字在 bound-details 里，虚线后面也可以有；\cresc 一类的在 text 里
+     (define (end-text g end)
+       (let ((x (assoc-get 'text (assoc-get end (ly:grob-property g 'bound-details '()) '()) #f))) (if (markup? x) x "")))
+     ;; 力度的方向写在它外面的 DynamicLineSpanner 上，默认是下方，所以只认得出写明的上方
+     (define (line-side g)
+       (let* ((p (ly:grob-parent g Y #f)) (d (if (ly:grob? p) (ly:grob-property-data p 'direction) 0)))
+         (if (not (zero? (own-side g))) (own-side g) (if (eqv? d 1) 1 0))))
      (define (text-of g) (let ((x (ly:grob-property-data g 'text))) (if (markup? x) x "")))
      (make-engraver
       (listeners
@@ -153,6 +160,8 @@
         (if (memq (grob::name g) '(Slur PhrasingSlur)) (set! slurs (cons (list g (t) (ly:moment-grace (now)) (place src)) slurs))))
        ((trill-spanner-interface e g src) (set! spans (cons (list 'trillspan g (t) (ly:moment-grace (now)) (place src)) spans)))
        ((dynamic-text-spanner-interface e g src) (set! spans (cons (list 'textspan g (t) (ly:moment-grace (now)) (place src)) spans)))
+       ((horizontal-line-spanner-interface e g src)
+        (if (eq? (grob::name g) 'TextSpanner) (set! spans (cons (list 'textspan g (t) (ly:moment-grace (now)) (place src)) spans))))
        ((hairpin-interface e g src) (set! spans (cons (list 'hairpin g (t) (ly:moment-grace (now)) (place src)) spans)))
        ((finger-interface e g src)
         (if (eq? (grob::name g) 'Fingering) (mark! 'finger g src)))
@@ -170,6 +179,9 @@
        ((text-interface e g src)
         (if (and (eq? (grob::name g) 'TextScript) (not (lyx-hidden? g)))
             (mark! 'textmark g src (lyx-markup (text-of g))))
+        (if (memq (grob::name g) '(DynamicText TextMark RehearsalMark JumpScript SectionLabel CombineTextScript MultiMeasureRestText
+                                               MetronomeMark LyricText StanzaNumber InstrumentName BalloonText))
+            (mark! 'word g src (grob::name g) (lyx-markup (text-of g))))
         (if (memq (grob::name g) '(TextScript TextMark RehearsalMark JumpScript SectionLabel CombineTextScript
                                               CodaMark SegnoMark MetronomeMark TextSpanner))
             (let ((x (lyx-str (text-of g))))
@@ -241,7 +253,9 @@
                          (apply lyx-out (car s) (caddr s) (cadddr s) (car w) (cadr w)
                                 (append (bound-of g LEFT) (bound-of g RIGHT)
                                         (list (if (eq? (car s) 'hairpin) (ly:grob-property g 'grow-direction 0) (side g))
-                                              (if (lyx-hidden? g) 1 0) (origin g))))))) (reverse spans))
+                                              (if (lyx-hidden? g) 1 0) (origin g))
+                                        (if (eq? (car s) 'textspan)
+                                            (list (grob::name g) (line-side g) (ly:grob-property-data g 'style) (lyx-markup (if (eq? (grob::name g) 'TextSpanner) (end-text g 'left) (text-of g))) (lyx-markup (end-text g 'right))) '())))))) (reverse spans))
        (for-each (lambda (a)
                    (let* ((g (car a)) (w (where* (cadddr a))) (st (ly:grob-property-data g 'stencil)))
                      (if (live? g)
@@ -288,7 +302,7 @@
 %% 震音写开以后，里面的记号只留一份：单个的留在第一遍；跨度记号在里面开始又在里面结束的，从第一遍连到最后一遍；
 %% 只在里面开始的从最后一遍出去，只在里面结束的到第一遍为止。
 #(define lyx-mark-events '(SlurEvent PhrasingSlurEvent ArticulationEvent FingeringEvent TextScriptEvent ArpeggioEvent
-                           TrillSpanEvent CrescendoEvent DecrescendoEvent))
+                           TrillSpanEvent CrescendoEvent DecrescendoEvent TextSpanEvent))
 #(define (lyx-tremolo-copies m)
    (let ((n (ly:music-property m 'repeat-count 1)) (body (ly:music-property m 'element)) (spans '()) (place 0))
      (define (name e) (ly:music-property e 'name))
