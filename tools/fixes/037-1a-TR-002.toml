@@ -38,6 +38,7 @@ fix = [
   { bar = 101, hand = "RH", at = 0, note = "C4", to = "C#4", why = "@c99" },
   { bar = 13, hand = "RH", at = 0, note = "Db5", tie = true, why = "@t2" },
   { bar = 13, hand = "RH", at = 0, note = "F5", tie = true, why = "@t2" },
+  { line = 907, regex = true, find = '\.$', replace = "pp", note = "第 108 小节补 pp", why = "第 100–108 小节重复第 45–53 小节，cresc.、dim. 都在，第 53 小节的 pp 在这里漏了；德国初版和现代版都有" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",

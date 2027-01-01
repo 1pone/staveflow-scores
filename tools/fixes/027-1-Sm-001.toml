@@ -19,6 +19,7 @@ fix = [
   { bar = 88, hand = "RH", at = 2, note = "F#5", tie = true, why = "@f" },
   { bar = 93, hand = "RH", at = 3, note = "B#4", tie = true, why = "三种初版在这里都没有延音线，两份现代版都连着，取通行版的写法" },
   { bar = 97, hand = "RH", at = 3, note = "B#4", tie = true, why = "德国初版和两份现代版都连着；同一和弦的 D#5 本来就连着" },
+  { line = 1203, regex = true, find = '\.$', replace = "p", note = "第 85 小节 fz 之后补 p", why = "来源把这个 p 录成了谱表旁边的文字，没有写进力度列，转换时丢了；德国、英国初版的录入和现代版都有" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）、英国初版（Wessel）的录入逐音比较，差异逐条看过",

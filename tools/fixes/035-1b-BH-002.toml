@@ -85,6 +85,7 @@ fix = [
   { bar = 266, hand = "RH", at = 2, add = "G#5", dur = 1, why = "@g266" },
   { bar = 115, hand = "LH", at = 2, note = "F4", to = "Db4", why = "法国初版和演奏都是降 Re" },
   { bar = 143, hand = "RH", at = 2, note = "D4", to = "Db4", why = "漏降号：左手同时是降 Re3，3 份演奏都是降 Re" },
+  { line = 132, regex = true, find = '\.$', replace = "pp", note = "第 17 小节补 pp", why = "本版第 207 小节同一段写着 pp；法国初版在这里也是 pp" },
 ]
 [allow]
 1 = "反复记号在第 144 小节（全集版扫描），不是从头反复"

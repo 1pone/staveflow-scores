@@ -19,6 +19,7 @@ fix = [
   { line = 838, find = "(>8gg/)", replace = "(>8gg-/)", note = "第 118 小节第 1 拍是降 G5", why = "德国初版和 Mikuli 版有降号，同一和声里左手和下一拍都是降号音" },
   { line = 997, find = "4f##)", replace = "4f#)", note = "第 136 小节第 3 拍右手是单升的 F4", why = "德国初版明确写了还原重升，左手同一拍也是升 F" },
   { bar = 165, hand = "RH", at = 0, add = "C#6", dur = 0.5, why = "德国初版和 Mikuli 版这一拍是两个音" },
+  { line = 479, regex = true, find = '\.$', replace = "p", note = "第 65 小节补 p", why = "主题回来之前有渐弱，没有写到哪一级；德国初版和米库利版（Schirmer，1894–1898）都是 p" },
 ]
 checks = [
   "和德国初版（Breitkopf）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",

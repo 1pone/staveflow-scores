@@ -42,6 +42,8 @@ fix = [
   { bar = 133, hand = "RH", at = 2, note = "B#3", to = "B3", why = "初版漏印还原号：这里是升 C 大属七和弦，B 下行解决到下一小节的升 A；Mikuli 版是还原 B" },
   { bar = 138, hand = "LH", at = 1, note = "B2", to = "C#3", why = "初版误印：相同的第 72、82、136、140 小节都是升 C3，和右手的升 A、升 C 是同一个和弦；Mikuli 版是升 C3" },
   { bar = 135, hand = "RH", at = 2, add = "D#4", dur = 1, why = "法国版和 Mikuli 版都是这样；相同的第 137 小节也是" },
+  { line = 320, regex = true, find = '<$', replace = "f<", note = "第 33 小节补 f", why = "本版第 105 小节同一段写着 f；法国初版和米库利版（Schirmer，1894–1898）在这里都是 f" },
+  { line = 371, regex = true, find = '\.$', replace = "p", note = "第 39 小节补 p", why = "第 33 小节的 f 渐弱到这里；本版第 111 小节同一段写着 p，法国初版和米库利版在这里也都是 p" },
 ]
 checks = [
   "和法国版（Brandus）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",

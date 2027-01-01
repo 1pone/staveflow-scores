@@ -22,6 +22,8 @@ fix = [
   { bar = 69, hand = "LH", at = 1, note = "Eb3", to = "E3", why = "@e69" },
   { bar = 69, hand = "LH", at = 2, note = "Eb3", to = "E3", why = "@e69" },
   { bar = 134, hand = "RH", at = 0, add = "D4", dur = 1, why = "法国初版、Mikuli 版和一份演奏录制都有 D4" },
+  { line = 250, regex = true, find = '\.$', replace = "pp", note = "第 25 小节补 pp", why = "本版第 98 小节同一段写着 pp；法国初版和米库利版（Schirmer，1894–1898）在这里都是 pp" },
+  { line = 509, regex = true, find = '\.$', replace = "f", note = "第 53 小节补 f", why = "法国初版和米库利版（Schirmer，1894–1898）都是 f" },
 ]
 checks = [
   "和法国初版（Schlesinger）逐小节比对，另以网上一份现代版演奏 MIDI 核对音高，它只用来核对；MIDI 是演奏录制，结尾部分只能按段落人工对照",

@@ -41,6 +41,8 @@ fix = [
   { bar = 62, hand = "RH", at = 2.75, note = "F#3", to = "G3", why = "@s" },
   { bar = 62, hand = "RH", at = 2.5, note = "E3", to = "F#3", why = "@s" },
   { bar = 10, hand = "RH", at = 0, add = "F#5", dur = 0.5, why = "两种初版都漏了这个音：第 90 小节同一处两种初版都有，本小节后面的同一和弦也有；现代版和 MIDI 也有" },
+  { line = 607, regex = true, find = '\.$', replace = "ff", note = "第 41 小节补 ff", why = "把第 25 小节的段落重新写了一遍，第 25 小节是 ff；现代版在这里是反复记号，同样回到 ff" },
+  { line = 939, regex = true, find = '>$', replace = "ff>", note = "第 65 小节补 ff", why = "把第 25 小节的段落又写了一遍，第 25 小节是 ff，现代版在这里也是 ff；法国初版是 fff" },
 ]
 checks = [
   "第二个人复查过：逐条对照相同段落，补改了第 10 小节",

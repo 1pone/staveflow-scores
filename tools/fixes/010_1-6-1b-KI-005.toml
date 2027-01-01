@@ -18,6 +18,7 @@ fix = [
   { bar = 65, hand = "RH", at = 0.833, note = "Eb5", to = "Eb6", why = "这一串下行音阶式音型里应是 E♭6；法国初版、现代版和 MIDI 都是" },
   { bar = 31, hand = "RH", at = 0.667, note = "Bb5", to = "Db6", why = "同一音型的第 29、30 小节这里都是 D♭6；ASAP 现代版、两份 MIDI 和 3 份演奏录制也都是 D♭6" },
   { bar = 47, hand = "LH", at = 0, note = "Cb4", to = "Db4", why = "法国初版、两份 MIDI 和 3 份演奏录制都是 D♭4" },
+  { line = 676, regex = true, find = '\.$', replace = "p", note = "第 41 小节补 p", why = "第 40 小节的 dimin. 没有写到哪一级；法国初版是 p，现代版也是" },
 ]
 checks = [
   "和法国初版（M. Schlesinger）的录入逐音比较，差异逐条看过",

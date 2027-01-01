@@ -23,6 +23,7 @@ fix = [
   { bar = 84, hand = "RH", at = 0.333, note = "Db4", to = "D4", why = "初版漏还原号：这是开头主题的再现，第 2、83 小节同一音型是还原 D，现代版这里也是还原 D" },
   { line = 1404, regex = true, find = "b-n", replace = "b-", note = "右手第 4 拍的两个 B 读作降 B", why = "原文记号写成“降还原”；第 17 小节的同一处和现代版都是降 B" },
   { bar = 112, hand = "RH", at = 1.333, note = "C5", to = "Cb5", why = "漏降号：第 30 小节的同一处、英国初版和现代版都是降 C" },
+  { line = 764, regex = true, find = '\.$', replace = "p", note = "第 53 小节补 p", why = "和第 51 小节的 f 一问一答；法国、英国初版和现代版都是 p" },
 ]
 checks = [
   "和法国初版（Schlesinger）、英国初版（Wessel）的录入及 Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过",

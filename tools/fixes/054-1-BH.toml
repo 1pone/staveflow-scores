@@ -154,6 +154,7 @@ fix = [
   { bar = 797, hand = "LH", at = 0, note = "D3", tie = true, why = "@t2" },
   { bar = 818, hand = "RH", at = 0, note = "B3", tie = true, why = "@t2" },
   { bar = 818, hand = "RH", at = 0, note = "E#4", tie = true, why = "@t2" },
+  { line = 944, regex = true, find = '\.$', replace = "mf", note = "第 217 小节补 mf", why = "法国初版是 mf，现代版也是；第 214–216 小节是渐弱，这里开始渐强" },
 ]
 
 [why]

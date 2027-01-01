@@ -71,6 +71,7 @@ fix = [
   { bar = 218, hand = "RH", at = 0, note = "G5", tie = true, why = "@t3" },
   { bar = 220, hand = "RH", at = 0, note = "G5", tie = true, why = "@t3" },
   { bar = 155, hand = "RH", at = 2.5, note = "Ab4", tie = true, why = "漏延音线：Breitkopf 后来的版本 Ab4 连到下一小节的 G#4（同一个音），2 份演奏录制都不重弹" },
+  { line = 1080, regex = true, find = '\.$', replace = "p", note = "第 103 小节第二主题再现处补 p", why = "法国初版和现代版都是 p，本版第 52 小节同一主题写的是 mezza voce；法国初版的字印在第三拍，这里照第 52 小节和现代版放在主题的第一个音" },
 ]
 checks = [
   "和法国初版（Schlesinger）的录入及 Knute Snortum 的 LilyPond 版逐音比较，音高差异逐条看过",

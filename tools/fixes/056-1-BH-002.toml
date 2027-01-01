@@ -14,6 +14,7 @@ fix = [
   { line = 348, find = "4f#X", replace = "4f#X]", why = "@d" },
   { line = 368, find = "8CL", replace = "8.CL", note = "第 52 小节左手是附点节奏", why = "@d" },
   { line = 369, find = "8BBJk", replace = "16BBJk", why = "@d" },
+  { line = 93, regex = true, find = '\.$', replace = "p", note = "第 13 小节补 p", why = "第 12 小节的 dim. 没有写到哪一级；法国初版和米库利版（Schirmer，1894–1898）都是 p" },
 ]
 checks = [
   "和法国初版（Schlesinger）逐小节比对，另以 Mikuli 版（G. Schirmer）的 Humdrum 录入核对，它们只用来核对",

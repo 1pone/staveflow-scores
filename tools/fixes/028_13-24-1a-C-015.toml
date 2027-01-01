@@ -126,6 +126,7 @@ fix = [
   { bar = 79, hand = "LH", at = 3, note = "C4", staff = "RH", why = "@h" },
   { bar = 79, hand = "LH", at = 3, note = "Gb4", staff = "RH", why = "@h" },
   { bar = 89, hand = "LH", at = 0, note = "Ab3", staff = "RH", why = "@h" },
+  { line = 618, regex = true, find = '\.$', replace = "p", note = "第 43 小节补 p", why = "第 40 小节的 ff 之后回到主题，和第 59–60 小节一样应当退回 p；德国初版是 p，现代版在第 43 小节写 dim.、第 44 小节写 p" },
 ]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",

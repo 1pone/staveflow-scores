@@ -23,6 +23,7 @@ fix = [
   { bar = 136, hand = "RH", at = 4, spread = 2, why = "Staveflow 最多认 12 个倚音，多出来的会挤在一起；现代版也是从第三拍起匀速弹" },
   { bar = 24, hand = "LH", at = 0.33333, note = "E3", to = "C#3", why = "@l24" },
   { bar = 24, hand = "LH", at = 2.33333, note = "C#3", to = "E3", why = "@l24" },
+  { line = 925, regex = true, find = '\.$', replace = "p", note = "第 51 小节补 p", why = "第 47 小节的 f 渐弱到这里没有写到哪一级；法国、英国初版都是 p" },
 ]
 checks = [
   "和法国初版（Schlesinger）、英国初版（Wessel）的录入逐音比较，差异逐条看过",

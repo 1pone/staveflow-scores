@@ -40,6 +40,7 @@ fix = [
   { bar = 182, hand = "LH", at = 2, note = "Bb2", to = "", why = "@acc" },
   { bar = 231, hand = "LH", at = 1, note = "Ab3", to = "Bb3", why = "@acc" },
   { bar = 281, hand = "RH", at = 1.5, add = "C5", dur = 0.5, why = "@acc" },
+  { line = 1626, regex = true, find = '\.$', replace = "p", note = "第 239 小节 leggiero 处补 p", why = "前面是 ff，华丽段之后主题重新开始；法国初版（Pacini）是 p，现代版也是" },
 ]
 checks = [
   "和法国版（Pacini）的录入、Knute Snortum 的 LilyPond 版逐音比较，差异逐条看过；这首没有找到可用的 MIDI",
