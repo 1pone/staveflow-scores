@@ -20,6 +20,11 @@ SIGNS = {"'": 'staccato', '^': 'accent', '~': 'tenuto', '`': 'staccatissimo'}
 def source(lines):
     out, kinds = Counter(), []
     for l in lines:
+        for t in l.split('\t') if l and l[0] == '!' and l[:2] != '!!' else ():  # 说明“dynamics with extention lines”的字在力度列里，不算
+            m = re.match(r'!LO:TX:(?:.*:)?t=([^:]+)', t)
+            if m and ':problem:dynamic' not in t:
+                x = krn2mxl.tidy(m[1])
+                out['力度文字'] += bool(krn2mxl.LOUDNESS.search(x) or re.match('sempre piu p', x))  # “sempre pp”只剩“sempre”，算半句话
         if not l or l[0] == '!':
             continue
         c = l.split('\t')
@@ -84,6 +89,11 @@ def product(path):
         out['琶音'] += now[1] and not now[0]
         chord = [now[0] or now[1]]
     out['渐强渐弱'] = sum(x.get('type') != 'stop' for x in root.iter('wedge'))
+    words = [x.text for e in root.iter('direction') if e.find('sound') is None for x in e.findall('direction-type/words')]
+    out['力度文字'] = sum(not krn2mxl.JOINERS.fullmatch(x) for x in words)
+    out['“sempre”“poco a poco”等半句话'] = len(words) - out['力度文字']
+    out['文字的虚线'] = sum(x.get('type') == 'start' for x in root.iter('dashes'))
+    out['文字的虚线收尾'] = sum(x.get('type') == 'stop' for x in root.iter('dashes'))
     return out
 
 
@@ -104,10 +114,14 @@ def main():
         raw, text, got = source(krn.read_text('utf-8').splitlines()), source(k.text), product(ROOT / 'scores' / 'chopin' / (fix['out'] + '.mxl'))
         lost = Counter()
         for ln, kind, msg in k.lost:
-            lost[{'连线': '连线起点', '文字渐强渐弱': '渐强渐弱'}.get(kind, kind)] += not ('收尾' in msg and '没有起点' in msg or kind == '渐强渐弱' and '没有起点' in msg)
+            lost[{'连线': '连线起点'}.get(kind, kind)] += not ('收尾' in msg and '没有起点' in msg or kind == '渐强渐弱' and '没有起点' in msg)
+        printed = sum(hasattr(w, 'hair') or getattr(w, 'note', False) for w in k.words)  # 力度列里的 < >，原谱印的是字
+        lost['渐强渐弱'] += printed + sum(getattr(w, 'note', None) is False for w in k.words)
+        raw['力度文字'] += printed
+        text['力度文字'] += printed
         raw['琶音'] += (rolled := sum('改成琶音记号' in m for _, m in k.info))  # 写开的琶音（连进和弦的一串倚音）改成的
         text['琶音'] += rolled
-        for key in ('颤音', '波音', '回音', '连线起点', '指法', '渐强渐弱', '琶音', '延长号', *SIGNS.values()):
+        for key in ('颤音', '波音', '回音', '连线起点', '指法', '渐强渐弱', '力度文字', '琶音', '延长号', *SIGNS.values()):
             left = text[key] - got[key] - lost[key]
             if left or a.v and raw[key]:
                 bad += bool(left)
@@ -117,6 +131,9 @@ def main():
         if got['连线起点'] != got['连线收尾']:
             bad += 1
             print(f'{name} 连线起点 {got["连线起点"]}、收尾 {got["连线收尾"]}')
+        if got['文字的虚线'] != got['文字的虚线收尾']:
+            bad += 1
+            print(f'{name} 文字的虚线起 {got["文字的虚线"]}、止 {got["文字的虚线收尾"]}')
         for key, v in got.items():
             total['成品', key] += v
             pieces[key] += v > 0

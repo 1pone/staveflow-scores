@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""重新生成之后检查音符有没有变：逐份和 git 里的旧版比，除了连线、指法、装饰音、琶音、奏法、延长号、渐强渐弱，
+"""重新生成之后检查音符有没有变：逐份和 git 里的旧版比，除了连线、指法、装饰音、琶音、奏法、延长号、渐强渐弱、力度文字，
 其他一切（音高、时值、声部、延音线、符杠、踏板、速度、力度、反复……）必须逐元素相同，位置也相同。
 
 python3 -I tools/samenotes.py                       # 全部 .mxl 和 HEAD 比
@@ -42,9 +42,10 @@ def strip(e):
         if not len(n):
             e.remove(n)
     if e.tag == "direction":
+        text = e.find("sound") is None and e.find("direction-type/words") is not None  # 速度、D.C.、Fine 的文字都带 <sound>，不放过
         for t in e.findall("direction-type"):
-            for w in t.findall("wedge"):
-                marks.append(f"wedge {w.get('type')}")
+            for w in t.findall("wedge") + t.findall("dashes") + (t.findall("words") + t.findall("dynamics") if text else []):
+                marks.append(f"{w.tag} {w.get('type')}" if w.get("type") else w.tag)
                 t.remove(w)
             if not len(t):
                 e.remove(t)
