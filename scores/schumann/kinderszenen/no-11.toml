@@ -1,0 +1,26 @@
+title = "Kinderszenen, Op. 15 No. 11: Fürchtenmachen"
+title_zh = "童年情景第 11 首：惊吓"
+aliases = ["Fürchtenmachen", "Furchtenmachen", "Frightening", "惊吓", "吓唬人", "Kinderszenen", "童年情景", "Scenes from Childhood"]
+level = 3
+license = "Public Domain"
+credit = "Transcribed from the print by Staveflow Scores"
+source = "https://www.digitale-sammlungen.de/en/view/bsb11145840"
+edition = "初版，Breitkopf & Härtel，莱比锡 [1839]，版号 6016（巴伐利亚州立图书馆扫描件，第 16–17 页）"
+status = "draft"
+# @ 后面是从小节开头数的四分音符数，从 0 起
+checks = [
+    "底本是扫描件（巴伐利亚州立图书馆，版号 6016 的初版），逐小节裁图抄写",
+    "两遍互不参看、各自读图抄完再逐音比较：音符只有第 48 小节左手两个 D3 分属哪个声部写法不同；第一遍漏了第 21–24 小节左手的 sf，第二遍照印录了第 36 小节的反复记号（见 changes）",
+    "和 DCMLab schumann_kinderszenen 的独立录入（只用来比较）逐音比较：只有第 38 小节的低音不同（见 issues），另外它把第 2、14、30、42 小节的 B♭4 多记一个四分音符",
+    "和克拉拉·舒曼编订的带指法教学版（Instructive Ausgabe 第三卷，Breitkopf & Härtel，V. A. 619，约 1890 年印，Polona 扫描件）对过全曲音高，只有第 38 小节的低音不同",
+    "演奏顺序 1–8、1–12、9–40、37–48",
+    "用 Staveflow 渲染看过第 9–12 小节",
+]
+changes = [
+    "速度取四分音符 = 88，Schneller（第 9–12、37–40 小节）取 120；初版印的是 ♩ = 96，Schneller 没有数值，克拉拉版是 108 和 132",
+    "第 36 小节末尾初版印了反复结束的点，但前面没有对应的反复开始；克拉拉版和 DCMLab 都没有这个反复，没有录",
+    "连线、跳音、重音、渐强渐弱、延长记号和 rit. 一类文字没有录",
+]
+issues = [
+    "第 38 小节左手第二个音，初版是 G1，平行的第 10 小节是 B1；克拉拉版和 DCMLab 两处都是 B1，照初版",
+]
