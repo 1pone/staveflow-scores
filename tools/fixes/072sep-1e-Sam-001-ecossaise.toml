@@ -6,7 +6,7 @@ level = 4
 edition = "A. M. Schlesinger, Berlin（德国初版，遗作）"
 status = "checked"
 tempo = { 0 = 108 }
-changes = ["速度：按原版标记 ♩=108", "颤音和回音没有展开，按本音演奏"]
+changes = ["速度：按原版标记 ♩=108", "颤音和回音照来源写成记号，没有展开成音符"]
 checks = [
   "对照公版扫描（Breitkopf 全集版，1880）逐小节通读",
   "和法国初版（J. Meissonnier fils）逐音比较",

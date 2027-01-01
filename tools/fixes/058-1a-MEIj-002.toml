@@ -6,7 +6,7 @@ level = 5
 edition = "J. Meissonnier, Paris（法国初版）"
 status = "checked"
 tempo = { 0 = 280, 61 = 220, 157 = 280 }
-changes = ["速度：原谱只有 Molto vivace，数值按常见演奏取近似值", "波音等装饰记号没有展开，按本音演奏"]
+changes = ["速度：原谱只有 Molto vivace，数值按常见演奏取近似值", "波音等装饰记号照来源写成记号，没有展开成音符"]
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入、ksnortum/chopin-opus-58 的 LilyPond 录入逐音比较（后者只作对照）",
   "和 4 份演奏 MIDI（网上的 1 份、MAESTRO 3 份，只作旁证）对齐比较",

@@ -20,7 +20,7 @@ fix = [
 checks = [
   "和德国初版（Breitkopf & Härtel）的录入逐音比较，差异逐条看过",
   "和 Knute Snortum、Mutopia 两份 LilyPond 版逐音比较，并和一份人工录入的 MIDI 比较音高",
-  "第 18 小节的颤音只记颤音记号，Staveflow 不展开",
+  "第 18 小节的颤音照来源写成记号，没有展开成音符",
   "和 MAESTRO 数据集里的 2 份全套演奏录制对齐比较",
   "用 Staveflow 渲染看过开头、第 8、19–21 小节",
 ]

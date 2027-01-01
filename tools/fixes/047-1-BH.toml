@@ -8,6 +8,7 @@ status = "checked"
 tempo = { 1 = 90 }
 changes = ["速度：来源只有 Allegretto，按常见演奏取附点四分音符 = 60（♩=90）"]
 fix = [
+  { line = 39, find = "8B-Lm=M", replace = "8B-LM", note = "左手 @1.5 的短颤是全音（上邻音 C）", why = "录入写成“m=M”，第 39 小节同一处是 M" },
   { line = 482, find = "8B-L]", replace = "8B-L", note = "去掉多余的延音线终点", why = "前面没有同音的延音线起点" },
   { line = 1575, find = "[<8qee-X/", replace = ".", note = "去掉连进和弦的倚音 Eb5", why = "@arp" },
   { line = 1578, find = "4.ee-/])", replace = "4.ee-/)", note = "和弦里的 Eb5 不再接倚音", why = "@arp" },

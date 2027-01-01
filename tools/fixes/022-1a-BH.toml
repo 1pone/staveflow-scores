@@ -23,6 +23,7 @@ issues = [
 ]
 
 fix = [
+  { line = 6692, find = "16GGGLL)", replace = "16GGGLL", note = "左手 @0.5 去掉多余的连线收尾", why = "录入多写了一个收尾，会和 130 多小节前漏了收尾的连线配成一条" },
   { line = 1083, find = "16ddfLL", replace = "16dddLL", note = "第 63 小节右手第一个音 D6（录入写坏，整个音丢了）", why = "@d63" },
   { line = 3852, find = "24anaLL", replace = "24aanLL", note = "第 243 小节右手补回 A5（录入写坏，整个音丢了）", why = "@a243" },
   { line = 3927, find = "8qqff#", replace = "8qqffn", note = "第 246 小节华彩里 A5、G5 之后的 F 是还原 F", why = "@f246" },

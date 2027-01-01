@@ -6,7 +6,7 @@ level = 5
 edition = "Breitkopf & Härtel, Leipzig（德国初版）"
 status = "checked"
 tempo = { 0 = 208, 81 = 132, 191 = 208 }
-changes = ["速度：来源只有 Più lento 和 Tempo primo，数值按常见演奏取近似值", "颤音没有展开，按本音演奏"]
+changes = ["速度：来源只有 Più lento 和 Tempo primo，数值按常见演奏取近似值", "颤音照来源写成记号，没有展开成音符"]
 checks = [
   "和法国初版（Troupenas）的录入逐音比较；和 3 份演奏 MIDI（网上的 1 份、MAESTRO 2 份，只作旁证）对齐比较",
   "相同段落（主题的几次出现、第 27–55 小节和第 217–245 小节）逐小节对比过",

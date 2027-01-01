@@ -6,7 +6,7 @@ level = 5
 edition = "Pietro Mechetti, Vienna（德奥初版）"
 status = "checked"
 tempo = { 1 = 88, 127 = 120, 261 = 88 }
-changes = ["速度：来源没有数值，按常见演奏取近似值；第 127 小节起的玛祖卡段（Doppio movimento）取较快的速度", "颤音没有展开，按本音演奏"]
+changes = ["速度：来源没有数值，按常见演奏取近似值；第 127 小节起的玛祖卡段（Doppio movimento）取较快的速度", "颤音照来源写成记号，没有展开成音符"]
 checks = [
   "和法国初版（Schlesinger）的录入逐音比较，差异逐处看过",
   "对照公版的 Universal Edition 版（Raoul Pugno 校订）扫描从头到尾逐小节通读；再现部另和呈示部逐小节比对",
