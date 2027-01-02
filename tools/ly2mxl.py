@@ -459,6 +459,7 @@ class Marks:
         self.arpeggios()
         self.hairpins()
         self.words, self.then = [], {}  # then：虚线终点上的力度字母
+        self.letters = []  # 只有力度字母的 \markup：(时刻, 力度)
         self.says = []  # 其余文字：(时刻, 谱表, 文字, 样式, 方向, 终点或 None, 号)
         self.sayings()
 
@@ -804,6 +805,8 @@ class Marks:
                     rest.append((t, st, x, font, way, end, hidden, origin, kind))
                 elif not re.fullmatch(r"[\d\s().–-]*", text(ps)):
                     self.count["文字"]["只有力度字母"] += 1
+                    if not hidden and len(ps) == 1:
+                        self.letters.append((t, ps[0][1]))
             elif hidden:
                 self.drop("力度文字", t, "来源里不显示")
             elif sum(a == "d" for a, _ in ps) > 1:
@@ -1186,6 +1189,9 @@ def build(sc, cfg):
     for t, kind, x in sc.rec["text"]:
         if kind == "TextScript" and x.strip() in DYN:
             dyn[(F(t), x.strip())] = 1
+    for t, x in signs.letters:  # sffff 这类少见的、写在休止小节上的、分成几段排的（r 加 f）
+        if not any(e["value"] == x and abs(place(e) - t) < 1 for e in cfg.get("dynamic", [])):
+            dyn[(t, x)] = 1
     for e in cfg.get("dynamic", []):
         dyn[(place(e), e["value"])] = 1
     for t, x in sorted(dyn):

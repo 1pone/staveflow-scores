@@ -74,6 +74,10 @@ class Sayings(unittest.TestCase):
         got = said(r'''c'1\p_\markup \italic "sempre cresc." c'1_\markup { \dynamic p \italic dolce } c'1 c'1''')
         self.assertEqual([g[5] for g in got], ["<p>", "sempre cresc.", "<p> dolce"])
 
+    def test_letters_in_markup(self):
+        got = said(r'''c'1_\markup \dynamic sffff c'1_\markup { \italic "r" \dynamic "f" } R1_\markup { \dynamic "pp   " } c'1''')
+        self.assertEqual([(g[0], g[5]) for g in got], [("1", "<other-dynamics>"), ("2", "<rf>"), ("3", "<pp>")])
+
 
 class Words(unittest.TestCase):
     def test_metronome_numbers(self):

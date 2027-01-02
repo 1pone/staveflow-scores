@@ -134,6 +134,7 @@ kind = "fine"                    # fine dacapo dalsegno tocoda segno coda
 - 说强弱的见 `ly2mxl.py` 的 `LOUD`；一句话里同时说速度的整句算在这里。
 - "cresc." 后面另写的 "poco a poco"、`f` 前面另写的 "più"，旁边有力度文字或力度时才收（`LOUD_PART`）。
 - 有 `<dashes>` 的都是来源写了终点的：`\cresc … \!`，或到下一个力度为止。来源把虚线关掉的（`style = #'none`）终点照写。
+- `\markup` 里只有力度字母的当力度写，MusicXML 没有现成元素的（sffff）写 `<other-dynamics>`。一条里有几个力度的（1st time p / 2nd time f）不收。
 - 力度字母已经在同一时刻写过，或者 `[[dynamic]]` 在前后一小节内补过同一个，就只写文字。
 
 其余文字（速度、表情、技法、段落名）：
