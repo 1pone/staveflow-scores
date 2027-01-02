@@ -21,3 +21,8 @@ why = "踏板：来源只在 MIDI 版里放开，排版版一直踩到下一个�
 old = "\\repeat tremolo 12 { d32 d, }"
 new = "\\repeat tremolo 12 { fs'32 fs, }"
 why = "第 7 小节后三拍的右手震音：来源写成 D，Bessel 初版是 F♯（附点二分音符），独立 MIDI 同"
+
+[[edit]]
+old = '''con lemento'''
+new = '''con lamento'''
+why = "开头的文字 con lamento，来源误作 con lemento"

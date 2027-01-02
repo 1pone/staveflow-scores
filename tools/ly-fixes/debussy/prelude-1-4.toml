@@ -94,3 +94,12 @@ quarter = 63
 measure = 52
 quarter = 54
 
+[[edit]]
+old = '''Eu animant'''
+new = '''En animant'''
+why = "第 28 小节的文字 En animant，来源误作 Eu animant"
+
+[[edit]]
+old = '''En retanant'''
+new = '''En retenant'''
+why = "第 16 小节的文字 En retenant，来源误作 En retanant"

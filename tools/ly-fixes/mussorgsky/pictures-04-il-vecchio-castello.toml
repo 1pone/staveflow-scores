@@ -17,3 +17,8 @@ new = """| s2. * 7
   \\forceShiftOn
   | <ds fs>4. ~ q4 s8"""
 why = "第 55 小节右手下声部：初版是附点四分连四分（后面八分休止），第 74 小节的同一段来源也是这样写"
+
+[[edit]]
+old = '''can dolore'''
+new = '''con dolore'''
+why = "第 1 小节的文字 con dolore，来源误作 can dolore"

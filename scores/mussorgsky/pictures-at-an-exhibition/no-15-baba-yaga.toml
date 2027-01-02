@@ -17,6 +17,7 @@ changes = [
     "第 155 小节第 1 个和弦 B♭–E♭–G–B♭ 改为 G–B♭–E♭–G",
     "踏板：按来源 MIDI 版的位置放开（排版版一直踩着）",
     "速度：Allegro con brio 四分音符 = 144，Andante mosso 72，Allegro molto 144（照来源）",
+    "第 95 小节的文字 Andante mosso，来源误作 Andate mosso",
 ]
 issues = [
     "第 29 小节第 1 个和弦最低音：初版和独立 MIDI 是 G3，来源是 E3（和第 25、27 小节的八度模进一致），照来源",

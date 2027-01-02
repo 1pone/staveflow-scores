@@ -26,5 +26,6 @@ changes = [
     "第 38→39 小节左手 F3，第 72→73、74→75 小节左手 F3 补延音线，不重弹",
     "补力度：第 62、66、82 小节 pp，第 70 小节 mf，第 71 小节 p",
     "速度取四分音符 = 120（作曲家没有标数字），第 82 小节 Meno mosso 取 104，第 90 小节回到 120，第 99 小节 Rit. 取 108",
+    "第 1 小节的文字 Allegretto Scherzando，来源误作 Allegretto Schezando",
 ]
 issues = []

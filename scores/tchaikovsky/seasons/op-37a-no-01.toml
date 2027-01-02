@@ -24,6 +24,7 @@ changes = [
     "第 94 小节右手两个八分 A3+C#4 补延音线",
     "第 97 小节左手和弦 C3+F3 改为 F3+C4",
     "速度取四分音符 = 80，Meno mosso 处 66，Tempo I 回到 80（印刷谱无节拍器数字）",
+    "第 1 小节的文字 semplice，来源误作 simplice",
 ]
 issues = [
     "只见到 Forberg 版一种印刷谱（没找到 Jurgenson 初版）。呈示部第 17、18 小节是两个相同的小节（Forberg 版正好跨页，它自己的再现部只有一个，DCMLab 和 piano-midi.de 两份录入在呈示部也只有一个，很可能是刻版重复），仍照 Forberg 版保留",

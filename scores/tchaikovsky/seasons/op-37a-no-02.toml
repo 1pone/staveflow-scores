@@ -20,5 +20,6 @@ changes = [
     "第 109–110 小节右手旋律整句上移一级：E4 A4 G#4 | F#4 G#4 A4",
     "第 161 小节左手末音 A2 改为 G2",
     "速度取四分音符 = 120（印刷谱只标 Allegro giusto）",
+    "第 85 小节的文字 istesso，来源误作 istessto",
 ]
 issues = []

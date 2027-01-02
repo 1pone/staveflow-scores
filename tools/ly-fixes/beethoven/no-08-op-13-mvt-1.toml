@@ -5,6 +5,11 @@ composer = "Ludwig van Beethoven"
 rights = "Typeset by Chris Sawer for the Mutopia Project. CC0 1.0"
 
 [[edit]]
+old = '\markup{\italic "attacca subito Allegro"}_\markup{\italic "molto e con brio"}'
+new = '\markup{\italic "attacca subito Allegro molto e con brio"}'
+why = "第 137 小节的一句话，来源拆成两行写"
+
+[[edit]]
 old = "ef'[-. ef, g ef] b'[-. b, ef b] |"
 new = "ef'[-. ef, bf' ef,] b'[-. b, ef b] |"
 why = "第 98 小节右手第三个八分音符 G5 改为 Bb5（1799 年初版、全集版、Schott 和 Lemoine 版都是 Bb，和第 110 小节同处一致）"

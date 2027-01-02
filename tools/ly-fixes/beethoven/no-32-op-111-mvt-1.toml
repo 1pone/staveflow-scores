@@ -88,3 +88,8 @@ why = "第 101 小节第 4 拍第二个音是 E 还原（同小节前面的还�
 old = '''aes,!( bes,) aes,( bes,)'''
 new = '''aes,!( b,) aes,( b,)'''
 why = "第 134 小节左手下声部是 B2 还原（同小节前面 B2 的还原号延续），和上声部的 B3 成八度"
+
+[[edit]]
+old = '''c''2^\markup { \italic "poco ritente" }'''
+new = '''c''2^\markup { \italic "poco ritenente" }'''
+why = "第 34 小节的文字 poco ritenente，来源误作 poco ritente；第 100 小节同样的地方来源自己写对了"

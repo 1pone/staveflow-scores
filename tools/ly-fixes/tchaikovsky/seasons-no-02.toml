@@ -36,3 +36,8 @@ why = "第 161 小节左手末音应为 G2（Forberg 版），来源写成 A2"
 [[tempo]]
 measure = 1
 quarter = 120
+
+[[edit]]
+old = '''istessto'''
+new = '''istesso'''
+why = "第 85 小节的文字 istesso，来源误作 istessto"

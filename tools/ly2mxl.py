@@ -48,6 +48,15 @@ LOUD = re.compile(r"cresc|\bcres\b|decresc|descresc|\bdim(\b|in)|\bdi - mi - nu|
                   r"|rinf|rinforz|reinforz|(pi[uùú]|meno|sempre|poco|mezzo) (piano|forte|pianissimo|fortissimo)\b|con (tutta )?forza", re.I)
 # 拆开写的一句话里单独的词："cresc." 后面另写的 "poco a poco"，"f" 前面的 "più"。旁边有力度文字或力度记号才收
 LOUD_PART = re.compile(r"(pi[uùú]|poco|a|a poco|molto|assai|sempre|cen|scen|do)", re.I)
+# 其余文字：速度标题和段落名按粗体写在谱表上方（来源印斜体的照斜体），渐变速度、表情、技法按斜体
+HEADING = re.compile(r"\W*((un |assai |pas |plus |meno |pi[uùú] |molto |poco |poi a poi |sempre )*"
+                     r"(largo|larghetto|lento|lent|grave|adagio|andant[ei]\w*|moderato|allegr\w+|vivace|vivo|vif|presto|prestissimo|maestoso|mosso|lentement|rapide|vite|spiritoso)\b"
+                     r"|(a|au|in)? ?tempo\b|trio\b|coda\b|menuett?o?\b|finale\b|rondo\b|var\. ?|th?ema\b|intro\b|scherzino\b|valse\b|l.istesso tempo|(mit|nicht) |not fast|very slow|slow march|poco tranquillo)", re.I)
+GRADUAL = re.compile(r"\W*((un|poco|a|molto|più|en|un peu|très|plus|e|dim\.?|dolce|calando) )*(rit\b|riten|ritar|rall|accel|string|slarg|allarg|c[ée]dez|serrez|retenu|retenant|animant)", re.I)
+# 开头的速度写在 \header 的 meter、piece 里的；piece 也常是曲名，只认整条都是速度的
+OPENING = re.compile(r"(rondo - )?(largo|lento|adagio|andant\w+|moderato|allegr\w+|vivace|presto|tempo di \w+|not fast|intro)( (sostenuto|cantabile|agitato|grazioso|ma non troppo))*\.?", re.I)
+PLAIN = re.compile(r"(ben |sempre |molto )?(marc|dolce|legato|cantab|espr|stacc|leggi)", re.I)  # 表情：来源用粗体也不算标题
+SLOWING = ("ritardando", "rallentando", "accelerando")  # 拆成音节写在几个小节里的
 LETTERS = re.compile(r"(?:p{1,5}|f{1,5}|mp|mf|[sr]?f{1,4}z?|sfp{1,2}|fp|fsf|ffsf)")
 
 
@@ -382,11 +391,11 @@ def phrase(markup):
         if m[2]:
             stack and stack.pop()
             continue
-        if {"hspace", "vspace", "musicglyph", "postscript", "path", "filled-box", "note-by-number"} & set(stack):
+        if {"hspace", "vspace", "musicglyph", "postscript", "path", "filled-box", "note-by-number", "note"} & set(stack):
             continue
         x = m[3]
         if stack and re.match(r"-?[\d.]", x) and stack[-1] in ("fontsize", "abs-fontsize", "magnify", "halign", "raise", "lower", "pad-markup", "general-align", "with-color", "scale", "rotate"):
-            x = re.sub(r"^[-\d.| ]+", "", x)
+            x = re.sub(r"^ *-?[\d.]+" if stack[-1] in ("raise", "lower") else r"^[-\d.| ]+", "", x)
         last = next((k for k in reversed(stack) if k in ("dynamic", "normal-text", "concat")), "")
         for w in re.split(r"[\s|]+", x):
             if w:
@@ -398,6 +407,31 @@ def phrase(markup):
         else:
             join.append((k, w))
     return [("d", "rf")] if join == [("w", "r"), ("d", "f")] else join
+
+
+def plain_words(markup):
+    """说速度、表情的文字：去掉节拍器数字。→ (文字, 拆成音节写的去掉横线连起来，不是音节时是空的)"""
+    x = " ".join(w for _, w in phrase(markup))
+    x = re.sub(r"\s*\(\s*=\s*[\d–-]+\s*\)$|\s*=\s*[\d–-]+$|^\(?\s*M\. ?M\..*", "", x).strip()
+    bare = re.sub(r"\s*-[\s-]*", "", x)
+    return x, bare.lower() if "--" in x and any(bare.lower() in w for w in SLOWING) else ""
+
+
+def look(markup, font):
+    """来源里的字体 → (粗, 斜)。font：整个记号的 font-series,font-shape；文字里面写的优先，按第一段文字算。"""
+    series, shape = (font.split(",") + [""])[:2]
+    bold, slant, stack = series == "bold", shape == "italic", []
+    for m in re.finditer(r"\\([\w-]+)\{|(\})|([^\\{}]+)", markup):
+        if m[1]:
+            stack.append(m[1])
+        elif m[2]:
+            stack and stack.pop()
+        elif re.search(r"[^\W\d]", m[3]) and "musicglyph" not in stack:
+            for k in stack:
+                bold = {"bold": True, "normal-weight": False, "medium": False, "normal-text": False}.get(k, bold)
+                slant = {"italic": True, "upright": False, "normal-text": False}.get(k, slant)
+            break
+    return bold, slant
 
 
 class Marks:
@@ -425,6 +459,8 @@ class Marks:
         self.arpeggios()
         self.hairpins()
         self.words, self.then = [], {}  # then：虚线终点上的力度字母
+        self.letters = []  # 只有力度字母的 \markup：(时刻, 力度)
+        self.says = []  # 其余文字：(时刻, 谱表, 文字, 样式, 方向, 终点或 None, 号)
         self.sayings()
 
     def drop(self, kind, t, why, origin=""):
@@ -465,9 +501,9 @@ class Marks:
 
     def fingers(self):
         loose = collections.defaultdict(list)
-        rows = [r + [0] for r in self.sc.rec["finger"]]
+        rows = [r + [0] for r in self.sc.rec["finger"]]  # textmark 最后一列是字体
         finger = lambda s: "\\finger{" in s or re.fullmatch(r"(\\line\{)?[1-5] ?[-–] ?[1-5]\}?", s)
-        rows += [r + [r[9], -1] for r in self.sc.rec["textmark"] if finger(r[9])]  # \markup \finger "4-3"，^"4 - 3"
+        rows += [r[:10] + [r[9], -1] for r in self.sc.rec["textmark"] if finger(r[9])]  # \markup \finger "4-3"，^"4 - 3"
         rows += [[t, g, s, v, head, way, way, "0", "", x, x, 0] for t, g, s, v, head, way, x in self.sc.rec["headtext"] if finger(x)]
         line = lambda r: tuple(map(int, r[8].split(":"))) if r[8] else (0, 0)
         for r in sorted(rows, key=line):
@@ -731,14 +767,14 @@ class Marks:
             self.count["渐强渐弱"]["写出"] += 1
 
     def sayings(self):
-        """力度文字 → words[(时刻, 谱表, 各段, 方向, 终点或 None, 号)]。"""
+        """力度文字 → words[(时刻, 谱表, 各段, 方向, 终点或 None, 号)]；其余文字 → says。"""
         rows, other = [], collections.Counter()
         for r in self.sc.rec["textmark"] + self.sc.rec["word"]:
-            t, g, staff, voice, head, side, own, hidden, origin, *x = r
+            t, g, staff, voice, head, side, own, hidden, origin, *x, font = r
             if x[0] != "DynamicText":  # 力度记号里带文字的由 build 拆开
-                rows.append((F(t), self.sid.get(int(staff), 1), phrase(x[-1]), int(side), None, hidden == "1", origin, x[0] if len(x) > 1 else "TextScript"))
+                rows.append((F(t), self.sid.get(int(staff), 1), phrase(x[-1]), int(side), None, hidden == "1", origin, x[0] if len(x) > 1 else "TextScript", x[-1], font))
         for r in self.sc.rec["textspan"]:
-            t, g, staff, voice, lt, lg, lh, rt, rg, rh, side, hidden, origin, name, line, style, x, after = r
+            t, g, staff, voice, lt, lg, lh, rt, rg, rh, side, hidden, origin, name, line, style, x, after, font = r
             end = min(F(rt), self.sc.end) if rt else None
             way = int(line) if name == "DynamicTextSpanner" else int(side)
             ps, after = phrase(x), phrase(after)  # 虚线后面的文字："cal – – – ando" 连成一个词，"cresc. – – – f" 的 f 和终点写在一起
@@ -746,7 +782,7 @@ class Marks:
                 ps = ps[:-1] + [(ps[-1][0], ps[-1][1] + after[0][1])]
             elif ps and after and end is not None:
                 self.then[end, self.sid.get(int(staff), 1)] = after
-            rows.append((F(t), self.sid.get(int(staff), 1), ps, way, end, hidden == "1", origin, None))
+            rows.append((F(t), self.sid.get(int(staff), 1), ps, way, end, hidden == "1", origin, None, x, font))
         text = lambda ps: " ".join(w for _, w in ps)
         loud = lambda ps: any(k == "w" for k, _ in ps) and (any(k == "d" for k, _ in ps) or bool(LOUD.search(text(ps))))
         keep = [loud(r[2]) for r in rows]
@@ -760,15 +796,17 @@ class Marks:
                         r[0] in grow or any(0 < t - r[0] <= F(1, 4) for t in now)
                         or any(k and q[1] == r[1] and abs((q[0] if q[4] is None or r[0] < q[0] else max(q[0], min(q[4], r[0]))) - r[0]) <= 1 for k, q in zip(keep, rows))):
                     keep[i] = more = True
-        seen = set()
-        for k, (t, st, ps, way, end, hidden, origin, kind) in sorted(zip(keep, rows), key=lambda x: (x[1][0], x[1][1], x[1][4] is None)):
+        seen, rest = set(), []
+        for k, (t, st, ps, way, end, hidden, origin, kind, x, font) in sorted(zip(keep, rows), key=lambda x: (x[1][0], x[1][1], x[1][4] is None)):
             if not ps:
                 continue
             if not k:
-                if not re.fullmatch(r"[\d\s().–-]*", text(ps)):
-                    self.count["文字"]["没有录（只说速度、表情等）" if any(a == "w" for a, _ in ps) else "只有力度字母"] += 1
-                    if kind in (None, "TextScript") and LOUD_PART.fullmatch(text(ps)):
-                        self.drop("力度文字", t, f"单独的 {text(ps)!r}，旁边没有力度文字", origin)
+                if any(a == "w" for a, _ in ps):
+                    rest.append((t, st, x, font, way, end, hidden, origin, kind))
+                elif not re.fullmatch(r"[\d\s().–-]*", text(ps)):
+                    self.count["文字"]["只有力度字母"] += 1
+                    if not hidden and len(ps) == 1:
+                        self.letters.append((t, ps[0][1]))
             elif hidden:
                 self.drop("力度文字", t, "来源里不显示")
             elif sum(a == "d" for a, _ in ps) > 1:
@@ -784,9 +822,71 @@ class Marks:
                 if end is not None:
                     self.count["力度文字"]["（其中有终点）"] += 1
 
+        self.others(rest)
+
+    def others(self, rows):
+        """速度、表情、技法、段落名 → says。同一时刻同样的速度文字两行谱表只写一次，表情每行谱表一次。"""
+        seen, parts = set(), {}
+        for t, st, x, font, way, end, hidden, origin, kind in rows:
+            s, bare = plain_words(x)
+            if bare in SLOWING:
+                s, bare = bare, ""
+            if len(re.findall(r"[^\W\d_]", s)) < 2:
+                if "note" in x or re.search(r"[^\W\d_]", s):
+                    self.count["文字"]["只有节拍器数字" if "note" in x else "排练号"] += not hidden
+                continue
+            if any(re.fullmatch(rx, s, re.I) for _, rx in JUMPS) or re.match(r"de capo|fine\W*$", s, re.I):
+                self.count["文字"]["D.C.、Fine 一类，另写"] += 1
+                continue
+            if hidden or s.lower() == "loco":
+                self.drop("文字", t, "来源里不显示" if hidden else "八度记号的结束，已经用记号写了", origin)
+                continue
+            if bare and st in parts:  # ri -- tar --、dan --、do：凑成一个词，写在第一个音节那里，虚线到最后一个音节
+                i, sofar, n = parts[st]
+                if sofar := next((y for y in (sofar + bare, sofar[:-1] + bare) if any(w.startswith(y) for w in SLOWING)), ""):
+                    parts[st] = (i, sofar, n + 1)
+                    if sofar in SLOWING:
+                        self.says[i] = self.says[i][:2] + (sofar, *self.says[i][3:5], t, self.says[i][6])
+                        self.count["文字"]["音节接到前一条"] += n
+                        del parts[st]
+                    continue
+            above = kind in ("MetronomeMark", "RehearsalMark", "TextMark", "SectionLabel")
+            bold, slant = look(x, font)
+            gradual = bool(GRADUAL.match(s))
+            title = not gradual and not PLAIN.match(s) and (above or bold or bool(HEADING.match(s)))
+            if title and (bold or not slant):
+                style, way = 'font-style="italic" font-weight="bold"' if slant else 'font-weight="bold"', 1
+            else:
+                style = 'font-style="italic"'
+            if above:
+                st, way = 1, 1
+            key = (t, None if title or gradual else st, re.sub(r"\W+", " ", s.lower()).strip())
+            if key in seen:
+                self.count["文字"]["重复"] += 1
+                continue
+            seen.add(key)
+            self.spans += 1
+            if bare:
+                parts[st] = (len(self.says), bare, 1)
+            self.says.append((t, st, s, style, way, end if end is not None and end > t else None, self.spans))
+        head = self.sc.header
+        if not any(t == 0 and "bold" in style and not re.match(r"(menuet|finale|rondo|trio)", s, re.I) for t, _, s, style, *_ in self.says):
+            for k in ("meter", "tempo", "piece"):
+                s = " ".join(head.get(k, "").split())
+                if s and (k != "piece" or OPENING.fullmatch(s)):
+                    self.spans += 1
+                    self.says.insert(0, (F(0), 1, s, 'font-weight="bold"', 1, None, self.spans))
+                    self.count["文字"]["（其中标题里的速度）"] += 1
+                    break
+        for *_, style, _, end, _ in self.says:
+            self.count["文字"]["写出"] += 1
+            self.count["文字"]["（其中粗体）"] += "bold" in style
+            self.count["文字"]["（其中有终点）"] += end is not None
+
     def when(self):
         """序号 → 起止时刻，编号用。"""
         out = {k: ((a, F(0)), (b, F(0))) for a, b, _, _, k in self.wedge} | {k: ((a, F(0)), (b, F(0))) for a, _, _, _, b, k in self.words if b is not None}
+        out |= {k: ((a, F(0)), (b, F(0))) for a, _, _, _, _, b, k in self.says if b is not None}
         ends = collections.defaultdict(list)
         for i, groups in self.note.items():
             for k in {int(k) for xs in groups.values() for x in xs for k in re.findall(r"@[ST]:(\d+)@", x)}:
@@ -1089,6 +1189,9 @@ def build(sc, cfg):
     for t, kind, x in sc.rec["text"]:
         if kind == "TextScript" and x.strip() in DYN:
             dyn[(F(t), x.strip())] = 1
+    for t, x in signs.letters:  # sffff 这类少见的、写在休止小节上的、分成几段排的（r 加 f）
+        if not any(e["value"] == x and abs(place(e) - t) < 1 for e in cfg.get("dynamic", [])):
+            dyn[(t, x)] = 1
     for e in cfg.get("dynamic", []):
         dyn[(place(e), e["value"])] = 1
     for t, x in sorted(dyn):
@@ -1114,6 +1217,15 @@ def build(sc, cfg):
                 marks[m].append((end, 1.5, direction(stop, st)))
         x = direction(body, st)
         mark(t, 2, x.replace("<direction>", f'<direction placement="{"above" if way > 0 else "below"}">', 1) if way else x)
+    for t, st, x, style, way, end, k in signs.says:
+        body = f"<words {style}>{escape(x)}</words>"
+        if end is not None:
+            body += f'</direction-type><direction-type><dashes type="start" number="@D:{k}@"/>'
+            m = len(ts) - 1 if end >= sc.end else at_measure(end)
+            m -= end == ts[m] and m > 0
+            marks[m].append((end, 1.5, direction(f'<dashes type="stop" number="@D:{k}@"/>', st)))
+        x = direction(body, st)
+        mark(t, 0.5 if "bold" in style else 2, x.replace("<direction>", f'<direction placement="{"above" if way > 0 else "below"}">', 1) if way else x)
     if not any(t == 0 for t, _ in dyn):
         warn.append("开头没有力度")
     ped = collections.defaultdict(set)

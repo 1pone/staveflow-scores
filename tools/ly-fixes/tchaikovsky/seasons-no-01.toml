@@ -128,3 +128,8 @@ quarter = 66
 [[tempo]]
 measure = 62
 quarter = 80
+
+[[edit]]
+old = '''simplice'''
+new = '''semplice'''
+why = "第 1 小节的文字 semplice，来源误作 simplice"

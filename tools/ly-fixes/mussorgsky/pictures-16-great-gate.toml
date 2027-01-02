@@ -42,3 +42,8 @@ old = '''| <g c>8 \f ef <g c> ef <f' bf> d <f, bf> d
 new = '''| <g c>8 \f ef <g, c> ef <f' bf> d <f, bf> d
   | <bf'' ef>8 g'''
 why = "来源笔误：第 97 小节后半和弦少写了低八度记号，使该小节第 3 个和弦起与 Bessel 版差一个八度，也不合第 98–101 小节每半小节降一个八度的写法；第 98 小节相对补回原音高"
+
+[[edit]]
+old = '''Meno messo'''
+new = '''Meno mosso'''
+why = "第 114 小节的文字 Meno mosso，来源误作 Meno messo"

@@ -37,3 +37,8 @@ new = '''<a' cis g'>2
       r2.
 '''
 why = "配合上一条，左手休止跟着加长一拍"
+
+[[edit]]
+old = '''\large Allegreto'''
+new = '''\large Allegretto'''
+why = "第 52 小节的文字 Allegretto，来源误作 Allegreto"
