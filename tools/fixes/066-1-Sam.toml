@@ -8,6 +8,7 @@ status = "checked"
 tempo = { 1 = 168, 41 = 88, 83 = 168 }
 changes = ["速度：开头按谱上 M.M. 二分音符 = 84（♩=168），Presto 起同此；Largo 和 Moderato cantabile 来源没有数值，按现代版取 ♩=88"]
 fix = [
+  { line = 1059, find = "t=pesani.", replace = "t=pesante.", note = "第 41 小节的文字 pesani. 改为 pesante.", why = "录入笔误；Compagnie Musicale 版的录入同一处是 pesante" },
   { line = 1111, find = "\t2.\t", replace = "\t2.ryy\t", note = "右手第二声部补上占位休止", why = "@rest" },
   { line = 1271, find = "\t2.\t", replace = "\t2.ryy\t", note = "右手第二声部补上占位休止", why = "@rest" },
   { line = 1523, find = "\t2.\t", replace = "\t2.ryy\t", note = "右手第二声部补上占位休止", why = "@rest" },

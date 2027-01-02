@@ -237,6 +237,10 @@ class Wedges(unittest.TestCase):
         self.assertEqual(marks.bold, ['Vivace. Brillante.', 'Meno mosso'])
         self.assertEqual(self.said('!!!OMD:|Lento.', '! !LO:TX:a:B:t=Lento !', '1r 1c .'), ['Lento. above 1 @0'])
 
+    def test_spelling_fixed_by_line(self):
+        fix = [{'line': 6, 'find': 'Sostetuno', 'replace': 'Sostenuto', 'why': 'a'}, {'line': 7, 'find': 't=pesani.', 'replace': 't=pesante.', 'why': 'b'}]
+        self.assertEqual(self.said('!!!OMD:|Sostetuno.', '! !LO:TX:t=pesani. !', '1r 1c .', fix=fix), ['Sostenuto. above 1 @0', 'pesante. - 1 @0'])
+
     def test_lines_and_syllables(self):
         self.assertEqual(self.said('! !LO:TX:b:i:t=poco|riten._:dur=2q:ext=ud !', '1r 1c .'), ['poco riten. below 1 @0', '虚线 start 1 below 1 @0', '虚线 stop 1 - 1 @2'])
         # 强弱文字的虚线编号不受别的文字影响

@@ -7,6 +7,7 @@ status = "checked"
 tempo = { 1 = 144 }
 changes = ["速度：来源只有 Allegro non troppo，按常见演奏取 ♩=144"]
 fix = [
+  { line = 597, find = "t=slentanio.", replace = "t=slentando.", note = "第 75 小节的文字 slentanio. 改为 slentando.", why = "录入笔误；巴黎 M. Schlesinger 版的录入同一处是 slentando" },
   { line = 419, find = "4r\t", replace = "4en 4B- 4Gn\t", note = "第 55 小节左手第 3 拍补和弦 G3、降 B3、E4", why = "来源在这里录成休止符，小节时值对不上；法国初版和 Mikuli 版是同一和弦" },
   { bar = 39, hand = "RH", at = 0, note = "Gb5", to = "G5", why = "@g" },
   { bar = 53, hand = "RH", at = 2.5, note = "Gb4", to = "G4", why = "@g" },
