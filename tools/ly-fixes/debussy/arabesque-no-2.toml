@@ -111,3 +111,8 @@ value = "p"      # 同上
 [[dynamic]]
 measure = 82
 value = "pp"      # pp armonioso，来源写成了文字
+
+[[edit]]
+old = '''Allegretto Schezando'''
+new = '''Allegretto Scherzando'''
+why = "第 1 小节的文字 Allegretto Scherzando，来源误作 Allegretto Schezando"

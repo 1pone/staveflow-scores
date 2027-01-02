@@ -13,3 +13,8 @@ quarter = 96
 old = '''<g d' g'> <a c' f'> <bes d' bes'>'''
 new = '''<g d' g'> <a c' f'> <bes f' bes'>'''
 why = "倒数第 2 小节末拍右手是 Bb3+F4+Bb4（来源写成 D4）：Bessel 初版和独立 MIDI 都是 F4"
+
+[[edit]]
+old = '''"attaca"'''
+new = '''"attacca"'''
+why = "第 24 小节的文字 attacca，来源误作 attaca"

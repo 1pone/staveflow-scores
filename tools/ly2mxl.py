@@ -52,7 +52,7 @@ LOUD_PART = re.compile(r"(pi[uùú]|poco|a|a poco|molto|assai|sempre|cen|scen|do
 HEADING = re.compile(r"\W*((un |assai |pas |plus |meno |pi[uùú] |molto |poco |poi a poi |sempre )*"
                      r"(largo|larghetto|lento|lent|grave|adagio|andant[ei]\w*|moderato|allegr\w+|vivace|vivo|vif|presto|prestissimo|maestoso|mosso|lentement|rapide|vite|spiritoso)\b"
                      r"|(a|au|in)? ?tempo\b|trio\b|coda\b|menuett?o?\b|finale\b|rondo\b|var\. ?|th?ema\b|intro\b|scherzino\b|valse\b|l.istesso tempo|(mit|nicht) |not fast|very slow|slow march|poco tranquillo)", re.I)
-GRADUAL = re.compile(r"\W*((un|poco|a|molto|più|en|eu|un peu|très|plus|e|dim\.?|dolce|calando) )*(rit\b|riten|ritar|rall|accel|string|slarg|allarg|c[ée]dez|serrez|retenu|retanant|retenant|animant)", re.I)
+GRADUAL = re.compile(r"\W*((un|poco|a|molto|più|en|un peu|très|plus|e|dim\.?|dolce|calando) )*(rit\b|riten|ritar|rall|accel|string|slarg|allarg|c[ée]dez|serrez|retenu|retenant|animant)", re.I)
 # 开头的速度写在 \header 的 meter、piece 里的；piece 也常是曲名，只认整条都是速度的
 OPENING = re.compile(r"(rondo - )?(largo|lento|adagio|andant\w+|moderato|allegr\w+|vivace|presto|tempo di \w+|not fast|intro)( (sostenuto|cantabile|agitato|grazioso|ma non troppo))*\.?", re.I)
 PLAIN = re.compile(r"(ben |sempre |molto )?(marc|dolce|legato|cantab|espr|stacc|leggi)", re.I)  # 表情：来源用粗体也不算标题

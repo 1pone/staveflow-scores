@@ -16,6 +16,7 @@ checks = [
 changes = [
     "第 23 小节最后一个和弦 Bb3 D4 Bb4 改为 Bb3 F4 Bb4（初版和独立 MIDI 一致）",
     "速度取四分音符 = 96",
+    "第 24 小节的文字 attacca，来源误作 attaca",
 ]
 issues = [
     "第 8 小节第 2 拍：初版（里姆斯基校订）印 F4+Ab4，来源（Lamm 版）和独立 MIDI 只有 Ab4，保留来源",

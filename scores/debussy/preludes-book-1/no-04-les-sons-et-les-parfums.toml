@@ -20,6 +20,8 @@ changes = [
     "第 48 小节第二个和弦的 B♭3 改为还原 B3（初版印有还原号）",
     "第 52 小节左手倚音由 F♯2 B2 改为 F♯3 B3（和第 50 小节一样）",
     "速度按谱面四分音符 = 84；Plus lent、Tranquille et flottant、En retenant、Plus retenu 和结尾两处取近似值 54–72，Cédez、Serrez 等渐变没有做",
+    "第 16 小节的文字 En retenant，来源误作 En retanant",
+    "第 28 小节的文字 En animant，来源误作 Eu animant",
 ]
 issues = [
     "第 28 小节第四拍的 B：按临时记号延续可以读成重降 B，DCMLab 右手录作 A5；这里照来源保留 B♭",
