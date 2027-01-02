@@ -11,8 +11,8 @@ changes = [
   "按谱末的 D.C. al segno senza fine 从记号处反复，弹到第 23 小节结束",
 ]
 fix = [
-  { line = 28, find = "!\t!LO:TX:a:i:t=legatis.\t!\t!", replace = "*>A\t*\t*\t*", note = "补段落标记 A（记号 𝄋 处）", why = "谱面的 D.C. al segno 没有录进演奏顺序" },
-  { line = 94, find = "!\t!LO:TX:b:i:t=sempre\\ legatis.:dur=3q:ext=s:problem\t!\t!", replace = "*\t*>[A,B,A]\t*\t*", note = "补演奏顺序 A B A", why = "谱面的 D.C. al segno senza fine；Mikuli 版同样演奏" },
+  { line = 26, find = "!!LO:TX:t=𝄋", replace = "*>A\t*\t*\t*", note = "第 2 小节补段落标记 A（记号 𝄋 处）", why = "谱面的 D.C. al segno 没有录进演奏顺序" },
+  { line = 92, find = "!!LO:LB:g=original", replace = "*\t*>[A,B,A]\t*\t*", note = "补演奏顺序 A B A", why = "谱面的 D.C. al segno senza fine；Mikuli 版同样演奏" },
   { line = 199, find = "*ped\t*\t*\t*", replace = "*>B\t*ped\t*\t*", note = "补段落标记 B（第 24 小节起）", why = "反复段到第 23 小节为止" },
   { bar = 14, hand = "RH", at = 0, note = "Ab4", to = "G4", why = "德国初版和 Mikuli 版都是 G4" },
   { bar = 37, hand = "RH", at = 2, note = "G4", tie = true, why = "德国初版和 Mikuli 版这个 G4 连到下一小节，不重弹" },

@@ -99,6 +99,8 @@ def marks(*rows, head='**kern **kern', key='*k[]', top=(), fix=()):
                         said = {'words': kind.text, 'dashes': f'虚线 {kind.get("type")} {kind.get("number")}', 'dynamics': kind[0].tag if len(kind) else ''}[kind.tag]
                         wedges.append(f'{said} {x.get("placement", "-")} {x.findtext("staff")} @{at:g}')
                 wedges += [' '.join([*w.attrib.values(), x.get('placement', '-'), x.findtext('staff'), f'@{at:g}']) for w in x.iter('wedge')]
+    marks.bold = [x.text for x in root.iter('words') if x.get('font-weight') == 'bold']
+    marks.k = k
     return {n: g for n, g in notes if g}, wedges, [(kind, msg) for _, kind, msg in k.lost]
 
 
@@ -206,8 +208,41 @@ class Wedges(unittest.TestCase):
         self.assertEqual(self.said('! !LO:TX:a:i:t=smorz. !', '1r 1c .'), ['smorz. above 1 @0'])
         self.assertEqual(self.said('!LO:TX:t=sotto|voce. ! !', '1C 1c .'), ['sotto voce. - 2 @0'])
         self.assertEqual(self.said('! !LO:TX:b:t=calan-do.:dur=qe:ext=ud:problem:text !', '1r 1c .'), ['calando. below 1 @0', '虚线 start 1 below 1 @0', '虚线 stop 1 - 1 @1.5'])
-        for t in ('dolce', 'ritenuto.', 'P:cresc.:problem'):
-            self.assertEqual(self.said(f'! !LO:TX:t={t} !', '1r 1c .'), [])
+        for t in ('dolce', 'ritenuto.'):
+            self.assertEqual(self.said(f'! !LO:TX:t={t} !', '1r 1c .'), [f'{t} - 1 @0'])
+            self.assertEqual(marks.bold, [])
+        self.assertEqual(self.said('! !LO:TX:t=P:cresc.:problem !', '1r 1c .'), [])
+
+    def test_not_collected(self):
+        for t in ('loco.', 'FINE.', 'Fin', 'Dal|Segno|al|Fine.', 'D.|C.|AL|FINE.', '[segno]', '1', '2.', '1a.', 'V.|S.', 'fz', 'XXII.', '4.G<', 'arpeggio|do|8b'):
+            with self.subTest(t):
+                self.assertEqual(self.said(f'! !LO:TX:a:t={t} !', '1r 1c .'), [])
+                self.assertEqual(len(marks.k.unsaid), 1)
+        self.assertEqual(self.said('! !LO:TX:a:t=loco.|ten&colon; !', '1r 1c .'), ['ten: above 1 @0'])
+        self.assertEqual(self.said('! !LO:TX:a:t=accel.|sin|al|Fine. !', '1r 1c .'), ['accel. sin al Fine. above 1 @0'])
+
+    def test_headings(self):
+        for opts, t, place, bold in (('', 'a|tempo.', 'above', True), ('a:i:', 'a|Tempo.', 'above', False), ('b:B:', 'in|tempo', 'below', True), ('a:', 'Più|lento|[eighth]|=|104', 'above', True),
+                                     ('a:B:', 'Tranquillo.', 'above', True), ('a:i:', 'Agitato.', 'above', False), ('a:B:', 'legato', 'above', False), ('b:B:', 'sostenuto.', 'below', False),
+                                     ('Bi:', 'stretto|piu|mosso', '-', False), ('a:B:', 'TRIO.', 'above', True)):
+            with self.subTest(opts + t):
+                text = t.replace('|', ' ').split(' [')[0]
+                self.assertEqual(self.said(f'! !LO:TX:{opts}t={t} !', '1r 1c .'), [f'{text} {place} 1 @0'])
+                self.assertEqual(marks.bold, [text] * bold)
+
+    def test_reference_records(self):
+        # 曲首的几行合成一句，节拍器数值、曲号不要；曲中的落在后面那个音上
+        rows = '!!!OMD:|Vivace.', '!!!OMD:|M.M.|[quarter]|=|132.', '!!!OMD:|No.|3.', '!!!OMD:|Brillante.|([half-dot]|=|69.)', '1r 2c .', '!!!OMD:|Meno|mosso', '. 2d .'
+        self.assertEqual(self.said(*rows), ['Vivace. Brillante. above 1 @0', 'Meno mosso above 1 @2'])
+        self.assertEqual(marks.bold, ['Vivace. Brillante.', 'Meno mosso'])
+        self.assertEqual(self.said('!!!OMD:|Lento.', '! !LO:TX:a:B:t=Lento !', '1r 1c .'), ['Lento. above 1 @0'])
+
+    def test_lines_and_syllables(self):
+        self.assertEqual(self.said('! !LO:TX:b:i:t=poco|riten._:dur=2q:ext=ud !', '1r 1c .'), ['poco riten. below 1 @0', '虚线 start 1 below 1 @0', '虚线 stop 1 - 1 @2'])
+        # 强弱文字的虚线编号不受别的文字影响
+        self.assertEqual(self.said('! !LO:TX:t=stretto:dur=4q:ext=ud !', '1r 2c .', '! !LO:TX:t=smorz.:dur=2q:ext=ud !', '. 2d .')[:4], ['stretto - 1 @0', '虚线 start 2 - 1 @0', 'smorz. - 1 @2', '虚线 start 1 - 1 @2'])
+        self.assertEqual(self.said('! !LO:TX:t=ri|_ !', '1r 4c .', '! !LO:TX:t=te|_ !', '. 4d .', '! !LO:TX:t=nu|_ !', '. 4e .', '! !LO:TX:t=to !', '. 4f .'), ['ritenuto - 1 @0'])
+        self.assertEqual(self.said('! !LO:DY:t=sempre|%s|e|Legato. !', '1r 1c p'), ['sempre - 1 @0', 'e Legato. - 1 @0', 'p - 1 @0'])
 
     def test_note_about_lines_is_not_a_second_text(self):
         note = '! !LO:TX:t=cresc._:problem:dynamics|with|extention|lines !'
@@ -218,7 +253,7 @@ class Wedges(unittest.TestCase):
 
     def test_half_sentences(self):
         self.assertEqual(self.said('! !LO:TX:t=sempre !', '1r 2c .', '. 2d ff'), ['sempre - 1 @0', 'ff - 1 @2'])
-        self.assertEqual(self.said('! !LO:TX:t=sempre !', '1r 2c .', '! !LO:TX:t=legato !', '. 2d .'), [])
+        self.assertEqual(self.said('! !LO:TX:t=sempre !', '1r 2c .', '! !LO:TX:t=legato !', '. 2d .'), ['sempre - 1 @0', 'legato - 1 @2'])
         self.assertEqual(self.said('! !LO:TX:t=sempre|pp !', '1r 1c .'), ['sempre - 1 @0', 'pp - 1 @0'])
         self.assertEqual(self.said('! !LO:TX:t=sempre|pp !', '1r 1c pp'), ['sempre - 1 @0', 'pp - 1 @0'])
 

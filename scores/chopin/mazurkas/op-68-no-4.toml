@@ -16,7 +16,7 @@ checks = [
 ]
 changes = [
     "第 2 小节补段落标记 A（记号 𝄋 处）：谱面的 D.C. al segno 没有录进演奏顺序",
-    "第 11 小节补演奏顺序 A B A：谱面的 D.C. al segno senza fine；Mikuli 版同样演奏",
+    "第 10 小节补演奏顺序 A B A：谱面的 D.C. al segno senza fine；Mikuli 版同样演奏",
     "第 14 小节右手 @0 Ab4 改为 G4：德国初版和 Mikuli 版都是 G4",
     "第 24 小节补段落标记 B（第 24 小节起）：反复段到第 23 小节为止",
     "第 37 小节右手 @2 G4 连到下一个同音：德国初版和 Mikuli 版这个 G4 连到下一小节，不重弹",

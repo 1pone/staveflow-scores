@@ -21,9 +21,23 @@ ORNAMENTS = {'T': 'trill-mark', 't': 'trill-mark', 'S': 'turn', '$': 'inverted-t
 # 说强弱的文字；后面的是 cresc. 和 dim. 的各种写法，印成一个个音节的先拼回去
 LOUDNESS = re.compile(r'(?i)cres|dim|smorz|moren|calan|perden|mancan|voce|\b[ms]\. ?v\.|rinf|dilu|estin|forte|fortis|pian(?:o|is)|^sotto\.?$')
 KINDS = {'crescendo': re.compile(r'(?i)(?<!de)cre'), 'diminuendo': re.compile(r'(?i)decr|dim')}
-SYLLABLES = {'crescendo', 'decrescendo', 'diminuendo', 'diminnuendo', 'smorzando', 'calando', 'perdendosi', 'mancando', 'ritenuto', 'rallentando', 'accelerando'}
+SYLLABLES = {'crescendo', 'decrescendo', 'diminuendo', 'diminnuendo', 'smorzando', 'calando', 'perdendosi', 'mancando', 'ritenuto', 'rallentando', 'rallentendo', 'accelerando', 'forza'}
 JOINERS = re.compile(r'(?i)(sempre|pi[uù]|poco|a|e|ed|molto|poco a poco)\.?')  # 单独写成一条的半句话，后面接着强弱才收
 LETTERS = re.compile(r'(?<!\w)(p{1,4}|m[pf]|f{1,4}|sfz?|fz|rfz?)(?!\w)\.?')
+# 速度标题和段落名，来源不是斜体的写粗体，没写方向的放在上方；第二行这些词也常当表情用，只有大写开头、印在上方的正体才算标题
+HEADING = re.compile(r'(?i)((a|in) )?tempo\b|(presto|vivace|allegr|moderato|adagio|largo|lento|andant)|((molto|poco) )?(pi[uù]|meno) (mosso|lento|animato|vivo|presto)\b|doppio movimento|(trio|coda|tutti|solo|polonaise)\.?$')
+MOODS = re.compile(r'(Agitato|Con anima|Risoluto|Semplice|Sostenuto|Tranquillo)\.?$')
+METRONOME = re.compile(r'\(?\s*(?:M\.\s*){0,2}\(?\s*\[[^\]]+\]\s*=?\s*\d+\.?\s*\)?')  # “M.M. [quarter] = 132.”：已经写成 <metronome>
+UNSAID = [(re.compile(p), why) for p, why in (
+    (r'(?i)(loco[.:]?|con)$', 'loco、con 8va：已经写成八度记号'),
+    (r'(?i)(fine?\b|(dal?|al) (segno|capo|fine)|d\. ?c\b|\[segno\])', '反复和结束的指示（Fine、D.C.、记号），已经写成反复结构'),
+    (r'\d+\.?$', '单独的数字（休止小节数、八度的 8、连音数字、指法）'),
+    (r'\d[ao]\.?$', '房子的编号'),
+    (r'(?i)v\. ?s\.$', 'V. S.（翻页）'),
+    (r'(p|sf|fz)$', '单独的力度字母'),
+    (r'(?i)(no\.? ?\d|[xvi]+\.$|p i a n o)', '曲号、乐器名'),
+    (r'(\d\.?[a-gA-G]+[-#<>]*|arpeggio do .*)$', '录入者的说明'),
+    (r'(scen|do\.)$', '不成句的碎片'))]
 ARTICULATIONS = {"'": 'staccato', '^': 'accent', '~': 'tenuto', '`': 'staccatissimo'}
 
 
@@ -65,7 +79,9 @@ class Wedge:
 
 
 class Word:
-    """说强弱的文字。end：来源写了虚线画到哪里时才有。"""
+    """文字。end：来源写了虚线画到哪里时才有；bold：速度标题、段落名，别的是斜体。"""
+    bold = False
+
     def __init__(self, t, staff, place, text, line, end=None):
         self.t, self.staff, self.place, self.text, self.line, self.end = t, staff, place, text, line, end if end and end > t else None
 
@@ -142,6 +158,7 @@ class Krn:
         self.fix = fix
         self.changes = []  # (小节, 说明)，写进成品旁边的 .toml
         self.lost = []  # (行, 种类, 说明)：没转的记号
+        self.unsaid = []  # (行, 文字, 原因)：没收的文字
         self.slurs, self.ornaments, self.fingers, self.wedges, self.words = [], [], [], [], []
         self.gone = {}  # 修正整个删掉的音
         self.sic()
@@ -493,6 +510,8 @@ class Krn:
                 m = re.match(r'!!!([^:]+):\s*(.*)', raw)
                 if m:
                     self.meta.setdefault(m[1], []).append(m[2])
+                    if m[1] == 'OMD':  # 速度标题，多在曲首，曲中换速度时也有
+                        waiting.append((1, '!LO:TX:a:omd:t=' + m[2].replace(':', '&colon;'), ln))
                 continue
             c = raw.split('\t')
             if raw.startswith('**'):
@@ -948,17 +967,22 @@ class Krn:
             close(key, self.rows[-1][0], True)
 
     def link_words(self):
-        """!LO:TX 里说强弱的文字。录入者在力度列的 cresc. 旁边写的“dynamics with extention lines”是说明，字已经收了，不重复收；
+        """!LO:TX 里的文字，先挑出说强弱的，其余的交给 link_texts。录入者在力度列的 cresc. 旁边写的“dynamics with extention lines”是说明，字已经收了，不重复收；
         来源有时把 cresc. 连同虚线录成开叉记号，只在说明里、或用一样长的文字写明是字，这时照文字写，去掉开叉。"""
         hairs = [(*w.hair, w) for w in self.words]
         events = [(r, 'dyn', tok) for r, _, _, tok, *_ in self.hairs if DYN.search(tok)] + [(r, 'word', w) for _, r, w in hairs]
+        others = []
         for r, staff, raw, ln in self.texts:
             opts = dict((x.split('=', 1) + [''])[:2] for x in raw.split(':')[2:])
             text = tidy(opts.get('t', ''))
             if text == 'P' or not text:
                 continue
-            if '%s' in text:  # “sempre %s e Legato.”：中间的力度字母在力度列里，剩下的半句话单独写没有意思
-                self.drop(ln, '力度文字', f'“{text}”里的力度字母另有写，其余没收')
+            if 'omd' in opts:
+                others.append((r, Word(self.rows[r][0], staff, 'above', text, ln), opts))
+                continue
+            if '%s' in text:  # “sempre %s e Legato.”：中间的力度字母在力度列里
+                text = text.replace('%s', next(DYN.search(tok)[0] for at, _, _, tok, *_ in self.hairs if at == r and DYN.search(tok)))
+                others.append((r, Word(self.rows[r][0], staff, None, text, ln), opts))
                 continue
             note = bool(re.search(r':problem:dynamics? ', raw))
             t, end = self.rows[r][0], None
@@ -976,8 +1000,11 @@ class Krn:
             if any(y.t == t and y.text.strip('.').lower() == text.strip('.').lower() and y.staff == w.staff for _, k, y in events if k != 'dyn'):
                 if LOUDNESS.search(text):
                     self.drop(ln, '力度文字', f'“{text}”在同一处写了两遍，只留一个')
+                else:
+                    self.unsaid.append((ln, text, '同一处写了两遍，只留一个'))
                 continue
             events.append((r, 'text', w))
+            w.opts = opts
         events.sort(key=lambda e: (e[0], 0 if e[1] == 'text' and JOINERS.fullmatch(e[2].text) else 1 if e[1] != 'text' else 2))
         bar = lambda r: sum(b.start <= self.rows[r][0] for b in self.bars)
         passing = re.compile(r'(?i)(loco|ten|\d|m\. ?[gd]|[fs]?fz|sf|p|f)\b')
@@ -994,6 +1021,48 @@ class Krn:
                 if n and n in loud and bar(events[n][0]) - bar(r) <= 2 and (loud[n] != 'dyn' or not re.match('(?i)(ed?|a)$', w.text)):
                     loud[i] = loud[n]
         self.words += [e[2] for i, e in enumerate(events) if e[1] == 'text' and i in loud]
+        self.link_texts(others + [(r, w, w.opts) for i, (r, kind, w) in enumerate(events) if kind == 'text' and i not in loud])
+
+    def link_texts(self, found):
+        """速度标题和表情、技法文字，found：(rows 里第几行, Word, !LO:TX 的参数)。"""
+        self.says = []
+        found.sort(key=lambda x: (x[0], x[1].line))
+        heads = {}
+        while found:
+            r, w, opts = found.pop(0)
+            for n in range(min(5, len(found)), 0, -1):  # 一个词的几个音节分成几条写的（ri – te – nu – to）
+                word = tidy(' '.join([w.text] + [f[1].text for f in found[:n]]))
+                if word.strip('.').lower() in SYLLABLES and ' ' not in w.text and all(f[1].staff == w.staff for f in found[:n]):
+                    w.text = word
+                    self.unsaid += [(f[1].line, f[1].text, '并进前面的音节，合成一个词') for f in found[:n]]
+                    del found[:n]
+                    break
+            omd = 'omd' in opts
+            whole = w.text
+            w.text = ' '.join(re.sub(r'(?i)^loco\. (?=\w)', '', METRONOME.sub(' ', whole)).replace('|', '').split())
+            why = next((why for p, why in UNSAID if p.match(w.text)), None)
+            if not w.text:
+                why = '节拍器数值，已经写成 <metronome>'
+            elif omd and re.match('(?i)polonaise', w.text):
+                why = '曲名'
+            elif omd and LOUDNESS.search(w.text):
+                why = '印在标题位置的力度文字'
+            elif any(x.t == w.t and x.staff == w.staff and x.text.strip('.').lower() == w.text.strip('.').lower() for x in self.says):
+                why = '同一处写了两遍，只留一个'
+            if why:
+                self.unsaid.append((w.line, whole, why))
+                continue
+            if omd and r in heads:  # 标题分成几行写的，合成一句：“Vivace.”“Brillante. [quarter] = 116”
+                heads[r].text += ' ' + w.text
+                self.unsaid.append((w.line, whole, '和上一行标题合成一句'))
+                continue
+            italic = bool({'i', 'Bi', 'iB'} & set(opts))
+            title = omd or HEADING.match(w.text) or 'a' in opts and not italic and MOODS.match(w.text)
+            w.bold = bool(title) and not italic
+            w.place = w.place or ('above' if title else None)
+            self.says.append(w)
+            if omd:
+                heads[r] = w
 
     def resign(self, n, q, m, new):
         """音 n 上的记号搬到 m：给了音名的只搬那个音的装饰音、指法，没给的搬连线和波浪线的终点。"""
@@ -1052,7 +1121,9 @@ class Krn:
             setattr(self, name, keep)
         number([(x, when(x.note), when(x.end), *sorted((place[id(x.note)], place[id(x.end)]))) for x in self.ornaments if x.end])
         number([(x, x.t, x.end, x.t, x.end) for x in self.wedges])
-        number([(x, x.t, x.end, x.t, x.end) for x in self.words if x.end])
+        used = number([(x, x.t, x.end, x.t, x.end) for x in self.words if x.end])
+        number([(x, x.t, x.end, x.t, x.end) for x in self.says if x.end], used)
+        self.words += self.says
         self.accidentals()
         for b in self.bars:  # 琶音编号：同一行谱表（或 :: 两行谱表）同一行原文的是一条，同一刻的各条号码不同
             groups = {}
@@ -1172,13 +1243,14 @@ def tidy(text):
     return re.sub(r' (?=[:.])', '', ' '.join(out)).replace('minnuendo', 'minuendo')  # e 小调圆舞曲来源的笔误
 
 
-def number(items):
-    """(记号, 起, 止, 文件里的起, 止)：时间上或文件里的先后上重叠的，号码不同。"""
-    used = []
+def number(items, used=()):
+    """(记号, 起, 止, 文件里的起, 止)：时间上或文件里的先后上重叠的，号码不同。used：已经编了号的，返回值可以接着用。"""
+    used = list(used)
     for x, a, b, c, d in sorted(items, key=lambda i: i[1:3]):
         taken = {n for n, a2, b2, c2, d2 in used if a <= b2 and a2 <= b or c <= d2 and c2 <= d}
         x.number = next(n for n in range(1, 99) if n not in taken)
         used.append((x.number, a, b, c, d))
+    return used
 
 
 def keep_marks(old, new):
@@ -1352,12 +1424,13 @@ def xml(k, fix, name):
                 o.append(direction(f'<wedge type="{what}" number="{x.number}"/>', st).replace('<direction>', f'<direction{side(x.place)}>'))
             elif kind == 'words':  # “sempre pp”拆成文字和力度字母；同一刻的力度列里已经有的字母不重复写
                 here = {d for at, what, d, _ in b.marks if what == 'dyn' and at == v.t}
+                style = 'font-weight="bold"' if v.bold else 'font-style="italic"'
                 kinds = []
                 for i, x in enumerate(LETTERS.split(v.text)):
                     if i % 2 and x not in here:
                         kinds.append(f'<dynamics><{x}/></dynamics>')
                     elif not i % 2 and x.strip():
-                        kinds.append(f'<words font-style="italic">{escape(x.strip())}</words>')
+                        kinds.append(f'<words {style}>{escape(x.strip())}</words>')
                 if v.end:
                     kinds.append(f'<dashes type="start" number="{v.number}"/>')
                 o.append(direction('</direction-type><direction-type>'.join(kinds), st).replace('<direction>', f'<direction{side(v.place)}>'))
@@ -1593,6 +1666,8 @@ def main():
             print(f'提示：第 {number(ln)} 小节（krn 第 {ln} 行）：来源注明印错，“{old}”改为“{new}”')
         for x in [v for key, vs in k.meta.items() if key.startswith('SIC') for v in vs]:
             print(f'提示：来源的总注 SIC：{x}')
+        for ln, text, why in k.unsaid:
+            print(f'提示：第 {number(ln)} 小节（krn 第 {ln} 行）：文字“{text}”没收：{why}')
         for ln, msg in sorted(set(k.info)):
             print(f'提示：第 {number(ln)} 小节（krn 第 {ln} 行）：{msg}')
     full = sum(not b.implicit for b in k.bars)

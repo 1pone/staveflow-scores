@@ -7,6 +7,7 @@ status = "checked"
 tempo = { 1 = 120 }
 changes = ["速度：来源只有 Moderato，按常见演奏取 ♩=120"]
 fix = [
+  { line = 153, find = "t=rall-in tempo:dur=9q:ext=ud", replace = "t=rall – in tempo", note = "第 21 小节的文字“rall - - - in tempo”写成“rall – in tempo”，后面不画虚线", why = "虚线印在两个词中间（第 21–24 小节），不是在整句后面" },
   { line = 145, find = "16E-Jk", replace = "16EnJk", note = "第 20 小节左手是还原 E3", why = "@d" },
   { line = 151, find = "[>2.an/ 2.d/_<", replace = "[>2.an/", note = "第 21 小节的 D4 一直连着，不重新弹", why = "@d" },
   { line = 110, find = "2d 2D<)", replace = "2d)<", note = "第 14 小节第 2 拍没有 D3", why = "@d" },
