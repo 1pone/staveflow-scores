@@ -96,6 +96,8 @@
        (let* ((p (ly:grob-parent g Y #f)) (d (if (ly:grob? p) (ly:grob-property-data p 'direction) 0)))
          (if (not (zero? (own-side g))) (own-side g) (if (eqv? d 1) 1 0))))
      (define (text-of g) (let ((x (ly:grob-property-data g 'text))) (if (markup? x) x "")))
+     ;; 整个记号的字体；文字里面的 \bold、\italic 在 lyx-markup 里
+     (define (font-of g) (list (ly:grob-property g 'font-series "") (ly:grob-property g 'font-shape "")))
      (make-engraver
       (listeners
        ((sustain-event e ev) (lyx-out 'pedal (t) (ly:event-property ev 'span-direction)))
@@ -177,11 +179,11 @@
           (if ev (let ((a (ly:event-property ev 'articulation-type)))
                    (if (memq a '(segno coda varcoda)) (lyx-out 'text (t) 'Script a))))))
        ((text-interface e g src)
-        (if (and (eq? (grob::name g) 'TextScript) (not (lyx-hidden? g)))
-            (mark! 'textmark g src (lyx-markup (text-of g))))
+        (if (eq? (grob::name g) 'TextScript)
+            (mark! (if (lyx-hidden? g) 'hiddentext 'textmark) g src (lyx-markup (text-of g)) (font-of g)))
         (if (memq (grob::name g) '(DynamicText TextMark RehearsalMark JumpScript SectionLabel CombineTextScript MultiMeasureRestText
                                                MetronomeMark LyricText StanzaNumber InstrumentName BalloonText))
-            (mark! 'word g src (grob::name g) (lyx-markup (text-of g))))
+            (mark! 'word g src (grob::name g) (lyx-markup (text-of g)) (font-of g)))
         (if (memq (grob::name g) '(TextScript TextMark RehearsalMark JumpScript SectionLabel CombineTextScript
                                               CodaMark SegnoMark MetronomeMark TextSpanner))
             (let ((x (lyx-str (text-of g))))
@@ -255,7 +257,7 @@
                                         (list (if (eq? (car s) 'hairpin) (ly:grob-property g 'grow-direction 0) (side g))
                                               (if (lyx-hidden? g) 1 0) (origin g))
                                         (if (eq? (car s) 'textspan)
-                                            (list (grob::name g) (line-side g) (ly:grob-property-data g 'style) (lyx-markup (if (eq? (grob::name g) 'TextSpanner) (end-text g 'left) (text-of g))) (lyx-markup (end-text g 'right))) '())))))) (reverse spans))
+                                            (list (grob::name g) (line-side g) (ly:grob-property-data g 'style) (lyx-markup (if (eq? (grob::name g) 'TextSpanner) (end-text g 'left) (text-of g))) (lyx-markup (end-text g 'right)) (font-of g)) '())))))) (reverse spans))
        (for-each (lambda (a)
                    (let* ((g (car a)) (w (where* (cadddr a))) (st (ly:grob-property-data g 'stencil)))
                      (if (live? g)
@@ -361,7 +363,7 @@
                 (for-each (lambda (k)
                             (let ((v (module-ref h k #f)))
                               (if (markup? v) (lyx-out 'header k v))))
-                          '(title subtitle composer opus piece))))
+                          '(title subtitle composer opus piece meter tempo))))
           (list (ly:parser-lookup '$defaultheader) (ly:score-header score)))
          (lyx-count-marks (lyx-spread music))
          (let ((g (ly:run-translator (lyx-spread music) (lyx-paper (or own (ly:parser-lookup '$defaultlayout))))))

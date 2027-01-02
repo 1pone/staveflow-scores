@@ -116,6 +116,36 @@ new = '''  s1 * 3 |
 % ---'''
 why = "同上，少一小节"
 
+[[edit]]
+old = '"Très luisant (Shinning)"'
+new = '"Très luisant"'
+why = "括号里的英文是录入者加的翻译"
+
+[[edit]]
+old = '"Questionnez (Questioning)"'
+new = '"Questionnez"'
+why = "括号里的英文是录入者加的翻译"
+
+[[edit]]
+old = '"Du bout de la pensée (From the tip of the thought)"'
+new = '"Du bout de la pensée"'
+why = "括号里的英文是录入者加的翻译"
+
+[[edit]]
+old = '"Postulez en vous-même (Wonder about yourself)"'
+new = '"Postulez en vous-même"'
+why = "括号里的英文是录入者加的翻译"
+
+[[edit]]
+old = '"Pas à Pas (Step by Step)"'
+new = '"Pas à Pas"'
+why = "括号里的英文是录入者加的翻译"
+
+[[edit]]
+old = '"Sur la langue (On the tip of the tongue)"'
+new = '"Sur la langue"'
+why = "括号里的英文是录入者加的翻译"
+
 [[tempo]]
 measure = 1
 quarter = 66
